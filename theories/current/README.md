@@ -9,5 +9,6 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T03 · Copies](copies.md) | Reply | Contour similarity between non-signature and signature types |
 | [T04 · Contour parts](contour-parts.md) | Pattern | Part reuse compared with synthetic contours |
 | [T05 · From a lagoon to open water](wild-transfer.md) | Hear | A detector fixed on OpenWhistle, scored on DCLDE wild files |
+| [NEW · Bout repetition](bout-repetition.md) | Pattern | Bottlenose recordings annotated without gaps for 10 minutes or more, and a drift control |
 
 A new track gets an ID `T-<PR number>` once its draft PR exists. Add a page here with `id`, `title` and `needs` in its front matter.

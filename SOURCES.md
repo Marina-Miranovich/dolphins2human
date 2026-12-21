@@ -8,6 +8,7 @@ The original researchers collected and released these data. The predictions, sel
 
 | Date | Owner and PR | Work | Sources and exact use |
 | --- | --- | --- | --- |
+| 2026-12-21 | @kirylsol · pending | NEW-bout-repetition | [S02](SOURCES.md#s02) · S02 2011 .ann contours from development/bottlenose, development/common and the four evaluation folders (39 files, checked against the SHA-256 manifest), resampled to 30 log-frequency points per contour and compared by DTW within files; no files redistributed |
 | 2026-12-21 | @kirylsol · launch | Setup | [S01](SOURCES.md#s01), [S02](SOURCES.md#s02), [S09](SOURCES.md#s09), [S10](SOURCES.md#s10), [S11](SOURCES.md#s11) · S02 bottlenose .ann contours from the 2011 development and evaluation folders, read for counts, durations and frequency ranges; no files redistributed. S01 dataset IDs and pinned revisions only, no data downloaded yet. S09 file format reference for an independent reader. S10 repository layout and rules adapted under MIT. S11 research loop adapted under MIT. |
 
 ## Credits
