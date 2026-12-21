@@ -40,6 +40,24 @@ The export writes the clips exactly as stored, with `labels.csv` holding split, 
 
 **Not yet run on the real data.** The session that wrote these scripts could not reach huggingface.co. The baseline was checked only on synthetic whistles. The first person to run them should record the clip counts and the score here and in their entry file.
 
+## Species from contour shape (H2)
+
+[h2_species_shape.py](h2_species_shape.py) tests whether pitch-free contour shape tells bottlenose from common dolphins ([plan](h2-species-shape-plan.md), [track](../theories/current/species-shape.md)). It needs numpy and scikit-learn, so run it inside a virtual environment (`pip install numpy scikit-learn`), after fetching both species:
+
+```sh
+python3 -I experiments/fetch_dclde.py --out "$D/S02" --species bottlenose --species common
+python3 -I experiments/h2_species_shape.py "$D/S02"
+```
+
+It reads development and evaluation, abstains on contours under 50 ms, chooses each model by file-grouped cross-validation on development, scores evaluation once and prints the tables. Seeded and deterministic; 1 to 6 minutes on 4 cores. With numpy 2.5.3 and scikit-learn 1.10.0 on the 2011 annotations expect:
+
+| Evaluation subset | Shape | Absolute frequency | All features | Shape, file-shuffled labels (median of 20) |
+| --- | ---: | ---: | ---: | ---: |
+| All 12 files, balanced accuracy | 0.615 | 0.586 | 0.607 | 0.489 |
+| CC0808, 1 bottlenose and 2 common files | 0.673 | 0.693 | 0.728 | 0.500 |
+
+Counts after abstention: evaluation 3,097 bottlenose and 1,900 common contours. Other scikit-learn versions may differ slightly in the gradient-boosting fit.
+
 ## Which data count
 
 - OpenWhistle's published train, validation and test splits separate recording sessions. Use them for benchmark numbers. For new questions, also check months and years, since nearby sessions share conditions.
