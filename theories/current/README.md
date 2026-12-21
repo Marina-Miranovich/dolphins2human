@@ -1,0 +1,13 @@
+# Current theories
+
+These are open questions. Each page proposes a test. No result has been counted from a proposed future sample. The table of tracks with owners is generated into [LOG.md](../../LOG.md#open-tracks) from the front matter of these pages.
+
+| Track | Stage | What a new contributor could bring |
+| --- | --- | --- |
+| [T01 · Whose whistle?](whose-whistle.md) | Who | A session-split identity rule with a noise-only control |
+| [T02 · Whistle replies](whistle-replies.md) | Reply | A reply forecast against base rates and time-shift nulls |
+| [T03 · Copies](copies.md) | Reply | Contour similarity between non-signature and signature types |
+| [T04 · Contour parts](contour-parts.md) | Pattern | Part reuse compared with synthetic contours |
+| [T05 · From a lagoon to open water](wild-transfer.md) | Hear | A detector fixed on OpenWhistle, scored on DCLDE wild files |
+
+A new track gets an ID `T-<PR number>` once its draft PR exists. Add a page here with `id`, `title` and `needs` in its front matter.

@@ -1,0 +1,64 @@
+{
+  "title": "DOLPHINS TO HUMAN",
+  "subtitle": "TRANSLATION PROGRESS",
+  "goal": "100% = WE UNDERSTAND WHAT THE DOLPHINS SAY",
+  "checks": [
+    {"name": "found", "meaning": "a pattern is on record here, even if exploratory"},
+    {"name": "held", "meaning": "a rule recorded in advance held on sessions not used to choose it"},
+    {"name": "transferred", "meaning": "it held in an independent collection or population"},
+    {"name": "settled", "meaning": "the strongest rival explanation is ruled out"}
+  ],
+  "frontier": "HEAR",
+  "frontier_note": "WE ARE HERE: NOTHING CHECKED IN THIS REPOSITORY YET",
+  "stages": [
+    {
+      "name": "HEAR",
+      "goal": "Find whistles in a recording and trace each one's pitch contour.",
+      "level": 0,
+      "note": "PUBLISHED DETECTORS EXIST. NOT YET CHECKED HERE",
+      "status": "Published contour annotations ([S02](SOURCES.md#s02)) and detectors ([S01](SOURCES.md#s01), [S03](SOURCES.md#s03)) exist. This repository has only read the DCLDE contours so far. See [T05](theories/current/wild-transfer.md)."
+    },
+    {
+      "name": "WHO",
+      "goal": "Tell which dolphin made a whistle.",
+      "level": 0,
+      "note": "SIGNATURE WHISTLES PUBLISHED. NOT YET CHECKED HERE",
+      "status": "Signature whistles that identify individuals are well documented ([S04](SOURCES.md#s04)), and OpenWhistle labels five dolphins ([S01](SOURCES.md#s01)). [T01](theories/current/whose-whistle.md) asks whether identity holds across sessions and years."
+    },
+    {
+      "name": "PATTERN",
+      "goal": "Forecast the whistle sequence itself: which type comes next and when.",
+      "level": 0,
+      "note": "OPEN",
+      "status": "Open. [T04](theories/current/contour-parts.md) asks whether contours reuse parts."
+    },
+    {
+      "name": "REPLY",
+      "goal": "Forecast another dolphin's vocal reply from a whistle, beyond each animal's own habits and the session.",
+      "level": 0,
+      "note": "OPEN. THIS IS THE FIRST QUESTION",
+      "status": "Open. [T02](theories/current/whistle-replies.md) and [T03](theories/current/copies.md) are the first questions."
+    },
+    {
+      "name": "CAUSE",
+      "goal": "Show that the whistle, and not the shared situation, produces the response.",
+      "level": 0,
+      "note": "NOT STARTED. NEEDS PLAYBACK, NOT AUTHORIZED HERE",
+      "status": "Not started. It needs playback or a natural experiment, and this repository [does not authorize playback](AGENTS.md#credit-data-and-animals)."
+    },
+    {
+      "name": "MEANING",
+      "goal": "Give whistles meanings that predict behavior across situations and groups.",
+      "level": 0,
+      "note": "NOT STARTED. NO OPEN BEHAVIOR DATA YET",
+      "status": "Not started. No open dataset pairs whistles with behavior yet."
+    },
+    {
+      "name": "TRANSLATE",
+      "goal": "Hear a new exchange and be right about what follows.",
+      "level": 0,
+      "note": "NOT STARTED",
+      "status": "Not started. Reaching it is what 100% means."
+    }
+  ]
+}

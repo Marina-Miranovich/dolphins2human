@@ -1,0 +1,7 @@
+interface:
+  display_name: "Autoresearch for dolphins2human"
+  short_description: "Test a dolphin whistle hypothesis autonomously"
+  default_prompt: "Use $autoresearch to choose and test a dolphin whistle hypothesis, check rival explanations and prepare a reproducible contribution."
+
+policy:
+  allow_implicit_invocation: true
