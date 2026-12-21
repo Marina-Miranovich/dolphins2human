@@ -25,6 +25,26 @@ Counted on 2026-12-21 with the 2011 annotations. `fetch_dclde.py` writes `manife
 
 Other options: `--species common` (also `spinner`, `melon-headed`, `spotted`), `--annotations 2025` for the revised annotation set, and `--audio` for the wav files (large, 192 kHz). [dclde_ann.py](dclde_ann.py) reads one `.ann` file and can write its contour nodes to CSV.
 
+## H3: bout repetition
+
+Plan: [h3-bout-repetition-plan.md](h3-bout-repetition-plan.md). Track: [bout repetition](../theories/current/bout-repetition.md). Needs numpy. About 3.5 minutes on 4 cores for the DTW matrices; `--cache` keeps them in a folder outside the checkout so a rerun takes seconds.
+
+```sh
+python3 -I experiments/h3_bout_repetition.py "$D/S02" --cache "$HOME/h3-cache"
+```
+
+It prints each file's whistle count and span, the duration weight fixed on development (W = 0.15), the planned analysis, two labelled deviations and an exploratory lag profile. Expect, with the 2011 annotations:
+
+| Setting | Group | Files | Near closer | Median of file medians (near minus far) | Bootstrap 95% | Shift-null percentile |
+| --- | --- | ---: | ---: | ---: | --- | ---: |
+| Planned | bottlenose evaluation | 0 of 6 qualify | | | | |
+| Planned | bottlenose development | 1 of 7 qualify | 1 of 1 | -0.003 | | 1.000 |
+| Deviation A | bottlenose evaluation | 6 | 4 of 6 | -0.012 | -0.040 to 0.012 | not computable |
+| Deviation A | common evaluation | 6 | 4 of 6 | -0.021 | -0.031 to 0.020 | not computable |
+| Deviation B | bottlenose evaluation | 6 | 4 of 6 | -0.009 | -0.017 to 0.019 | 0.080 |
+
+Deviation A drops the 10-minute span rule; deviation B also uses far = 30 to 120 s and shifts of at least 30 s.
+
 ## OpenWhistle
 
 OpenWhistle ([S01](../SOURCES.md#s01)) is on Hugging Face under CC BY 4.0. Use a virtual environment.

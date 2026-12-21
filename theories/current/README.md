@@ -10,5 +10,6 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T04 · Contour parts](contour-parts.md) | Pattern | Part reuse compared with synthetic contours |
 | [T05 · From a lagoon to open water](wild-transfer.md) | Hear | A detector fixed on OpenWhistle, scored on DCLDE wild files |
 | [NEW-species-shape · Species shape](species-shape.md) | Who | The frozen shape-only model scored on new same-cruise recordings of both species |
+| [NEW · Bout repetition](bout-repetition.md) | Pattern | Bottlenose recordings annotated without gaps for 10 minutes or more, and a drift control |
 
 A new track gets an ID `T-<PR number>` once its draft PR exists. Add a page here with `id`, `title` and `needs` in its front matter.
