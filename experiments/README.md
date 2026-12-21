@@ -45,3 +45,21 @@ The export writes the clips exactly as stored, with `labels.csv` holding split, 
 - OpenWhistle's published train, validation and test splits separate recording sessions. Use them for benchmark numbers. For new questions, also check months and years, since nearby sessions share conditions.
 - DCLDE 2011 has a development and an evaluation folder. Choose methods on development. Score evaluation once per frozen rule and record that you used it.
 - Do not compare sites or species in DCLDE without a same-equipment check. Its own notes warn that equipment differs.
+
+## H1 (T04): contour parts against matched smooth random contours
+
+Plan: [h1-contour-parts-plan.md](h1-contour-parts-plan.md). Needs numpy. Uses the same S02 folder as above.
+
+```sh
+python3 -I experiments/h1_contour_parts.py "$D/S02"                      # evaluation, about 20 s
+python3 -I experiments/h1_contour_parts.py "$D/S02" --split development  # generator check
+```
+
+It prints the bin edges, counts, a smoothness check of the null against the real contours, and the two scores by site, by file and with each file left out. Expected on evaluation with the default seed (20261221), 2011 annotations:
+
+| Site | Whistles | Parts | Top-10 coverage, real | Null range | Next-token entropy (bits), real | Null range |
+| --- | ---: | ---: | ---: | --- | ---: | --- |
+| palmyra | 1667 | 2633 | 0.821 | 0.802 to 0.816 | 2.522 | 2.467 to 2.533 |
+| socal | 1430 | 1905 | 0.779 | 0.762 to 0.778 | 2.299 | 2.352 to 2.448 |
+
+Bin edges 0.080 and 0.190 s, 1114 and 4069 Hz (from 5551 development parts); 878 of 3975 evaluation contours abstain. The last line reads `plan verdict on evaluation: refuted`. See [T04](../theories/current/contour-parts.md#result-2026-12-21) and [F01](../theories/failed/F01-contour-parts.md).
