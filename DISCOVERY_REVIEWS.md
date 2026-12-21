@@ -6,4 +6,4 @@ One line per pull request, oldest first. It records whether the [discovery table
 
 | Date | PR | Owner | ID | What changed |
 | --- | --- | --- | --- | --- |
-| 2026-12-21 | launch | @OWNER | Setup | No discovery changed. All progress stages start at 0. |
+| 2026-12-21 | launch | @kirylsol | Setup | No discovery changed. All progress stages start at 0. |

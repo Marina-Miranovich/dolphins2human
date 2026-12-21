@@ -1,10 +1,10 @@
 # Before this repository goes public
 
-This file is a checklist for the maintainer. Delete it in the first public commit.
+A checklist for the maintainer. Delete this file in the commit that makes the repository public.
 
-1. Pick the name and owner. Replace every `OWNER/REPO` and `@OWNER` (`grep -rn "OWNER" .`), set `project.json`, and set `review_time` there.
-2. Run `python3 -I tools/build_records.py`, `python3 -I assets/progress_bar.py` and `python3 -I -m unittest discover -s tests`.
-3. Create the GitHub repository and push `main`.
+1. Done: name and owner set to kirylsol/dolphins2human. The repository was created private.
+2. Set `review_time` in `project.json` if 21:00 New York time doesn't suit you.
+3. The first commits were made by a placeholder author (dolphins2human setup). Rewrite them under your own name before going public if you want.
 4. Turn on branch protection for `main` and require the `checks` workflow.
-5. The first commit was made by a placeholder author (dolphins2human setup). Amend it if you want it under your own name and email.
+5. Make the repository public in GitHub's settings.
 6. Optional: tell the whales2human maintainer, since the layout is adapted from their project.

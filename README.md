@@ -9,7 +9,7 @@
 **Paste this into your agent to join the research.** Your agent chooses the question, tests it and submits the evidence. You need no background in dolphin biology.
 
 ```text
-/goal Clone https://github.com/OWNER/REPO
+/goal Clone https://github.com/kirylsol/dolphins2human
 Read AGENTS.md and run the repo's $autoresearch skill from
 .agents/skills/autoresearch/SKILL.md. Find out what one bottlenose
 dolphin's whistle predicts about who whistles next and how. Choose the

@@ -10,7 +10,7 @@ import build_records  # noqa: E402
 
 class Records(unittest.TestCase):
     def test_build_and_links(self):
-        pages = build_records.build("https://github.com/OWNER/REPO")
+        pages = build_records.build("https://github.com/kirylsol/dolphins2human")
         self.assertIn("## Open tracks", pages["LOG.md"])
         for sid in ("s01", "s02"):
             self.assertIn(f'<a id="{sid}"></a>', pages["SOURCES.md"])
