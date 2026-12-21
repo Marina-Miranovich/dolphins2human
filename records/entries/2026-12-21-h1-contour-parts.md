@@ -2,7 +2,7 @@
 date: 2026-12-21
 id: T04
 owner: @kirylsol
-pr: pending
+pr: 1
 question: Cut at turning points (10 ms, 200 Hz deadband), do wild bottlenose whistles reuse part tokens more and order them more predictably than smooth random contours matched per whistle on duration, start and end frequency, range and mean absolute slope?
 result: Evaluation (3,097 whistles, 4,538 parts, 6 files): top-10 token coverage 0.821 at Palmyra vs 0.802 to 0.816 in 20 null replicates and 0.779 at SoCal vs 0.762 to 0.778; next-token entropy 2.522 bits at Palmyra, inside the null's 2.467 to 2.533, and 2.299 at SoCal vs 2.352 to 2.448, a SoCal win carried by one file that vanishes when it is left out
 verdict: failed

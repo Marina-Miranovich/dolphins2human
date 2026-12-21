@@ -2,7 +2,7 @@
 date: 2026-12-21
 id: NEW-bout-repetition
 owner: @kirylsol
-pr: pending
+pr: 1
 question: Is a wild bottlenose whistle closer in pitch-free contour shape to the next whistle (0.1 to 10 s after it ends) than to a whistle 60 to 300 s later in the same file, beyond a within-file circular shift null?
 result: Planned test abstained: 0 of 6 bottlenose and 0 of 6 common dolphin evaluation files reach the 10-minute span rule (all 1.7 to 2.7 min); the one qualifying development file gave near 0.185 vs far 0.186 (median difference -0.003, shift-null percentile 1.00). Deviation without the span rule: near closer in 4 of 6 bottlenose evaluation files (plan needs 70%), median difference -0.012 (bootstrap 95% -0.040 to 0.012), shift null not computable, 85 candidate repeats among 1,242 near pairs (6.8% vs 5% expected); common dolphins 4 of 6, -0.021 (-0.031 to 0.020)
 verdict: inconclusive

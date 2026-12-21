@@ -2,7 +2,7 @@
 date: 2026-12-21
 id: NEW-species-shape
 owner: @kirylsol
-pr: pending
+pr: 1
 question: Does pitch-free contour shape tell bottlenose from common dolphins in unseen DCLDE 2011 files and within one 2008 cruise, beyond what absolute frequency and equipment explain?
 result: Shape-only balanced accuracy 0.615 (file bootstrap 0.563 to 0.675) on 4,997 evaluation contours in 12 files, beside 0.586 for absolute frequency, 0.607 for all features and a median 0.489 (max 0.592, 0 of 20 at or above) for file-shuffled labels; on CC0808 (400 vs 298 contours, 1 vs 2 files) shape 0.673 beside absolute 0.693 and shuffled max 0.681; below the pre-registered 0.65, above the 0.55 refutation line
 verdict: inconclusive

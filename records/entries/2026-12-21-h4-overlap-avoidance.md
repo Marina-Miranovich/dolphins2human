@@ -2,7 +2,7 @@
 date: 2026-12-21
 id: NEW-overlap-avoidance
 owner: @kirylsol
-pr: pending
+pr: 1
 question: Do wild bottlenose whistle onsets fall inside another whistle's time span less often than a ±5 s onset-jitter null predicts (H4, precursor to T02)?
 result: Evaluation bottlenose, 2,133 whistles in 6 files after clean-up: 66.39% of onsets inside another whistle vs a null median of 66.48% (2.5th percentile 65.03%, 44th percentile), 2 of 6 files below their null median; ±2 s jitter 4.5th percentile, ±20 s 86th; dense stretches show excess overlap (77.4% vs 75.2%); 2025 re-annotation moved development from the 95th to the 4th percentile
 verdict: inconclusive
