@@ -25,6 +25,31 @@ Counted on 2026-12-21 with the 2011 annotations. `fetch_dclde.py` writes `manife
 
 Other options: `--species common` (also `spinner`, `melon-headed`, `spotted`), `--annotations 2025` for the revised annotation set, and `--audio` for the wav files (large, 192 kHz). [dclde_ann.py](dclde_ann.py) reads one `.ann` file and can write its contour nodes to CSV.
 
+## H4 overlap avoidance
+
+Tests whether bottlenose whistle onsets avoid falling inside another whistle ([plan](h4-overlap-avoidance-plan.md), [result](../theories/current/overlap-avoidance.md)). Needs numpy. Fetch the 2025 annotations into their own folder first.
+
+```sh
+python3 -I experiments/fetch_dclde.py --out "$D/S02-2025" --annotations 2025
+python3 -I experiments/fetch_dclde.py --out "$D/S02" --species common   # only for the comparison
+python3 -I experiments/h4_overlap_avoidance.py "$D/S02" --ann2025 "$D/S02-2025"
+```
+
+It runs in about 16 s and is deterministic (seeds from the file names). Expected on evaluation bottlenose, ±5 s jitter, 1,000 replicates:
+
+| Set | Whistles | Observed % | Null median % | Null 2.5th % | Percentile below |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| evaluation bottlenose, pooled | 2133 | 66.4 | 66.5 | 65.0 | 44.3 |
+| same, ±2 s | 2133 | 66.4 | 67.5 | 66.2 | 4.5 |
+| same, ±20 s | 2133 | 66.4 | 65.5 | 64.0 | 86.4 |
+| development bottlenose, 2011, 8 files also in 2025 | 1867 | 45.2 | 43.8 | 42.1 | 95.3 |
+| same files, 2025 annotations | 2232 | 44.6 | 46.0 | 44.4 | 3.8 |
+| evaluation common dolphins (comparison) | 1374 | 56.0 | 49.6 | 47.6 | 100.0 |
+
+Clean-up on evaluation bottlenose: 3,975 contours, 1,512 removed as harmonics, 330 as fragments, 2,133 whistles kept. "Percentile below" is the share of null replicates strictly below the observed share. `--skip-common` skips the common dolphin comparison.
+
+Choices the plan did not fix, made before scoring evaluation: file bounds are the first annotated onset and last annotated end (wav durations were not used; evaluation spans are about 120 s); "most of the overlap" for harmonics means more than half of the points on a 5 ms grid, with at least 3 points, and the merged whistle spans all its contours; fragments join when the gap is 0 to 30 ms, at most one join at each end, closest frequency first, after harmonics; the density split uses other onsets within ±5 s and the per-file 75th percentile (572 of 2,133 whistles fall in the top group because of ties). The 2011 against 2025 comparison uses the 8 development files with whistles in both sets (the 2025 set has no palmyra092007FS192-070924-210000). Overlapping fragments, leave-one-file-out, new against retained 2025 whistles and the common dolphin run are exploratory additions.
+
 ## OpenWhistle
 
 OpenWhistle ([S01](../SOURCES.md#s01)) is on Hugging Face under CC BY 4.0. Use a virtual environment.

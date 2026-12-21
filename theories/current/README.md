@@ -9,5 +9,6 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T03 · Copies](copies.md) | Reply | Contour similarity between non-signature and signature types |
 | [T04 · Contour parts](contour-parts.md) | Pattern | Part reuse compared with synthetic contours |
 | [T05 · From a lagoon to open water](wild-transfer.md) | Hear | A detector fixed on OpenWhistle, scored on DCLDE wild files |
+| [NEW · Overlap avoidance](overlap-avoidance.md) | Reply (precursor) | A between-caller overlap test that keeps each caller's own bout timing; the hydrophone-level jitter test was inconclusive |
 
 A new track gets an ID `T-<PR number>` once its draft PR exists. Add a page here with `id`, `title` and `needs` in its front matter.

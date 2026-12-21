@@ -8,6 +8,7 @@ The original researchers collected and released these data. The predictions, sel
 
 | Date | Owner and PR | Work | Sources and exact use |
 | --- | --- | --- | --- |
+| 2026-12-21 | @kirylsol · pending | NEW-overlap-avoidance | [S02](SOURCES.md#s02) · S02 DCLDE 2011 bottlenose and common dolphin .ann contours (2011 development and evaluation folders, and the 2025 revised annotations for the development bottlenose files), read for contour start and end times and frequencies, merged for harmonics and fragments, and onset-jittered; checksums matched the downloaded SHA-256 manifests; no files redistributed |
 | 2026-12-21 | @kirylsol · launch | Setup | [S01](SOURCES.md#s01), [S02](SOURCES.md#s02), [S09](SOURCES.md#s09), [S10](SOURCES.md#s10), [S11](SOURCES.md#s11) · S02 bottlenose .ann contours from the 2011 development and evaluation folders, read for counts, durations and frequency ranges; no files redistributed. S01 dataset IDs and pinned revisions only, no data downloaded yet. S09 file format reference for an independent reader. S10 repository layout and rules adapted under MIT. S11 research loop adapted under MIT. |
 
 ## Credits
