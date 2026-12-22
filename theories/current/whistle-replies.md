@@ -5,7 +5,7 @@ needs: A reply forecast that beats each dolphin's own whistle rate and a within-
 ---
 # T02 · Whistle replies
 
-**Stage:** [REPLY](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. This is the first listener question. Tested once on OpenWhistle test sessions (H6, 2026-12-21): supported by the plan's rule, a small gain over session base rates that rests on two pairs of signature types; see [Result 2026-12-21](#result-2026-12-21).
+**Stage:** [REPLY](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. Tested on OpenWhistle test sessions (H6, 2026-12-21: supported by the plan's rule, resting on two pairs; [Result 2026-12-21](#result-2026-12-21)), directly read and time-shifted (H10, 2026-12-22: Neo then Dana exchange, Nana then Yosefa inconclusive; [Round three](#round-three-timing-and-direct-reading-h10-2026-12-22)), searched in continuous audio (H14, 2026-12-22: inconclusive—Neo marks Dana nearby in 2019–2020 without preferred order, and Dana is absent in 2021–2024; [H14](#continuous-audio-h14-2026-12-22)), and tested with an omnibus multi-scale timing + marks + shadow-bout control across all seven signature types (H16, 2026-12-22: supported on held-out timing beyond tight twins and pair/overlap ablations, marks alone null under tight twins; [Round four](#round-four-omnibus-multi-scale-timing-marks-and-shadow-bout-control-h16-2026-12-22)).
 
 ## The question
 
@@ -241,6 +241,175 @@ Every type repeats itself more than its session share predicts, but Dana hardly 
 ### Next test
 
 Rerun on OpenWhistle's unlabeled later recordings with a fixed, non-learned contour template for Neo and Dana (built by hand from these 25 pairs) and ask whether the about-1-s Neo then Dana spacing and the 0.5 s floor hold in sessions never used here; ask the stewards who Dana and Shy are and how overlapping boxes of two types were meant (one sound or two).
+
+## Continuous audio (H14, 2026-12-22)
+
+**Verdict: inconclusive.** In 2019 and 2020, a Neo whistle is followed by a Dana whistle within 2 s far more often than another type is, even in audio searched by one fixed rule. But Dana comes *before* Neo about as often as after, so Neo's whistle marks a moment when Dana's is near; it is not shown to set it off. After 2020 the rule cannot be tested, because Dana's whistle was not found.
+
+**Question.** H6 and H10 found Neo then Dana on 261 labeled sessions, chosen and tested on the same recordings, with unlabeled sound invisible. Does it hold in recordings from 2021 to 2024, and in the stretches nobody labeled? The rival is that both types occur in the same busy moments, which predicts no preferred order.
+
+Plan and two dated amendments, all committed before the scores they govern: [h14-neo-dana-later-years-plan.md](../../experiments/h14-neo-dana-later-years-plan.md) (commits fb054a2, 2da5c66, 0f1164c, under the earlier name H12). Data: the continuous segments of OpenWhistle Pretraining and, for templates, the labeled training clips ([S01](../../SOURCES.md#s01)). Detector: contour templates, no neural network; about half of the labeled Neo clips and 34 to 44% of the labeled Dana clips are found, and none of the 672 Neo clips was called Dana or the 100 Dana clips Neo.
+
+### 2021 to 2024: Dana is missing
+
+| Year | Segments | Hours | Neo per hour | Dana per hour | Luna | Nana | Yosefa | Clear contours rising / falling |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 2019 | 119 | 0.37 | 83.4 | 10.8 | 67.2 | 29.6 | 40.3 | 0.35 / 0.41 |
+| 2020 | 179 | 0.44 | 162.7 | 13.6 | 63.3 | 54.2 | 74.6 | 0.35 / 0.40 |
+| 2021 | 1,820 | 7.48 | 3.9 | 0.0 | 4.4 | 220.8 | 393.4 | 0.82 / 0.07 |
+| 2023 | 1,055 | 3.34 | 2.7 | 0.9 | 6.0 | 180.6 | 383.7 | 0.64 / 0.16 |
+| 2024 | 197 | 0.49 | 4.1 | 0.0 | 8.1 | 126.0 | 404.4 | 0.77 / 0.15 |
+
+The three Dana detections of 2023 are false by eye. Under the plan's rule this part is **inconclusive: too few Dana whistles**. No pair or order score was computed on these years. The last column uses no templates: it traces the clearest contour in 1.2 s windows and asks whether it ends more than 1 kHz higher or lower, so the shift from falling to rising whistles does not come from the detector. The detector is also not blind after 2020; it finds clear runs of Neo in 2021.
+
+This is exploratory, and **it does not show that Neo or Dana left or changed their whistles**. The later recordings may come from other hydrophones, places or times of day, or have been selected differently, and Nana and Yosefa here mean "rising sweep like that type", not a verified dolphin.
+
+### 2019 and 2020: near Neo, in no clear order
+
+2,340 segments (6.4 h) from the unused `train` split, scored once: 576 Neo and 117 Dana detections. These come from the same months as the labeled sessions and may contain the same whistles, so this is not independent confirmation.
+
+| Score | Observed | Comparison | Passes |
+| --- | --- | --- | --- |
+| **P1** Neo whistles followed by Dana within 2 s | 44 of 576 (7.6%); other types 10 of 2,344 (0.4%) | shuffling types within recording blocks: median 34, 97.5th percentile 39 | **yes** (above every draw) |
+| **P2** Dana after against before Neo | 44 after, 37 before | log ratio +0.17, 95% interval −0.09 to +0.50 (30 blocks) | **no** |
+| P1, shuffling only within a segment (not in the verdict) | 44 | median 41, 97.5th percentile 44 | no |
+| P1 as first planned, shifting Dana within a segment (dropped before scoring, no power) | 44 | median 42, 97.5th percentile 49 | no |
+| P3 median gap from Neo's end to Dana's start | 1.19 s (quartiles 1.03 to 1.43), none under 0.5 s | H10: 1.13 s | descriptive |
+
+P2 is a miss, not a refutation: the interval still includes H10's own imbalance (74 to 47, log ratio 0.45), so the planned failure rule is not met.
+
+**Every counted pair was read by eye** (63 Dana whistles; 18 have a Neo on both sides). In all 63 both whistles are what the detector says, so the scores with confirmed pairs only are the same. In several cases marked "before only" or "after only", a Neo whistle the detector missed is visible on the other side.
+
+![All 63 Dana whistles within 2 s of a Neo whistle, 2019 and 2020](../../assets/figures/h14/pairs-2019-2020.png)
+
+### Trying to break it (exploratory, after the score)
+
+- **One block at a time removed:** P1 stays at or above the 99.8th percentile.
+- **Cut segments:** with only Dana whistles that have 3 s of audio on both sides, 18 come after Neo and 16 before (+0.11, −0.24 to +0.61).
+- **Window:** 1.5 s gives 36 to 32 (+0.12, −0.20 to +0.53). **3 s gives 59 to 44 (+0.29, +0.12 to +0.51), which would have passed.** The window was fixed at 2 s in advance, so this does not count, but it is a reason not to call order disproved.
+- **Dana sits inside Neo's runs.** 37 times a Dana falls between two Neo whistles, with a median silence of 1.43 s before it and 1.19 s after. Neo's next whistle then starts 5.0 s after the last one, against 1.8 s in other cases. Of 32 Dana whistles with 4 s of audio on both sides, 16 have a Neo on both sides and 5 on neither. (Missed Neo whistles inflate the 5.0 s.)
+- **They almost never overlap:** 1 of 117 Dana detections overlaps a Neo.
+
+### What this changes
+
+H10 called this pair an "exchange". The better description is **a Dana whistle placed inside a run of Neo whistles**, with a pause of about a second on each side. Two animals taking turns would do this. So would one animal that whistles Neo's type, then Dana's, then Neo's again; the near absence of overlap fits both. The stricter shuffle also shows that, within a few seconds of audio, the pairing says little beyond both types being present.
+
+### Limits
+
+- Same pod, same site and, for the scored part, the same months as H6 and H10.
+- A type is a contour match, not a caller, and one hydrophone cannot separate two animals from one.
+- The detector misses at least half of the labeled Neo and Dana whistles. That lowers counts and hides neighbors, but it applies equally before and after.
+- Blocks are inferred from increasing start times, because the dataset names no sessions.
+- The later years were sampled (3,072 of 29,142 segments from 2021 onward), not searched in full.
+- Nana then Yosefa was not tested: this detector's confusion of those two types would shrink the known order effect from +0.76 to about 0.03.
+
+### Next test
+
+Decide between one animal and two. That needs the caller's position: recordings of 2019 and 2020 with two or more synchronized hydrophones, or the stewards' notes on who was present. If Neo and Dana whistles in the same run come from clearly different places, turn-taking stays alive; if they come from one place each time, it is one animal's sequence. Ask the stewards too who Dana is and why its whistle is missing after 2020.
+
+## Round four: omnibus multi-scale timing, marks, and shadow-bout control (H16, 2026-12-22)
+
+**Question.** Adapting the omnibus multi-scale displaced-twin and shadow-rhythm methodology of `whales2human` T-1027 ([S10](../../SOURCES.md#s10)) to OpenWhistle's seven signature whistle types ([S01](../../SOURCES.md#s01)): taken across all seven `SW_*` types and multiple lag scales simultaneously, how much cross-type timing and acoustic-mark dependence exists on held-out `validation + test` sessions beyond each type's exact own-bout rhythm and `< 0.5 s` co-onsets, and how much of the lag-ratio profile is a mechanical shadow of shared bouts, pipeline dead-time, or occasional co-starts?
+
+**Verdict: supported, by the plan's rule (timing); acoustic marks alone add no fine-scale signal beyond timing.** On the 62 qualifying held-out OpenWhistle sessions (`validation + test` pooled, 44 recording days, 1,926 `SW_*` whistles), the frozen L2-regularized omnibus Primary Timing scorer (10 lag bins excluding `< 0.5 s` co-onsets, fit strictly on 116 qualifying `train` sessions) scored positive on **48 of 62 sessions (77.4%, 39/44 days)** against Wide twins (`±5–60 s`, mean `+2.035`, day 95% CI `[+1.557, +2.565]`, `p_sess = 0.0001`, `p_day = 0.0001`) and **50 of 62 sessions (80.6%, 39/44 days)** against Tight twins (`±0.5–2.5 s`, mean `+0.582`, day 95% CI `[+0.427, +0.747]`, `p_sess = 0.0001`, `p_day = 0.0001`, LOSO `[+0.548, +0.604]`). Acoustic marks alone (`< 2 s` duration, median log-pitch, pitch-range, and SNR differences) were positive only against Wide twins (`40/62`, mean `+0.544`, `p = 0.0001`, driven by minute-scale SNR/range drift) and **collapsed to null against Tight twins** (`24/62`, 38.7%, mean `+0.095`, day 95% CI `[-0.141, +0.369]`, `p_sess = 0.2143`, `p_day = 0.4730`). Unlike H6's next-caller identity gain, the multi-scale timing excess **survives dropping `Neo<->Dana` and `Nana<->Yosefa` AND dropping `>= 50%` box-overlap pairs simultaneously** (`41/62`, 66.1%, 31/44 days, Tight mean `+0.458`, `p_sess = 0.0001`, `p_day = 0.0001`).
+
+Plan, committed before inspecting or scoring `validation` or `test`: [h16-voice-dependence-plan.md](../../experiments/h16-voice-dependence-plan.md) (commit `63a0f5d`). Frozen script, committed before running on `validation + test`: [h16_voice_dependence.py](../../experiments/h16_voice_dependence.py) (commit `8002616`; ~38 s, deterministic across two runs, verifies SHA-256 of both `labels.csv` and `f0.csv`, and passes a zero-shared-code `csv.DictReader` plain-loop recount of all 11 timing bins and unrestricted `e2s < 0`).
+
+### Pipeline discovery: hard 0.400 s inter-onset dead-time
+
+Across all `SW_*` whistles in S01, **zero** whistle pairs (same-type or cross-type) have onset separation strictly below `0.4000 s` (`train`: min same-type `0.4000 s`, min cross-type `0.4009 s`; held-out `val + test`: min same-type `0.4006 s`, min cross-type `0.4028 s`, 0 pairs `< 0.4 s`). OpenWhistle's detection/segmentation pipeline enforces a `0.400 s` minimum inter-onset separation across all labeled boxes. Consequently, unlike sperm whales in T-1027 (which show a `~2×` co-onset excess at `< 0.5 s`), OpenWhistle's `< 0.5 s` positive control shows a steep **deficit** (`8` real vs `22.61` Wide = `0.354×`, `45.49` Tight = `0.176×`). This `0.400 s` dead-time also explains why onset-jitter nulls at `±2 s` and `±5 s` (as in H4o) mechanically fill in an empty `0–0.4 s` zone and produce apparent overlap avoidance.
+
+### Counts
+
+| Split | Raw sessions | Qualifying sessions (`>=2` SW types with `>=3` whistles) | Qualifying days | SW whistles (in qual) | `f0` valid (`>=3` frames, conf `>=0.1`) | `snr_db` valid | Real `>=50%` box-overlap pairs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| train | 145 | 116 | 56 | 5,338 (5,079) | 5,033 / 5,079 | 5,078 / 5,079 | 54 |
+| validation | 54 | 33 | 27 | 1,143 (985) | 972 / 985 | 985 / 985 | 9 |
+| test | 62 | 29 | 26 | 1,143 (941) | 915 / 941 | 941 / 941 | 8 |
+| **held-out (val + test)** | **116** | **62** | **44** | **2,286 (1,926)** | **1,887 / 1,926** | **1,926 / 1,926** | **17** |
+
+### Held-out omnibus scores (validation + test pooled, scored once)
+
+| Feature family | Twin family | Sessions `> 0` | Days `> 0` | Mean score | Session 95% CI | Day 95% CI | `p_sess` / `p_day` | LOSO min..max |
+| --- | --- | ---: | ---: | ---: | --- | --- | --- | --- |
+| PosCtrl (`< 0.5 s`, sign `-1`) | Wide (`±5–60 s`) | 55/62 (88.7%) | 39/44 (88.6%) | +0.224 | +0.082 to +0.356 | +0.082 to +0.343 | 0.0014 / 0.0024 | +0.203 to +0.250 |
+| **PrimaryTiming (10)** | **Wide (`±5–60 s`)** | **48/62 (77.4%)** | **39/44 (88.6%)** | **+2.035** | **+1.472 to +2.637** | **+1.557 to +2.565** | **0.0001 / 0.0001** | **+1.908 to +2.095** |
+| MarksOnly (4) | Wide (`±5–60 s`) | 40/62 (64.5%) | 34/44 (77.3%) | +0.544 | +0.335 to +0.758 | +0.354 to +0.743 | 0.0001 / 0.0001 | +0.506 to +0.580 |
+| Joint (14) | Wide (`±5–60 s`) | 50/62 (80.6%) | 41/44 (93.2%) | +1.930 | +1.472 to +2.405 | +1.554 to +2.316 | 0.0001 / 0.0001 | +1.842 to +1.988 |
+| PosCtrl (`< 0.5 s`, sign `-1`) | Tight (`±0.5–2.5 s`) | 50/62 (80.6%) | 39/44 (88.6%) | +0.585 | +0.433 to +0.740 | +0.462 to +0.704 | 0.0001 / 0.0001 | +0.553 to +0.616 |
+| **PrimaryTiming (10)** | **Tight (`±0.5–2.5 s`)** | **50/62 (80.6%)** | **39/44 (88.6%)** | **+0.582** | **+0.410 to +0.746** | **+0.427 to +0.747** | **0.0001 / 0.0001** | **+0.548 to +0.604** |
+| **MarksOnly (4)** | **Tight (`±0.5–2.5 s`)** | **24/62 (38.7%)** | **18/44 (40.9%)** | **+0.095** | **−0.098 to +0.328** | **−0.141 to +0.369** | **0.2143 / 0.4730** | **+0.020 to +0.120** |
+| Joint (14) | Tight (`±0.5–2.5 s`) | 48/62 (77.4%) | 37/44 (84.1%) | +0.579 | +0.408 to +0.758 | +0.417 to +0.754 | 0.0001 / 0.0001 | +0.547 to +0.602 |
+
+Split consistency (PrimaryTiming, descriptive): Wide `validation` 24/33 (72.7%, `+2.163`), `test` 24/29 (82.8%, `+1.890`); Tight `validation` 29/33 (87.9%, `+0.593`), `test` 21/29 (72.4%, `+0.568`).
+
+### Full pooled held-out lag-ratio profile
+
+| Feature | Real | Wide mean | Real / Wide | Mean `z_wide` | Tight mean | Real / Tight | Mean `z_tight` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `co_0_0.5` (positive control) | 8 | 22.61 | **0.354** | −0.224 | 45.49 | **0.176** | −0.585 |
+| `on_0.5_1` | 42 | 23.15 | 1.814 | +0.378 | 42.45 | 0.989 | −0.028 |
+| **`on_1_2`** | **122** | **46.27** | **2.637** | **+1.178** | **80.78** | **1.510** | **+0.566** |
+| `on_2_4` | 185 | 95.47 | 1.938 | +1.099 | 177.38 | 1.043 | +0.049 |
+| `on_4_8` | 254 | 195.54 | 1.299 | +0.417 | 265.37 | 0.957 | −0.178 |
+| `on_8_16` | 363 | 401.15 | 0.905 | −0.034 | 366.41 | 0.991 | −0.060 |
+| `e2s_lt0` (`dt >= 0.5 s`) | 38 | 16.05 | 2.368 | +0.473 | 33.89 | 1.121 | +0.046 |
+| `e2s_0_0.5` | 42 | 21.91 | 1.917 | +0.416 | 39.97 | 1.051 | +0.005 |
+| **`e2s_0.5_1`** | **70** | **23.09** | **3.031** | **+0.963** | **38.16** | **1.834** | **+0.623** |
+| `e2s_1_2` | 105 | 47.14 | 2.227 | +0.925 | 87.89 | 1.195 | +0.217 |
+| `e2s_2_4` | 159 | 96.81 | 1.642 | +0.771 | 166.89 | 0.953 | −0.084 |
+| `e2s_lt0_ALL` (unrestricted `dt >= 0`, descriptive) | 45 | 37.94 | 1.186 | — | 77.41 | 0.581 | — |
+
+Acoustic marks (`< 2 s` cross-type pairs, `n = 50` valid held-out sessions): `m_dur` real `0.5435` vs Wide `0.4513` / Tight `0.5177` (`z_tight = +0.056`); `m_pitch` `0.2085` vs `0.2331` / `0.2127` (`z_tight = -0.055`); `m_range` `0.2863` vs `0.3962` / `0.2989` (`z_tight = -0.093`); `m_snr` `4.191 dB` vs `7.361 dB` / `4.641 dB` (`z_tight = -0.150`). The Wide-twin mark signal is almost entirely slow SNR and pitch-range drift over 5–60 s and vanishes within `±0.5–2.5 s`.
+
+### Pair and box-overlap ablations (PrimaryTiming, held-out)
+
+| Ablation | Twin (weights) | Sessions `> 0` | Days `> 0` | Mean | Day 95% CI | `p_sess` / `p_day` | LOSO min..max |
+| --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| Drop `Neo<->Dana` & `Nana<->Yosefa` | Wide (frozen / refit) | 43/62 (69.4%) / 42/62 | 36/44 / 36/44 | +1.513 / +1.464 | +1.030..+2.028 / +0.984..+1.969 | 0.0001 / 0.0001 | +1.380..+1.563 |
+| Drop `Neo<->Dana` & `Nana<->Yosefa` | Tight (frozen / refit) | 43/62 (69.4%) / 45/62 | 34/44 / 33/44 | +0.477 / +0.458 | +0.339..+0.627 / +0.326..+0.599 | 0.0001 / 0.0001 | +0.444..+0.499 |
+| Drop `>= 50%` box-overlap pairs | Tight (frozen / refit) | 44/62 (71.0%) / 45/62 | 33/44 / 32/44 | +0.527 / +0.573 | +0.363..+0.713 / +0.386..+0.768 | 0.0001 / 0.0001 | +0.494..+0.549 |
+| Drop shorter whistle of `>= 50%` pairs pre-shift | Tight (frozen / refit) | 49/62 (79.0%) / 49/62 | 39/44 / 36/44 | +0.628 / +0.657 | +0.474..+0.798 / +0.494..+0.835 | 0.0001 / 0.0001 | +0.591..+0.652 |
+| **Drop BOTH (`Neo<->Dana`, `Nana<->Yosefa`, `>= 50%` ov)** | **Tight (frozen / refit)** | **41/62 (66.1%) / 42/62** | **31/44 / 30/44** | **+0.458 / +0.438** | **+0.308..+0.624 / +0.279..+0.605** | **0.0001 / 0.0001** | **+0.421..+0.479** |
+
+### Synthetic calibration and shadow-bout rivals
+
+Planted-world calibration (`S01 train` rhythms, 50/50 fit/score, `p < 0.05` detection rate):
+
+| Planted world | Worlds | Wide detected (mean pos%) | Tight detected (mean pos%) |
+| --- | ---: | --- | --- |
+| `nothing_planted` | 20 | 1/20 (47.8%) | 0/20 (30.3%) |
+| `shared_30s_bouts` | 10 | 10/10 (67.2%) | 2/10 (54.0%) |
+| `reply_10pct` | 10 | 10/10 (82.6%) | 10/10 (77.9%) |
+| `reply_20pct` | 10 | 10/10 (94.0%) | 10/10 (89.7%) |
+| `reply_40pct` | 10 | 10/10 (99.1%) | 10/10 (96.9%) |
+
+Synthetic shadow-bout rivals (10 replicates each on held-out session rhythms, scored with the frozen train PrimaryTiming weights):
+
+| Rival | Frozen Wide pass (`mean`, `pos%`) | Frozen Tight pass (`mean`, `pos%`) | Tight `co_0_0.5` | Tight `on_0.5_1` | Tight `on_1_2` | Tight `e2s_0.5_1` | Real primary bins outside range (Wide / Tight) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Real held-out OpenWhistle** | **pass (`+2.035`, `77.4%`)** | **pass (`+0.582`, `80.6%`)** | **0.176** | **0.989** | **1.510** | **1.834** | — |
+| `shadow_shared_30s` | 3/10 (`+0.627`, `58.1%`) | 0/10 (`+0.009`, `45.3%`) | 0.67–1.36 (1.05) | 0.69–1.23 (0.97) | 0.77–1.08 (0.97) | 0.71–1.26 (0.98) | 9/10 / 3/10 |
+| `shadow_deadtime_0.4s` | 1/10 (`+0.395`, `53.5%`) | 2/10 (`+0.168`, `56.9%`) | 0.09–0.52 (0.27) | 1.11–1.58 (1.32) | 0.89–1.28 (1.08) | 0.75–1.21 (0.96) | 9/10 / 4/10 |
+| `shadow_reset20_0.4s` | 0/10 (`+0.515`, `54.7%`) | 0/10 (`+0.139`, `53.9%`) | 0.45–0.81 (0.62) | 0.93–1.48 (1.18) | 0.91–1.20 (1.05) | 0.74–1.42 (1.14) | 7/10 / 2/10 |
+| `shadow_reset40_0.4s` | 1/10 (`+0.582`, `54.8%`) | 1/10 (`+0.066`, `46.9%`) | 0.76–1.17 (0.97) | 0.80–1.29 (1.08) | 0.76–1.43 (1.06) | 0.76–1.30 (0.99) | 9/10 / 2/10 |
+
+- **`shadow_deadtime_0.4s` fully explains the `< 0.5 s` hole** (`0.09–0.52×` Tight vs real `0.176×`), and casts a small mechanical shadow in `on_0.5_1` (`1.32×` Tight) and `e2s_lt0` (`1.35×` Tight), passing the frozen Tight scorer only 2/10 times (mean `+0.168`).
+- **None of the four shadow rivals reproduces the real `on_1_2` (`1.510×` Tight, `2.637×` Wide) or `e2s_0.5_1` (`1.834×` Tight, `3.031×` Wide) peak.** Unlike sperm whales in T-1027 (where a phase-reset shadow passed the primary in 47 of 49 exchanges), adding 20–40% bout phase-resets to OpenWhistle's empirical rhythms raises `co_0_0.5` and fails to reach the real `0.5–1 s` end-to-start peak (`max 1.42×` Tight across all 40 shadow worlds vs real `1.834×`).
+
+### Counterexamples
+
+- 12 of 62 held-out sessions and 5 of 44 days scored at or below zero on Tight PrimaryTiming, including busy sessions such as `Exp_07_Jan_2020_0945am` (test, 73 `SW_*` whistles: Tight `−0.522`, Wide `+1.756`, only 2 `on_1_2` pairs vs `3.69` Tight mean), `Exp_09_Jan_2020_1245pm` (validation, 26 whistles: Tight `−0.810`, Wide `−0.358`, 0 vs `0.60`), and `Exp_25_Nov_2019_0945am` (validation, 59 whistles: Tight `−0.318`, Wide `−0.660`, 0 vs `0.47`).
+- Worst held-out days (Tight PrimaryTiming mean): `07_Jan_2020` (`−0.522`), `25_Nov_2019` (`−0.318`), `17_Nov_2019` (`−0.308`), `01_Jan_2020` (`−0.122`).
+
+### Strongest limitation and what this does not show
+
+- **Wider clean-clip overlap censoring and selective exchange annotation remain unruled-out.** While OpenWhistle's hard `0.400 s` onset dead-time does *not* generate the `e2s 0.5–1.0 s` (`1.83×` Tight / `3.03×` Wide) peak, whistles have median duration `0.84 s`. If annotators preferentially skipped whistles overlapping any part of another whistle's full `~0.84 s` duration plus a brief separation margin — or selectively labeled clear back-to-back exchanges out of the ~180,000 raw whistles — that wider censoring/selection window could suppress `< 1 s` onset pairs and inflate `e2s 0.5–1 s` even without vocal replies. Sub-5 s shared social bursts could also contribute.
+- **Timing among labels is not causal turn-taking between localized dolphins.** Signature types are labels on a single hydrophone; missing labels are not silence. By repository rule, a timing correlation alone passes no check from Stage 4 (REPLY) onward (`assets/progress.json` unchanged).
+
+### Next test
+
+Run the same multi-scale onset/end-to-start lag-ratio profile and tight-twin test on an **exhaustively annotated** or **multi-hydrophone localized** bottlenose whistle dataset (without clean-clip overlap selection or a `0.400 s` onset dead-time), and directly model a soft overlap-censoring rival (`P(keep)` as a function of spectrogram box overlap) to see whether the `0.5–1.0 s` end-to-start peak persists when every overlapping whistle is kept.
 
 ## Round four: unanswered signature whistles and time-reversal control (H17, 2026-12-22)
 
