@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: T02
 owner: @somemorrow
-pr: pending
+pr: 8
 question: Does Neo's whistle still predict Dana's, in that order, in continuous OpenWhistle audio, both from 2021 to 2024 and in unlabeled stretches of 2019 and 2020 (H14)?
 result: 2021 to 2024 untestable, 3 Dana detections in 3,072 segments (11.3 h), all false by eye; 2019 to 2020 (2,340 unused segments, 6.4 h, same months as the labels), 44 of 576 Neo whistles were followed by Dana within 2 s against a type-shuffle median of 34 (97.5th 39; other types 10 of 2,344), but Dana came 44 times after and 37 times before Neo, log ratio +0.17 (95% −0.09 to +0.50), so closeness holds and order is not shown
 verdict: inconclusive
