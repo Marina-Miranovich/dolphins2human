@@ -376,3 +376,25 @@ Expected output (key lines):
 | Verdict | (1) holds, (2) does not hold: **inconclusive** |
 
 Figures written to `assets/figures/h11/`: `session-counts-vs-null.png`, `time-of-day.png`, `dense-session-timeline.png`, eleven contact sheets `sheet-*.png` (2.1 MB in all) and `sheet-index.csv`, which maps each tile to its clip. The hand codes for those tiles are in [h11-nsw-reading.csv](h11-nsw-reading.csv): one row per tile, with `shape` (downsweep, plateau-drop, hump, hump-drop, drop-flat, upsweep, flat, multi, unclear), rough `start_khz` and `end_khz` read off the tile, and `legibility` (clear, faint, unclear). They are manual and are not reproduced by the script.
+
+## H16 (T02): omnibus multi-scale cross-type voice dependence and shadow-bout control
+
+Adapts `whales2human`'s T-1027 omnibus multi-scale displaced-twin and shadow-rhythm methodology ([S10](../SOURCES.md#s10)) to OpenWhistle's seven signature whistle types ([S01](../SOURCES.md#s01)) ([plan](h16-voice-dependence-plan.md), [result](../theories/current/whistle-replies.md#round-four-omnibus-multi-scale-timing-marks-and-shadow-bout-control-h16-2026-12-22)). Needs numpy, pandas and scikit-learn, and reads `labels.csv` (SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`) and `f0.csv` (SHA-256 `0b4cf15fe25432582b505ef7a6386d3f6d9af58f02cf4a48f48bc64ca643b3cb`) from the OpenWhistle classification (unbalanced) export, revision `1026daf811`.
+
+```sh
+python3 -I experiments/h16_voice_dependence.py "$D/S01/classification-unbalanced"
+```
+
+About 38 s on one core, seeded (`--seed 20261222`) and deterministic (two runs produced byte-identical output apart from `runtime_sec`). Verifies both SHA-256 checksums and runs an independent zero-shared-code `csv.DictReader` plain-loop recount asserting exact equality on all 11 held-out real timing bins and unrestricted `e2s < 0`. Fits L2-regularized logistic discriminants (`alpha = 4.0`, `fit_intercept = False`, unit L2 norm) strictly on qualifying `S01 train` sessions (116 sessions, 56 days) and scores held-out `validation + test` pooled (62 qualifying sessions, 44 days, 1,926 `SW_*` whistles) once. Expected key outputs:
+
+| Family / Twin (held-out `val + test`, 62 sessions, 44 days) | Sessions `> 0` | Days `> 0` | Mean | Day 95% CI | `p_sess` / `p_day` |
+| --- | ---: | ---: | ---: | --- | --- |
+| PosCtrl (`< 0.5 s`, sign `-1`) [wide] | 55/62 (88.7%) | 39/44 (88.6%) | +0.224 | +0.082 to +0.343 | 0.0014 / 0.0024 |
+| PrimaryTiming (10) [wide] | 48/62 (77.4%) | 39/44 (88.6%) | +2.035 | +1.557 to +2.565 | 0.0001 / 0.0001 |
+| MarksOnly (4) [wide] | 40/62 (64.5%) | 34/44 (77.3%) | +0.544 | +0.354 to +0.743 | 0.0001 / 0.0001 |
+| PosCtrl (`< 0.5 s`, sign `-1`) [tight] | 50/62 (80.6%) | 39/44 (88.6%) | +0.585 | +0.462 to +0.704 | 0.0001 / 0.0001 |
+| PrimaryTiming (10) [tight] | 50/62 (80.6%) | 39/44 (88.6%) | +0.582 | +0.427 to +0.747 | 0.0001 / 0.0001 |
+| MarksOnly (4) [tight] | 24/62 (38.7%) | 18/44 (40.9%) | +0.095 | −0.141 to +0.369 | 0.2143 / 0.4730 |
+| Drop `Neo<->Dana`, `Nana<->Yosefa`, & `>= 50%` overlap [tight, frozen] | 41/62 (66.1%) | 31/44 (70.5%) | +0.458 | +0.308 to +0.624 | 0.0001 / 0.0001 |
+
+Key held-out pooled ratios: `co_0_0.5` `0.354×` Wide / `0.176×` Tight (driven by a hard `0.400 s` pipeline dead-time across all `SW_*` labels), `on_1_2` `2.637×` Wide / `1.510×` Tight, `e2s_0.5_1` `3.031×` Wide / `1.834×` Tight. Planted-world calibration: `nothing_planted` 1/20 Wide, 0/20 Tight; `shared_30s_bouts` 10/10 Wide, 2/10 Tight; `reply_10/20/40pct` 10/10 both. Shadow-bout rivals pass frozen Tight in 0–2/10 replicates (`shadow_deadtime_0.4s` max `e2s_0.5_1` Tight `1.21×` vs real `1.834×`). Final lines read `marks-only reading: no fine-scale mark signal beyond timing` and `plan verdict: supported`.
