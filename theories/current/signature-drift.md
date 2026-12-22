@@ -100,3 +100,21 @@ Other limits stated in the plan still hold: four months may be too short for dri
 ### Next test
 
 Score the frozen script on a longer record of the same animals (a year or more) and raise the per-session minimum, or use whistle-level distances with a session-blocked permutation, so that within-session noise does not swamp the comparison. To settle the pooled result, test whether the share of each subtype changes with date.
+
+## Result 2026-12-22 · Subtype-Mix Turnover Test (H20 Part B)
+
+**Verdict (Part B): refuted** (subtype-mix turnover does **not** explain H8's pooled drift in `SW_Luna` and `SW_Yosefa`). Plan: [h20-within-band-identity-plan.md](../../experiments/h20-within-band-identity-plan.md) (`3476772`). Frozen script: [h20_within_band_identity.py](../../experiments/h20_within_band_identity.py) (`0e8a68a`, deterministic, plain-loop verified on `SW_Yosefa` JSD to `3.33e-16`).
+
+Testing H8's proposed rival (that `SW_Luna` and `SW_Yosefa` only showed pooled drift because the mix of `whistle_type` subtypes changed with calendar date):
+
+| Type | H8 pooled `rho` (`p`) | Subtype `JSD` vs gap `rho` (`p` / `p_day`) | `rho(JSD, DTW)` | Partial `rho \| JSD` (`p` / `p_day`) | Matched `JSD <= 0.10` `rho` (`p`, pairs) | Within-subtype stratified `rho_strat` (`p` / `p_day`, subtypes/pairs) |
+| --- | --- | --- | ---: | --- | --- | --- |
+| **`SW_Luna`** | **0.103** (0.0015) | **0.096** (0.0040 / 0.0010) | 0.493 | **0.065** (0.0180 / 0.0050) | **0.174** (0.0040, 600p) | **0.051** (0.0420 / 0.0310, 5 / 9,028p) |
+| `SW_Neo` | −0.015 (0.7655) | −0.032 (0.9410 / 0.9445) | 0.335 | −0.004 (0.5590 / 0.5630) | +0.019 (0.3895, 242p) | −0.028 (0.8525 / 0.8530, 6 / 4,463p) |
+| `SW_Nikita` | +0.041 (0.1235) | +0.031 (0.1835 / 0.1490) | 0.414 | +0.031 (0.1625 / 0.1665) | −0.312 (0.8370, 11p) | +0.080 (0.1325 / 0.1335, 4 / 348p) |
+| `SW_Nana` | +0.031 (0.2160) | −0.002 (0.4895 / 0.4775) | 0.390 | +0.035 (0.1950 / 0.2170) | −0.053 (0.6175, 41p) | −0.073 (0.8090 / 0.7950, 2 / 292p) |
+| **`SW_Yosefa`** | **0.101** (0.0090) | **0.049** (0.1055 / 0.1070) | 0.223 | **0.092** (0.0095 / 0.0095) | +0.119 (0.1850, 78p) | **0.169** (0.0110 / 0.0080, 3 / 454p) |
+| `SW_Dana` | +0.024 (0.3520) | −0.034 (0.7015 / 0.7265) | 0.321 | +0.037 (0.2760 / 0.2555) | −0.004 (0.4960, 177p) | +0.034 (0.3125 / 0.3050, 1 / 371p) |
+
+- **What this settles:** Subtype-mix turnover is real in `SW_Luna` (`JSD rho = 0.096`, `p = 0.0040`, attenuating `rho` from `0.103` to `0.065`), but **fails to account for pooled drift in either `SW_Luna` or `SW_Yosefa`**: `SW_Yosefa` shows no significant overall JSD turnover (`p = 0.1055`) and retains `91%` of its pooled correlation (`partial rho = 0.092`, `p = 0.0095`), while **within-subtype stratified meta-drift is positive and significant (`p < 0.05`) in BOTH `SW_Luna` (`0.051`, `p = 0.042`, driven by subtype 40 `0.067, p = 0.0485`) and `SW_Yosefa` (`0.169`, `p = 0.011`, with both subtype 56 `0.390, p = 0.047` and subtype 58 `0.141, p = 0.0485` positive)**!
+- **Counterexamples & scope:** `SW_Neo` (`−0.028`), `SW_Nana` (`−0.073`), `SW_Dana` (`+0.034`), and `SW_Nikita` (`+0.080`) still show no significant within-subtype drift over 4 months. Thus small within-subtype contour drift over 4 months appears real for 2 of 6 types (`SW_Luna` and `SW_Yosefa`), not universal across the pod. A multi-year record with mean-pitch separated from shape remains the next decisive test.

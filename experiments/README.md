@@ -376,3 +376,21 @@ Expected output (key lines):
 | Verdict | (1) holds, (2) does not hold: **inconclusive** |
 
 Figures written to `assets/figures/h11/`: `session-counts-vs-null.png`, `time-of-day.png`, `dense-session-timeline.png`, eleven contact sheets `sheet-*.png` (2.1 MB in all) and `sheet-index.csv`, which maps each tile to its clip. The hand codes for those tiles are in [h11-nsw-reading.csv](h11-nsw-reading.csv): one row per tile, with `shape` (downsweep, plateau-drop, hump, hump-drop, drop-flat, upsweep, flat, multi, unclear), rough `start_khz` and `end_khz` read off the tile, and `legibility` (clear, faint, unclear). They are manual and are not reproduced by the script.
+
+## H20 (`T01` + `NEW-signature-drift`): within-band masked-`f0` conditions control & subtype-mix turnover
+
+Plan: [h20-within-band-identity-plan.md](h20-within-band-identity-plan.md). Tracks: [T01 · Whose whistle?](../theories/current/whose-whistle.md#result-2026-12-22--within-band-masked-f0-conditions-control-h20-part-a) and [signature drift](../theories/current/signature-drift.md#result-2026-12-22--subtype-mix-turnover-test-h20-part-b). Needs numpy, pandas, scipy, scikit-learn and soundfile; reads OpenWhistle classification-unbalanced (`S01`, rev `1026daf811`: `labels.csv`, `f0.csv`, and wav clips).
+
+```sh
+python3 -I experiments/h20_within_band_identity.py "$D/S01/classification-unbalanced"
+```
+
+Single-threaded, seeded, deterministic (~4.5 min on CPU; verifies both SHA-256 checksums and plain-Python-loop spot checks of split counts, masked STFT features, and JSD). Expected key outputs:
+
+| Part / Check | Expected |
+| --- | --- |
+| Part A · March `whistle` vs `wb_masked_w1.0` | **0.739** vs **0.196** (`+0.543`, 95% CI `+0.472 to +0.592`, LOSO `+0.518..+0.559`) |
+| Part A · Mask-leakage audit (March) | `low_noise` 0.150, `wb_masked_p25` 0.196, `wb_masked_filled` 0.199, `wb_off_frames` 0.183, `hi_edge_19_22` 0.159, `mask_only_w1.0` 0.612 (`whistle − mask = +0.127`, CI `+0.073..+0.185`) |
+| Part B · `SW_Luna` subtype turnover & control | `JSD rho` 0.096 (`p = 0.0040`), `partial rho \| JSD` 0.065 (`p = 0.0180`), `JSD <= 0.10` 0.174 (`p = 0.0040`), `rho_strat` 0.051 (`p = 0.0420`) |
+| Part B · `SW_Yosefa` subtype turnover & control | `JSD rho` 0.049 (`p = 0.1055`), `partial rho \| JSD` 0.092 (`p = 0.0095`), `rho_strat` 0.169 (`p = 0.0110`) |
+| Verdict | `plan verdict: Part A supported; Part B refuted` |
