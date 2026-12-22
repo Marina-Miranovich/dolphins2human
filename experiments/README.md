@@ -144,3 +144,23 @@ Single thread, seeded and deterministic (two runs printed identical numbers). Ab
 | March 2020 | 769 / 32 | 0.739 | 0.150 | 0.589 (0.515 to 0.632) |
 
 Chosen: f0 confidence threshold 0.1, gradient boosting depth 3 for both feature sets. Abstentions 93 / 31 / 18. Leaving out the March session with the most correct predictions moves March to 0.752. The last line reads `plan verdict: supported`. Choices the plan left open (abstentions counted as wrong, selection on the six-type score, band layout, boosting learning rate 0.1, bootstrap details) are listed in the script's docstring and were fixed before March was scored.
+
+## H6 (T02): whistle replies
+
+Tests whether the next signature whistle from a different dolphin, within W seconds, can be predicted from the one before better than from session base rates ([plan](h6-whistle-replies-plan.md), [result](../theories/current/whistle-replies.md#result-2026-12-21)). Needs numpy and pandas, and only `labels.csv` from the OpenWhistle export above (classification, unbalanced, revision 1026daf811; `labels.csv` SHA-256 55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa).
+
+```sh
+python3 -I experiments/h6_whistle_replies.py "$D/S01/classification-unbalanced"
+```
+
+It runs in about 2 s on one core and is deterministic (seed 20261221); two runs gave identical output apart from the runtime line. With numpy 2.5.5 and pandas 3.1.2 expect W = 2 s chosen on validation (reply gain +0.229 bits, against +0.181 at 5 s and +0.155 at 10 s) and on test:
+
+| Score | Opportunities | Sessions | Mean gain, bits | Session bootstrap 95% | Shuffle-null percentile |
+| --- | ---: | ---: | ---: | --- | ---: |
+| (a) all, M1 vs M0 | 465 | 47 | +0.4561 | +0.317 to +0.620 | |
+| (b) replies, M1 vs M0 | 117 | 38 | +0.2796 | +0.092 to +0.477 | 100.0 (null median −0.1651, 97.5th −0.0888) |
+| (b) replies, M0′ × lift′ vs M0′ | 117 | 38 | +0.1476 | +0.021 to +0.281 | |
+
+The last line reads `plan verdict: supported`. Counts: 5,338, 1,143 and 1,143 signature whistles in 145, 54 and 62 train, validation and test sessions.
+
+Choices the plan did not fix, made before scoring test and listed in the script's docstring: B is the next signature whistle in (onset, offset, row) order; ties in W go to the smaller W; lifts used on test are fit on train only, as (observed + 1) / (expected + 1), and (b) uses the same lifts as (a); the bootstrap draws among test sessions that have at least one opportunity of that kind (percentile interval); the null percentile is the share of replicates strictly below the observed gain; M0′ smooths the ±60 s counts toward the session share with prior weight 3.5, and the stricter line refits the lifts on train against M0′. The test-pair table, the overlap count, the other windows, the per-session table, leave-one-session-out and the gap table are descriptive additions, not part of the verdict.
