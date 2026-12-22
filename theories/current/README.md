@@ -1,6 +1,6 @@
 # Current theories
 
-These are open questions. Each page proposes a test. No result has been counted from a proposed future sample. The table of tracks with owners is generated into [LOG.md](../../LOG.md#open-tracks) from the front matter of these pages.
+These are open questions. Each page proposes a test. No result has been counted from a proposed future sample. For the cross-stage synthesis and prioritized Tier 1–3 research plan, see [ROADMAP.md](../../ROADMAP.md). The table of tracks with owners is generated into [LOG.md](../../LOG.md#open-tracks) from the front matter of these pages.
 
 | Track | Stage | What a new contributor could bring |
 | --- | --- | --- |
@@ -16,5 +16,8 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [NEW-signature-anatomy · Signature anatomy](signature-anatomy.md) | Who | A blind second reader for the 210 hand-coded clips, and clips with surrounding audio to check whether loops are cut off |
 | [NEW-non-signature-context · Non-signature context](non-signature-context.md) | Reply | A test fixed on train, scored once on validation plus test, of whether NSW_1 follows Dana bouts |
 | [NEW-whistle-ending · Whistle ending](whistle-ending.md) | Pattern | A larger multi-day wild bottlenose collection (or DCLDE 2025 revised annotations) scored with the frozen H15 rule to tighten the wild 95% cluster CI above zero |
+| [NEW-continuous-turn-taking · Continuous-audio turn-taking](continuous-turn-taking.md) | Reply (precursor) | Exhaustive overlap-capable detection on continuous OpenWhistle Pretraining audio to test H16's 0.5–1.0 s peak and H17's time-reversal control without the 0.400 s dead-time |
+| [NEW-tracker-and-power-audit · Tracker and power audit](tracker-and-power-audit.md) | Hear / Reply (audit) | Raw-audio STFT audit of OpenWhistle f0.csv tracker errors and 42-pair reply-opportunity MDRR census |
+| [NEW-within-band-identity-control · Within-band identity control](within-band-identity-control.md) | Who | Masked-f0 3–22 kHz background control for T01 (H5) and subtype-mix drift check for H8 |
 
 A new track gets an ID `T-<PR number>` once its draft PR exists. Add a page here with `id`, `title` and `needs` in its front matter.
