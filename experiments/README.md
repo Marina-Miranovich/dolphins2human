@@ -399,3 +399,43 @@ Expected output (chosen on OpenWhistle `validation`: `LR(C=10.0)`, frozen thresh
 | DCLDE Southern California (1,513 windows) | OW `LR(C=10.0)` | 0.855 | 0.751 | 0.994 | 0.006 | 0.979 | 0.967 | 0.928 |
 
 Event-level merged detections on DCLDE pooled (2,479 qualifying contours `>= 50 ms` in 3–22 kHz out of 3,975 total): OW contour recall `0.905` (`2,244/2,479`), merged-event recall `0.770` (`530/688`), predicted-event precision `0.994` (`171/172`), event F1 `0.868` (vs `B1` contour recall `0.296`, event F1 `0.312`). OW beats `B1` on F1 and PR-AUC in 6 of 6 files and all 6 leave-one-file-out folds (`dF1` `+0.475` to `+0.586`, `dPR-AUC` `+0.133` to `+0.315`). Non-overlapping 0.5 s windows (`n = 1,562`) give OW F1 `0.842` vs `B1` `0.319`. The last line reads `plan verdict: supported`. Choices the plan left open are listed in `OPEN_CHOICES` and printed at the top of the output.
+
+## H14 (T02): Neo then Dana in continuous audio
+
+Plan with amendments: [h14-neo-dana-later-years-plan.md](h14-neo-dana-later-years-plan.md). Result: [T02, H14](../theories/current/whistle-replies.md#continuous-audio-h14-2026-12-22). Scripts: [h14_detector.py](h14_detector.py) (contour templates), [h14_neo_dana_later_years.py](h14_neo_dana_later_years.py) (everything scored), [h14_challenge.py](h14_challenge.py) (exploratory checks). Needs numpy, scipy, soundfile, pyarrow, fsspec, aiohttp, and matplotlib for the sheet.
+
+Get the original parquet shards (3.4 GB labeled, 8.4 GB continuous), then build ridge maps in a work folder outside the checkout:
+
+```sh
+H=https://huggingface.co/datasets/dolphinteam; C="$D/S01/cls"; P="$D/S01/pre"; WORK="$D/h14"; mkdir -p "$C" "$P" "$WORK"
+R=1026daf811f1f134d98a977e0cdd1e1129692497; V=54c553f64910e23a8d4d65365d9bb87248b5ccf6
+for s in train:6 validation:2 test:2; do n=${s#*:}; for i in $(seq 0 $((n-1))); do
+  curl -fL -o "$C/${s%:*}-$i.parquet" "$H/OpenWhistle-Classification-Finetuning/resolve/$R/unbalanced/${s%:*}-0000$i-of-0000$n.parquet"; done; done
+for i in $(seq -w 0 16); do f=validation-000$i-of-00017.parquet; curl -fL -o "$P/$f" "$H/OpenWhistle-Pretraining/resolve/$V/data/$f"; done
+
+S=experiments/h14_neo_dana_later_years.py
+python3 -P $S labeled "$C" "$WORK"        # 8,354 clips, about 40 s
+python3 -P $S segments "$P" "$WORK"       # 3,370 segments, about 3.5 min
+python3 -P $S early "$WORK"               # streams about 41 GB, keeps 2,340 segments, 20 to 30 min
+```
+
+Then score, on 6 processes, deterministic (seed 20261222):
+
+```sh
+python3 -P $S check "$WORK" validation    # detector on labeled clips (also: test)
+python3 -P $S score "$WORK" dev           # 2019 and 2020 segments used to tune the threshold
+python3 -P $S score "$WORK" count         # 2021 onward, number of Dana detections only
+python3 -P $S repertoire "$WORK"          # rates and contour direction by year
+python3 -P $S score "$WORK" early         # the scored test
+python3 -P $S sheet "$WORK" early pairs.png
+python3 -P experiments/h14_challenge.py "$WORK"
+```
+
+| Step | Expected |
+| --- | --- |
+| `check`, validation / test | Neo clips found as Neo 0.56 / 0.50, as Dana 0.00 / 0.00; Dana clips found as Dana 0.44 / 0.34, as Neo 0.00 / 0.00 |
+| `score count` | 2021: 0 Dana in 1,820 segments; 2023: 3 in 1,055; 2024: 0 in 197 |
+| `score early` | 2,340 segments, Neo 576, Dana 117; P1 44 of 576 against 10 of 2,344, null 34, 97.5th 39; P2 44 forward, 37 backward, +0.17 [−0.09, +0.50] |
+| `sheet` | 63 pairs drawn |
+
+`-P` keeps the working folder off the import path; the scripts import each other, so `-I` also works. Two manual steps: the threshold was chosen after reading 34 development detections by eye, and the 63 counted pairs were read by eye (one reader, an agent, not blind to the question). A second count in plain loops, written separately and kept out of the repository, gave the same 44, 37 and null (34, 97.5th 39). The `score test` command exists because the plan foresaw it; it was never run.
