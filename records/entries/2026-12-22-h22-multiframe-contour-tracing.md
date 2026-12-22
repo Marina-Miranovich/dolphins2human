@@ -1,0 +1,14 @@
+---
+date: 2026-12-22
+id: T05
+owner: @kirylsol
+pr: draft
+question: Calibrated strictly on OpenWhistle (S01) train/validation, does multi-frame 13-frame 2D oriented ridge integration + path-integrated SNR + H19 15 s temporal median + frozen H12 detector gating (T3) reach >=40% wild contour recall on S02 DCLDE 2011 with >=65% precision, <=150 Hz error, and <=3.0 FA/min on whistle-free ocean audio?
+result: S02 eval (6 files, 782.44 s, 2,479 qualifying GT contours; 1,496 abstained): T3 nearly tripled wild recall to 0.380 (+0.243 over H19 T2's 0.137; 3.3x over T1_fixed 0.116; 32.5x over B0 0.012; Palmyra 0.404, SoCal 0.350; 6/6 files and 6/6 LOFO 0.368-0.410 >= 0.35), with 0.964 raw / 0.965 harmonic-aware precision, 0.625 1-to-1 ratio, 54.1 Hz median error (0.08 st), 0.85/0.89 coverage, 1.22 fragments, and 0.00 FA/min (0 FA in 135.95 s, vs 24.72 FA/min without H12 gate); S01 test 0.958 recall & 0.0024 DET FPR (0.57 FA/min); passes 5/6 criteria, misses C1 (>=0.400) by 0.020
+verdict: inconclusive
+sources: S01, S02
+source_use: S01 OpenWhistle detection (rev c2e89807b5, CC BY 4.0) train fitted frozen H12 LR(C=10.0) gate and validation calibrated T3 parameters with S01 classification (rev 1026daf811) validation clips (zero S02 tuning); S01 test verified in-domain performance; S02 DCLDE 2011 6 evaluation bottlenose .wav/.ann files and 2 whistle-free dev .wav/.ann files scored once with SHA-256 verification; no audio or annotations redistributed
+discovery_change: No discovery changed; assets/progress.json left unchanged (T3 confirms H19's multi-frame integration diagnosis with a +24.3 pp jump to 38.0% wild recall at 96.5% precision and 0.00 FA/min, falling 2.0 pp short of the pre-registered 40.0% Stage 1 contour-tracing transfer bar)
+next: Replace straight 35 ms 2D ridge kernels with curved dynamic-programming (Viterbi) path integration or a lightweight 2D spectrogram ridge-probability U-Net trained strictly on S01 with synthetic SNR augmentation (paired with H12 gating + 15 s temporal median) to clear >=40-60% wild contour recall and test on S02 2025 / S03
+---
+Pre-registered plan committed first (`5fcd92d`, `experiments/h22-multiframe-contour-tracing-plan.md`), frozen script committed before scoring `S01 test` or `S02` (`3673d0e`, `experiments/h22_multiframe_contour_tracing.py`). Independent plain-loop verification matched the primary evaluator to `< 1e-12` on `T3`, `T2`, `T1_fixed`, and `B0`; two consecutive runs produced bit-for-bit identical output (excluding `runtime_s`). Verdict is strictly `inconclusive` (`5/6` pre-registered criteria passed: `C2`–`C6` PASS; `C1` overall recall `0.380` missed `>= 0.400` by `0.020` / `50` contours despite clearing `0.404` on Palmyra and `0.409` at `<= 1000 Hz`). The `T3_nogate` ablation (`24.72 FA/min` vs `0.00 FA/min` for `T3`) directly demonstrates the synergy between H12 tonal gating and multi-frame low-SNR ridge integration.
