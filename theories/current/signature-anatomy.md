@@ -1,11 +1,11 @@
 ---
 id: NEW-signature-anatomy
 title: Signature anatomy, what each OpenWhistle signature type looks like when read by eye
-needs: A second reader who codes the same 210 clips blind from the frozen core descriptions (agreement), then a fresh seeded sample of later sessions; for loops, a source with whistles not cut to a single contour.
+needs: A fresh seeded sample of held-out sessions (or another recording setup) coded blind from the frozen core descriptions; for loops, a source with whistles not cut to a single contour.
 ---
 # NEW-signature-anatomy · What each signature whistle looks like
 
-**Stage:** [WHO](../../README.md#what-can-one-dolphin-tell-another). **Status:** open, first look inconclusive and **exploratory** (one reader). Each of the six common signature types has one core shape that the reader found in 92 to 100% of readable clips, but almost no clip repeats its core, so the half of the hypothesis about loops failed.
+**Stage:** [WHO](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. First look (H9, unblinded single reader) was inconclusive on the two-part hypothesis: each of the six common signature types had one core shape in 92 to 100% of readable clips, but almost no clip repeated its core, so the loop half failed. A strictly blind second-reader audit (2026-12-22, below) **supported** the shape-recognizability claim: reading the same 210 clips shuffled blind to type from only the frozen prose descriptions in [h9-core-shapes.md](../../experiments/h9-core-shapes.md) reached **76.2%** 7-way accuracy (160/210, 95% CI 70.5 to 81.4%, vs 14.3% chance and 23.8% duration-only baseline), with **0 of 60** Neo/Dana swaps and **13 of 60** (21.7%) Nana/Yosefa swaps.
 
 Related: [T01 · Whose whistle?](whose-whistle.md) (a model can tell the types apart; this page says what it is looking at), [T02 · Whistle replies](whistle-replies.md) (the Neo/Dana and Nana/Yosefa pairs), [T03 · Copies](copies.md), [NEW-signature-drift](signature-drift.md).
 
@@ -125,9 +125,105 @@ H6 found that the reply gain comes from Neo then Dana and Nana then Yosefa, and 
 - Other whistles inside the clip are common: 11 clips have a note about a second contour crossing or running near the labelled one, and more show faint ones that were not noted. A clip cut to "one whistle" often holds two.
 - Fragments are common: many partly clips are under 0.5 s and hold one piece of the core. The label still names the type, so the annotators assigned fragments by the piece that was visible.
 
+## Blind second-reader audit (2026-12-22)
+
+To remove single-reader label-sight confirmation bias, an independent second agent read the exact same 210 H9 clips **strictly blind to type, session, subtype, and Reader 1's codes**.
+
+- **Protocol & freeze.** Plan committed before viewing any blind sheet: [h9-blind-audit-plan.md](../../experiments/h9-blind-audit-plan.md) (commit `a46685d`). Scoring script: [h9_blind_audit.py](../../experiments/h9_blind_audit.py). Frozen blind codes: [h9-blind-reading.csv](../../experiments/h9-blind-reading.csv) (commit `adcfdb9`, committed before unblinding and never modified afterward).
+- **Stimuli.** The 210 H9 clips (`h9_signature_anatomy.draw_sample`, seed `20261222`) were shuffled deterministically with seed `20261223` into 14 contact sheets (`B001` to `B210`, 15 panels per sheet, exact same 3 to 22 kHz and 0 to 2.1 s STFT rendering as H9, captioned only with `blind_id` and clip duration). Reader 2 read **only** the frozen prose table and loop rules in [h9-core-shapes.md](../../experiments/h9-core-shapes.md) before coding all 210 panels (`pred_type`, `match`, `loops`, `confidence`, `note`).
+
+### Pre-registered verdict: **supported**
+
+All four pre-registered criteria in [h9-blind-audit-plan.md](../../experiments/h9-blind-audit-plan.md) passed:
+
+| Criterion | Required | Observed | Met |
+| --- | --- | --- | --- |
+| Overall 7-way blind accuracy (all 210 clips) | >= 0.600 and 95% CI lower > 0.500 | **0.762** (160/210; clip 95% CI 0.705 to 0.814; session 95% CI 0.708 to 0.812) | yes |
+| Main types (of 6) with blind recall >= 0.500 | >= 5 of 6 | **6 of 6** (range 0.667 to 0.900; Shy also 0.700 -> 7 of 7) | yes |
+| Inter-rater readability agreement (`readable` vs `unreadable`) | >= 0.850 | **0.976** (205/210) | yes |
+| Exact loop-count agreement (clips both match true core) | >= 0.800 | **0.975** (153/157; `1` vs `>=2` 0.981, kappa 0.814) | yes |
+
+**Baselines & generalization checks.**
+
+- **7-way & 6-type macro-F1:** 7-way macro-F1 **0.764** (vs uniform chance `1/7 = 0.143`). On the six main types only (180 clips, chance `1/6 = 0.167`): accuracy **0.772** (139/180, clip 95% CI 0.711 to 0.833), 6-type macro-F1 **0.783**. Excluding `unreadable` clips: 160/209 (**0.766**) on Reader-2 readable and 158/204 (**0.775**) on Reader-1 readable (same on both-readable).
+- **Duration-only baseline (leave-one-session-out, no contour shape):** nearest class median duration gets **0.238** accuracy (macro-F1 **0.178**); 1D Gaussian on log-duration gets **0.233** (macro-F1 **0.155**). Visible clip duration explains only a small fraction of the blind reader's **0.762** score.
+- **No overfitting to Reader 1's prose-fixing clips:** blind accuracy is **0.743** (52/70) on H9 positions 1 to 10 (the clips Reader 1 used to write the prose descriptions) and **0.771** (108/140) on Reader 1's held-out positions 11 to 30.
+
+### Per-type blind recognition and confusion matrix
+
+| Type | True n | Pred n | TP | Precision | Recall | F1 | Recall pos 1–10 | Recall pos 11–30 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SW_Dana | 30 | 28 | 26 | 0.929 | 0.867 | 0.897 | 0.800 | 0.900 |
+| SW_Luna | 30 | 36 | 24 | 0.667 | 0.800 | 0.727 | 0.800 | 0.800 |
+| SW_Nana | 30 | 26 | 20 | 0.769 | 0.667 | 0.714 | 0.800 | 0.600 |
+| SW_Neo | 30 | 33 | 27 | 0.818 | 0.900 | 0.857 | 0.800 | 0.950 |
+| SW_Nikita | 30 | 26 | 20 | 0.769 | 0.667 | 0.714 | 0.600 | 0.700 |
+| SW_Yosefa | 30 | 35 | 22 | 0.629 | 0.733 | 0.677 | 0.700 | 0.750 |
+| SW_Shy | 30 | 25 | 21 | 0.840 | 0.700 | 0.764 | 0.700 | 0.700 |
+
+Full confusion matrix (rows = true OpenWhistle type, columns = blind second-reader prediction):
+
+| True \ Pred | SW_Dana | SW_Luna | SW_Nana | SW_Neo | SW_Nikita | SW_Yosefa | SW_Shy | unreadable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SW_Dana | **26** | 2 | 0 | 0 | 2 | 0 | 0 | 0 |
+| SW_Luna | 1 | **24** | 0 | 2 | 2 | 0 | 1 | 0 |
+| SW_Nana | 0 | 0 | **20** | 1 | 0 | 8 | 1 | 0 |
+| SW_Neo | 0 | 2 | 0 | **27** | 0 | 0 | 1 | 0 |
+| SW_Nikita | 1 | 6 | 0 | 1 | **20** | 1 | 0 | 1 |
+| SW_Yosefa | 0 | 2 | 5 | 0 | 0 | **22** | 1 | 0 |
+| SW_Shy | 0 | 0 | 1 | 2 | 2 | 4 | **21** | 0 |
+
+### Pair spotlights & error structure
+
+- **Neo vs Dana: 0 of 60 mutual swaps** (Neo -> Dana 0/30, Dana -> Neo 0/30; combined accuracy 53/60 = **0.883**). This independently confirms H9's contour-based separation: Neo and Dana are completely distinct by eye blind to labels, so Neo-then-Dana sequences in H6/H10 cannot be explained by visual look-alike confusion.
+- **Nana vs Yosefa: 13 of 60 mutual swaps (21.7%)** — 8/30 Nana called Yosefa and 5/30 Yosefa called Nana (combined accuracy 42/60 = **0.700**, vs 118/150 = **0.787** on the other 5 types). Uncapped Nana renditions that rise slowly and straight (e.g., `B048` Nana #11, `B156` Nana #19) read blind as Yosefa, while steepening or capped Yosefa renditions (e.g., `B129` Yosefa #21, `B010` Yosefa #12, `B069` Yosefa #15) read blind as Nana.
+- **Secondary blur — Nikita vs Luna (8 asymmetric/mutual swaps):** 6/30 Nikita clips were called Luna (`B001`, `B039`, `B046`, `B062`, `B083`, `B204`) when a break or faint middle in Nikita's high-to-low drop resembled Luna's high arch + break + lower downsweep; conversely, 2/30 Luna clips (`B043` Luna #11, `B080` Luna #8) whose high arch dropped directly into a V without a separate low downsweep were called Nikita.
+- **Shy rise-only fragments -> Yosefa (4/30):** `B026` (Shy #16), `B032` (Shy #11), `B171` (Shy #2), and `B199` (Shy #23) were all coded `partly` ("rise only") by Reader 1 and blind-classified as `SW_Yosefa` by Reader 2. Without label context, a Shy dome cut off before its peak is indistinguishable from a plain rise.
+
+### Calibration and the "partly" caveat quantified
+
+Blind accuracy tracks both Reader 2's blind confidence and Reader 1's unblinded match grade monotonically:
+
+| Stratification | Category | Clips | Blind correct | Accuracy |
+| --- | --- | ---: | ---: | ---: |
+| Reader 2 blind confidence | `high` | 131 | 113 | **0.863** |
+| Reader 2 blind confidence | `medium` | 36 | 24 | 0.667 |
+| Reader 2 blind confidence | `low` | 43 | 23 | 0.535 |
+| Reader 1 `core_match` | `yes` | 145 | 128 | **0.883** |
+| Reader 1 `core_match` | `partly` | 51 | 29 | **0.569** |
+| Reader 1 `core_match` | `no` | 8 | 1 | **0.125** |
+| Reader 1 `core_match` | `unreadable` | 6 | 2 | 0.333 |
+
+When Reader 1 saw a complete core (`yes`, 145 clips), the blind second reader recovered the true type **88.3%** of the time. On fragments (`partly`, 51 clips), blind recovery fell to **56.9%**, directly quantifying H9's own caveat that one-part fragments are far less uniquely identifiable without label context. On Reader 1's `no` clips (8 clips), blind accuracy collapsed to chance (**12.5%**), confirming that those clips genuinely lack their labeled type's core shape.
+
+### Inter-rater agreement (Reader 1 unblinded vs Reader 2 blind)
+
+To compare `match` fairly across all 210 clips, Reader 2's blind match is also scored relative to the *true* type (`r2_true_match`: keep Reader 2's `match` when `pred_type == true_type`, `unreadable` if unreadable, and `no` if Reader 2 predicted a different type):
+
+| Comparison | Subset (N) | Raw agreement | Cohen's kappa | Notes |
+| --- | ---: | ---: | ---: | --- |
+| Readability (`readable` vs `unreadable`) | All (210) | **0.976** (205/210) | 0.280 | R1 unreadable: 6; R2 unreadable: 1 (`B123` both); kappa depressed by 97%+ readable prevalence |
+| True-type strict `yes` vs non-`yes` | All (210) | **0.843** (177/210) | **0.646** | Substantial agreement across all 210 clips |
+| True-type 4-way (`yes`/`partly`/`no`/`unreadable`) | All (210) | 0.714 (150/210) | 0.446 | Most disagreements are blind type errors counted as `no` |
+| True-type binary (`yes+partly` vs `no+unreadable`) | All (210) | 0.800 (168/210) | 0.267 | Base-rate skew: R1 coded 93.3% `yes+partly` vs R2's 74.8% blind true-type `yes+partly` |
+| Conditional exact 4-way match | Correct blind type (160) | **0.888** (142/160) | **0.616** | `yes` vs non-`yes`: **0.900** (144/160), kappa **0.655** |
+| Loop count (exact integer) | Both match true core (157) | **0.975** (153/157) | — | Binary `1` vs `>=2`: **0.981** (154/157), kappa **0.814** |
+
+**Multi-loop agreement.** Every multi-loop Nikita clip found by Reader 1 (`B058` #26, `B059` #23, `B098` #12, `B208` #20) was independently identified blind as multi-loop Nikita by Reader 2 (exact count matched on 3 of 4; `B098` was 3 loops for Reader 1 vs 2 loops for Reader 2). Every multi-loop Shy clip found by Reader 1 (`B095` #13, `B157` #26, `B180` #22) was independently identified blind as 2-loop Shy by Reader 2, who additionally coded `B142` (Shy #29) and `B186` (Shy #7) as 2-loop Shy. Across the six main types, multi-loop clips remain rare under both readers, confirming that single-contour clip cutting hides most potential loop variation.
+
+### Notable blind audit counterexamples and disagreements
+
+- **`B129` (SW_Yosefa #21, t58, 0.92 s):** Reader 1 coded `yes` with note *"accelerating with a small cap and drop at the end (Nana-like)"*; Reader 2 blind-classified it `SW_Nana` (`yes`, `high` confidence).
+- **`B068` (SW_Shy #10, t62, 0.99 s):** Reader 1 coded `partly` with note *"rise only; accelerating to 12.5 kHz (Nana-like)"*; Reader 2 blind-classified it `SW_Nana` (`yes`, `high` confidence).
+- **`B048` (SW_Nana #11, t16, 2.02 s):** Reader 1 coded `yes` (*"2.0 s; very slow and straight"*); Reader 2 blind-classified it `SW_Yosefa` (`yes`, `high` confidence), illustrating how uncapped straight Nana clips overlap Yosefa's slow-rise description.
+- **`B033` (SW_Neo #6, t3, 1.05 s):** Reader 1 coded `no` (*"large arch 6 to 11 to 3 kHz then rising again; not the Neo pattern"*); Reader 2 blind-classified it `SW_Shy` (`yes`, 2 loops, `high` confidence), suggesting a possible cross-type label or copy inside Neo.
+- **`B046` (SW_Nikita #19, t32, 0.85 s) & `B083` (SW_Nikita #28, t33, 0.48 s):** Reader 1 coded both `yes` for Nikita; Reader 2 blind-classified both as `SW_Luna` (`yes`, `high` confidence) because a faint break in the drop looked like Luna's arch-break-downsweep.
+- **`B043` (SW_Luna #11, t51, 0.56 s) & `B080` (SW_Luna #8, t40, 0.50 s):** Reader 1 coded both `partly` for Luna (*"arch runs straight into a steep drop"*, *"arch then a low V instead of the downsweep"*); Reader 2 blind-classified both as `SW_Nikita` (`yes`, `high` confidence).
+- **`B041` (SW_Nikita #22, 0.61 s) & `B114` (SW_Nikita #5, 0.26 s):** Reader 1 coded both `unreadable`, whereas Reader 2 traced the faint downsweeps and blind-recovered `SW_Nikita` on both (`B123` Nikita #30 was coded `unreadable` by both readers; `B132` Yosefa #29 under heavy pulsed noise was coded `unreadable` by Reader 1 and miscalled `SW_Luna` `partly` by Reader 2).
+
 ## What the data can't answer
 
-- **One reader, so exploratory.** The same agent fixed the core descriptions and applied them; there is no second reader and no agreement score. The reader knew the type of each sheet (it is in the sheet title), so "yes" means "fits the description I wrote for this type", not "I would have picked this type blind". A blind test would show the reader mixed clips and ask for the type.
+- **Same 210 clips, not a fresh sample.** The blind second-reader audit removes single-reader label-sight confirmation bias and shows the frozen prose descriptions are operationally recognizable on these 210 clips (76.2% blind accuracy; 88.3% on Reader 1's `yes` clips), but it is an inter-rater audit on the same recording sample, not a fresh out-of-sample test or biological replication.
 - **Loops are cut away.** OpenWhistle clips are cut exactly to one contour (median 0.8 s). If the annotators split multi-loop whistles into single loops, or labelled only whole contours, loop structure would be hidden by the cut, not absent in the animals. The data cannot separate those.
 - **A label is a type, not a caller.** Dana and Shy are not among the five dolphins the source lists, and copies would carry another animal's shape. What looks alike here is the labels' shapes.
 - **Subtypes.** Several of OpenWhistle's `whistle_type` subtypes look like pieces of the core (Luna 41, Neo 10 and 13) or the core minus one part (Neo 4). With 1 to 5 sampled clips per minor subtype this is a lead, not a finding.
@@ -135,11 +231,9 @@ H6 found that the reply gain comes from Neo then Dana and Nana then Yosefa, and 
 
 ## Changes from the plan
 
-- The sample rule says "spread across the four months"; the labelled sessions span five calendar months (November to March), so the draw is round-robin over five.
-- Luna's yes/partly boundary and the loop definition for Nikita and Shy were fixed while coding positions 11 to 30, and Luna positions 1 to 10 were re-coded under the boundary (see [h9-core-shapes.md](../../experiments/h9-core-shapes.md)).
-- The automatic contour first tracked the 3 to 5 kHz noise floor (Dana's median start came out at 5.0 kHz). A per-bin median subtraction was added before any automatic number entered this page; the hand codes were already written and were not changed.
-- Added beyond the plan: the yes-only sensitivity, the cap count (from the CSV notes) and the Mann-Whitney comparisons for the two pairs.
+- **H9 (initial reading):** The sample rule says "spread across the four months"; the labelled sessions span five calendar months (November to March), so the draw is round-robin over five. Luna's yes/partly boundary and the loop definition for Nikita and Shy were fixed while coding positions 11 to 30, and Luna positions 1 to 10 were re-coded under the boundary (see [h9-core-shapes.md](../../experiments/h9-core-shapes.md)). The automatic contour first tracked the 3 to 5 kHz noise floor (Dana's median start came out at 5.0 kHz); a per-bin median subtraction was added before any automatic number entered this page (hand codes were unchanged). Added beyond the plan: the yes-only sensitivity, the cap count (from the CSV notes) and the Mann-Whitney comparisons for the two pairs.
+- **Blind second-reader audit:** Executed strictly as pre-registered in [h9-blind-audit-plan.md](../../experiments/h9-blind-audit-plan.md), with zero post-unblinding edits to `experiments/h9-blind-reading.csv`.
 
 ## Next test
 
-Have a second reader code the same 210 clips blind to type, from the frozen descriptions in [h9-core-shapes.md](../../experiments/h9-core-shapes.md), and report agreement and blind type accuracy, with Nana against Yosefa as the hardest case. For loops, read the unlabeled long recordings around labelled Nikita and Shy whistles, so that the clip cut cannot hide repeats.
+Draw a fresh seeded sample of held-out OpenWhistle sessions (or another captive/wild recording collection) and code them blind from the frozen descriptions in [h9-core-shapes.md](../../experiments/h9-core-shapes.md) to test out-of-sample generalization. For loops, read the unlabeled long recordings around labelled Nikita and Shy whistles so that the single-contour clip cut cannot hide repeats.
