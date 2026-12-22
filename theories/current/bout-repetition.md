@@ -1,11 +1,11 @@
 ---
 id: NEW-bout-repetition
 title: Bout repetition, does a wild whistle resemble the next whistle more than one a few minutes later?
-needs: Bottlenose recordings annotated without gaps for 10 minutes or more, scored with the frozen script and a control that keeps slow drift but breaks the order within a minute.
+needs: A within-signature-type test on more OpenWhistle sessions (or wild recordings annotated without gaps for 10 minutes or more) with a 60-second block-shuffle control and far as a median, to tell bouts from identity and drift.
 ---
 # Bout repetition
 
-**Stage:** [PATTERN](../../README.md#what-can-one-dolphin-tell-another). **Status:** open, inconclusive on DCLDE 2011 because its evaluation files are too short for the planned test.
+**Stage:** [PATTERN](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. Inconclusive on DCLDE 2011 (files too short). On OpenWhistle (2026-12-22) part A is supported (a whistle is closer to the next labelled whistle than to whistles minutes later) and part B is refuted (within one signature type, nearby renditions are not closer than renditions minutes apart), so the part A effect fits identity, the plan's named rival, better than within-signature bouts.
 
 Bottlenose signature whistles are often produced in bouts of near-identical repeats, a pattern described mainly from recordings of known animals such as Sarasota's ([S04](../../SOURCES.md#s04)). If wild groups recorded on one hydrophone do the same, a whistle should resemble the whistle that follows it within seconds more than whistles from the same recording minutes away. This track is related to [T03 · Copies](copies.md) (similarity between whistle types) and [T01 · Whose whistle?](whose-whistle.md) (a bout of repeats would be one animal's signature).
 
@@ -88,3 +88,59 @@ Neither deviation meets any of the plan's three criteria on evaluation. Under th
 ### Next test
 
 Find bottlenose recordings annotated without gaps for at least 10 minutes, ideally from several groups. Run the frozen script, and add a control that shuffles shapes within 60-second blocks. That keeps drift and breaks the order inside a bout. Bouts predict that near pairs beat the block shuffle. Drift predicts that they do not.
+
+## Replication on OpenWhistle 2026-12-22
+
+**Verdicts: (A) all whistles, supported. (B) same signature type, refuted.** Plan committed before scoring: [h3o-bout-repetition-openwhistle-plan.md](../../experiments/h3o-bout-repetition-openwhistle-plan.md). Script: [h3o_bout_repetition_openwhistle.py](../../experiments/h3o_bout_repetition_openwhistle.py), which imports round one's `dtw_batch` and `allowed_shifts` unchanged and keeps round one's duration weight 0.15.
+
+Data: OpenWhistle unbalanced classification ([S01](../../SOURCES.md#s01)), revision 1026daf811, published test split only: 1,253 labelled whistles in 62 sessions (Nov 2019 to Mar 2020, one captive pod). 37 whistles abstain (fewer than 5 f0 frames at confidence 0.1; none is under 50 ms). 41 sessions span at least 10 minutes.
+
+### Planned analysis
+
+| | (A) all whistles | (B) same signature type |
+| --- | --- | --- |
+| Whistles used | 1,216 | 1,106 (signature types only) |
+| Whistles with both near and far, any session | 514 | 294 |
+| Qualifying sessions (>= 10 such whistles, >= 10 min span) | 18 | 7 |
+| Sessions with near closer (plan needs 70%) | 17 of 18 (94%) | 5 of 7 (71%) |
+| Median of session medians, near minus mean far | -0.046 | -0.025 |
+| Session bootstrap 95% | -0.070 to -0.034 | -0.030 to +0.003 (includes zero) |
+| Shift null: observed vs null median (2.5th percentile) | -0.046 vs -0.022 (-0.037), 18 of 18 sessions | -0.013 vs -0.014 (-0.033), 4 of 7 sessions |
+| Share of null at or below observed | 0.001 | 0.54 |
+| Candidate repeats (near below the session's 5th percentile of far) | 53 of 453 near pairs (11.7%, 5% if near = far) | 13 of 218 (6.0%) |
+
+Distances are DTW on 30-point, mean-subtracted log frequency plus 0.15 times the absolute log duration ratio; a typical within-session distance is about 0.15 to 0.25.
+
+### Sensitivity (labelled, not in the verdict)
+
+Round one found that a mean over right-skewed far distances favours "near closer". The plan names the mean, so it stays primary, but both other far rules are printed:
+
+| Far rule | (A) near closer | (A) median (bootstrap 95%) | (B) near closer | (B) median (bootstrap 95%) |
+| --- | ---: | --- | ---: | --- |
+| Mean over candidates (planned) | 17 of 18 | -0.046 (-0.070 to -0.034) | 5 of 7 | -0.025 (-0.030 to +0.003) |
+| Median over candidates | 16 of 18 | -0.024 (-0.059 to -0.017) | 4 of 7 | -0.004 (-0.016 to +0.005) |
+| One random candidate | 16 of 18 | -0.036 (-0.075 to -0.032) | 4 of 7 | -0.004 (-0.038 to +0.006) |
+
+Part A holds under every far rule; part B moves towards zero once the mean's bias is removed. The shift null uses the same mean statistic, so the null shares that bias; its median for A (-0.022) is itself below zero.
+
+**Exploratory, added after the first run:** in part A the near partner has the same label as the whistle for 340 of 453 near pairs (75%), against 42% of far candidates on average. Most of A's effect could therefore be the same dolphin (or signature type) whistling again within seconds, which is the identity rival the plan named.
+
+### Counterexamples
+
+- **Exp_02_Mar_2020_1145am** (A): near 0.238 vs far 0.177, session median +0.023, the one qualifying session where the next whistle is farther.
+- **Exp_06_Jan_2020_0945am**: A barely negative (-0.016, near 0.211 vs far 0.210); in B the same session goes the other way, +0.025 (near 0.200 vs far 0.181).
+- **Exp_17_Nov_2019_1545pm** (B): +0.002, near 0.107 vs far 0.125 by medians, but the session median of differences is above zero.
+
+### Open choices and limits
+
+The script prints 14 choices fixed before scoring. The ones that matter most: abstaining whistles are dropped before pairing; part B uses only `SW_` types and keeps sessions as the unit; the 10-minute span counts every labelled onset; the shift null is round one's rotation of shapes against fixed time slots, with sessions (B: types) that allow no 60 s rotation left out (3 of 7 in B); counterexamples are the sessions with the largest positive medians. Seed streams for the null, bootstrap and extras are separate; the first run, which shared one stream, gave the same verdicts (B null percentile 0.56).
+
+- **B is small.** Seven sessions qualify and the interval's upper end is +0.003, so "refuted" is the plan's rule applied to a thin sample, not a strong negative.
+- **Labels are not exhaustive and come in clusters.** "Next labelled whistle" is not "next whistle"; unlabelled whistles between two labels are invisible here.
+- **A signature type is not a verified caller.** In a pod of seven, two renditions of `SW_Luna` most likely come from Luna, but copies by others are possible ([T03](copies.md)).
+- **The shift null keeps neighbours together** (round one's limit), so it tests clock gaps beyond order, not chance. The block-shuffle drift control is still not run.
+- **One captive pod and one hydrophone setup.** This is a reanalysis of OpenWhistle, not a biological replication in the wild.
+
+### Next test
+
+Within each signature type, compare near pairs against a shuffle of renditions inside 60-second blocks of the same session, and weight far partners by a median rather than a mean. If within-type near pairs still do not beat that control on sessions outside the test split, the "bout" pattern on one hydrophone is mostly who is whistling, not how a dolphin repeats itself.
