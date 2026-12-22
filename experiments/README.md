@@ -126,3 +126,21 @@ It prints the bin edges, counts, a smoothness check of the null against the real
 | socal | 1430 | 1905 | 0.779 | 0.762 to 0.778 | 2.299 | 2.352 to 2.448 |
 
 Bin edges 0.080 and 0.190 s, 1114 and 4069 Hz (from 5551 development parts); 878 of 3975 evaluation contours abstain. The last line reads `plan verdict on evaluation: refuted`. See [T04](../theories/current/contour-parts.md#result-2026-12-21) and [F01](../theories/failed/F01-contour-parts.md).
+
+## H7 (T03): copies
+
+Tests whether a non-signature type (NSW_1 to NSW_3) is a pitch-contour copy of one signature type in OpenWhistle ([S01](../SOURCES.md#s01)) ([plan](h7-copies-plan.md), [result](../theories/current/copies.md#result-2026-12-21)). Needs numpy and pandas, and the `labels.csv` and `f0.csv` written by `openwhistle_export.py` (revision 1026daf811; the script prints both SHA-256 values and checks them against the plan).
+
+```sh
+python3 -I experiments/h7_copies.py "$D/S01/classification-unbalanced"
+```
+
+About 3 minutes on one core (numpy 2.5.5, pandas 3.1.2, Python 3.13). Every DTW pair is computed, with no sampling; it is deterministic (seed 20261221) and two runs gave identical output. It chooses the f0 confidence threshold (0.1) and each type's nearest signature on train, then scores validation and test pooled. Expected:
+
+| N | S* (train) | d_NS | d_within | d_between | Copy index | 95% session bootstrap | 1-NN share to S* | Verdict |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: | --- |
+| NSW_1 | SW_Dana | 2.661 | 2.020 | 3.646 | 0.606 | 0.467 to 0.756 | 0.17 of 198 | inconclusive |
+| NSW_2 | SW_Shy | 4.423 | 3.590 | 4.290 | -0.189 | -5.419 to 1.306 | 0.00 of 7 | refuted |
+| NSW_3 | SW_Dana | 3.850 | 2.020 | 3.646 | -0.125 | -0.646 to 0.357 | 0.08 of 13 | refuted |
+
+Train 1-NN accuracy among signatures: 0.779, 0.774 and 0.753 at thresholds 0.1, 0.3 and 0.5. The last lines read `plan verdict: inconclusive` and one verdict per type. The script also prints the shape-only secondary, a cross-session-pairs and leave-one-session-out sensitivity, and the timing check (exploratory here, since no type was supported). The choices the plan left open are printed at the top of the output.
