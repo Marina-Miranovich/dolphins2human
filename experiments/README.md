@@ -481,3 +481,25 @@ Runs in under 1 s on one core and is deterministic (seed `20261222`; two runs pr
 | Other6_pooled | 637 | 4 | 1.36 | 4.0 | 94.5 | 2.43 | 4.09 | 8.0 | 40.6 | +0.42 |
 
 Key diagnostics: `delta_exc_rate = +3.37` per 100 whistles (95% session bootstrap CI `-0.95` to `+8.43`); 1 of 2 matched `SW_Dana -> NSW_1` bouts overlaps (`-0.485 s`, 83% of shorter box); reverse `NSW_1 -> SW_Dana` occurs 5 times (`100.0th` circular and local; forward share `0.286`); 0 hits in `validation`, 2 in `test`; 16 of 18 qualifying sessions have 0 hits; across all 39 held-out `NSW_1` sessions, `SW_Luna` has 12 hits (`R_circ = 7.92`, `100.0th` circular, `99.7th` local). The last line reads `plan verdict: inconclusive`.
+
+## H15 (NEW-whistle-ending): online within-whistle ending forecast and cross-ocean transfer
+
+Plan: [h15-whistle-ending-plan.md](h15-whistle-ending-plan.md). Track: [whistle ending](../theories/current/whistle-ending.md). Adapts `whales2human`'s W01 online closing forecast with matched-peer and ceiling controls, W04 frozen transfer, and T-1374 segment slope autocorrelation ([S10](../SOURCES.md#s10)) to bottlenose dolphin contours in OpenWhistle ([S01](../SOURCES.md#s01), revision `1026daf811`) and DCLDE 2011 ([S02](../SOURCES.md#s02), 2011 annotations). Needs numpy, pandas, and scipy; zero ML.
+
+```sh
+python3 -I experiments/h15_whistle_ending.py "$D/S01/classification-unbalanced" "$D/S02"
+```
+
+Runs in about 12 s on one core and is deterministic (seed `20261222`; two consecutive runs produce byte-identical output). Verifies `S01` `labels.csv` (`55fd5fe3...`), `f0.csv` (`0b4cf15f...`), and `S02` `manifest-2011.csv` (`0cc292fa...`, 17/17 `.ann` files), runs an independent zero-shared-code plain-Python recount on `S01 test` and `S02 evaluation`, and prints primary matched-peer, elapsed-hazard, non-ceiling, per-file, leave-one-group-out, counterexample, and T-1374 tables. Expected key rows (`Delta = 120 ms`):
+
+| Collection | Eligible | Matched | Observed | Peer expected | Pooled lift (95% cluster CI) | Hazard | Equal-group lift | Non-ceiling lift |
+| --- | ---: | ---: | --- | --- | --- | ---: | ---: | ---: |
+| `S01 train` (design) | 5,311 | 2,474 | 37.3% (922/2,474) | 25.6% (633.50) | +11.7 pp (+9.5 to +13.8 pp) | 22.6% | +11.3 pp (137s) | +11.5 pp |
+| `S01 validation` | 1,097 | 440 | 35.9% (158/440) | 25.4% (111.67) | +10.5 pp (+4.9 to +16.0 pp) | 22.9% | +8.2 pp (45s) | +10.7 pp |
+| `S01 test` (primary) | 1,121 | 470 | 39.1% (184/470) | 27.8% (130.67) | +11.3 pp (+5.8 to +16.5 pp) | 22.9% | +9.0 pp (46s) | +11.5 pp |
+| `S02 dev` (bottlenose) | 1,846 | 733 | 38.9% (285/733) | 33.9% (248.50) | +5.0 pp (+0.1 to +9.5 pp) | 37.8% | +2.2 pp (9f) | +5.1 pp |
+| `S02 eval` (all 6 files) | 1,486 | 604 | 40.1% (242/604) | 36.3% (219.33) | +3.8 pp (-3.6 to +8.6 pp) | 37.1% | +3.7 pp (6f) | +3.3 pp |
+| `S02 eval palmyra` | 864 | 340 | 39.1% (133/340) | 35.0% (118.83) | +4.2 pp (-3.0 to +9.6 pp) | 35.6% | +4.1 pp (3f) | +4.5 pp |
+| `S02 eval socal` | 622 | 264 | 41.3% (109/264) | 38.1% (100.50) | +3.2 pp (-6.2 to +10.4 pp) | 38.7% | +3.4 pp (3f) | +2.1 pp |
+
+T-1374 secondary (60 ms slope segments, `>= 4` segments): `S01 test` Spearman lag-1 `+0.540` vs lag-2 `+0.409` (`D = +0.131`, 94% of 33 sessions positive; adjacent interior `+0.550` vs final `+0.362`), `S02 eval` lag-1 `+0.733` vs lag-2 `+0.464` (`D = +0.268`, 100% of 6 files positive; adjacent interior `+0.735` vs final `+0.720`). Last line reads `plan verdict: supported (ledger verdict: supported)`.
