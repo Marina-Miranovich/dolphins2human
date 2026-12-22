@@ -203,3 +203,23 @@ About 8 minutes on one core, most of it the 1-nearest-neighbour DTW on train tha
 | SW_Dana | 66 | 28 | 21 | 371 | 0.034 | 0.3270 | 0.051 | 0.1945 |
 
 0 of 6 types positive with p < 0.05; median rho 0.0504, just above the 0.05 refutation line. SW_Shy has no session with 3 whistles of its dominant subtype and is not reported. Pooled over subtypes, SW_Luna (rho 0.103, p 0.0015) and SW_Yosefa (0.101, p 0.0090) are positive. Choices the plan left open are listed in the script's docstring; the day-block shuffle, leave-one-session-out range and gap-band table are labelled additions.
+
+## H1o (T04): contour parts on OpenWhistle
+
+Plan: [h1o-contour-parts-openwhistle-plan.md](h1o-contour-parts-openwhistle-plan.md). Reruns round one's test on OpenWhistle f0 tracks ([S01](../SOURCES.md#s01), revision 1026daf811). Needs numpy and pandas and the folder written by `openwhistle_export.py`. It imports round one's parts, tokens, scores and null generator from `h1_contour_parts.py` unchanged.
+
+```sh
+python3 -I experiments/h1o_contour_parts_openwhistle.py "$D/S01/classification-unbalanced"               # test, about 15 s on 1 core
+python3 -I experiments/h1o_contour_parts_openwhistle.py "$D/S01/classification-unbalanced" --split train # generator check, about 90 s
+```
+
+It checks the two input checksums, prints the open choices, bin edges from train, counts at clip, part and session level, the smoothness check, the primary scores, every leave-one-session-out fold, an exploratory bin-share diagnostic and the two secondaries. Seeded and deterministic (two runs gave identical output). Expected on test with the default seed (20261221), numpy 2.5.5 and pandas 3.1.2:
+
+| Test set | Whistles | Parts | Top-10 coverage, real | Null range | Next-token entropy (bits), real | Null range |
+| --- | ---: | ---: | ---: | --- | ---: | --- |
+| all | 1221 | 4966 | 0.765 | 0.917 to 0.932 | 2.632 | 2.183 to 2.237 |
+| NSW | 109 | 418 | 0.811 | 0.891 to 0.938 | 2.293 | 1.887 to 2.137 |
+| SW pooled | 1112 | 4548 | 0.774 | 0.920 to 0.936 | 2.625 | 2.180 to 2.234 |
+| SW, mean within type | 1112 | | | | 2.111 | 1.852 to 1.966 |
+
+Bin edges 0.040 and 0.160 s, 1593 and 7345 Hz (from 25999 train parts); 32 of 1253 test clips abstain; 0 of 62 leave-one-session-out folds beat the null. The last line reads `plan verdict on test: refuted`. See [T04](../theories/current/contour-parts.md#replication-on-openwhistle-2026-12-22).

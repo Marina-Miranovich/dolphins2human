@@ -5,7 +5,7 @@ needs: A segmentation fixed in advance whose pieces recur across whistles and do
 ---
 # T04 · Contour parts
 
-**Stage:** [PATTERN](../../README.md#what-can-one-dolphin-tell-another). **Status:** open.
+**Stage:** [PATTERN](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. The turning-point token test failed on DCLDE 2011 ([F01](../failed/F01-contour-parts.md)) and failed again, with real whistles on the wrong side of the null, on OpenWhistle ([2026-12-22](#replication-on-openwhistle-2026-12-22)).
 
 ## The question
 
@@ -49,3 +49,26 @@ The plan's refutation rule is met: Palmyra's order entropy sits inside the null 
 **Limits.** The 27-token code is coarse, so top-10 coverage is high for any curve (0.76 to 0.90). Three files per site at evaluation; files are the independent unit and a single file can flip a site. Annotations are hand traces with file-specific styles. The null matches range and mean slope so closely that it may absorb some genuine structure. This refutes this segmentation and token code, not every notion of contour parts.
 
 **Next test.** Collapse repeated renditions of one whistle type within each file first (cluster whole contours on development settings), then ask whether part tokens learned on some files predict parts in other files and sites better than the matched null, scored by held-out log-likelihood.
+
+## Replication on OpenWhistle 2026-12-22
+
+**Verdict: refuted as planned, on the wrong side of the null.** Plan: [h1o-contour-parts-openwhistle-plan.md](../../experiments/h1o-contour-parts-openwhistle-plan.md), committed before any part statistic was computed on OpenWhistle. Script: [h1o_contour_parts_openwhistle.py](../../experiments/h1o_contour_parts_openwhistle.py), which imports round one's parts, tokens, scores, smoothness check and null generator from [h1_contour_parts.py](../../experiments/h1_contour_parts.py) unchanged. Data: OpenWhistle unbalanced classification ([S01](../../SOURCES.md#s01)), revision 1026daf811, f0 tracks from `f0.csv`; bin edges from the published `train` split, `test` scored once.
+
+Contours keep frames with f0 confidence at or above 0.1, filled linearly and resampled every 10 ms in Hz from the first to the last kept frame. Bin edges from 25,999 real train parts: 0.040 and 0.160 s, 1,593 and 7,345 Hz.
+
+Test counts: 1,253 clips in 62 sessions; 32 clips abstained (fewer than 2 kept frames, under 50 ms or fewer than 5 points); 1,221 whistles scored with 4,966 parts; 195 whistles have one part and give no bigram, so 1,026 enter the entropy score; every session keeps at least one whistle (median 13, max 119).
+
+| Test set | Whistles | Parts | Top-10 coverage, real | Null range (20) | Next-token entropy (bits), real | Null range (20) |
+| --- | ---: | ---: | ---: | --- | ---: | --- |
+| All whistles (primary) | 1,221 | 4,966 | 0.765 | 0.917 to 0.932 (wrong side) | 2.632 | 2.183 to 2.237 (wrong side) |
+| Non-signature only, NSW_1 to NSW_3 (secondary a) | 109 | 418 | 0.811 | 0.891 to 0.938 (wrong side) | 2.293 | 1.887 to 2.137 (wrong side) |
+| Signature, pooled (reference) | 1,112 | 4,548 | 0.774 | 0.920 to 0.936 (wrong side) | 2.625 | 2.180 to 2.234 (wrong side) |
+| Signature, entropy within type, mean of 7 types (secondary b) | 1,112 | | | | 2.111 | 1.852 to 1.966 (wrong side) |
+
+Real whistles reuse fewer part tokens and order them less predictably than matched smooth random contours, by a wide margin on both scores. **Leave one session out:** all 62 folds are on the wrong side on both scores (real coverage 0.759 to 0.773, real entropy 2.616 to 2.639). Within signature types, 5 of 7 are on the wrong side and 2 (SW_Nikita, SW_Shy) inside the null; none beats it. Taking entropy within type lowers it for real and null alike (real 2.625 pooled to 2.111 within type; null 2.180 to 2.234 pooled to 1.852 to 1.966), partly because the plug-in estimate falls on smaller samples, so whole-whistle repetition does not give real whistles an edge here. The new rival in the plan (stereotyped signature whistles beating the null without shared parts) never arises, because nothing beats the null.
+
+**Is the null as smooth as the real contours?** No. These are tracker contours, much rougher than DCLDE hand traces: median absolute second difference 60 Hz real vs 34 to 37 null, mean turns per whistle 3.07 real vs 3.30 to 3.49 null (DCLDE: about 0.3 to 0.6). An exploratory bin-share diagnostic shows where the gap comes from: 28% of real parts are shorter than 40 ms (null 7 to 9%) and 35% span more than 7.3 kHz (null 20 to 22%), which points to f0 tracker jitter and jumps cutting short, tall pieces. Because bin edges are terciles of real train parts, real parts spread evenly over the bins by construction, while the null crowds into the middle bins; that alone favours the null on coverage. The train split, run first as a generator check, shows the same pattern (coverage 0.769 vs 0.919 to 0.925; entropy 2.642 vs 2.218 to 2.249).
+
+**Limits.** The f0 tracker, not a human tracer, made these contours; at a 0.1 confidence threshold its jitter and jumps dominate the turning-point parts, so this test measures tracker texture as much as whistle structure. The token code and null were carried over unchanged, as planned, so this is a replication of a method, not a better method. Signature whistles are 91% of the test set.
+
+**Next test.** Do not rerun turning-point tokens on raw tracker output. Either clean the tracker contours first with a rule fixed on train (drop isolated jumps, require continuity) and check that their roughness matches the null before scoring, or move to a shape-based part definition and held-out log-likelihood across sessions, as the round-one next step proposed.

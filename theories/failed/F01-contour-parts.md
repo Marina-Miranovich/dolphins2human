@@ -24,3 +24,7 @@ The null's turn counts are close to real (mean turns 0.63 to 0.68 vs 0.58 at Pal
 ## What this does not rule out
 
 Finer part codes, parts defined by shape rather than turning points, or reuse across dolphins once repeated renditions of one whistle type are collapsed. Do not rerun this exact test expecting a different answer; change the segmentation or the unit and say so in a new plan.
+
+## OpenWhistle rerun 2026-12-22
+
+The same segmentation, token code and null were rerun unchanged on OpenWhistle f0 tracks ([S01](../../SOURCES.md#s01)), plan [h1o-contour-parts-openwhistle-plan.md](../../experiments/h1o-contour-parts-openwhistle-plan.md). On the published test split (1,221 whistles, 4,966 parts, 62 sessions) real whistles fall on the wrong side of the null on both scores: top-10 coverage 0.765 vs 0.917 to 0.932, next-token entropy 2.632 vs 2.183 to 2.237 bits, in every leave-one-session-out fold and in both secondaries (non-signature whistles, and entropy within signature types). The tracker contours are much rougher than the null (median absolute second difference 60 vs 34 to 37 Hz), so the rerun mostly shows that this token code reads tracker jitter as parts. It strengthens this failure for raw tracker contours rather than reproducing the DCLDE pattern. Details: [T04 replication](../current/contour-parts.md#replication-on-openwhistle-2026-12-22).
