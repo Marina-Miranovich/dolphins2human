@@ -16,6 +16,9 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-21 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | NEW-signature-drift | No discovery changed. |
 | 2026-12-21 | launch | @kirylsol | Setup | No discovery changed. All progress stages start at 0. |
 | 2026-12-21 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | S01 | No discovery changed. |
+| 2026-12-22 | TBD | @kirylsol | T02 | No discovery changed. |
+| 2026-12-22 | TBD | @kirylsol | NEW-non-signature-context | No discovery changed. |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | T04 | No discovery changed. |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | NEW-bout-repetition | No discovery changed. |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | NEW-overlap-avoidance | No discovery changed. |
+| 2026-12-22 | TBD | @kirylsol | NEW-signature-anatomy | No discovery changed. |
