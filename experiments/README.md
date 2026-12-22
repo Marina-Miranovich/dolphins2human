@@ -306,6 +306,30 @@ It checks the labels.csv SHA-256 (55fd5fe3...), draws the seeded sample (210 cli
 
 and the line `types with >=80% match: 6 of 6 (need 5); types with >=2 loop counts each >=10%: 0 of 6 (need 3); types below 60% match: 0 of 6 (refuted at 3). Verdict: inconclusive`. Pair check: Neo vs Dana start 8.31 vs 16.03 kHz (p 6.71e-10); Nana vs Yosefa start 6.40 vs 6.68 kHz (p 0.265), end 11.80 vs 9.78 kHz (p 0.00343). The hand codes are a manual step: rerunning the script repeats the tables from the committed CSV, not the reading.
 
+## H9 blind second-reader audit
+
+Plan: [h9-blind-audit-plan.md](h9-blind-audit-plan.md) (committed before any blind sheet was opened). Frozen blind second-reader codes: [h9-blind-reading.csv](h9-blind-reading.csv) (committed before unblinding and never edited afterward). Track: [signature anatomy](../theories/current/signature-anatomy.md#blind-second-reader-audit-2026-12-22). Reconstructs the `B001` to `B210` blind shuffle deterministically from `labels.csv` (`h9_signature_anatomy.load_labels`, `draw_sample` seed `20261222`, permutation seed `20261223`) and scores `h9-blind-reading.csv` against OpenWhistle's true labels and Reader 1's `h9-reading.csv`. Needs numpy, pandas, scipy and matplotlib (via `h9_signature_anatomy`); reads only `labels.csv` (SHA-256 `55fd5fe3...`), no wav files and no `f0.csv`.
+
+```sh
+python3 -I experiments/h9_blind_audit.py "$D/S01/classification-unbalanced"
+```
+
+Runs in a few seconds and is deterministic (10,000 bootstrap replicates, seed `20261223`; two runs print byte-for-byte identical output). Expect:
+
+| Metric | Expected |
+| --- | --- |
+| Overall 7-way blind accuracy (all 210, chance 14.3%) | **0.762** (160/210; clip 95% CI 0.705–0.814; session 95% CI 0.708–0.812); macro-F1 **0.764** |
+| Six main types only (180 clips, chance 16.7%) | **0.772** (139/180; clip 95% CI 0.711–0.833); 6-type macro-F1 **0.783** |
+| Duration-only LOSO baselines (no contour shape) | Nearest median acc 0.238 (macro-F1 0.178); 1D log-Gaussian acc 0.233 (macro-F1 0.155) |
+| Split by H9 position | Pos 1–10: 0.743 (52/70); Pos 11–30: 0.771 (108/140) |
+| Per-type recall (all 7 types >= 0.50) | Dana 0.867, Luna 0.800, Nana 0.667, Neo 0.900, Nikita 0.667, Yosefa 0.733, Shy 0.700 |
+| Pair spotlights | Neo vs Dana: **0/60** mutual swaps (53/60 correct); Nana vs Yosefa: **13/60** (21.7%) mutual swaps (8 Nana→Yosefa, 5 Yosefa→Nana) |
+| Accuracy by Reader 1 `core_match` | `yes` 0.883 (128/145), `partly` 0.569 (29/51), `no` 0.125 (1/8), `unreadable` 0.333 (2/6) |
+| Inter-rater agreement | Readability 0.976 (205/210); true-type strict `yes` 0.843 (kappa 0.646); conditional exact match 0.888 (kappa 0.616); loop count exact 0.975 (153/157; `1` vs `>=2` 0.981, kappa 0.814) |
+| Pre-registered verdict | `plan verdict: supported` |
+
+The blind codes are a manual step frozen before unblinding; rerunning the script reproduces all scoring, bootstrap CIs, confusion matrices and agreement statistics from the committed CSVs.
+
 ## H10 (T02): pair timing and direct reading
 
 Asks whether H6's two carrying pairs, Neo then Dana and Nana then Yosefa within 2 s, look like exchanges, two-part whistles or shared bouts ([plan](h10-pair-timing-plan.md), [result](../theories/current/whistle-replies.md#round-three-timing-and-direct-reading-h10-2026-12-22)). No classifier, embedding or trained model, and no `f0.csv`. Reads `labels.csv` from the OpenWhistle export (classification, unbalanced, revision 1026daf811; SHA-256 55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa, checked by the script) and, for the spectrogram sheets, the wav clips beside it.
@@ -376,6 +400,206 @@ Expected output (key lines):
 | Verdict | (1) holds, (2) does not hold: **inconclusive** |
 
 Figures written to `assets/figures/h11/`: `session-counts-vs-null.png`, `time-of-day.png`, `dense-session-timeline.png`, eleven contact sheets `sheet-*.png` (2.1 MB in all) and `sheet-index.csv`, which maps each tile to its clip. The hand codes for those tiles are in [h11-nsw-reading.csv](h11-nsw-reading.csv): one row per tile, with `shape` (downsweep, plateau-drop, hump, hump-drop, drop-flat, upsweep, flat, multi, unclear), rough `start_khz` and `end_khz` read off the tile, and `legibility` (clear, faint, unclear). They are manual and are not reproduced by the script.
+
+## H12 (T05): lagoon-to-wild whistle detector transfer
+
+Plan: [h12-wild-transfer-plan.md](h12-wild-transfer-plan.md). Track: [wild transfer](../theories/current/wild-transfer.md). Needs numpy, pandas, scipy, scikit-learn and soundfile. Reads OpenWhistle `Detection-Finetuning` ([S01](../SOURCES.md#s01), revision `c2e89807b51142e106b76d486f4cf620ec63c1fb`; `labels.csv` SHA-256 `e86b0165c8ef9a415af18d2feb1ed6ee7af428f8c572a7545699fb308d178a11`) and all six DCLDE 2011 bottlenose evaluation WAV + `.ann` pairs ([S02](../SOURCES.md#s02), verified against `manifest-2011.csv` and `manifest-eval-wavs.csv`).
+
+```sh
+python3 -I experiments/h12_wild_transfer.py "$D/S01/detection" "$D/S02"
+```
+
+Single-threaded, seeded (`20261222`) and deterministic (two runs printed identical output apart from the `runtime:` line; about 2 minutes on one core). It verifies all input SHA-256 checksums, selects one of eight classifiers and its F1 threshold strictly on OpenWhistle `train`/`validation` (38 gain-, tilt-, and pitch-location-invariant 3–22 kHz tonal ridge features), calibrates three simple energy baselines (`B1` peak-to-median, `B2` temporal burstiness, `B3` 3–22 vs 0.5–48 kHz band ratio) on OpenWhistle `validation`, and scores the frozen models once on OpenWhistle `test` and DCLDE 2011 evaluation (192 kHz WAVs polyphase-decimated 2:1 to 96 kHz, 0.500 s windows, 0.250 s hop).
+
+Expected output (chosen on OpenWhistle `validation`: `LR(C=10.0)`, frozen threshold `0.7200`, val PR-AUC `0.9979`; `B1` threshold `21.503 dB`):
+
+| Evaluation subset | Model | F1 | Recall | Precision | FPR | PR-AUC | ROC-AUC | Rec@FPR10 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| OpenWhistle `test` (840 clips) | OW `LR(C=10.0)` | 0.982 | 0.969 | 0.995 | 0.005 | 0.996 | 0.993 | 0.993 |
+| OpenWhistle `test` (840 clips) | `B1` (peak-med) | 0.753 | 0.931 | 0.633 | 0.540 | 0.721 | 0.778 | 0.295 |
+| DCLDE pooled (3,121 windows) | OW `LR(C=10.0)` | 0.844 | 0.732 | 0.995 | 0.008 | 0.982 | 0.956 | 0.903 |
+| DCLDE pooled (3,121 windows) | `B1` (peak-med) | 0.313 | 0.203 | 0.675 | 0.212 | 0.709 | 0.556 | 0.117 |
+| DCLDE Palmyra Atoll (1,608 windows) | OW `LR(C=10.0)` | 0.836 | 0.720 | 0.996 | 0.012 | 0.988 | 0.950 | 0.890 |
+| DCLDE Southern California (1,513 windows) | OW `LR(C=10.0)` | 0.855 | 0.751 | 0.994 | 0.006 | 0.979 | 0.967 | 0.928 |
+
+Event-level merged detections on DCLDE pooled (2,479 qualifying contours `>= 50 ms` in 3–22 kHz out of 3,975 total): OW contour recall `0.905` (`2,244/2,479`), merged-event recall `0.770` (`530/688`), predicted-event precision `0.994` (`171/172`), event F1 `0.868` (vs `B1` contour recall `0.296`, event F1 `0.312`). OW beats `B1` on F1 and PR-AUC in 6 of 6 files and all 6 leave-one-file-out folds (`dF1` `+0.475` to `+0.586`, `dPR-AUC` `+0.133` to `+0.315`). Non-overlapping 0.5 s windows (`n = 1,562`) give OW F1 `0.842` vs `B1` `0.319`. The last line reads `plan verdict: supported`. Choices the plan left open are listed in `OPEN_CHOICES` and printed at the top of the output.
+
+## H14 (T02): Neo then Dana in continuous audio
+
+Plan with amendments: [h14-neo-dana-later-years-plan.md](h14-neo-dana-later-years-plan.md). Result: [T02, H14](../theories/current/whistle-replies.md#continuous-audio-h14-2026-12-22). Scripts: [h14_detector.py](h14_detector.py) (contour templates), [h14_neo_dana_later_years.py](h14_neo_dana_later_years.py) (everything scored), [h14_challenge.py](h14_challenge.py) (exploratory checks). Needs numpy, scipy, soundfile, pyarrow, fsspec, aiohttp, and matplotlib for the sheet.
+
+Get the original parquet shards (3.4 GB labeled, 8.4 GB continuous), then build ridge maps in a work folder outside the checkout:
+
+```sh
+H=https://huggingface.co/datasets/dolphinteam; C="$D/S01/cls"; P="$D/S01/pre"; WORK="$D/h14"; mkdir -p "$C" "$P" "$WORK"
+R=1026daf811f1f134d98a977e0cdd1e1129692497; V=54c553f64910e23a8d4d65365d9bb87248b5ccf6
+for s in train:6 validation:2 test:2; do n=${s#*:}; for i in $(seq 0 $((n-1))); do
+  curl -fL -o "$C/${s%:*}-$i.parquet" "$H/OpenWhistle-Classification-Finetuning/resolve/$R/unbalanced/${s%:*}-0000$i-of-0000$n.parquet"; done; done
+for i in $(seq -w 0 16); do f=validation-000$i-of-00017.parquet; curl -fL -o "$P/$f" "$H/OpenWhistle-Pretraining/resolve/$V/data/$f"; done
+
+S=experiments/h14_neo_dana_later_years.py
+python3 -P $S labeled "$C" "$WORK"        # 8,354 clips, about 40 s
+python3 -P $S segments "$P" "$WORK"       # 3,370 segments, about 3.5 min
+python3 -P $S early "$WORK"               # streams about 41 GB, keeps 2,340 segments, 20 to 30 min
+```
+
+Then score, on 6 processes, deterministic (seed 20261222):
+
+```sh
+python3 -P $S check "$WORK" validation    # detector on labeled clips (also: test)
+python3 -P $S score "$WORK" dev           # 2019 and 2020 segments used to tune the threshold
+python3 -P $S score "$WORK" count         # 2021 onward, number of Dana detections only
+python3 -P $S repertoire "$WORK"          # rates and contour direction by year
+python3 -P $S score "$WORK" early         # the scored test
+python3 -P $S sheet "$WORK" early pairs.png
+python3 -P experiments/h14_challenge.py "$WORK"
+```
+
+| Step | Expected |
+| --- | --- |
+| `check`, validation / test | Neo clips found as Neo 0.56 / 0.50, as Dana 0.00 / 0.00; Dana clips found as Dana 0.44 / 0.34, as Neo 0.00 / 0.00 |
+| `score count` | 2021: 0 Dana in 1,820 segments; 2023: 3 in 1,055; 2024: 0 in 197 |
+| `score early` | 2,340 segments, Neo 576, Dana 117; P1 44 of 576 against 10 of 2,344, null 34, 97.5th 39; P2 44 forward, 37 backward, +0.17 [−0.09, +0.50] |
+| `sheet` | 63 pairs drawn |
+
+`-P` keeps the working folder off the import path; the scripts import each other, so `-I` also works. Two manual steps: the threshold was chosen after reading 34 development detections by eye, and the 63 counted pairs were read by eye (one reader, an agent, not blind to the question). A second count in plain loops, written separately and kept out of the repository, gave the same 44, 37 and null (34, 97.5th 39). The `score test` command exists because the plan foresaw it; it was never run.
+
+## H13 (NEW-non-signature-context): do `NSW_1` bouts start right after `SW_Dana`?
+
+Pre-registered test of whether `NSW_1` bout onsets start within `W` seconds after an `SW_Dana` whistle more often than after other signature whistles of the same session, beyond circular and local (`±5` to `±60 s`) within-session time-shift nulls ([plan](h13-nsw1-after-dana-plan.md), [result](../theories/current/non-signature-context.md#h13-do-nsw_1-bouts-start-right-after-sw_dana-2026-12-22)). Needs only numpy and pandas, and reads only `labels.csv` from the OpenWhistle unbalanced export ([S01](../SOURCES.md#s01), revision `1026daf811`; `labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`, checked by the script). No classifier, embedding, trained model, audio, or `f0.csv`.
+
+```sh
+python3 -I experiments/h13_nsw1_after_dana.py "$D/S01/classification-unbalanced"
+```
+
+Runs in under 1 s on one core and is deterministic (seed `20261222`; two runs printed identical output apart from the runtime line). Parameters frozen on `train` (145 sessions): bout gap `G = 5.0 s`, trigger window `W = 2.0 s`. Scored once on `validation + test` pooled (116 held-out sessions: 39 with `NSW_1` -> 98 bouts; 18 with both `NSW_1` and `SW_Dana`, holding 50 `SW_Dana` whistles and 46 `NSW_1` bouts). Expected on held-out:
+
+| Trigger (same 18 sessions) | SW | Obs | E_circ | Circ 97.5th | Circ pct | R_circ | Loc mean | Loc 97.5th | Loc pct | Exc/100 SW |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SW_Dana | 50 | 2 | 0.11 | 1.0 | 99.4 | 4.12 | 0.35 | 2.0 | 95.5 | +3.79 |
+| SW_Luna | 284 | 4 | 0.70 | 3.0 | 98.7 | 3.75 | 2.65 | 6.0 | 72.7 | +1.16 |
+| Other6_pooled | 637 | 4 | 1.36 | 4.0 | 94.5 | 2.43 | 4.09 | 8.0 | 40.6 | +0.42 |
+
+Key diagnostics: `delta_exc_rate = +3.37` per 100 whistles (95% session bootstrap CI `-0.95` to `+8.43`); 1 of 2 matched `SW_Dana -> NSW_1` bouts overlaps (`-0.485 s`, 83% of shorter box); reverse `NSW_1 -> SW_Dana` occurs 5 times (`100.0th` circular and local; forward share `0.286`); 0 hits in `validation`, 2 in `test`; 16 of 18 qualifying sessions have 0 hits; across all 39 held-out `NSW_1` sessions, `SW_Luna` has 12 hits (`R_circ = 7.92`, `100.0th` circular, `99.7th` local). The last line reads `plan verdict: inconclusive`.
+
+## H15 (NEW-whistle-ending): online within-whistle ending forecast and cross-ocean transfer
+
+Plan: [h15-whistle-ending-plan.md](h15-whistle-ending-plan.md). Track: [whistle ending](../theories/current/whistle-ending.md). Adapts `whales2human`'s W01 online closing forecast with matched-peer and ceiling controls, W04 frozen transfer, and T-1374 segment slope autocorrelation ([S10](../SOURCES.md#s10)) to bottlenose dolphin contours in OpenWhistle ([S01](../SOURCES.md#s01), revision `1026daf811`) and DCLDE 2011 ([S02](../SOURCES.md#s02), 2011 annotations). Needs numpy, pandas, and scipy; zero ML.
+
+```sh
+python3 -I experiments/h15_whistle_ending.py "$D/S01/classification-unbalanced" "$D/S02"
+```
+
+Runs in about 12 s on one core and is deterministic (seed `20261222`; two consecutive runs produce byte-identical output). Verifies `S01` `labels.csv` (`55fd5fe3...`), `f0.csv` (`0b4cf15f...`), and `S02` `manifest-2011.csv` (`0cc292fa...`, 17/17 `.ann` files), runs an independent zero-shared-code plain-Python recount on `S01 test` and `S02 evaluation`, and prints primary matched-peer, elapsed-hazard, non-ceiling, per-file, leave-one-group-out, counterexample, and T-1374 tables. Expected key rows (`Delta = 120 ms`):
+
+| Collection | Eligible | Matched | Observed | Peer expected | Pooled lift (95% cluster CI) | Hazard | Equal-group lift | Non-ceiling lift |
+| --- | ---: | ---: | --- | --- | --- | ---: | ---: | ---: |
+| `S01 train` (design) | 5,311 | 2,474 | 37.3% (922/2,474) | 25.6% (633.50) | +11.7 pp (+9.5 to +13.8 pp) | 22.6% | +11.3 pp (137s) | +11.5 pp |
+| `S01 validation` | 1,097 | 440 | 35.9% (158/440) | 25.4% (111.67) | +10.5 pp (+4.9 to +16.0 pp) | 22.9% | +8.2 pp (45s) | +10.7 pp |
+| `S01 test` (primary) | 1,121 | 470 | 39.1% (184/470) | 27.8% (130.67) | +11.3 pp (+5.8 to +16.5 pp) | 22.9% | +9.0 pp (46s) | +11.5 pp |
+| `S02 dev` (bottlenose) | 1,846 | 733 | 38.9% (285/733) | 33.9% (248.50) | +5.0 pp (+0.1 to +9.5 pp) | 37.8% | +2.2 pp (9f) | +5.1 pp |
+| `S02 eval` (all 6 files) | 1,486 | 604 | 40.1% (242/604) | 36.3% (219.33) | +3.8 pp (-3.6 to +8.6 pp) | 37.1% | +3.7 pp (6f) | +3.3 pp |
+| `S02 eval palmyra` | 864 | 340 | 39.1% (133/340) | 35.0% (118.83) | +4.2 pp (-3.0 to +9.6 pp) | 35.6% | +4.1 pp (3f) | +4.5 pp |
+| `S02 eval socal` | 622 | 264 | 41.3% (109/264) | 38.1% (100.50) | +3.2 pp (-6.2 to +10.4 pp) | 38.7% | +3.4 pp (3f) | +2.1 pp |
+
+T-1374 secondary (60 ms slope segments, `>= 4` segments): `S01 test` Spearman lag-1 `+0.540` vs lag-2 `+0.409` (`D = +0.131`, 94% of 33 sessions positive; adjacent interior `+0.550` vs final `+0.362`), `S02 eval` lag-1 `+0.733` vs lag-2 `+0.464` (`D = +0.268`, 100% of 6 files positive; adjacent interior `+0.735` vs final `+0.720`). Last line reads `plan verdict: supported (ledger verdict: supported)`.
+
+## H16 (T02): omnibus multi-scale cross-type voice dependence and shadow-bout control
+
+Adapts `whales2human`'s T-1027 omnibus multi-scale displaced-twin and shadow-rhythm methodology ([S10](../SOURCES.md#s10)) to OpenWhistle's seven signature whistle types ([S01](../SOURCES.md#s01)) ([plan](h16-voice-dependence-plan.md), [result](../theories/current/whistle-replies.md#round-four-omnibus-multi-scale-timing-marks-and-shadow-bout-control-h16-2026-12-22)). Needs numpy, pandas and scikit-learn, and reads `labels.csv` (SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`) and `f0.csv` (SHA-256 `0b4cf15fe25432582b505ef7a6386d3f6d9af58f02cf4a48f48bc64ca643b3cb`) from the OpenWhistle classification (unbalanced) export, revision `1026daf811`.
+
+```sh
+python3 -I experiments/h16_voice_dependence.py "$D/S01/classification-unbalanced"
+```
+
+About 38 s on one core, seeded (`--seed 20261222`) and deterministic (two runs produced byte-identical output apart from `runtime_sec`). Verifies both SHA-256 checksums and runs an independent zero-shared-code `csv.DictReader` plain-loop recount asserting exact equality on all 11 held-out real timing bins and unrestricted `e2s < 0`. Fits L2-regularized logistic discriminants (`alpha = 4.0`, `fit_intercept = False`, unit L2 norm) strictly on qualifying `S01 train` sessions (116 sessions, 56 days) and scores held-out `validation + test` pooled (62 qualifying sessions, 44 days, 1,926 `SW_*` whistles) once. Expected key outputs:
+
+| Family / Twin (held-out `val + test`, 62 sessions, 44 days) | Sessions `> 0` | Days `> 0` | Mean | Day 95% CI | `p_sess` / `p_day` |
+| --- | ---: | ---: | ---: | --- | --- |
+| PosCtrl (`< 0.5 s`, sign `-1`) [wide] | 55/62 (88.7%) | 39/44 (88.6%) | +0.224 | +0.082 to +0.343 | 0.0014 / 0.0024 |
+| PrimaryTiming (10) [wide] | 48/62 (77.4%) | 39/44 (88.6%) | +2.035 | +1.557 to +2.565 | 0.0001 / 0.0001 |
+| MarksOnly (4) [wide] | 40/62 (64.5%) | 34/44 (77.3%) | +0.544 | +0.354 to +0.743 | 0.0001 / 0.0001 |
+| PosCtrl (`< 0.5 s`, sign `-1`) [tight] | 50/62 (80.6%) | 39/44 (88.6%) | +0.585 | +0.462 to +0.704 | 0.0001 / 0.0001 |
+| PrimaryTiming (10) [tight] | 50/62 (80.6%) | 39/44 (88.6%) | +0.582 | +0.427 to +0.747 | 0.0001 / 0.0001 |
+| MarksOnly (4) [tight] | 24/62 (38.7%) | 18/44 (40.9%) | +0.095 | −0.141 to +0.369 | 0.2143 / 0.4730 |
+| Drop `Neo<->Dana`, `Nana<->Yosefa`, & `>= 50%` overlap [tight, frozen] | 41/62 (66.1%) | 31/44 (70.5%) | +0.458 | +0.308 to +0.624 | 0.0001 / 0.0001 |
+
+Key held-out pooled ratios: `co_0_0.5` `0.354×` Wide / `0.176×` Tight (driven by a hard `0.400 s` pipeline dead-time across all `SW_*` labels), `on_1_2` `2.637×` Wide / `1.510×` Tight, `e2s_0.5_1` `3.031×` Wide / `1.834×` Tight. Planted-world calibration: `nothing_planted` 1/20 Wide, 0/20 Tight; `shared_30s_bouts` 10/10 Wide, 2/10 Tight; `reply_10/20/40pct` 10/10 both. Shadow-bout rivals pass frozen Tight in 0–2/10 replicates (`shadow_deadtime_0.4s` max `e2s_0.5_1` Tight `1.21×` vs real `1.834×`). Final lines read `marks-only reading: no fine-scale mark signal beyond timing` and `plan verdict: supported`.
+
+## H17 (T02): unanswered signature whistles with time-reversal control
+
+Tests whether an unanswered signature whistle in an active multi-type stretch causes the caller to repeat sooner (contact-call persistence, `D < 0`) or fall silent (conversation quit, `D > 0`), guarded by exact time reversal (`D = F − R`) and a 200-world planted-reaction calibration ([plan](h17-unanswered-whistles-plan.md), [result](../theories/current/whistle-replies.md#round-four-unanswered-signature-whistles-and-time-reversal-control-h17-2026-12-22)). Needs numpy and pandas, and reads only `labels.csv` from the OpenWhistle classification (unbalanced) export ([S01](../SOURCES.md#s01), revision `1026daf811`; `labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`, verified at runtime).
+
+```sh
+python3 -I experiments/h17_unanswered_whistles.py --self-test
+python3 -I experiments/h17_unanswered_whistles.py "$D/S01/classification-unbalanced"
+```
+
+Runs in about 32 s on one core and is strictly deterministic (seed `20261222`; two runs produced byte-for-byte identical output). Includes an exact involution check (`max |Fwd(mirror) − Rev(orig)| = 0.00e+00`), an independent zero-shared-code plain-loop recount (max abs diff `5.551e-17`), per-signature-type breakdown, leave-one-session-out bounds, a 12-cell `(C, H)` window sensitivity grid, and a 200-world planted-reaction calibration on the 116 held-out session timelines. Expected primary results (`C = 10 s`, `H = 10 s`, `P = 60 s`, `M = 60 s`, 802 forward / 765 backward held-out opportunities across 116 sessions):
+
+| Estimator | Forward `F` (95% CI) | `p_F` | Backward `R` (95% CI) | Net `D = F − R` (95% CI) | `p_D` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Raw within-session | −0.1456 [−0.2504, −0.0376] | 0.0141 | −0.2029 [−0.3240, −0.0705] | +0.0573 [−0.0813, +0.2000] | 0.4341 |
+| History-adjusted (primary) | −0.0389 [−0.1217, +0.0499] | 0.3934 | −0.0936 [−0.1940, +0.0119] | +0.0547 [−0.0576, +0.1735] | 0.3582 |
+
+200-world calibration on the 116 held-out timelines: 0% null false-alarm rate 0.045 (`Mean D = +0.0033`, `SD(D) = 0.0609`); power reaches 0.285 at +20% quit (`Mean D = +0.0848`) and 0.180 at −20% contact-call repeat (`Mean D = −0.0637`, `TailVsObs = 0.025`; −15% repeat `TailVsObs = 0.005`). The last line reads `plan verdict: inconclusive`.
+
+## H18 (T05): lagoon-to-wild pitch-contour tracing and whistle-free false-alarm audit
+
+Tests whether a multi-ridge tonal contour tracer (`T1`), fixed strictly on OpenWhistle (`S01` train/validation), traces individual wild bottlenose whistle contours `f0(t)` in DCLDE 2011 (`S02`) better than a matched single-peak energy-gated baseline rival (`B0`) while keeping false alarms low on whistle-free wild ocean recordings ([plan](h18-wild-contour-tracing-plan.md), [result](../theories/current/wild-transfer.md#h18--lagoon-to-wild-pitch-contour-tracing-and-whistle-free-false-alarm-audit-2026-12-22)). Needs `numpy`, `pandas`, `scipy` and `soundfile`, plus local exports of `S01` classification-unbalanced (rev `1026daf811`), `S01` detection (rev `c2e89807b5`) and `S02` DCLDE 2011 (`manifest-2011.csv`, `manifest-eval-wavs.csv`, `manifest-empty-dev-wavs.csv`, all checked by SHA-256).
+
+```sh
+python3 -I experiments/h18_wild_contour_tracing.py \
+    "$D/S01/classification-unbalanced" "$D/S01/detection" "$D/S02"
+# add --verify-val to also rerun the S01 validation sanity table
+```
+
+Deterministic (~83 s on CPU; two runs printed identical output apart from `runtime_s`). Includes an independent plain-loop contour-matching verification check (`PASS`). Expected output:
+
+| Dataset / Tracer | N_GT | N_Traced | Recall `<=500 Hz` (`250`/`1000`) | Raw / Harm-Aware Prec | Median Hz (IQR) | Mean Frag | Whistle-free FA/min (FA/hr) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `S01` test `T1` | 2,143 | 3,159 | 0.924 (0.923 / 0.924) | 0.588 / 0.695 | 40.4 (21.8) | 1.11 | 5.43 (325.7) on 420 noise clips |
+| `S01` test `B0` | 2,143 | 2,265 | 0.428 (0.428 / 0.428) | 0.831 / 0.832 | 36.2 (21.4) | 1.21 | 4.29 (257.1) on 420 noise clips |
+| `S02` eval `T1` (6 files) | 2,479 | 898 | 0.116 (0.113 / 0.122) | 0.986 / 0.986 | 52.3 (40.0) | 1.36 | 9.27 (556.1) on 2 empty dev files |
+| `S02` eval `B0` (6 files) | 2,479 | 438 | 0.012 (0.011 / 0.015) | 1.000 / 1.000 | 52.0 (25.0) | 1.38 | 0.00 (0.0) on 2 empty dev files |
+
+`S02` evaluation counts: 3,975 raw `.ann` contours, 1,496 abstained (`< 50 ms` or outside `3–22 kHz`), 2,479 qualifying (`1,366` Palmyra, `1,113` SoCal). `T1` beats `B0` on 6 of 6 files and 6 of 6 leave-one-file-out folds (LOFO `T1` recall `0.099–0.155`), with `0` false alarms in `Qx-Tt-SCI0608-Ziph-060819-072558` and `21` in `Qx-Tt-SC03-TAT03-060513-212000`. The final line reads `plan verdict: refuted`.
+
+## H21: OpenWhistle `f0.csv` raw-audio tracker audit and 42-pair reply power ceiling
+
+Plan: [h21-tracker-and-power-audit-plan.md](h21-tracker-and-power-audit-plan.md). Track: [tracker and power audit](../theories/current/tracker-and-power-audit.md). Adapts `whales2human`'s `audio-ipi.md` and `T-978` (`listener-ceiling.md`, [S10](../SOURCES.md#s10)) to OpenWhistle ([S01](../SOURCES.md#s01), classification unbalanced rev `1026daf811`). Needs numpy, pandas, scipy and soundfile; reads `labels.csv`, `f0.csv`, and the `test` + H9 wav clips.
+
+```sh
+python3 -I experiments/h21_tracker_and_power_audit.py "$D/S01/classification-unbalanced"
+```
+
+Runs in about 36 s on one core, verifies both SHA-256 checksums and an independent plain-loop recount of all 1,253 `test` clips and 264 census cells, and is deterministic (seed `20261222`; two runs produce byte-identical tables). Expected key outputs:
+
+| Check | Expected |
+| --- | --- |
+| Part A (`test`, `1,229` `>=2f` clips) | `any_tracker_error` **48.3%** (`593/1,229`), `severe` **26.8%** (`329/1,229`), isolated 1–2 frame spikes **23.9%**, `2x` harmonic **5.5%** (`0.30%` frames), `0.5x` subharmonic **2.4%** |
+| `f0_ok` sensitivity | **0.2%** (`1/593`) on `any_tracker_error`, **0.0%** (`0/329`) on `severe_tracker_error` (all `24` `f0_ok=False` flags are `low_confidence`) |
+| H1o despiking impact | `mean \|df/dt\|` drops **−18.1%** (`29,413 -> 24,096 Hz/s`), top-10 cov `0.765 -> 0.835` (null `0.908–0.922`), entropy `2.632 -> 2.491` (null `2.256–2.306`), verdict stays **refuted** |
+| Part B (`val+test`, 42 signature pairs) | `W = 2 s`: **0/42** adequately powered (`MDRR <= 2.0x`), **0/42** moderate (`<= 3.5x`), **42/42** underpowered (best: `Nikita -> Luna` `4.23x`; `Neo -> Dana` `6.07x`; `Nana -> Yosefa` `16.39x`); `W = 5 s`: **0/42** adequate, **2/42** moderate (`Luna <-> Yosefa` `3.23–3.45x`) |
+| Verdict | `plan verdict: supported` (A1, A2, B1 all pass; H1o despiking flip `False`) |
+
+## H20 (`T01` + `NEW-signature-drift`): within-band masked-`f0` conditions control & subtype-mix turnover
+
+Plan: [h20-within-band-identity-plan.md](h20-within-band-identity-plan.md). Tracks: [T01 · Whose whistle?](../theories/current/whose-whistle.md#result-2026-12-22--within-band-masked-f0-conditions-control-h20-part-a) and [signature drift](../theories/current/signature-drift.md#result-2026-12-22--subtype-mix-turnover-test-h20-part-b). Needs numpy, pandas, scipy, scikit-learn and soundfile; reads OpenWhistle classification-unbalanced (`S01`, rev `1026daf811`: `labels.csv`, `f0.csv`, and wav clips).
+
+```sh
+python3 -I experiments/h20_within_band_identity.py "$D/S01/classification-unbalanced"
+```
+
+Single-threaded, seeded, deterministic (~4.5 min on CPU; verifies both SHA-256 checksums and plain-Python-loop spot checks of split counts, masked STFT features, and JSD). Expected key outputs:
+
+| Part / Check | Expected |
+| --- | --- |
+| Part A · March `whistle` vs `wb_masked_w1.0` | **0.739** vs **0.196** (`+0.543`, 95% CI `+0.472 to +0.592`, LOSO `+0.518..+0.559`) |
+| Part A · Mask-leakage audit (March) | `low_noise` 0.150, `wb_masked_p25` 0.196, `wb_masked_filled` 0.199, `wb_off_frames` 0.183, `hi_edge_19_22` 0.159, `mask_only_w1.0` 0.612 (`whistle − mask = +0.127`, CI `+0.073..+0.185`) |
+| Part B · `SW_Luna` subtype turnover & control | `JSD rho` 0.096 (`p = 0.0040`), `partial rho \| JSD` 0.065 (`p = 0.0180`), `JSD <= 0.10` 0.174 (`p = 0.0040`), `rho_strat` 0.051 (`p = 0.0420`) |
+| Part B · `SW_Yosefa` subtype turnover & control | `JSD rho` 0.049 (`p = 0.1055`), `partial rho \| JSD` 0.092 (`p = 0.0095`), `rho_strat` 0.169 (`p = 0.0110`) |
+| Verdict | `plan verdict: Part A supported; Part B refuted` |
 
 ## H19 (T05): adaptive scale-free wild pitch-contour tracing
 
