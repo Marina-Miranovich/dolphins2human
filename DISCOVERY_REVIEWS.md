@@ -22,5 +22,5 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | NEW-bout-repetition | No discovery changed. |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | NEW-overlap-avoidance | No discovery changed. |
 | 2026-12-22 | [#3](https://github.com/kirylsol/dolphins2human/pull/3) | @kirylsol | NEW-signature-anatomy | No discovery changed. |
-| 2026-12-22 | draft | @kirylsol | Proposal | No discovery changed. |
+| 2026-12-22 | [#12](https://github.com/kirylsol/dolphins2human/pull/12) | @kirylsol | Proposal | No discovery changed. |
 | 2026-12-22 | [#4](https://github.com/kirylsol/dolphins2human/pull/4) | @kirylsol | Setup | No discovery changed. |

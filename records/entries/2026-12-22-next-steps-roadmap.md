@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: Proposal
 owner: @kirylsol
-pr: draft
+pr: 12
 question: Synthesize project status across Stages 1 to 7 (separating merged main from open PRs #5 to #11) and register three falsifiable next-step proposal tracks
 result: Added ROADMAP.md (Tier 1 to 3 next-step plan with whales2human S10 methodological lessons) and three open proposal tracks (NEW-continuous-turn-taking, NEW-tracker-and-power-audit, NEW-within-band-identity-control); no new empirical score
 verdict: proposal
