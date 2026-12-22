@@ -9,14 +9,14 @@
     {"name": "settled", "meaning": "the strongest rival explanation is ruled out"}
   ],
   "frontier": "REPLY",
-  "frontier_note": "WE ARE HERE: HEAR, WHO & PATTERN HELD (2/4 EACH); WILD TRACING & REPLIES OPEN",
+  "frontier_note": "WE ARE HERE: HEAR TRANSFERRED (3/4); WHO & PATTERN HELD (2/4); REPLIES OPEN",
   "stages": [
     {
       "name": "HEAR",
       "goal": "Find whistles in a recording and trace each one's pitch contour.",
-      "level": 2,
-      "note": "DETECTOR TRANSFERRED (H12); WILD CONTOUR TRACING OPEN (H19)",
-      "status": "Whistle-presence detection trained on Eilat lagoon audio ([S01](SOURCES.md#s01)) held in-domain (`0.982` F1) and transferred unchanged to wild DCLDE 2011 Palmyra & SoCal files ([S02](SOURCES.md#s02), `0.844` F1 / `0.982` PR-AUC / `0.905` contour recall vs `0.313` energy baseline, H12). Pitch-contour tracing held in-domain (`0.937` recall, `40.8 Hz`) and eliminated stationary-line false alarms (`0.00 FA/min`, `98.3%` wild precision, `53.7 Hz`, H19), but wild contour recall (`0.137`) still needs multi-frame path integration before `HEAR` passes `transferred`. See [T05](theories/current/wild-transfer.md)."
+      "level": 3,
+      "note": "DETECTOR (H12) & WILD CONTOUR TRACING (H25) TRANSFERRED",
+      "status": "Lagoon-trained detection (H12: `0.844` F1 / `0.982` PR-AUC / `0.905` contour recall) and rigid 13-frame 2D ridge + duration-fair pitch-contour tracing (H25: `0.495` recall across Palmyra `0.503` & SoCal `0.484`, `93.8%` precision, `55.2 Hz` error, `0.00 FA/min` whistle-free, `42.3×` over `B0`) both transferred unchanged from [S01](SOURCES.md#s01) to wild [S02](SOURCES.md#s02). Needs a third independent wild collection (`S03`/`S02` 2025) with multi-hour whistle-free audio for `settled`. See [T05](theories/current/wild-transfer.md)."
     },
     {
       "name": "WHO",
@@ -37,7 +37,7 @@
       "goal": "Forecast another dolphin's vocal reply from a whistle, beyond each animal's own habits and the session.",
       "level": 0,
       "note": "OPEN. TIMING ALONE NOT ENOUGH; 0/42 PAIRS POWERED AT 2S (H21)",
-      "status": "Open (timing correlation alone passes no check from `REPLY` onward). H6 found a small held-out reply gain driven by two pairs, but continuous audio found no Neo→Dana order preference and no Dana after 2020 (H14), cross-type acoustic marks were null under tight twins (H16, `p = 0.21`), exact time-reversal erased the naive unanswered-whistle contact-call effect (H17, `p = 0.36`, ruling out `>= 15%` repeats), and `0/42` signature pairs are powered at `W = 2 s` on `S01` labels (H21). Needs exhaustively detected continuous audio without the `0.400 s` dead-time. See [T02](theories/current/whistle-replies.md) and [continuous-turn-taking](theories/current/continuous-turn-taking.md)."
+      "status": "Open (timing correlation alone passes no check from `REPLY` onward). H6 found a small held-out reply gain driven by two pairs, but continuous audio found no Neo→Dana order preference and no Dana after 2020 (H14), cross-type acoustic marks were null under tight twins (H16, `p = 0.21`), exact time-reversal erased the naive unanswered-whistle contact-call effect (H17, `p = 0.36`, ruling out `>= 15%` repeats), H15's ending drop did not predict a different-type reply (`RD = -0.0034`, `p = 0.78`, ruling out `>= +3 pp`, H24), and `0/42` signature pairs are powered at `W = 2 s` on `S01` labels (H21). Needs exhaustively detected continuous audio without the `0.400 s` dead-time. See [T02](theories/current/whistle-replies.md) and [continuous-turn-taking](theories/current/continuous-turn-taking.md)."
     },
     {
       "name": "CAUSE",

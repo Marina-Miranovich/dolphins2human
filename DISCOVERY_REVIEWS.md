@@ -39,4 +39,5 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-22 | [#3](https://github.com/kirylsol/dolphins2human/pull/3) | @kirylsol | NEW-signature-anatomy | No discovery changed. |
 | 2026-12-22 | [#12](https://github.com/kirylsol/dolphins2human/pull/12) | @kirylsol | Proposal | No discovery changed. |
 | 2026-12-22 | [#17](https://github.com/kirylsol/dolphins2human/pull/17) | @kirylsol | Progress | Progress bar updated from 0/28 (0%) to 6/28 (21%): HEAR 0->2 (found + held), WHO 0->2 (found + held), PATTERN 0->2 (found + held), REPLY held at 0/4; README discovery table populated with verified findings and negatives from H1-H21 |
+| 2026-12-22 | draft | @kirylsol | Progress | Progress bar updated from 6/28 (21%) to 7/28 (25%): Stage 1 HEAR promoted 2->3 (transferred) via merged H12 + H25; README discovery table and ROADMAP.md updated with H24 and H25 |
 | 2026-12-22 | [#4](https://github.com/kirylsol/dolphins2human/pull/4) | @kirylsol | Setup | No discovery changed. |
