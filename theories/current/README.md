@@ -15,5 +15,6 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [NEW-signature-drift · Signature drift](signature-drift.md) | Who | A longer record of the same animals with more whistles per session; four months in OpenWhistle gave no clear drift (inconclusive, just short of refuted) |
 | [NEW-signature-anatomy · Signature anatomy](signature-anatomy.md) | Who | A blind second reader for the 210 hand-coded clips, and clips with surrounding audio to check whether loops are cut off |
 | [NEW-non-signature-context · Non-signature context](non-signature-context.md) | Reply | A test fixed on train, scored once on validation plus test, of whether NSW_1 follows Dana bouts |
+| [NEW-tracker-and-power-audit · Tracker and power audit](tracker-and-power-audit.md) | Who / Reply / Pattern | Exhaustively detected continuous recordings to lift pairwise MDRR below 2.0x, plus despiked or raw-audio contours |
 
 A new track gets an ID `T-<PR number>` once its draft PR exists. Add a page here with `id`, `title` and `needs` in its front matter.
