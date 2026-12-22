@@ -18,6 +18,7 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-21 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | S01 | No discovery changed. |
 | 2026-12-22 | [#3](https://github.com/kirylsol/dolphins2human/pull/3) | @kirylsol | T02 | No discovery changed. |
 | 2026-12-22 | [#3](https://github.com/kirylsol/dolphins2human/pull/3) | @kirylsol | NEW-non-signature-context | No discovery changed. |
+| 2026-12-22 | [#5](https://github.com/kirylsol/dolphins2human/pull/5) | @kirylsol | T05 | No discovery changed. Stage 1 (HEAR) remains at level 0 because H12 tests whistle detection (windows and merged events) rather than individual pitch-contour tracing. |
 | 2026-12-22 | [#8](https://github.com/kirylsol/dolphins2human/pull/8) | @somemorrow | T02 | No discovery changed. |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | T04 | No discovery changed. |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | NEW-bout-repetition | No discovery changed. |
