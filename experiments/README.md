@@ -81,9 +81,26 @@ python3 -I experiments/openwhistle_export.py --out "$D/S01/classification-unbala
 python3 -I experiments/openwhistle_baseline.py "$D/S01/classification-unbalanced"
 ```
 
-The export writes the clips exactly as stored, with `labels.csv` holding split, label and any other columns the dataset provides. The baseline is a mean log spectrum plus a crude pitch track with logistic regression. For reference, the OpenWhistle paper reports 10.0 macro-F1 for chance and 32.1 for its own mean-spectrogram probe on the unbalanced task.
+The export writes the clips exactly as stored, with `labels.csv` holding split, label, session (`name`), `onset` and `offset` in the session recording, duration, subtype (`whistle_type`) and `snr_db`. The per-frame f0 track goes to `f0.csv` (split, index, frame, time, Hz, confidence); the rendered f0 spectrogram image is skipped. The baseline is a mean log spectrum plus a crude pitch track with logistic regression. For reference, the OpenWhistle paper reports 10.0 macro-F1 for chance and 32.1 for its own mean-spectrogram probe on the unbalanced task.
 
-**Not yet run on the real data.** The session that wrote these scripts could not reach huggingface.co. The baseline was checked only on synthetic whistles. The first person to run them should record the clip counts and the score here and in their entry file.
+**First run, 2026-12-21** (classification revision 1026daf811, datasets 5.2.0, numpy 2.5.5, scikit-learn 1.10.0). The unbalanced export wrote 8,354 clips and the balanced export 3,000, matching the dataset card:
+
+| Split | Unbalanced clips | Sessions | Balanced clips |
+| --- | ---: | ---: | ---: |
+| train | 5,848 | 145 | 2,100 |
+| validation | 1,253 | 54 | 450 |
+| test | 1,253 | 62 | 450 |
+
+Unbalanced by type: NSW_1 658, NSW_2 27, NSW_3 45, SW_Dana 335, SW_Luna 2,934, SW_Nana 521, SW_Neo 2,239, SW_Nikita 888, SW_Shy 81, SW_Yosefa 626. The baseline scores **33.1 ± 1.3 test macro-F1** (C = 1, chance 10.0), beside the paper's 32.1 for its own probe. Per-type test F1: Neo 74.7, Luna 68.0, Nikita 59.3, NSW_1 36.7, Yosefa 33.1, Dana 30.8, Nana 28.3, NSW_2, NSW_3 and Shy 0. The labels.csv SHA-256 is 55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa and f0.csv's is 0b4cf15fe25432582b505ef7a6386d3f6d9af58f02cf4a48f48bc64ca643b3cb.
+
+Things to know before using it:
+
+- The labeled whistles span only 2019-11-13 to 2020-03-12 (71 days). The 2019 to 2024 span belongs to the unlabeled Pretraining set (about 79 GB, no session names).
+- The published splits separate sessions but not days: 57 of 71 days appear in more than one split.
+- Sessions are 50 to 60 minute recordings with a median of 25 labeled whistles, which come in clusters. Labels are probably not exhaustive, so a gap between labels is not silence.
+- A label is a whistle's signature *type*, not a verified caller. SW_Dana and SW_Shy are named for animals outside the five-dolphin pod that the source describes.
+- Clips are cut exactly to the whistle, so they hold no background before or after it.
+- The first version of `openwhistle_export.py` failed on the image column; fixed on 2026-12-21.
 
 ## Species from contour shape (H2)
 
