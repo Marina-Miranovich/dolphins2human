@@ -105,3 +105,12 @@ Just as T-1374 found in sperm whale codas, dolphin contours show **no clock-like
 ### Next decisive test
 
 Score the exact frozen script (`experiments/h15_whistle_ending.py`) unchanged on `S02` DCLDE 2025 revised annotations (`annotations2025/`) and on a larger multi-day wild bottlenose collection (such as Sarasota [S04](../../SOURCES.md#s04) with permission, or another open wild contour archive with 20+ independent recording days) to test whether the wild matched-peer lift clears a 95% cluster CI above zero across both sites and seasons. In parallel, test on `S01` (`labels.csv`) whether another dolphin's reply onset clusters more tightly after a triggered `3.0 st` ending drop than after unmatched timing.
+
+**H24 follow-up (2026-12-22).** The listener-timing version of this test was
+run on S01 labels in [T02](whistle-replies.md#ending-drop-cue-h24-2026-12-22):
+after a signature whistle with the frozen 3.0-semitone drop, a different
+signature type did not start 0.5–2.0 s after offset more often than after a
+comparable non-drop whistle (adjusted RD −0.0034, 95% CI −0.0244 to +0.0187;
+plan verdict failed for a ≥+0.03 turn-yielding lift). H15's drop therefore
+remains a production-side ending forecast on current evidence, not a shown
+listener-facing cue.

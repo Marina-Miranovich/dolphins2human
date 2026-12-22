@@ -1,19 +1,20 @@
-"""H24 (T05 · Stage 1 HEAR): Rigid 2D oriented ridge kernels with duration-fair scoring & H12 gating.
+"""H23 (T05 · Stage 1 HEAR): Curved bidirectional DP ridge integration & duration-fair wild tracing.
 
-Plan: experiments/h24-rigid-durfair-contour-tracing-plan.md
+Plan: experiments/h23-curved-dp-contour-tracing-plan.md
 Track: theories/current/wild-transfer.md
 
-Combines the winning halves of H22 (PR #18) and H23 (PR #19): keeps H22's razor-sharp rigid
-13-frame (34.7 ms) 9-slope center-minus-flank 2D oriented ridge map (zero max-DP peak widening)
-and pairs it directly with duration-fair path scoring (ref_dur=0.050 s, z_seed=5.0, z_cont=3.5,
-mean_z>=4.2, path_score>=7.5), H19 15 s rolling temporal median + fragment stitching, and frozen
-H12 LR(C=10.0) whistle-presence gating at p_th=0.50.
+Compares T4 (15 s rolling temporal median + 33-bin freq whitening + 3-frame click median +
+15-frame 40 ms bidirectional curved dynamic-programming center-minus-flank ridge map +
+duration-fair multi-ridge linking + H19 fragment stitching + frozen H12 LR(C=10.0) gate
+at p_th=0.50) against T3_straight (exact H22 straight 13-frame 9-slope ridge + p_th=0.72),
+T2 (H19), T1_fixed (H18), B0 (energy baseline), and T4 ablations (T4_nogate, T4_notemp,
+T4_nostitch).
 
 All parameters were fixed strictly on OpenWhistle (S01) train/validation before inspecting
 S01 test or any DCLDE 2011 (S02) audio or annotations.
 
 Usage:
-    python3 -I experiments/h24_rigid_durfair_contour_tracing.py \\
+    python3 -I experiments/h23_curved_dp_contour_tracing.py \\
         "$D/S01/classification-unbalanced" "$D/S01/detection" "$D/S02"
 """
 
@@ -48,26 +49,27 @@ dclde_ann = _load_sibling("dclde_ann")
 h12 = _load_sibling("h12_wild_transfer")
 h19 = _load_sibling("h19_adaptive_contour_tracing")
 
-# Shared rigid 13-frame 9-slope center-minus-flank 2D oriented ridge front-end (from H22)
-SLOPES = (-3.0, -2.0, -1.0, -0.5, 0.0, 0.5, 1.0, 2.0, 3.0)
-WIN_L = 13  # 34.7 ms (~3.3 independent 10.67 ms STFT windows)
-FLANK_OFFSETS = (-4, -3, 3, 4)
-CLIP_LO_DB = -10.0
-CLIP_HI_DB = 25.0
-SIGMA_SMOOTH = 187
-SIGMA_FLOOR = 0.5
-GATE_DILATE_S = 0.10
-GATE_MIN_OVERLAP = 0.30
+# Frozen T4 parameters (calibrated strictly on S01 train/validation)
+T4_FLANK_OFFSETS = (-4, -3, 3, 4)
+T4_CLIP_LO_DB = -10.0
+T4_CLIP_HI_DB = 25.0
+T4_DP_STEPS = 7  # 2*7 + 1 = 15 frames = 40.0 ms (~3.8 independent STFT windows)
+T4_DP_MAX_JUMP = 3  # +-3 bins/frame = +-105 kHz/s
+T4_DP_JUMP_PEN = 0.6  # dB/bin smoothness penalty
+T4_SIGMA_SMOOTH = 187
+T4_SIGMA_FLOOR = 0.5
+T4_Z_SEED = 4.2
+T4_Z_CONT = 3.0
+T4_MEAN_Z_MIN = 3.6
+T4_PATH_SCORE_TH = 6.0
+T4_REF_DUR_S = 0.050  # duration-fair reference = exact MIN_DUR_S
+T4_H12_P_TH = 0.50
+T4_GATE_DILATE_S = 0.10
+T4_GATE_MIN_OVERLAP = 0.30
 
-# Frozen T5 parameters (calibrated strictly on S01 train/validation)
-T5_Z_SEED = 5.0
-T5_Z_CONT = 3.5
-T5_MEAN_Z_MIN = 4.2
-T5_PATH_SCORE_TH = 7.5
-T5_REF_DUR_S = 0.050
-T5_H12_P_TH = 0.50
-
-# Exact H22 T3_straight comparator parameters
+# Exact H22 T3_straight comparator parameters (for direct head-to-head comparison)
+T3_SLOPES = (-3.0, -2.0, -1.0, -0.5, 0.0, 0.5, 1.0, 2.0, 3.0)
+T3_WIN_L = 13
 T3_Z_SEED = 5.5
 T3_Z_CONT = 3.8
 T3_MEAN_Z_MIN = 4.8
@@ -75,7 +77,7 @@ T3_PATH_SCORE_TH = 14.5
 T3_BLOCK_REF_S = 0.024
 T3_H12_P_TH = 0.72
 
-# Pre-registered verdict thresholds (from experiments/h24-rigid-durfair-contour-tracing-plan.md)
+# Pre-registered verdict thresholds (from experiments/h23-curved-dp-contour-tracing-plan.md)
 SUP_REC_MIN = 0.40
 SUP_GAIN_OVER_T2_MIN = 0.25
 SUP_PREC_HARM_MIN = 0.65
@@ -115,6 +117,7 @@ def fit_h12_gate(s01_det: Path, det_df: pd.DataFrame) -> Pipeline:
 
 
 def compute_h12_probs(y: np.ndarray, clf: Pipeline) -> tuple[list[int], np.ndarray]:
+    """Compute H12 probabilities once per audio stream (0.5 s windows, 0.25 s hop)."""
     n_win = h19.TARGET_SR // 2
     hop = h19.TARGET_SR // 4
     n = len(y)
@@ -134,6 +137,7 @@ def mask_from_h12_probs(
     n_samples: int,
     t_frames: np.ndarray,
     p_th: float,
+    dilate_s: float = T4_GATE_DILATE_S,
 ) -> tuple[np.ndarray, float]:
     n_win = h19.TARGET_SR // 2
     if n_samples < n_win:
@@ -142,31 +146,81 @@ def mask_from_h12_probs(
     mask = np.zeros(len(t_frames), dtype=bool)
     for s, pr in zip(starts, probs):
         if pr >= p_th:
-            t0 = s / float(h19.TARGET_SR) - GATE_DILATE_S
-            t1 = (s + n_win) / float(h19.TARGET_SR) + GATE_DILATE_S
+            t0 = s / float(h19.TARGET_SR) - dilate_s
+            t1 = (s + n_win) / float(h19.TARGET_SR) + dilate_s
             mask |= (t_frames >= t0) & (t_frames <= t1)
     return mask, float(mask.mean()) if len(mask) else 0.0
 
 
-def rigid_oriented_ridge_map(s: np.ndarray) -> np.ndarray:
-    """Rigid 13-frame 9-slope center-minus-flank 2D oriented ridge map -> per-frame MAD z_2d."""
+def _standardize_mad(mat: np.ndarray) -> np.ndarray:
+    n_t = mat.shape[1]
+    frame_med = np.median(mat, axis=0, keepdims=True)
+    mad = np.median(np.abs(mat - frame_med), axis=0) * 1.4826
+    if n_t >= 25:
+        sigma = ndimage.median_filter(mad, size=min(T4_SIGMA_SMOOTH, n_t | 1), mode="reflect")
+    else:
+        sigma = np.full(n_t, float(np.median(mad)), dtype=np.float32)
+    sigma = np.maximum(sigma, T4_SIGMA_FLOOR).astype(np.float32)
+    return ((mat - frame_med) / sigma[None, :]).astype(np.float32)
+
+
+def curved_dp_ridge_map(s: np.ndarray) -> np.ndarray:
+    """Bidirectional 7-step (15-frame = 40.0 ms) curved DP center-minus-flank ridge map -> z_dp."""
     n_f, n_t = s.shape
-    half = WIN_L // 2
-    if n_t < WIN_L or n_f < 12:
+    if n_t < 2 * T4_DP_STEPS + 1 or n_f < 12:
         return np.zeros_like(s, dtype=np.float32)
 
-    s_clip = np.clip(s.astype(np.float32), CLIP_LO_DB, CLIP_HI_DB)
-    f_pad = int(np.ceil(max(abs(m) for m in SLOPES) * half)) + max(abs(o) for o in FLANK_OFFSETS) + 2
+    s_clip = np.clip(s.astype(np.float32), T4_CLIP_LO_DB, T4_CLIP_HI_DB)
+    pad_f = max(abs(o) for o in T4_FLANK_OFFSETS)
+    sp = np.pad(s_clip, ((pad_f, pad_f), (0, 0)), mode="reflect")
+    flank_stack = np.stack([sp[pad_f + o : pad_f + o + n_f, :] for o in T4_FLANK_OFFSETS], axis=0)
+    flank_bg = np.median(flank_stack, axis=0)
+    e = (s_clip - flank_bg).astype(np.float32)
+
+    shifts = list(range(-T4_DP_MAX_JUMP, T4_DP_MAX_JUMP + 1))
+    penalties = [np.float32(T4_DP_JUMP_PEN * abs(d)) for d in shifts]
+
+    def run_dp(arr: np.ndarray) -> np.ndarray:
+        cur = arr.copy()
+        nf, nt = arr.shape
+        for _step in range(T4_DP_STEPS):
+            prev = np.empty_like(cur)
+            prev[:, 0] = cur[:, 0]
+            prev[:, 1:] = cur[:, :-1]
+            prev_p = np.pad(prev, ((T4_DP_MAX_JUMP, T4_DP_MAX_JUMP), (0, 0)), mode="edge")
+            best = np.full((nf, nt), -1e9, dtype=np.float32)
+            for d, pen in zip(shifts, penalties):
+                r0 = T4_DP_MAX_JUMP + d
+                cand = prev_p[r0 : r0 + nf, :] - pen
+                np.maximum(best, cand, out=best)
+            cur = arr + best
+        return cur
+
+    fwd = run_dp(e)
+    bwd = run_dp(e[:, ::-1])[:, ::-1]
+    dp_mean = (fwd + bwd - e) / np.float32(2 * T4_DP_STEPS + 1)
+    return _standardize_mad(dp_mean)
+
+
+def straight_ridge_map_t3(s: np.ndarray) -> np.ndarray:
+    """Exact H22 straight 13-frame 9-slope center-minus-flank ridge map -> z_2d."""
+    n_f, n_t = s.shape
+    half = T3_WIN_L // 2
+    if n_t < T3_WIN_L or n_f < 12:
+        return np.zeros_like(s, dtype=np.float32)
+
+    s_clip = np.clip(s.astype(np.float32), T4_CLIP_LO_DB, T4_CLIP_HI_DB)
+    f_pad = int(np.ceil(max(abs(m) for m in T3_SLOPES) * half)) + max(abs(o) for o in T4_FLANK_OFFSETS) + 2
     sp = np.pad(s_clip, ((f_pad, f_pad), (half, half)), mode="reflect")
-    flank_stack = np.stack([sp[f_pad + o : f_pad + o + n_f, :] for o in FLANK_OFFSETS], axis=0)
+    flank_stack = np.stack([sp[f_pad + o : f_pad + o + n_f, :] for o in T4_FLANK_OFFSETS], axis=0)
     flank_bg = np.median(flank_stack, axis=0)
     local_ridge = sp[f_pad : f_pad + n_f, :] - flank_bg
     lr_pad = np.pad(local_ridge, ((f_pad, f_pad), (0, 0)), mode="reflect")
 
     best_r = np.full((n_f, n_t), -1e9, dtype=np.float32)
     ks = range(-half, half + 1)
-    inv_l = np.float32(1.0 / WIN_L)
-    for m in SLOPES:
+    inv_l = np.float32(1.0 / T3_WIN_L)
+    for m in T3_SLOPES:
         acc = np.zeros((n_f, n_t), dtype=np.float32)
         for k in ks:
             t0 = half + k
@@ -182,15 +236,7 @@ def rigid_oriented_ridge_map(s: np.ndarray) -> np.ndarray:
                 ]
         acc *= inv_l
         np.maximum(best_r, acc, out=best_r)
-
-    frame_med = np.median(best_r, axis=0, keepdims=True)
-    mad = np.median(np.abs(best_r - frame_med), axis=0) * 1.4826
-    if n_t >= 25:
-        sigma = ndimage.median_filter(mad, size=min(SIGMA_SMOOTH, n_t | 1), mode="reflect")
-    else:
-        sigma = np.full(n_t, float(np.median(mad)), dtype=np.float32)
-    sigma = np.maximum(sigma, SIGMA_FLOOR).astype(np.float32)
-    return ((best_r - frame_med) / sigma[None, :]).astype(np.float32)
+    return _standardize_mad(best_r)
 
 
 def trace_path_integrated(
@@ -314,7 +360,7 @@ def trace_path_integrated(
         kept = []
         for c in out:
             idx = np.clip(np.searchsorted(t, c.times), 0, len(gate_mask) - 1)
-            if float(np.mean(gate_mask[idx])) >= GATE_MIN_OVERLAP:
+            if float(np.mean(gate_mask[idx])) >= T4_GATE_MIN_OVERLAP:
                 kept.append(c)
         out = kept
 
@@ -341,13 +387,14 @@ def main(argv: list[str] | None = None) -> int:
     eval_wav_manifest = h19.read_manifest(a.s02 / "manifest-eval-wavs.csv")
     empty_wav_manifest = h19.read_manifest(a.s02 / "manifest-empty-dev-wavs.csv")
 
-    print("# H24 (`T05` · Stage 1 HEAR): Rigid 2D Oriented Ridge Kernels + Duration-Fair Wild Pitch-Contour Tracing")
+    print("# H23 (`T05` · Stage 1 HEAR): Curved Bidirectional DP Ridge Integration & Duration-Fair Wild Pitch-Contour Tracing")
     print("- All 6 input manifest/table SHA-256 checksums verified.")
     print(
-        f"- Frozen T5 parameters (strictly S01 train/val): 15 s rolling temporal median, 33-bin freq median, "
-        f"3-frame click median, clip [{CLIP_LO_DB:.0f}, {CLIP_HI_DB:.0f}] dB, rigid {WIN_L}-frame (34.7 ms) "
-        f"9-slope center-minus-flank 2D ridge, z_seed={T5_Z_SEED}, z_cont={T5_Z_CONT}, mean_z>={T5_MEAN_Z_MIN}, "
-        f"duration-fair path_score(ref={T5_REF_DUR_S:.3f}s)>={T5_PATH_SCORE_TH}, H19 stitch, H12 LR(C=10.0) gate p_th={T5_H12_P_TH}.\n"
+        f"- Frozen T4 parameters (strictly S01 train/val): 15 s rolling temporal median, 33-bin freq median, "
+        f"3-frame click median, clip [{T4_CLIP_LO_DB:.0f}, {T4_CLIP_HI_DB:.0f}] dB, 15-frame (40.0 ms) bidirectional "
+        f"curved DP (+-{T4_DP_MAX_JUMP} bins/frame, pen={T4_DP_JUMP_PEN} dB/bin), z_seed={T4_Z_SEED}, z_cont={T4_Z_CONT}, "
+        f"mean_z>={T4_MEAN_Z_MIN}, duration-fair path_score(ref={T4_REF_DUR_S:.3f}s)>={T4_PATH_SCORE_TH}, H19 stitch, "
+        f"H12 LR(C=10.0) gate p_th={T4_H12_P_TH}.\n"
     )
 
     det_df = pd.read_csv(a.s01_det / "labels.csv")
@@ -364,7 +411,7 @@ def main(argv: list[str] | None = None) -> int:
         if keep.sum() >= 2:
             f0_by_idx[int(idx_val)] = (g.loc[keep, "f0_time"].to_numpy(float), g.loc[keep, "f0_hz"].to_numpy(float))
 
-    s01_tracers = ("T5", "T3_straight", "T2", "T1_fixed", "B0")
+    s01_tracers = ("T4", "T3_straight", "T2", "T1_fixed", "B0")
     s01_cls_res = {k: [] for k in s01_tracers}
     n_qual_cls = 0
     n_abs_cls = 0
@@ -382,18 +429,19 @@ def main(argv: list[str] | None = None) -> int:
         y, _sr, _dur = h19.load_resampled(a.s01_cls / row["file"])
         fb, t, p_stft = h19.compute_stft(y)
         s2, z2 = h19.preprocess_t2(p_stft, t, use_temp_detrend=True)
-        z_2d = rigid_oriented_ridge_map(s2)
+        z_dp = curved_dp_ridge_map(s2)
+        z_t3 = straight_ridge_map_t3(s2)
         s1 = h19.whiten_t1(p_stft)
-        s01_cls_res["T5"].append(
+        s01_cls_res["T4"].append(
             h19.evaluate_contours(
                 gts,
-                trace_path_integrated(fb, t, z_2d, T5_Z_SEED, T5_Z_CONT, T5_MEAN_Z_MIN, T5_PATH_SCORE_TH, T5_REF_DUR_S, True, None),
+                trace_path_integrated(fb, t, z_dp, T4_Z_SEED, T4_Z_CONT, T4_MEAN_Z_MIN, T4_PATH_SCORE_TH, T4_REF_DUR_S, True, None),
             )
         )
         s01_cls_res["T3_straight"].append(
             h19.evaluate_contours(
                 gts,
-                trace_path_integrated(fb, t, z_2d, T3_Z_SEED, T3_Z_CONT, T3_MEAN_Z_MIN, T3_PATH_SCORE_TH, T3_BLOCK_REF_S, True, None),
+                trace_path_integrated(fb, t, z_t3, T3_Z_SEED, T3_Z_CONT, T3_MEAN_Z_MIN, T3_PATH_SCORE_TH, T3_BLOCK_REF_S, True, None),
             )
         )
         s01_cls_res["T2"].append(h19.evaluate_contours(gts, h19.trace_multiridge(fb, t, z2, h19.T2_Z_TH, h19.T2_Z_HYST, stitch=True)))
@@ -411,14 +459,15 @@ def main(argv: list[str] | None = None) -> int:
         y, _sr, dur_s = h19.load_resampled(a.s01_det / row["file"])
         fb, t, p_stft = h19.compute_stft(y)
         s2, z2 = h19.preprocess_t2(p_stft, t, use_temp_detrend=True)
-        z_2d = rigid_oriented_ridge_map(s2)
+        z_dp = curved_dp_ridge_map(s2)
+        z_t3 = straight_ridge_map_t3(s2)
         starts, probs = compute_h12_probs(y, clf_h12)
-        gate_t5, _ = mask_from_h12_probs(starts, probs, len(y), t, T5_H12_P_TH)
+        gate_t4, _ = mask_from_h12_probs(starts, probs, len(y), t, T4_H12_P_TH)
         gate_t3, _ = mask_from_h12_probs(starts, probs, len(y), t, T3_H12_P_TH)
         s1 = h19.whiten_t1(p_stft)
         trs_map = {
-            "T5": trace_path_integrated(fb, t, z_2d, T5_Z_SEED, T5_Z_CONT, T5_MEAN_Z_MIN, T5_PATH_SCORE_TH, T5_REF_DUR_S, True, gate_t5),
-            "T3_straight": trace_path_integrated(fb, t, z_2d, T3_Z_SEED, T3_Z_CONT, T3_MEAN_Z_MIN, T3_PATH_SCORE_TH, T3_BLOCK_REF_S, True, gate_t3),
+            "T4": trace_path_integrated(fb, t, z_dp, T4_Z_SEED, T4_Z_CONT, T4_MEAN_Z_MIN, T4_PATH_SCORE_TH, T4_REF_DUR_S, True, gate_t4),
+            "T3_straight": trace_path_integrated(fb, t, z_t3, T3_Z_SEED, T3_Z_CONT, T3_MEAN_Z_MIN, T3_PATH_SCORE_TH, T3_BLOCK_REF_S, True, gate_t3),
             "T2": h19.trace_multiridge(fb, t, z2, h19.T2_Z_TH, h19.T2_Z_HYST, stitch=True),
             "T1_fixed": h19.trace_multiridge(fb, t, s1, h19.T1_TH_DB, h19.T1_HYST_DB, stitch=False),
             "B0": h19.trace_b0(fb, t, p_stft),
@@ -451,7 +500,7 @@ def main(argv: list[str] | None = None) -> int:
     print()
 
     # 2. Wild transfer evaluation (S02 DCLDE 2011, 6 bottlenose files)
-    tracers = ("T5", "T5_nogate", "T5_notemp", "T5_nostitch", "T3_straight", "T2", "T1_fixed", "B0")
+    tracers = ("T4", "T4_nogate", "T4_notemp", "T4_nostitch", "T3_straight", "T2", "T1_fixed", "B0")
     gt_per_file: list[list[h19.GTContour]] = []
     eval_meta: list[tuple[str, str, float, int, int, int, float]] = []
     tr_per_file: dict[str, list[list[h19.TracedContour]]] = {k: [] for k in tracers}
@@ -470,19 +519,20 @@ def main(argv: list[str] | None = None) -> int:
 
         s2, z2 = h19.preprocess_t2(p_stft, t, use_temp_detrend=True)
         s2_nt, _ = h19.preprocess_t2(p_stft, t, use_temp_detrend=False)
-        z_2d = rigid_oriented_ridge_map(s2)
-        z_2d_nt = rigid_oriented_ridge_map(s2_nt)
+        z_dp = curved_dp_ridge_map(s2)
+        z_dp_nt = curved_dp_ridge_map(s2_nt)
+        z_t3 = straight_ridge_map_t3(s2)
         starts, probs = compute_h12_probs(y, clf_h12)
-        gate_t5, gate_frac = mask_from_h12_probs(starts, probs, len(y), t, T5_H12_P_TH)
+        gate_t4, gate_frac = mask_from_h12_probs(starts, probs, len(y), t, T4_H12_P_TH)
         gate_t3, _ = mask_from_h12_probs(starts, probs, len(y), t, T3_H12_P_TH)
         s1 = h19.whiten_t1(p_stft)
 
         trs_map = {
-            "T5": trace_path_integrated(fb, t, z_2d, T5_Z_SEED, T5_Z_CONT, T5_MEAN_Z_MIN, T5_PATH_SCORE_TH, T5_REF_DUR_S, True, gate_t5),
-            "T5_nogate": trace_path_integrated(fb, t, z_2d, T5_Z_SEED, T5_Z_CONT, T5_MEAN_Z_MIN, T5_PATH_SCORE_TH, T5_REF_DUR_S, True, None),
-            "T5_notemp": trace_path_integrated(fb, t, z_2d_nt, T5_Z_SEED, T5_Z_CONT, T5_MEAN_Z_MIN, T5_PATH_SCORE_TH, T5_REF_DUR_S, True, gate_t5),
-            "T5_nostitch": trace_path_integrated(fb, t, z_2d, T5_Z_SEED, T5_Z_CONT, T5_MEAN_Z_MIN, T5_PATH_SCORE_TH, T5_REF_DUR_S, False, gate_t5),
-            "T3_straight": trace_path_integrated(fb, t, z_2d, T3_Z_SEED, T3_Z_CONT, T3_MEAN_Z_MIN, T3_PATH_SCORE_TH, T3_BLOCK_REF_S, True, gate_t3),
+            "T4": trace_path_integrated(fb, t, z_dp, T4_Z_SEED, T4_Z_CONT, T4_MEAN_Z_MIN, T4_PATH_SCORE_TH, T4_REF_DUR_S, True, gate_t4),
+            "T4_nogate": trace_path_integrated(fb, t, z_dp, T4_Z_SEED, T4_Z_CONT, T4_MEAN_Z_MIN, T4_PATH_SCORE_TH, T4_REF_DUR_S, True, None),
+            "T4_notemp": trace_path_integrated(fb, t, z_dp_nt, T4_Z_SEED, T4_Z_CONT, T4_MEAN_Z_MIN, T4_PATH_SCORE_TH, T4_REF_DUR_S, True, gate_t4),
+            "T4_nostitch": trace_path_integrated(fb, t, z_dp, T4_Z_SEED, T4_Z_CONT, T4_MEAN_Z_MIN, T4_PATH_SCORE_TH, T4_REF_DUR_S, False, gate_t4),
+            "T3_straight": trace_path_integrated(fb, t, z_t3, T3_Z_SEED, T3_Z_CONT, T3_MEAN_Z_MIN, T3_PATH_SCORE_TH, T3_BLOCK_REF_S, True, gate_t3),
             "T2": h19.trace_multiridge(fb, t, z2, h19.T2_Z_TH, h19.T2_Z_HYST, stitch=True),
             "T1_fixed": h19.trace_multiridge(fb, t, s1, h19.T1_TH_DB, h19.T1_HYST_DB, stitch=False),
             "B0": h19.trace_b0(fb, t, p_stft),
@@ -501,7 +551,7 @@ def main(argv: list[str] | None = None) -> int:
     tot_gt = sum(m[5] for m in eval_meta)
     print(f"Total audio: {tot_dur:.2f} s ({tot_dur/60:.2f} min); raw .ann contours: {tot_raw}, abstained: {tot_abs}, qualifying GT: {tot_gt}.\n")
 
-    print("### Overall & By Site (`T5` vs `T3_straight` vs `T2` vs `T1_fixed` vs `B0`; plus `T5` ablations)")
+    print("### Overall & By Site (`T4` vs `T3_straight` vs `T2` vs `T1_fixed` vs `B0`; plus `T4` ablations)")
     print("| Scope / Tracer | N_GT | N_Traced | Recall <=500Hz (250/1000) | Raw / 1-to-1 / Harm-Aware Prec (2x/3x) | Median Hz (IQR) | Median st (IQR) | Cov (best/union) | Mean Frag |")
     print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     pal_idxs = [i for i, m in enumerate(eval_meta) if m[0] == "palmyra"]
@@ -509,7 +559,7 @@ def main(argv: list[str] | None = None) -> int:
 
     summaries = {}
     for scope_name, idxs in (("Overall", list(range(len(eval_meta)))), ("Palmyra", pal_idxs), ("SoCal", soc_idxs)):
-        names = ("T5", "T3_straight", "T2", "T1_fixed", "B0") + (("T5_nogate", "T5_notemp", "T5_nostitch") if scope_name == "Overall" else ())
+        names = ("T4", "T3_straight", "T2", "T1_fixed", "B0") + (("T4_nogate", "T4_notemp", "T4_nostitch") if scope_name == "Overall" else ())
         for name in names:
             sm = h19.summarize_eval([res_per_file[name][i] for i in idxs])
             summaries[(scope_name, name)] = sm
@@ -522,22 +572,22 @@ def main(argv: list[str] | None = None) -> int:
             )
 
     print("\n### Per-File Breakdown (`S02` Evaluation)")
-    print("| File | Site | Dur (s) | Gate% | GT | T5 Tr | T5 Rec | T5 P_raw | T5 P_harm | T5 Hz | T5 Frg | T3 Rec | T2 Rec | T1 Rec | B0 Rec | T5-T3 | T5-T2 |")
+    print("| File | Site | Dur (s) | Gate% | GT | T4 Tr | T4 Rec | T4 P_raw | T4 P_harm | T4 Hz | T4 Frg | T3 Rec | T2 Rec | T1 Rec | B0 Rec | T4-T3 | T4-T2 |")
     print("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
-    t5_beats_all_files = 0
+    t4_beats_all_files = 0
     for i, (site, fname, dur_s, _nraw, _nabs, ngt, gfrac) in enumerate(eval_meta):
-        s5 = h19.summarize_eval([res_per_file["T5"][i]])
+        s4 = h19.summarize_eval([res_per_file["T4"][i]])
         s3 = h19.summarize_eval([res_per_file["T3_straight"][i]])
         s2 = h19.summarize_eval([res_per_file["T2"][i]])
         s1 = h19.summarize_eval([res_per_file["T1_fixed"][i]])
         s0 = h19.summarize_eval([res_per_file["B0"][i]])
-        if s5["rec_500"] > max(s3["rec_500"], s2["rec_500"], s1["rec_500"], s0["rec_500"]):
-            t5_beats_all_files += 1
+        if s4["rec_500"] > max(s3["rec_500"], s2["rec_500"], s1["rec_500"], s0["rec_500"]):
+            t4_beats_all_files += 1
         print(
-            f"| {fname} | {site} | {dur_s:.1f} | {100*gfrac:.1f}% | {ngt} | {s5['n_tr']} | "
-            f"{s5['rec_500']:.3f} | {s5['prec_raw']:.3f} | {s5['prec_harm_sc']:.3f} | "
-            f"{s5['med_hz']:.1f} | {s5['mean_frag']:.2f} | {s3['rec_500']:.3f} | {s2['rec_500']:.3f} | "
-            f"{s1['rec_500']:.3f} | {s0['rec_500']:.3f} | {s5['rec_500'] - s3['rec_500']:+.3f} | {s5['rec_500'] - s2['rec_500']:+.3f} |"
+            f"| {fname} | {site} | {dur_s:.1f} | {100*gfrac:.1f}% | {ngt} | {s4['n_tr']} | "
+            f"{s4['rec_500']:.3f} | {s4['prec_raw']:.3f} | {s4['prec_harm_sc']:.3f} | "
+            f"{s4['med_hz']:.1f} | {s4['mean_frag']:.2f} | {s3['rec_500']:.3f} | {s2['rec_500']:.3f} | "
+            f"{s1['rec_500']:.3f} | {s0['rec_500']:.3f} | {s4['rec_500'] - s3['rec_500']:+.3f} | {s4['rec_500'] - s2['rec_500']:+.3f} |"
         )
 
     # Leave-one-file-out
@@ -545,30 +595,30 @@ def main(argv: list[str] | None = None) -> int:
     lofo_ok = True
     for drop_i in range(len(eval_meta)):
         keep = [i for i in range(len(eval_meta)) if i != drop_i]
-        s5 = h19.summarize_eval([res_per_file["T5"][i] for i in keep])
+        s4 = h19.summarize_eval([res_per_file["T4"][i] for i in keep])
         s3 = h19.summarize_eval([res_per_file["T3_straight"][i] for i in keep])
         s2 = h19.summarize_eval([res_per_file["T2"][i] for i in keep])
         s1 = h19.summarize_eval([res_per_file["T1_fixed"][i] for i in keep])
         s0 = h19.summarize_eval([res_per_file["B0"][i] for i in keep])
-        lofo_rec.append(s5["rec_500"])
-        lofo_pr.append(s5["prec_raw"])
-        lofo_ph.append(s5["prec_harm_sc"])
-        lofo_hz.append(s5["med_hz"])
-        if not (s5["rec_500"] >= SUP_LOFO_REC_MIN and s5["rec_500"] > s3["rec_500"] > s2["rec_500"] > s1["rec_500"] > s0["rec_500"]):
+        lofo_rec.append(s4["rec_500"])
+        lofo_pr.append(s4["prec_raw"])
+        lofo_ph.append(s4["prec_harm_sc"])
+        lofo_hz.append(s4["med_hz"])
+        if not (s4["rec_500"] >= SUP_LOFO_REC_MIN and s4["rec_500"] > s3["rec_500"] > s2["rec_500"] > s1["rec_500"] > s0["rec_500"]):
             lofo_ok = False
     print(
-        f"\nLOFO (6 folds) T5: recall {min(lofo_rec):.3f}-{max(lofo_rec):.3f}, "
+        f"\nLOFO (6 folds) T4: recall {min(lofo_rec):.3f}-{max(lofo_rec):.3f}, "
         f"raw prec {min(lofo_pr):.3f}-{max(lofo_pr):.3f}, "
         f"harm prec {min(lofo_ph):.3f}-{max(lofo_ph):.3f}, "
-        f"med Hz {min(lofo_hz):.1f}-{max(lofo_hz):.1f}; all 6 LOFO >= {SUP_LOFO_REC_MIN} & T5>T3>T2>T1>B0: {lofo_ok}.\n"
+        f"med Hz {min(lofo_hz):.1f}-{max(lofo_hz):.1f}; all 6 LOFO >= {SUP_LOFO_REC_MIN} & T4>T3>T2>T1>B0: {lofo_ok}.\n"
     )
 
     # 3. Whistle-free wild ocean false-alarm audit
     print("## 3. Whistle-Free Wild Ocean False-Alarm Audit (`S02` Dev, 0 Annotated Whistles)")
-    print("| File | Dur (s) | Ann | Gate% | T5 FA | T5 FA/min | T5 FA/hr | T5_nogate FA/min | T5_notemp FA/min | T3 FA/min | T2 FA/min | T1 FA/min | B0 FA/min |")
+    print("| File | Dur (s) | Ann | Gate% | T4 FA | T4 FA/min | T4 FA/hr | T4_nogate FA/min | T4_notemp FA/min | T3 FA/min | T2 FA/min | T1 FA/min | B0 FA/min |")
     print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     wf_dur = 0.0
-    wf_fa = {k: 0 for k in ("T5", "T5_nogate", "T5_notemp", "T3_straight", "T2", "T1_fixed", "B0")}
+    wf_fa = {k: 0 for k in ("T4", "T4_nogate", "T4_notemp", "T3_straight", "T2", "T1_fixed", "B0")}
     wf_details: list[tuple[str, h19.TracedContour]] = []
     for rel_stem in h19.EMPTY_DEV_FILES:
         ann_rel = f"{rel_stem}.ann"
@@ -582,18 +632,19 @@ def main(argv: list[str] | None = None) -> int:
         fb, t, p_stft = h19.compute_stft(y)
         s2, z2 = h19.preprocess_t2(p_stft, t, use_temp_detrend=True)
         s2_nt, _ = h19.preprocess_t2(p_stft, t, use_temp_detrend=False)
-        z_2d = rigid_oriented_ridge_map(s2)
-        z_2d_nt = rigid_oriented_ridge_map(s2_nt)
+        z_dp = curved_dp_ridge_map(s2)
+        z_dp_nt = curved_dp_ridge_map(s2_nt)
+        z_t3 = straight_ridge_map_t3(s2)
         starts, probs = compute_h12_probs(y, clf_h12)
-        gate_t5, gfrac = mask_from_h12_probs(starts, probs, len(y), t, T5_H12_P_TH)
+        gate_t4, gfrac = mask_from_h12_probs(starts, probs, len(y), t, T4_H12_P_TH)
         gate_t3, _ = mask_from_h12_probs(starts, probs, len(y), t, T3_H12_P_TH)
         s1 = h19.whiten_t1(p_stft)
 
         trs = {
-            "T5": trace_path_integrated(fb, t, z_2d, T5_Z_SEED, T5_Z_CONT, T5_MEAN_Z_MIN, T5_PATH_SCORE_TH, T5_REF_DUR_S, True, gate_t5),
-            "T5_nogate": trace_path_integrated(fb, t, z_2d, T5_Z_SEED, T5_Z_CONT, T5_MEAN_Z_MIN, T5_PATH_SCORE_TH, T5_REF_DUR_S, True, None),
-            "T5_notemp": trace_path_integrated(fb, t, z_2d_nt, T5_Z_SEED, T5_Z_CONT, T5_MEAN_Z_MIN, T5_PATH_SCORE_TH, T5_REF_DUR_S, True, gate_t5),
-            "T3_straight": trace_path_integrated(fb, t, z_2d, T3_Z_SEED, T3_Z_CONT, T3_MEAN_Z_MIN, T3_PATH_SCORE_TH, T3_BLOCK_REF_S, True, gate_t3),
+            "T4": trace_path_integrated(fb, t, z_dp, T4_Z_SEED, T4_Z_CONT, T4_MEAN_Z_MIN, T4_PATH_SCORE_TH, T4_REF_DUR_S, True, gate_t4),
+            "T4_nogate": trace_path_integrated(fb, t, z_dp, T4_Z_SEED, T4_Z_CONT, T4_MEAN_Z_MIN, T4_PATH_SCORE_TH, T4_REF_DUR_S, True, None),
+            "T4_notemp": trace_path_integrated(fb, t, z_dp_nt, T4_Z_SEED, T4_Z_CONT, T4_MEAN_Z_MIN, T4_PATH_SCORE_TH, T4_REF_DUR_S, True, gate_t4),
+            "T3_straight": trace_path_integrated(fb, t, z_t3, T3_Z_SEED, T3_Z_CONT, T3_MEAN_Z_MIN, T3_PATH_SCORE_TH, T3_BLOCK_REF_S, True, gate_t3),
             "T2": h19.trace_multiridge(fb, t, z2, h19.T2_Z_TH, h19.T2_Z_HYST, stitch=True),
             "T1_fixed": h19.trace_multiridge(fb, t, s1, h19.T1_TH_DB, h19.T1_HYST_DB, stitch=False),
             "B0": h19.trace_b0(fb, t, p_stft),
@@ -601,27 +652,27 @@ def main(argv: list[str] | None = None) -> int:
         wf_dur += dur_s
         for k, v in trs.items():
             wf_fa[k] += len(v)
-        for c in trs["T5"]:
+        for c in trs["T4"]:
             wf_details.append((Path(rel_stem).name, c))
         dmin = dur_s / 60.0
         print(
-            f"| {Path(rel_stem).name} | {dur_s:.2f} | {n_ann} | {100*gfrac:.1f}% | {len(trs['T5'])} | "
-            f"{len(trs['T5'])/dmin:.2f} | {len(trs['T5'])/dmin*60:.1f} | "
-            f"{len(trs['T5_nogate'])/dmin:.2f} | {len(trs['T5_notemp'])/dmin:.2f} | "
+            f"| {Path(rel_stem).name} | {dur_s:.2f} | {n_ann} | {100*gfrac:.1f}% | {len(trs['T4'])} | "
+            f"{len(trs['T4'])/dmin:.2f} | {len(trs['T4'])/dmin*60:.1f} | "
+            f"{len(trs['T4_nogate'])/dmin:.2f} | {len(trs['T4_notemp'])/dmin:.2f} | "
             f"{len(trs['T3_straight'])/dmin:.2f} | {len(trs['T2'])/dmin:.2f} | "
             f"{len(trs['T1_fixed'])/dmin:.2f} | {len(trs['B0'])/dmin:.2f} |"
         )
     wf_dmin = wf_dur / 60.0
-    t5_fa_min = wf_fa["T5"] / wf_dmin
+    t4_fa_min = wf_fa["T4"] / wf_dmin
     print(
-        f"| **Pooled (2 files)** | **{wf_dur:.2f}** | **0** | — | **{wf_fa['T5']}** | **{t5_fa_min:.2f}** | **{t5_fa_min*60:.1f}** | "
-        f"**{wf_fa['T5_nogate']/wf_dmin:.2f}** | **{wf_fa['T5_notemp']/wf_dmin:.2f}** | "
+        f"| **Pooled (2 files)** | **{wf_dur:.2f}** | **0** | — | **{wf_fa['T4']}** | **{t4_fa_min:.2f}** | **{t4_fa_min*60:.1f}** | "
+        f"**{wf_fa['T4_nogate']/wf_dmin:.2f}** | **{wf_fa['T4_notemp']/wf_dmin:.2f}** | "
         f"**{wf_fa['T3_straight']/wf_dmin:.2f}** | **{wf_fa['T2']/wf_dmin:.2f}** | "
         f"**{wf_fa['T1_fixed']/wf_dmin:.2f}** | **{wf_fa['B0']/wf_dmin:.2f}** |\n"
     )
 
     if wf_details:
-        print("Whistle-free T5 false alarms (first 10):")
+        print("Whistle-free T4 false alarms (first 10):")
         for fname, c in wf_details[:10]:
             print(
                 f"  - {fname}: t={c.t0:.3f}..{c.t1:.3f}s (dur={c.dur*1000:.0f}ms), "
@@ -629,13 +680,13 @@ def main(argv: list[str] | None = None) -> int:
             )
         print()
 
-    # 4. Counterexamples (T5 on S02 evaluation)
+    # 4. Counterexamples (T4 on S02 evaluation)
     longest_miss = None
     most_frag = None
     for i, (_site, fname, *_rest) in enumerate(eval_meta):
         gts = gt_per_file[i]
-        flags = res_per_file["T5"][i]["gt_matched_flags"]
-        frags = res_per_file["T5"][i]["gt_frag_counts"]
+        flags = res_per_file["T4"][i]["gt_matched_flags"]
+        frags = res_per_file["T4"][i]["gt_frag_counts"]
         for gt, fl, fr in zip(gts, flags, frags):
             if not fl:
                 if longest_miss is None or gt.dur > longest_miss[0]:
@@ -643,7 +694,7 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 if most_frag is None or fr > most_frag[0]:
                     most_frag = (fr, fname, gt.t0, gt.t1, gt.dur)
-    print("## 4. Counterexamples (T5 on `S02` Evaluation)")
+    print("## 4. Counterexamples (T4 on `S02` Evaluation)")
     if longest_miss:
         print(
             f"- Longest missed GT contour: {longest_miss[1]} t={longest_miss[2]:.3f}..{longest_miss[3]:.3f}s "
@@ -658,7 +709,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # 5. Independent plain-loop verification
     print("## 5. Independent Plain-Loop Verification")
-    for name in ("T5", "T3_straight", "T2", "T1_fixed", "B0"):
+    for name in ("T4", "T3_straight", "T2", "T1_fixed", "B0"):
         pl_rec, pl_prec, pl_hz = h19.plain_loop_verify(gt_per_file, tr_per_file[name])
         sm = summaries[("Overall", name)]
         assert abs(pl_rec - sm["rec_500"]) < 1e-12, f"Plain-loop recall mismatch for {name}"
@@ -668,28 +719,28 @@ def main(argv: list[str] | None = None) -> int:
     print()
 
     # 6. Pre-registered verdict
-    ov_t5, ov_t3, ov_t2 = summaries[("Overall", "T5")], summaries[("Overall", "T3_straight")], summaries[("Overall", "T2")]
-    pal_t5, pal_t3, pal_t2, pal_t1, pal_b0 = (summaries[("Palmyra", k)] for k in ("T5", "T3_straight", "T2", "T1_fixed", "B0"))
-    soc_t5, soc_t3, soc_t2, soc_t1, soc_b0 = (summaries[("SoCal", k)] for k in ("T5", "T3_straight", "T2", "T1_fixed", "B0"))
+    ov_t4, ov_t3, ov_t2 = summaries[("Overall", "T4")], summaries[("Overall", "T3_straight")], summaries[("Overall", "T2")]
+    pal_t4, pal_t3, pal_t2, pal_t1, pal_b0 = (summaries[("Palmyra", k)] for k in ("T4", "T3_straight", "T2", "T1_fixed", "B0"))
+    soc_t4, soc_t3, soc_t2, soc_t1, soc_b0 = (summaries[("SoCal", k)] for k in ("T4", "T3_straight", "T2", "T1_fixed", "B0"))
 
-    c1 = ov_t5["rec_500"] >= SUP_REC_MIN
+    c1 = ov_t4["rec_500"] >= SUP_REC_MIN
     c2 = (
-        pal_t5["rec_500"] > max(pal_t3["rec_500"], pal_t2["rec_500"], pal_t1["rec_500"], pal_b0["rec_500"])
-        and soc_t5["rec_500"] > max(soc_t3["rec_500"], soc_t2["rec_500"], soc_t1["rec_500"], soc_b0["rec_500"])
-        and t5_beats_all_files == len(eval_meta)
-        and (ov_t5["rec_500"] - ov_t2["rec_500"]) >= SUP_GAIN_OVER_T2_MIN
-        and ov_t5["rec_500"] > ov_t3["rec_500"]
+        pal_t4["rec_500"] > max(pal_t3["rec_500"], pal_t2["rec_500"], pal_t1["rec_500"], pal_b0["rec_500"])
+        and soc_t4["rec_500"] > max(soc_t3["rec_500"], soc_t2["rec_500"], soc_t1["rec_500"], soc_b0["rec_500"])
+        and t4_beats_all_files == len(eval_meta)
+        and (ov_t4["rec_500"] - ov_t2["rec_500"]) >= SUP_GAIN_OVER_T2_MIN
+        and ov_t4["rec_500"] > ov_t3["rec_500"]
     )
-    c3 = ov_t5["prec_harm_sc"] >= SUP_PREC_HARM_MIN and ov_t5["prec_raw"] >= SUP_PREC_RAW_MIN
-    c4 = ov_t5["med_hz"] <= SUP_MED_HZ_MAX
-    c5 = t5_fa_min <= SUP_FA_MIN_MAX
+    c3 = ov_t4["prec_harm_sc"] >= SUP_PREC_HARM_MIN and ov_t4["prec_raw"] >= SUP_PREC_RAW_MIN
+    c4 = ov_t4["med_hz"] <= SUP_MED_HZ_MAX
+    c5 = t4_fa_min <= SUP_FA_MIN_MAX
     c6 = lofo_ok
 
     refuted = (
-        ov_t5["rec_500"] < REF_REC_MAX
-        or ov_t5["med_hz"] > REF_MED_HZ_MIN
-        or ov_t5["prec_harm_sc"] < REF_PREC_HARM_MAX
-        or t5_fa_min > REF_FA_MIN_MIN
+        ov_t4["rec_500"] < REF_REC_MAX
+        or ov_t4["med_hz"] > REF_MED_HZ_MIN
+        or ov_t4["prec_harm_sc"] < REF_PREC_HARM_MAX
+        or t4_fa_min > REF_FA_MIN_MIN
     )
     if c1 and c2 and c3 and c4 and c5 and c6:
         verdict = "supported"
@@ -699,15 +750,15 @@ def main(argv: list[str] | None = None) -> int:
         verdict = "inconclusive"
 
     print("## 6. Pre-Registered Verdict")
-    print(f"- C1 (overall recall >= {SUP_REC_MIN}): {ov_t5['rec_500']:.3f} -> {'PASS' if c1 else 'FAIL'}")
+    print(f"- C1 (overall recall >= {SUP_REC_MIN}): {ov_t4['rec_500']:.3f} -> {'PASS' if c1 else 'FAIL'}")
     print(
         f"- C2 (beats T3, T2, T1 & B0 at both sites, 6/6 files, gain over T2 >= +{SUP_GAIN_OVER_T2_MIN}): "
-        f"files={t5_beats_all_files}/6, T5-T3={ov_t5['rec_500']-ov_t3['rec_500']:+.3f}, T5-T2={ov_t5['rec_500']-ov_t2['rec_500']:+.3f} -> {'PASS' if c2 else 'FAIL'}"
+        f"files={t4_beats_all_files}/6, T4-T3={ov_t4['rec_500']-ov_t3['rec_500']:+.3f}, T4-T2={ov_t4['rec_500']-ov_t2['rec_500']:+.3f} -> {'PASS' if c2 else 'FAIL'}"
     )
-    print(f"- C3 (harm prec >= {SUP_PREC_HARM_MIN}, raw >= {SUP_PREC_RAW_MIN}): {ov_t5['prec_harm_sc']:.3f} / {ov_t5['prec_raw']:.3f} -> {'PASS' if c3 else 'FAIL'}")
-    print(f"- C4 (median Hz <= {SUP_MED_HZ_MAX}): {ov_t5['med_hz']:.1f} Hz -> {'PASS' if c4 else 'FAIL'}")
-    print(f"- C5 (whistle-free FA/min <= {SUP_FA_MIN_MAX}): {t5_fa_min:.2f} FA/min -> {'PASS' if c5 else 'FAIL'}")
-    print(f"- C6 (6/6 LOFO >= {SUP_LOFO_REC_MIN} & T5>T3>T2>T1>B0): {lofo_ok} -> {'PASS' if c6 else 'FAIL'}")
+    print(f"- C3 (harm prec >= {SUP_PREC_HARM_MIN}, raw >= {SUP_PREC_RAW_MIN}): {ov_t4['prec_harm_sc']:.3f} / {ov_t4['prec_raw']:.3f} -> {'PASS' if c3 else 'FAIL'}")
+    print(f"- C4 (median Hz <= {SUP_MED_HZ_MAX}): {ov_t4['med_hz']:.1f} Hz -> {'PASS' if c4 else 'FAIL'}")
+    print(f"- C5 (whistle-free FA/min <= {SUP_FA_MIN_MAX}): {t4_fa_min:.2f} FA/min -> {'PASS' if c5 else 'FAIL'}")
+    print(f"- C6 (6/6 LOFO >= {SUP_LOFO_REC_MIN} & T4>T3>T2>T1>B0): {lofo_ok} -> {'PASS' if c6 else 'FAIL'}")
     print(f"plan verdict: {verdict}")
     print(f"runtime_s: {time.monotonic() - t_start:.1f}")
     return 0

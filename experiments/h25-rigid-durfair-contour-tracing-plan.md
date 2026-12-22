@@ -1,4 +1,4 @@
-# H24 plan (`T05` · Stage 1 HEAR): Rigid 2D oriented ridge kernels with duration-fair scoring and H12 gating for wild pitch-contour tracing
+# H25 plan (`T05` · Stage 1 HEAR): Rigid 2D oriented ridge kernels with duration-fair scoring and H12 gating for wild pitch-contour tracing
 
 Written 2026-12-22 before running `T5` on `S01 test` or any `S02` DCLDE 2011 audio or annotations.
 
