@@ -306,6 +306,30 @@ It checks the labels.csv SHA-256 (55fd5fe3...), draws the seeded sample (210 cli
 
 and the line `types with >=80% match: 6 of 6 (need 5); types with >=2 loop counts each >=10%: 0 of 6 (need 3); types below 60% match: 0 of 6 (refuted at 3). Verdict: inconclusive`. Pair check: Neo vs Dana start 8.31 vs 16.03 kHz (p 6.71e-10); Nana vs Yosefa start 6.40 vs 6.68 kHz (p 0.265), end 11.80 vs 9.78 kHz (p 0.00343). The hand codes are a manual step: rerunning the script repeats the tables from the committed CSV, not the reading.
 
+## H9 blind second-reader audit
+
+Plan: [h9-blind-audit-plan.md](h9-blind-audit-plan.md) (committed before any blind sheet was opened). Frozen blind second-reader codes: [h9-blind-reading.csv](h9-blind-reading.csv) (committed before unblinding and never edited afterward). Track: [signature anatomy](../theories/current/signature-anatomy.md#blind-second-reader-audit-2026-12-22). Reconstructs the `B001` to `B210` blind shuffle deterministically from `labels.csv` (`h9_signature_anatomy.load_labels`, `draw_sample` seed `20261222`, permutation seed `20261223`) and scores `h9-blind-reading.csv` against OpenWhistle's true labels and Reader 1's `h9-reading.csv`. Needs numpy, pandas, scipy and matplotlib (via `h9_signature_anatomy`); reads only `labels.csv` (SHA-256 `55fd5fe3...`), no wav files and no `f0.csv`.
+
+```sh
+python3 -I experiments/h9_blind_audit.py "$D/S01/classification-unbalanced"
+```
+
+Runs in a few seconds and is deterministic (10,000 bootstrap replicates, seed `20261223`; two runs print byte-for-byte identical output). Expect:
+
+| Metric | Expected |
+| --- | --- |
+| Overall 7-way blind accuracy (all 210, chance 14.3%) | **0.762** (160/210; clip 95% CI 0.705–0.814; session 95% CI 0.708–0.812); macro-F1 **0.764** |
+| Six main types only (180 clips, chance 16.7%) | **0.772** (139/180; clip 95% CI 0.711–0.833); 6-type macro-F1 **0.783** |
+| Duration-only LOSO baselines (no contour shape) | Nearest median acc 0.238 (macro-F1 0.178); 1D log-Gaussian acc 0.233 (macro-F1 0.155) |
+| Split by H9 position | Pos 1–10: 0.743 (52/70); Pos 11–30: 0.771 (108/140) |
+| Per-type recall (all 7 types >= 0.50) | Dana 0.867, Luna 0.800, Nana 0.667, Neo 0.900, Nikita 0.667, Yosefa 0.733, Shy 0.700 |
+| Pair spotlights | Neo vs Dana: **0/60** mutual swaps (53/60 correct); Nana vs Yosefa: **13/60** (21.7%) mutual swaps (8 Nana→Yosefa, 5 Yosefa→Nana) |
+| Accuracy by Reader 1 `core_match` | `yes` 0.883 (128/145), `partly` 0.569 (29/51), `no` 0.125 (1/8), `unreadable` 0.333 (2/6) |
+| Inter-rater agreement | Readability 0.976 (205/210); true-type strict `yes` 0.843 (kappa 0.646); conditional exact match 0.888 (kappa 0.616); loop count exact 0.975 (153/157; `1` vs `>=2` 0.981, kappa 0.814) |
+| Pre-registered verdict | `plan verdict: supported` |
+
+The blind codes are a manual step frozen before unblinding; rerunning the script reproduces all scoring, bootstrap CIs, confusion matrices and agreement statistics from the committed CSVs.
+
 ## H10 (T02): pair timing and direct reading
 
 Asks whether H6's two carrying pairs, Neo then Dana and Nana then Yosefa within 2 s, look like exchanges, two-part whistles or shared bouts ([plan](h10-pair-timing-plan.md), [result](../theories/current/whistle-replies.md#round-three-timing-and-direct-reading-h10-2026-12-22)). No classifier, embedding or trained model, and no `f0.csv`. Reads `labels.csv` from the OpenWhistle export (classification, unbalanced, revision 1026daf811; SHA-256 55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa, checked by the script) and, for the spectrogram sheets, the wav clips beside it.
