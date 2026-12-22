@@ -1,0 +1,17 @@
+# H4o plan (NEW overlap avoidance, replication on OpenWhistle): whistles rarely start inside another whistle
+
+Written 2026-12-22 before any overlap share was computed on OpenWhistle (beyond the H6 count of 26 overlapping pairs among 117 test reply pairs). This reruns the round-one test ([plan](h4-overlap-avoidance-plan.md), [track](../theories/current/overlap-avoidance.md)), which was inconclusive on DCLDE 2011.
+
+Data already looked at before this plan (S01 OpenWhistle classification, revision 1026daf811, exported 2026-12-21): clip counts by type, split and month; session counts; the subtype table; a dozen metadata rows; that clips are cut exactly to the whistle; the overall f0 confidence distribution; the `openwhistle_baseline.py` score (33.1 macro-F1 on the published test split). The round-two results H5 to H8 had also been seen: an f0 confidence threshold of 0.1 chosen on train by signature-type 1-nearest-neighbour accuracy (0.779 at 0.1, 0.774 at 0.3, 0.753 at 0.5); signature types stay recognizable from November to March; gaps between consecutive labeled whistles in a test session have a median of 4.1 s and a 90th percentile of 167 s; 26 of 117 test reply pairs within 2 s overlap in time; per-type contour distances and session-to-session distances. No part tokens, near-versus-far similarity or overlap shares had been computed on OpenWhistle.
+
+**Hypothesis.** A labeled whistle starts inside another labeled whistle less often than chance timing at the same local rate gives. With signature types, a secondary asks the turn-taking version: a whistle starts inside a whistle of a different signature type less often than chance. Rivals: (1) selection, since OpenWhistle labels whistles clean enough to classify, which may drop overlapped ones; (2) one dolphin cannot overlap itself much, which makes same-type overlap rare for a trivial reason.
+
+- **Data:** OpenWhistle classification, unbalanced ([S01](../SOURCES.md#s01)), `name`, `onset`, `offset` and type. All labeled whistles (signature and non-signature). No clean-up step: each row is one expert-cut whistle. Score on the published `test` split; `train` is used only to report the same numbers as a check, not to choose anything.
+- **Unit:** a whistle onset. Statistic: share of onsets that fall strictly inside another labeled whistle's span in the same session. Sessions are the unit of uncertainty.
+- **Null:** jitter every onset uniformly within ±5 s, keeping its duration and keeping it within 0 and the session's `recording_duration`, 1,000 replicates; also ±2 s and ±20 s as sensitivity.
+- **Supported if:** on test, the pooled observed share is below the 2.5th percentile of the pooled null, and below the session's null median in at least two-thirds of test sessions with 20 or more labeled whistles.
+- **Refuted if:** the pooled observed share is at or above the pooled null median.
+- **Otherwise:** inconclusive.
+- **Secondary (between types):** the share of onsets inside a whistle of a different signature type (signature whistles only), against the same jitter null.
+- **Annotation check:** as round one, compare overlap in the top quarter of local density (other onsets within ±5 s) with the rest. If avoidance shows only in dense stretches, call the result inconclusive.
+- **Limits stated up front:** labels are not exhaustive; selection of clean clips could produce avoidance by itself and this test cannot rule that out; a timing pattern alone passes no check from the reply stage on.
