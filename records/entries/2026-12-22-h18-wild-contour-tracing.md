@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: T05
 owner: @kirylsol
-pr: draft
+pr: 13
 question: Does a multi-ridge tonal contour tracer (T1) fixed strictly on OpenWhistle (S01) accurately trace individual wild bottlenose whistle pitch contours in DCLDE 2011 (S02), beat a matched single-peak energy-gated baseline (B0), and hold <=5 FA/min on whistle-free wild ocean audio?
 result: S02 eval (6 files, 2,479 qualifying GT contours, 1,496 abstained): T1 beat B0 10x overall (0.116 vs 0.012 recall at >=50% overlap and <=500 Hz; 6/6 files, LOFO 0.099-0.155) with 0.986 raw/harmonic-aware precision (885/898) and 52.3 Hz (IQR 40.0 Hz, 0.08 st) median error, but missed the >=0.35 recall floor (<0.20 refutation) and emitted 21 FAs in 135.95 s (9.27 FA/min, 556.1 FA/hr; 0 in Ziph file, 21 on stationary lines in SC03) across 2 whistle-free files vs B0 0.00 FA/min; S01 test in-domain T1 recall 0.924 (40.4 Hz) vs B0 0.428
 verdict: failed
