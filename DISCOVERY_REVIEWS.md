@@ -13,4 +13,5 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-21 | pending | @kirylsol | T01 | No discovery changed. |
 | 2026-12-21 | pending | @kirylsol | T02 | No discovery changed. |
 | 2026-12-21 | pending | @kirylsol | T03 | No discovery changed. |
+| 2026-12-21 | pending | @kirylsol | NEW-signature-drift | No discovery changed. |
 | 2026-12-21 | launch | @kirylsol | Setup | No discovery changed. All progress stages start at 0. |
