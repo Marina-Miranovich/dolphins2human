@@ -83,3 +83,29 @@ No single March session moves the score by more than 0.026 (Exp_09_Mar_2020_1545
 **Strongest limitation.** The labels are signature *types*, assigned by experts, presumably from the same spectrogram contours this model reads. Two of the seven types (SW_Dana, SW_Shy) are named for animals that are not among the five dolphins the source lists for the pod, so for those types at least the label cannot be the caller. A contour classifier that agrees with them in March shows that the contour categories, and the annotators' use of them, stayed stable; it does not by itself show that the whistles came from the named dolphins (copying adds label noise in an unknown direction) or that a dolphin could be told apart from features it does not choose to share. The noise-only control is also weaker than it looks: the f0 tracker reported almost no frames below 3 kHz (1 of 444,347 kept), so the share check cannot show that the 100 Hz to 3 kHz band is free of whistle energy, and the control was near chance even within period, so it rules out a strong conditions shortcut but not a subtle one carried inside the whistle band. Within-period CV is the best of ten configurations and so is slightly optimistic, which makes the ratio test harder, not easier. All recordings are one pool, one season and, as far as the metadata says, one recording setup.
 
 **Next test.** Score the frozen rule unchanged on a later year or a different recording setup of the same animals, and add a conditions control drawn from within the whistle band (for example, the same clip's spectrum with the f0 track masked out) beside the noise-only model.
+
+## Result 2026-12-22 · Within-Band Masked-`f0` Conditions Control (H20 Part A)
+
+**Verdict (Part A): supported** (all 3 pre-registered conditions met). Plan committed before any H20 model was trained or scored: [h20-within-band-identity-plan.md](../../experiments/h20-within-band-identity-plan.md) (`3476772`). Frozen script: [h20_within_band_identity.py](../../experiments/h20_within_band_identity.py) (`0e8a68a`, deterministic, verified by independent plain-loop recount of split counts and masked STFT features to `0.00e+00`). Data: exact H5 temporal split on OpenWhistle classification-unbalanced ([S01](../../SOURCES.md#s01), rev `1026daf811`, `7,624` signature clips in `261` sessions, all `44,100 Hz` mono / Nyquist `22.05 kHz`).
+
+On March 2020 (`32` sessions, `769` whistles), H5's whistle-contour classifier (`0.739` six-type macro-F1) beats a strict **within-band (`3–22 kHz`) masked-`f0` background spectrum** (`wb_masked_w1.0`: masking `±1.0 kHz` around `f0(t)`, `2×f0`, and `3×f0` per frame where `f0_conf >= 0.1`, median over unmasked bins, zero mask-indicator features) by **+0.543 macro-F1** (`95%` session-bootstrap CI `+0.472 to +0.592`). The within-band background residual scores only **`0.196`**, sitting within `0.046` of H5's `0.1–3 kHz` low-band noise control (`0.150`).
+
+### Six-type macro-F1 across controls (Fit CV, February secondary, March primary)
+
+| Model | Fit CV (`5,327` / `173s`) | Feb 2020 (`1,528` / `56s`, 95% CI) | Mar 2020 (`769` / `32s`, 95% CI) | Mar diff (`whistle − model`) |
+| --- | ---: | --- | --- | --- |
+| **`whistle` (H5 replication)** | **0.710** | **0.744** (0.700 to 0.771) | **0.739** (0.668 to 0.778) | — |
+| `low_noise` (`0.1–3 kHz`, H5) | 0.186 | 0.176 (0.154 to 0.198) | 0.150 (0.119 to 0.179) | +0.589 (+0.515 to +0.632) |
+| **`wb_masked_w1.0` (primary rival)** | **0.241** | **0.224** (0.202 to 0.245) | **0.196** (0.163 to 0.222) | **+0.543 (+0.472 to +0.592)** |
+| `wb_masked_w0.5` (`±0.5 kHz`) | 0.233 | 0.242 (0.216 to 0.262) | 0.179 (0.145 to 0.203) | +0.560 |
+| `wb_masked_w1.5` (`±1.5 kHz`) | 0.251 | 0.257 (0.233 to 0.280) | 0.239 (0.193 to 0.277) | +0.500 |
+| `wb_masked_filled` (filled `f0` span) | 0.236 | 0.207 (0.184 to 0.230) | 0.199 (0.159 to 0.233) | +0.540 (+0.461 to +0.597) |
+| `wb_masked_p25` (25th-pct floor) | 0.236 | 0.240 (0.215 to 0.262) | 0.196 (0.159 to 0.234) | +0.543 (+0.467 to +0.598) |
+| `wb_off_frames` (`f0_conf < 0.1` only) | 0.196 | 0.187 (0.161 to 0.214) | 0.183 (0.138 to 0.221) | +0.556 |
+| `hi_edge_19_22` (`19–22 kHz` masked) | 0.179 | 0.182 (0.158 to 0.205) | 0.159 (0.126 to 0.184) | +0.580 |
+| `mask_only_w1.0` (occupancy only, 0 audio) | 0.654 | 0.675 (0.630 to 0.704) | 0.612 (0.535 to 0.659) | +0.127 (+0.073 to +0.185) |
+| `wb_plus_mask` (`wb` + occupancy) | 0.642 | 0.670 (0.626 to 0.703) | 0.624 (0.545 to 0.672) | +0.115 |
+
+- **Mask-leakage audit:** `mask_only_w1.0` (zero audio power, reading only which frequency bins were masked = a coarse frequency histogram of the whistle) scores `0.612` in March, proving why naive masking without clean band interpolation would leak whistle pitch; yet full whistle contour timing/shape still beats `mask_only_w1.0` by **+0.127** (`95%` CI `+0.073 to +0.185`), and cleanly interpolated `wb_masked_w1.0` sits at `0.196` (`wb_plus_mask - wb_masked_w1.0 = +0.428`).
+- **March LOSO & counterexamples:** Removing any one of the 32 March sessions keeps `(whistle − wb_masked_w1.0)` in **`+0.518 to +0.559`** (worst session `Exp_09_Mar_2020_1545pm`). Only 1 of 32 March sessions with `>= 5` whistles tied or beat `whistle` (`Exp_09_Mar_2020_0945am`: `4/6` vs `4/6`). Per-type March F1 for `wb_masked_w1.0` is highest on `SW_Neo` (`0.448`, mostly class-prior majority guessing on 422/769 March clips; `low_noise` also gets `0.354`) and `0.038–0.273` on all other types.
+- **Remaining limitation:** Rules out within-band `3–22 kHz` background shortcuts inside this Eilat pool, but all recordings remain one pool, one season, one hydrophone setup, and expert-assigned signature *types*. A later-year or second-population transfer test remains open.

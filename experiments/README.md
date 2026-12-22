@@ -582,3 +582,21 @@ Runs in about 36 s on one core, verifies both SHA-256 checksums and an independe
 | H1o despiking impact | `mean \|df/dt\|` drops **−18.1%** (`29,413 -> 24,096 Hz/s`), top-10 cov `0.765 -> 0.835` (null `0.908–0.922`), entropy `2.632 -> 2.491` (null `2.256–2.306`), verdict stays **refuted** |
 | Part B (`val+test`, 42 signature pairs) | `W = 2 s`: **0/42** adequately powered (`MDRR <= 2.0x`), **0/42** moderate (`<= 3.5x`), **42/42** underpowered (best: `Nikita -> Luna` `4.23x`; `Neo -> Dana` `6.07x`; `Nana -> Yosefa` `16.39x`); `W = 5 s`: **0/42** adequate, **2/42** moderate (`Luna <-> Yosefa` `3.23–3.45x`) |
 | Verdict | `plan verdict: supported` (A1, A2, B1 all pass; H1o despiking flip `False`) |
+
+## H20 (`T01` + `NEW-signature-drift`): within-band masked-`f0` conditions control & subtype-mix turnover
+
+Plan: [h20-within-band-identity-plan.md](h20-within-band-identity-plan.md). Tracks: [T01 · Whose whistle?](../theories/current/whose-whistle.md#result-2026-12-22--within-band-masked-f0-conditions-control-h20-part-a) and [signature drift](../theories/current/signature-drift.md#result-2026-12-22--subtype-mix-turnover-test-h20-part-b). Needs numpy, pandas, scipy, scikit-learn and soundfile; reads OpenWhistle classification-unbalanced (`S01`, rev `1026daf811`: `labels.csv`, `f0.csv`, and wav clips).
+
+```sh
+python3 -I experiments/h20_within_band_identity.py "$D/S01/classification-unbalanced"
+```
+
+Single-threaded, seeded, deterministic (~4.5 min on CPU; verifies both SHA-256 checksums and plain-Python-loop spot checks of split counts, masked STFT features, and JSD). Expected key outputs:
+
+| Part / Check | Expected |
+| --- | --- |
+| Part A · March `whistle` vs `wb_masked_w1.0` | **0.739** vs **0.196** (`+0.543`, 95% CI `+0.472 to +0.592`, LOSO `+0.518..+0.559`) |
+| Part A · Mask-leakage audit (March) | `low_noise` 0.150, `wb_masked_p25` 0.196, `wb_masked_filled` 0.199, `wb_off_frames` 0.183, `hi_edge_19_22` 0.159, `mask_only_w1.0` 0.612 (`whistle − mask = +0.127`, CI `+0.073..+0.185`) |
+| Part B · `SW_Luna` subtype turnover & control | `JSD rho` 0.096 (`p = 0.0040`), `partial rho \| JSD` 0.065 (`p = 0.0180`), `JSD <= 0.10` 0.174 (`p = 0.0040`), `rho_strat` 0.051 (`p = 0.0420`) |
+| Part B · `SW_Yosefa` subtype turnover & control | `JSD rho` 0.049 (`p = 0.1055`), `partial rho \| JSD` 0.092 (`p = 0.0095`), `rho_strat` 0.169 (`p = 0.0110`) |
+| Verdict | `plan verdict: Part A supported; Part B refuted` |
