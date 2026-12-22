@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: Progress
 owner: @kirylsol
-pr: draft
+pr: 17
 question: Update the progress bar, README discovery table, and roadmap on main after reviewing and merging PRs #5 through #16
 result: Progress bar moved conservatively from 0/28 (0%) to 6/28 (21%): HEAR 2/4 (H12 detector transferred + H19 in-domain tracing & 0.00 FA/min, wild contour tracing still open), WHO 2/4 (H5 later-month + H9 blind audit + H20 within-band 3-22 kHz masked-f0 control, awaiting wild population), PATTERN 2/4 (H3o + H15 online ending forecast + H16 0.5-1.0 s timing peak); REPLY held at 0/4 per AGENTS.md timing-alone rule (H14, H16 marks null, H17 time-reversal null, H21 0/42 pairs powered at 2 s)
 verdict: setup
