@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: NEW-signature-anatomy
 owner: @kirylsol
-pr: draft
+pr: 6
 question: Using only the frozen prose descriptions in experiments/h9-core-shapes.md and blind shuffled spectrograms (B001..B210, seed 20261223), can an independent second reader recognize OpenWhistle signature types blind to labels and agree with Reader 1?
 result: Blind 7-way accuracy 160 of 210 (76.2%, clip 95% CI 70.5 to 81.4%, session 95% CI 70.8 to 81.2%, macro-F1 0.764 vs 14.3% chance and 23.8% duration-only LOSO baseline); 6 of 6 main types >= 50% recall (range 66.7 to 90.0%, Shy 70.0%); pos 1-10 74.3% vs pos 11-30 77.1%; Neo vs Dana 0 of 60 mutual swaps vs Nana vs Yosefa 13 of 60 (21.7%: 8 Nana->Yosefa, 5 Yosefa->Nana); accuracy 88.3% on Reader 1 yes clips vs 56.9% on partly and 12.5% on no; inter-rater readability agreement 97.6% (205/210), true-type strict yes 84.3% (kappa 0.646), loop-count exact agreement 97.5% (153/157; 1 vs >=2 kappa 0.814)
 verdict: supported
