@@ -5,7 +5,7 @@ needs: A reply forecast that beats each dolphin's own whistle rate and a within-
 ---
 # T02 · Whistle replies
 
-**Stage:** [REPLY](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. Tested on OpenWhistle test sessions (H6, 2026-12-21: supported by the plan's rule, resting on two pairs; [Result 2026-12-21](#result-2026-12-21)), directly read and time-shifted (H10, 2026-12-22: Neo then Dana exchange, Nana then Yosefa inconclusive; [Round three](#round-three-timing-and-direct-reading-h10-2026-12-22)), and tested with an omnibus multi-scale timing + marks + shadow-bout control across all seven signature types (H16, 2026-12-22: supported on held-out timing beyond tight twins and pair/overlap ablations, marks alone null under tight twins; [Round four](#round-four-omnibus-multi-scale-timing-marks-and-shadow-bout-control-h16-2026-12-22)).
+**Stage:** [REPLY](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. Tested on OpenWhistle test sessions (H6, 2026-12-21: supported by the plan's rule, resting on two pairs; [Result 2026-12-21](#result-2026-12-21)), directly read and time-shifted (H10, 2026-12-22: Neo then Dana exchange, Nana then Yosefa inconclusive; [Round three](#round-three-timing-and-direct-reading-h10-2026-12-22)), searched in continuous audio (H14, 2026-12-22: inconclusive—Neo marks Dana nearby in 2019–2020 without preferred order, and Dana is absent in 2021–2024; [H14](#continuous-audio-h14-2026-12-22)), and tested with an omnibus multi-scale timing + marks + shadow-bout control across all seven signature types (H16, 2026-12-22: supported on held-out timing beyond tight twins and pair/overlap ablations, marks alone null under tight twins; [Round four](#round-four-omnibus-multi-scale-timing-marks-and-shadow-bout-control-h16-2026-12-22)).
 
 ## The question
 
@@ -241,6 +241,71 @@ Every type repeats itself more than its session share predicts, but Dana hardly 
 ### Next test
 
 Rerun on OpenWhistle's unlabeled later recordings with a fixed, non-learned contour template for Neo and Dana (built by hand from these 25 pairs) and ask whether the about-1-s Neo then Dana spacing and the 0.5 s floor hold in sessions never used here; ask the stewards who Dana and Shy are and how overlapping boxes of two types were meant (one sound or two).
+
+## Continuous audio (H14, 2026-12-22)
+
+**Verdict: inconclusive.** In 2019 and 2020, a Neo whistle is followed by a Dana whistle within 2 s far more often than another type is, even in audio searched by one fixed rule. But Dana comes *before* Neo about as often as after, so Neo's whistle marks a moment when Dana's is near; it is not shown to set it off. After 2020 the rule cannot be tested, because Dana's whistle was not found.
+
+**Question.** H6 and H10 found Neo then Dana on 261 labeled sessions, chosen and tested on the same recordings, with unlabeled sound invisible. Does it hold in recordings from 2021 to 2024, and in the stretches nobody labeled? The rival is that both types occur in the same busy moments, which predicts no preferred order.
+
+Plan and two dated amendments, all committed before the scores they govern: [h14-neo-dana-later-years-plan.md](../../experiments/h14-neo-dana-later-years-plan.md) (commits fb054a2, 2da5c66, 0f1164c, under the earlier name H12). Data: the continuous segments of OpenWhistle Pretraining and, for templates, the labeled training clips ([S01](../../SOURCES.md#s01)). Detector: contour templates, no neural network; about half of the labeled Neo clips and 34 to 44% of the labeled Dana clips are found, and none of the 672 Neo clips was called Dana or the 100 Dana clips Neo.
+
+### 2021 to 2024: Dana is missing
+
+| Year | Segments | Hours | Neo per hour | Dana per hour | Luna | Nana | Yosefa | Clear contours rising / falling |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 2019 | 119 | 0.37 | 83.4 | 10.8 | 67.2 | 29.6 | 40.3 | 0.35 / 0.41 |
+| 2020 | 179 | 0.44 | 162.7 | 13.6 | 63.3 | 54.2 | 74.6 | 0.35 / 0.40 |
+| 2021 | 1,820 | 7.48 | 3.9 | 0.0 | 4.4 | 220.8 | 393.4 | 0.82 / 0.07 |
+| 2023 | 1,055 | 3.34 | 2.7 | 0.9 | 6.0 | 180.6 | 383.7 | 0.64 / 0.16 |
+| 2024 | 197 | 0.49 | 4.1 | 0.0 | 8.1 | 126.0 | 404.4 | 0.77 / 0.15 |
+
+The three Dana detections of 2023 are false by eye. Under the plan's rule this part is **inconclusive: too few Dana whistles**. No pair or order score was computed on these years. The last column uses no templates: it traces the clearest contour in 1.2 s windows and asks whether it ends more than 1 kHz higher or lower, so the shift from falling to rising whistles does not come from the detector. The detector is also not blind after 2020; it finds clear runs of Neo in 2021.
+
+This is exploratory, and **it does not show that Neo or Dana left or changed their whistles**. The later recordings may come from other hydrophones, places or times of day, or have been selected differently, and Nana and Yosefa here mean "rising sweep like that type", not a verified dolphin.
+
+### 2019 and 2020: near Neo, in no clear order
+
+2,340 segments (6.4 h) from the unused `train` split, scored once: 576 Neo and 117 Dana detections. These come from the same months as the labeled sessions and may contain the same whistles, so this is not independent confirmation.
+
+| Score | Observed | Comparison | Passes |
+| --- | --- | --- | --- |
+| **P1** Neo whistles followed by Dana within 2 s | 44 of 576 (7.6%); other types 10 of 2,344 (0.4%) | shuffling types within recording blocks: median 34, 97.5th percentile 39 | **yes** (above every draw) |
+| **P2** Dana after against before Neo | 44 after, 37 before | log ratio +0.17, 95% interval −0.09 to +0.50 (30 blocks) | **no** |
+| P1, shuffling only within a segment (not in the verdict) | 44 | median 41, 97.5th percentile 44 | no |
+| P1 as first planned, shifting Dana within a segment (dropped before scoring, no power) | 44 | median 42, 97.5th percentile 49 | no |
+| P3 median gap from Neo's end to Dana's start | 1.19 s (quartiles 1.03 to 1.43), none under 0.5 s | H10: 1.13 s | descriptive |
+
+P2 is a miss, not a refutation: the interval still includes H10's own imbalance (74 to 47, log ratio 0.45), so the planned failure rule is not met.
+
+**Every counted pair was read by eye** (63 Dana whistles; 18 have a Neo on both sides). In all 63 both whistles are what the detector says, so the scores with confirmed pairs only are the same. In several cases marked "before only" or "after only", a Neo whistle the detector missed is visible on the other side.
+
+![All 63 Dana whistles within 2 s of a Neo whistle, 2019 and 2020](../../assets/figures/h14/pairs-2019-2020.png)
+
+### Trying to break it (exploratory, after the score)
+
+- **One block at a time removed:** P1 stays at or above the 99.8th percentile.
+- **Cut segments:** with only Dana whistles that have 3 s of audio on both sides, 18 come after Neo and 16 before (+0.11, −0.24 to +0.61).
+- **Window:** 1.5 s gives 36 to 32 (+0.12, −0.20 to +0.53). **3 s gives 59 to 44 (+0.29, +0.12 to +0.51), which would have passed.** The window was fixed at 2 s in advance, so this does not count, but it is a reason not to call order disproved.
+- **Dana sits inside Neo's runs.** 37 times a Dana falls between two Neo whistles, with a median silence of 1.43 s before it and 1.19 s after. Neo's next whistle then starts 5.0 s after the last one, against 1.8 s in other cases. Of 32 Dana whistles with 4 s of audio on both sides, 16 have a Neo on both sides and 5 on neither. (Missed Neo whistles inflate the 5.0 s.)
+- **They almost never overlap:** 1 of 117 Dana detections overlaps a Neo.
+
+### What this changes
+
+H10 called this pair an "exchange". The better description is **a Dana whistle placed inside a run of Neo whistles**, with a pause of about a second on each side. Two animals taking turns would do this. So would one animal that whistles Neo's type, then Dana's, then Neo's again; the near absence of overlap fits both. The stricter shuffle also shows that, within a few seconds of audio, the pairing says little beyond both types being present.
+
+### Limits
+
+- Same pod, same site and, for the scored part, the same months as H6 and H10.
+- A type is a contour match, not a caller, and one hydrophone cannot separate two animals from one.
+- The detector misses at least half of the labeled Neo and Dana whistles. That lowers counts and hides neighbors, but it applies equally before and after.
+- Blocks are inferred from increasing start times, because the dataset names no sessions.
+- The later years were sampled (3,072 of 29,142 segments from 2021 onward), not searched in full.
+- Nana then Yosefa was not tested: this detector's confusion of those two types would shrink the known order effect from +0.76 to about 0.03.
+
+### Next test
+
+Decide between one animal and two. That needs the caller's position: recordings of 2019 and 2020 with two or more synchronized hydrophones, or the stewards' notes on who was present. If Neo and Dana whistles in the same run come from clearly different places, turn-taking stays alive; if they come from one place each time, it is one animal's sequence. Ask the stewards too who Dana is and why its whistle is missing after 2020.
 
 ## Round four: omnibus multi-scale timing, marks, and shadow-bout control (H16, 2026-12-22)
 
