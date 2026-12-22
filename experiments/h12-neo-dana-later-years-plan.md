@@ -61,3 +61,20 @@ In development segments it finds 103 Neo and 10 Dana; by eye 9 of the 10 Dana ar
 **Development segments are no positive control for the pattern:** 4 forward and 3 backward pairs are too few to show it either way.
 
 **Sample size, decided from the Dana count alone.** Run the detector on the 2021+ validation segments and print only the number of Dana detections. If below 400, add shards of the Pretraining `train` split, spaced evenly over its 142 shards, enough to expect 400, at most 40 shards. Pairs and order are not computed until the sample is fixed. Then score once. The rules for supported, failed and inconclusive stay as written, with the amended P1.
+
+---
+
+## Amendment 2, 2026-12-22: Dana is missing after 2020; a second test on 2019 and 2020
+
+Written after the Dana count, the counts of the other types and an eye check of later detections. **No pair or order statistic has been computed on any segment from 2021 onward, or on any segment of the `train` split.**
+
+**What the count showed.** 3,072 segments from 2021 onward (11.3 h) hold 3 Dana detections, and by eye none of the three is a Dana whistle. The planned top-up to 40 more shards would add about 7 detections, not 400, so it is dropped as futile. **The 2021+ test therefore ends inconclusive under the plan's own rule (too few Dana detections).** The detector is not blind there: it finds genuine runs of Neo whistles in 2021. Neo's rate is about 3 detections per hour, against 83 (2019) and 163 (2020).
+
+**Considered and rejected: moving the test to Nana then Yosefa,** H10's other pair, whose shapes are common after 2020. With this detector's confusion of the two types applied to the labeled sequences, the known order effect (log ratio +0.76) shrinks to about 0.03, so a failure would say nothing.
+
+**Second test (E).** The `train` split of Pretraining has 2,340 segments (6.4 h) from 2019 and 2020, none opened so far. They come from the same months as the labeled sessions and may include the same whistles, so this is **not** independent confirmation. It tests something H6 and H10 could not: whether the pattern survives when every stretch is searched by one fixed rule instead of resting on the whistles annotators chose to label.
+
+- Same frozen detector, same amended P1 and same P2, scored once on these segments. The 298 development segments stay out, because the threshold was tuned on them.
+- **E supported:** P1 and P2 pass. **E failed:** P1 fails with at least 30 forward plus backward pairs, or P2 meets the plan's failure rule with at least 60. **Otherwise inconclusive**, naming which part passed.
+- Expected from development: about 80 Dana detections and 55 pairs, so P2 has only moderate power. This is stated now so that a P2 miss is not read as evidence of no order.
+- All pairs that count are then read by eye, and the scores are repeated with only the pairs confirmed by eye, as a sensitivity check.

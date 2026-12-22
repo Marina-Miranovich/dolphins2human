@@ -1,15 +1,16 @@
 """H12 (T02): Neo then Dana in continuous OpenWhistle audio from later years.
 
 Plan: experiments/h12-neo-dana-later-years-plan.md. Detector: h12_detector.py.
-Needs numpy, scipy, soundfile, pyarrow. CLS and PRE are folders of the original
+Needs numpy, scipy, soundfile, pyarrow (and fsspec, aiohttp for `early`). CLS and PRE are folders of the original
 parquet shards (commands and revisions in experiments/README.md), WORK is a
 folder outside the repository.
 
     python3 -P h12_neo_dana_later_years.py labeled CLS WORK     # ridge maps of labeled clips
     python3 -P h12_neo_dana_later_years.py segments PRE WORK    # ridge maps of continuous segments
+    python3 -P h12_neo_dana_later_years.py early WORK           # stream the 2019-2020 train-split segments (about 41 GB)
     python3 -P h12_neo_dana_later_years.py check WORK [validation|test]   # detector on labeled clips
     python3 -P h12_neo_dana_later_years.py score WORK count     # 2021 onward: number of Dana only
-    python3 -P h12_neo_dana_later_years.py score WORK dev|test  # 2019-2020 | 2021 onward
+    python3 -P h12_neo_dana_later_years.py score WORK dev|early|test  # 2019-2020 validation | 2019-2020 train | 2021 onward
 """
 from __future__ import annotations
 
@@ -26,6 +27,8 @@ import h12_detector as H  # noqa: E402
 
 SEED, N_TEMPLATES, THR, W, N_DRAW, CORES = 20261222, 150, 0.55, 2.0, 2000, 6
 LABELS = ["NSW_3", "NSW_2", "NSW_1", "SW_Dana", "SW_Luna", "SW_Nana", "SW_Neo", "SW_Nikita", "SW_Shy", "SW_Yosefa"]
+PRETRAIN = ("https://huggingface.co/datasets/dolphinteam/OpenWhistle-Pretraining/resolve/"
+            "54c553f64910e23a8d4d65365d9bb87248b5ccf6/data/train-{:05d}-of-00142.parquet")
 NEO, DANA = H.TYPES.index("SW_Neo"), H.TYPES.index("SW_Dana")
 
 
@@ -38,6 +41,38 @@ def _labeled(job):
         m = H.ridge_map(r["audio"]["bytes"])
         out.append((path.name.split("-")[0], LABELS[r["label"]], r["name"], r["onset"], m, *H.trace(m)))
     return out
+
+
+def _early(job):
+    """2019-2020 rows of one row group of the train split, read over HTTP; other rows are dropped."""
+    import fsspec
+    import pyarrow.parquet as pq
+    url, group, rows, work = job
+    cols = ["start_time", "end_time", "year", "hydrophone"]
+    stem = url.rsplit("/", 1)[1][:-8]
+    for attempt in range(5):
+        try:
+            with fsspec.open(url, block_size=2**24, cache_type="readahead").open() as f:
+                t = pq.ParquetFile(f).read_row_group(group, columns=["audio", *cols]).take(rows).to_pylist()
+            break
+        except Exception:  # network error: try again, fail on the fifth
+            if attempt == 4:
+                raise
+    out = [dict({c: r[c] for c in cols}, shard=stem + ".parquet", group=group, row=i, map=H.ridge_map(r["audio"]["bytes"]))
+           for i, r in zip(rows, t)]
+    assert all(r["year"] in (2019, 2020) for r in out)
+    with open(work / "early" / f"{stem}-{group:03d}.pkl", "wb") as f:
+        pickle.dump(out, f)
+    return len(out)
+
+
+def _early_index(url):
+    import fsspec
+    import pyarrow.parquet as pq
+    with fsspec.open(url, block_size=2**16, cache_type="readahead").open() as f:
+        q = pq.ParquetFile(f)
+        years = [q.read_row_group(g, columns=["year"]).column(0).to_pylist() for g in range(q.num_row_groups)]
+    return [(url, g, [i for i, y in enumerate(ys) if y < 2021]) for g, ys in enumerate(years)]
 
 
 def _segments(job):
@@ -216,6 +251,15 @@ def show(name, r):
 
 def main(argv):
     cmd = argv[0]
+    if cmd == "early":
+        work = Path(argv[1])
+        (work / "early").mkdir(parents=True, exist_ok=True)
+        with ProcessPoolExecutor(CORES) as ex:
+            J = [(*j, work) for o in ex.map(_early_index, [PRETRAIN.format(i) for i in range(142)]) for j in o if j[2]]
+            print(sum(len(j[2]) for j in J), "segments from 2019 and 2020 in", len(J), "row groups", flush=True)
+            J = [j for j in J if not (work / "early" / f"{j[0].rsplit('/', 1)[1][:-8]}-{j[1]:03d}.pkl").exists()]
+            print(sum(ex.map(_early, J)), "segments written")
+        return
     if cmd in ("labeled", "segments"):
         src, work = Path(argv[1]), Path(argv[2])
         (work / "seg").mkdir(parents=True, exist_ok=True)
@@ -244,8 +288,8 @@ def main(argv):
             d = [x for x, v in zip(D, V) if v[1] == t]
             print(f"{t:10s}{len(d):4d}" + " ".join(f"{np.mean([any(e[2] == k for e in x) for x in d]):7.2f}" for k in range(len(H.TYPES))))
         return
-    years = (2019, 2020) if argv[2] == "dev" else (2021, 2022, 2023, 2024)
-    files = sorted((work / "seg").glob("*.pkl"))
+    years = (2019, 2020) if argv[2] in ("dev", "early") else (2021, 2022, 2023, 2024)
+    files = sorted((work / ("early" if argv[2] == "early" else "seg")).glob("*.pkl"))
     with ProcessPoolExecutor(CORES, initializer=_init, initargs=(temps,)) as ex:
         segs = [s for o in ex.map(_det_file, [(f, years) for f in files]) for s in o]
     with open(work / f"det-{argv[2]}.pkl", "wb") as f:
