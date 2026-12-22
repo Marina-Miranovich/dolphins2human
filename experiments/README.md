@@ -164,3 +164,21 @@ It runs in about 2 s on one core and is deterministic (seed 20261221); two runs 
 The last line reads `plan verdict: supported`. Counts: 5,338, 1,143 and 1,143 signature whistles in 145, 54 and 62 train, validation and test sessions.
 
 Choices the plan did not fix, made before scoring test and listed in the script's docstring: B is the next signature whistle in (onset, offset, row) order; ties in W go to the smaller W; lifts used on test are fit on train only, as (observed + 1) / (expected + 1), and (b) uses the same lifts as (a); the bootstrap draws among test sessions that have at least one opportunity of that kind (percentile interval); the null percentile is the share of replicates strictly below the observed gain; M0′ smooths the ±60 s counts toward the session share with prior weight 3.5, and the stricter line refits the lifts on train against M0′. The test-pair table, the overlap count, the other windows, the per-session table, leave-one-session-out and the gap table are descriptive additions, not part of the verdict.
+
+## H7 (T03): copies
+
+Tests whether a non-signature type (NSW_1 to NSW_3) is a pitch-contour copy of one signature type in OpenWhistle ([S01](../SOURCES.md#s01)) ([plan](h7-copies-plan.md), [result](../theories/current/copies.md#result-2026-12-21)). Needs numpy and pandas, and the `labels.csv` and `f0.csv` written by `openwhistle_export.py` (revision 1026daf811; the script prints both SHA-256 values and checks them against the plan).
+
+```sh
+python3 -I experiments/h7_copies.py "$D/S01/classification-unbalanced"
+```
+
+About 3 minutes on one core (numpy 2.5.5, pandas 3.1.2, Python 3.13). Every DTW pair is computed, with no sampling; it is deterministic (seed 20261221) and two runs gave identical output. It chooses the f0 confidence threshold (0.1) and each type's nearest signature on train, then scores validation and test pooled. Expected:
+
+| N | S* (train) | d_NS | d_within | d_between | Copy index | 95% session bootstrap | 1-NN share to S* | Verdict |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: | --- |
+| NSW_1 | SW_Dana | 2.661 | 2.020 | 3.646 | 0.606 | 0.467 to 0.756 | 0.17 of 198 | inconclusive |
+| NSW_2 | SW_Shy | 4.423 | 3.590 | 4.290 | -0.189 | -5.419 to 1.306 | 0.00 of 7 | refuted |
+| NSW_3 | SW_Dana | 3.850 | 2.020 | 3.646 | -0.125 | -0.646 to 0.357 | 0.08 of 13 | refuted |
+
+Train 1-NN accuracy among signatures: 0.779, 0.774 and 0.753 at thresholds 0.1, 0.3 and 0.5. The last lines read `plan verdict: inconclusive` and one verdict per type. The script also prints the shape-only secondary, a cross-session-pairs and leave-one-session-out sensitivity, and the timing check (exploratory here, since no type was supported). The choices the plan left open are printed at the top of the output.
