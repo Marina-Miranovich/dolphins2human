@@ -11,6 +11,8 @@ folder outside the repository.
     python3 -P h12_neo_dana_later_years.py check WORK [validation|test]   # detector on labeled clips
     python3 -P h12_neo_dana_later_years.py score WORK count     # 2021 onward: number of Dana only
     python3 -P h12_neo_dana_later_years.py score WORK dev|early|test  # 2019-2020 validation | 2019-2020 train | 2021 onward
+    python3 -P h12_neo_dana_later_years.py repertoire WORK      # type rates and contour direction by year (after dev and count)
+    python3 -P h12_neo_dana_later_years.py sheet WORK early OUT.png   # every counted pair, for reading (needs matplotlib)
 """
 from __future__ import annotations
 
@@ -249,6 +251,68 @@ def show(name, r):
               f"log ratio {r['lr']:+.2f} [{r['lo']:+.2f}, {r['hi']:+.2f}]  blocks {r['blocks']}  largest block {r['top']}")
 
 
+# ---------------------------------------------------------------- repertoire by year, reading sheets
+def _slopes(path):
+    """No templates: net rise (kHz) of each clear contour traced in consecutive 1.2 s windows."""
+    with open(path, "rb") as f:
+        rows = pickle.load(f)
+    out = []
+    for r in rows:
+        if r["year"] > 2020 and r["row"] % 8:  # one in eight later segments, for time
+            continue
+        for t in range(0, r["map"].shape[1] - 119, 120):
+            p, q = H.trace(r["map"][:, t:t + 120])
+            if q >= 0.7 and len(p) >= 40:
+                out.append((r["year"], (p[-5:].mean() - p[:5].mean()) / 10))
+    return out
+
+
+def repertoire(work, files, ex):
+    segs = []
+    for name in ("dev", "count"):
+        with open(work / f"det-{name}.pkl", "rb") as f:
+            segs += pickle.load(f)
+    sl = np.array([x for o in ex.map(_slopes, files) for x in o])
+    print("year  segments  hours  detections per hour: " + " ".join(t[-6:] for t in H.TYPES) + "   clear contours, share rising / falling over 1 kHz")
+    for y in sorted({s["year"] for s in segs}):
+        q, z = [s for s in segs if s["year"] == y], sl[sl[:, 0] == y, 1]
+        h = sum(s["frames"] for s in q) * H.HOP / 3600
+        rate = " ".join(f"{sum(d[2] == k for s in q for d in s['det']) / h:6.1f}" for k in range(len(H.TYPES)))
+        print(f"{y}  {len(q):8d}  {h:5.2f}  {rate}   {len(z)}  {np.mean(z > 1):.2f} / {np.mean(z < -1):.2f}")
+
+
+def sheet(work, name, out):
+    """Every Dana whistle within W of a Neo whistle, numbered, for reading by eye."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from scipy.ndimage import maximum_filter
+    with open(work / f"det-{name}.pkl", "rb") as f:
+        segs = pickle.load(f)
+    items = []
+    for s in segs:
+        b = of(s, DANA)
+        f, g = pairs(of(s, NEO), b)
+        items += [(s, b[i], "F" * bool(f[i]) + "B" * bool(g[i])) for i in range(len(b)) if f[i] or g[i]]
+    folder, colours = work / ("early" if name == "early" else "seg"), {NEO: "#c0392b", DANA: "#1f5fbf"}
+    n = -(-len(items) // 5)
+    fig, axes = plt.subplots(n, 5, figsize=(20, 2.4 * n), squeeze=False)
+    for ax in axes.ravel()[len(items):]:
+        ax.axis("off")
+    for i, (ax, (s, d, tag)) in enumerate(zip(axes.ravel(), items), 1):
+        with open(folder / f"{s['shard'][:-8]}-{s['group']:03d}.pkl", "rb") as f:
+            m = next(r["map"] for r in pickle.load(f) if r["row"] == s["row"])
+        ax.imshow(maximum_filter(m, (2, 2)), origin="lower", aspect="auto", extent=[0, m.shape[1] * H.HOP, 4, 20], cmap="gray_r")
+        for e in s["det"]:
+            ax.plot(e[:2], [19.6] * 2, c=colours.get(e[2], "#999999"), lw=4)
+        ax.set(xlim=(d[0] - 3.2, d[1] + 3.2), ylim=(4, 20.2))
+        ax.set_title(f"{i}  {s['year']}  {tag}", fontsize=10)
+    fig.text(0.99, 0.001, "Red = Neo, blue = Dana, grey = other. Data: OpenWhistle (Mustun et al. 2026), CC BY 4.0", ha="right", fontsize=9)
+    fig.tight_layout(rect=(0, 0.01, 1, 1))
+    fig.savefig(out, dpi=60)
+    print(len(items), "pairs drawn")
+
+
 def main(argv):
     cmd = argv[0]
     if cmd == "early":
@@ -275,6 +339,13 @@ def main(argv):
                 print(sum(ex.map(_segments, J)), "segments")
         return
     work = Path(argv[1])
+    if cmd == "repertoire":
+        with ProcessPoolExecutor(CORES) as ex:
+            repertoire(work, sorted((work / "seg").glob("*.pkl")), ex)
+        return
+    if cmd == "sheet":
+        sheet(work, argv[2], argv[3])
+        return
     with open(work / "labeled.pkl", "rb") as f:
         clips = pickle.load(f)
     temps = templates(clips)
