@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: T05
 owner: @kirylsol
-pr: draft
+pr: 16
 question: Calibrated strictly on OpenWhistle (S01) synthetic lagoon streams, does an adaptive scale-free pitch-contour tracer (T2: 15 s rolling temporal median subtraction + robust MAD z-score CFAR + fragment stitching) reach >=40% wild contour recall on S02 DCLDE 2011 with >=65% precision, <=150 Hz error, and <=3.0 FA/min on whistle-free wild ocean audio?
 result: S02 eval (6 files, 782.44 s, 2,479 qualifying GT contours; 1,496 abstained): T2 reached 0.137 recall (Palmyra 0.168, SoCal 0.100; 6/6 LOFO 0.119-0.185), beating T1_fixed (0.116) and B0 (0.012) on 6 of 6 files and both sites with 0.983 raw & harmonic-aware precision, 53.7 Hz median pitch error (0.08 st), 0.403 1-to-1 ratio (up from 0.320 via stitching), and 0.00 FA/min (0 FA in 135.95 s, down from 9.27 FA/min for T1_fixed) on whistle-free wild audio; S01 test recall 0.937 (40.8 Hz, DET FPR 0.0286); overall wild recall 0.137 < 0.25 refutes H19
 verdict: failed

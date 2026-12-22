@@ -18,7 +18,7 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-21 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | S01 | No discovery changed. |
 | 2026-12-22 | [#3](https://github.com/kirylsol/dolphins2human/pull/3) | @kirylsol | T02 | No discovery changed. |
 | 2026-12-22 | [#3](https://github.com/kirylsol/dolphins2human/pull/3) | @kirylsol | NEW-non-signature-context | No discovery changed. |
-| 2026-12-22 | draft | @kirylsol | T05 | No discovery changed; assets/progress.json left unchanged for maintainer review (T2 solves stationary narrowband false alarms at 0.00 FA/min with 98.3% precision and 53.7 Hz accuracy, while 13.7% wild recall leaves Stage 1 wild contour-tracing transfer open) |
+| 2026-12-22 | [#16](https://github.com/kirylsol/dolphins2human/pull/16) | @kirylsol | T05 | No discovery changed; assets/progress.json left unchanged for maintainer review (T2 solves stationary narrowband false alarms at 0.00 FA/min with 98.3% precision and 53.7 Hz accuracy, while 13.7% wild recall leaves Stage 1 wild contour-tracing transfer open) |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | T04 | No discovery changed. |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | NEW-bout-repetition | No discovery changed. |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | NEW-overlap-avoidance | No discovery changed. |
