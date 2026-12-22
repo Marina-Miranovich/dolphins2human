@@ -119,3 +119,125 @@ Gaps are onset to next onset of labeled whistles within a session. Labels come i
 ### Next test
 
 Shift one type's whole whistle sequence against the others within each session (keeping its own bout timing) and ask whether Neo then Dana and Nana then Yosefa within 2 s survive; then check whether those two pairs are confusable by contour (OpenWhistle f0 tracks) and whether they are animals known to associate (Dolphin Reef records, via the stewards).
+
+## Round three: timing and direct reading (H10, 2026-12-22)
+
+**Question.** H6's reply gain rests on Neo then Dana and Nana then Yosefa. Are these exchanges between two animals, one compound whistle split into two labels, or two types that are simply busy at the same times? This round reads the labels and the sound directly: counts, gaps, time shifts and our own spectrograms; no classifier, embedding or trained model, and no `f0.csv`.
+
+Plan, committed before any of this round's tables or spectrograms were made: [h10-pair-timing-plan.md](../../experiments/h10-pair-timing-plan.md) (commit 49a53e8). Script: [h10_pair_timing.py](../../experiments/h10_pair_timing.py) (deterministic, seed 20261222). Per-pair notes: [h10-pair-reading.csv](../../experiments/h10-pair-reading.csv). Data: OpenWhistle classification (unbalanced) export, revision 1026daf811 ([S01](../../SOURCES.md#s01)), `labels.csv` (SHA-256 55fd5fe3…) for all 8,354 labeled whistles in all 261 sessions, and the wav clips of the 50 pairs that were read. **Exploratory** about which pairs: they were picked in H6 from the same recordings. The new parts are the time-shift null and the direct reading.
+
+**Unit.** A pair is a labeled A whistle whose first B whistle starting after A's onset starts no later than A's offset + 2 s (each A counted once). Gap = B onset − A offset; negative means the label boxes overlap. The null shifts all of B's onsets in a session by one common circular offset, uniform over the session, A fixed, 2,000 times.
+
+### Verdict by the plan's rules
+
+| Pair | Count > null 97.5th | Gap IQR ≥ 0.2 s | Overlap ≤ 25% | Reverse > its null median | Two-part rules (|gap| < 0.15, IQR < 0.1, order ≥ 90%, SNR) | **Verdict** |
+| --- | --- | --- | --- | --- | --- | --- |
+| Neo then Dana | yes (74 vs 97.5th 9) | yes (0.665) | yes (2.7%) | yes (47 vs median 3) | no, no, no, yes | **exchange** |
+| Nana then Yosefa | yes (70 vs 97.5th 9) | yes (0.752) | **no (30.0%)** | yes (34 vs median 1) | no, no, no, yes | **inconclusive** |
+
+Shared bouts (count at or below the null's 97.5th) is rejected for both. The two-part whistle rule fails for both on gap size, gap spread and order. Read the exchange verdict with the caveats under "How strong the null is" and "Limits": the rule asked for a timing pattern, and a timing pattern among signature labels is not two animals taking turns.
+
+### Counts against the shift null
+
+| Role | A then B | Observed | Null median | Null 2.5th to 97.5th | Percentile below | Observed / null median |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| main | Neo then Dana | 74 | 3 | 0 to 9 | 100.0 | 24.7 |
+| reverse | Dana then Neo | 47 | 3 | 0 to 9 | 100.0 | 15.7 |
+| control | Luna then Nana | 22 | 5 | 0 to 16 | 99.2 | 4.4 |
+| main | Nana then Yosefa | 70 | 1 | 0 to 9 | 100.0 | 70.0 |
+| reverse | Yosefa then Nana | 34 | 1 | 0 to 8 | 100.0 | 34.0 |
+| control | Dana then Nikita | 11 | 1 | 0 to 4 | 100.0 | 11.0 |
+
+Controls were chosen by rule: the other signature type with the closest whistle count to A, then the remaining type closest to B (Neo 2,239 → Luna 2,934; Dana 335 → Nana 521; Nana 521 → Dana 335; Yosefa 626 → Nikita 888).
+
+![Observed counts against the shift null](../../assets/figures/h10/null-distributions.png)
+
+### Gaps, order and SNR
+
+| A then B | Pairs | Sessions | Gap median (s) | Gap q25 to q75 (IQR) | Overlap share | A-then-B share of joint | B whistles with A just before | Pair abs SNR diff | Random A × B |
+| --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| Neo then Dana | 74 | 45 | +1.130 | +0.830 to +1.495 (0.665) | 0.027 (2) | 0.612 (74 of 121) | 75 of 335 (22%) | 3.98 dB | 5.14 dB |
+| Dana then Neo | 47 | 30 | +0.928 | +0.562 to +1.161 (0.599) | 0.085 (4) | 0.388 | 53 of 2,239 (2%) | 4.17 dB | 4.78 dB |
+| Nana then Yosefa | 70 | 41 | +0.261 | −0.092 to +0.660 (0.752) | 0.300 (21) | 0.673 (70 of 104) | 72 of 626 (12%) | 2.72 dB | 4.22 dB |
+| Yosefa then Nana | 34 | 17 | +0.548 | −0.078 to +0.840 (0.918) | 0.294 (10) | 0.327 | 32 of 521 (6%) | 2.34 dB | 4.21 dB |
+
+| Pairs | n | < 0 s | 0 to 0.5 | 0.5 to 1 | 1 to 1.5 | 1.5 to 2 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Neo then Dana | 74 | 2 | 1 | 26 | 27 | 18 |
+| Dana then Neo | 47 | 4 | 8 | 17 | 12 | 6 |
+| Nana then Yosefa | 70 | 21 | 26 | 10 | 9 | 4 |
+| Yosefa then Nana | 34 | 10 | 5 | 11 | 3 | 5 |
+| Neo then its next Neo | 758 | 176 | 284 | 150 | 74 | 74 |
+| Nana then its next Nana | 175 | 41 | 79 | 33 | 11 | 11 |
+
+![Gap histograms](../../assets/figures/h10/gap-histograms.png)
+
+- **Neo then Dana has a floor.** Only 3 of 74 Dana whistles start within 0.5 s of Neo's end, although Neo's own repeats within 2 s follow at a median gap of 0.26 s. Dana starts 0.5 to 2 s after Neo, most often about a second. The pattern holds in each split (median gap +1.01 s train, +1.25 validation, +1.22 test) and without the busiest session (69 pairs, +1.13 s).
+- **27 of the 74 Neo then Dana pairs continue with Neo again within 2 s** (Neo, Dana, Neo). For Nana then Yosefa it is 13 of 70.
+- **Nana then Yosefa is mostly back to back.** 47 of 70 gaps are below 0.5 s, 21 of them negative. 15 of the 70 pairs come from one session (Exp_06_Dec_2019_1245pm); without it the overlap share is still 29% (55 pairs, median gap +0.21 s).
+- **SNR differences within pairs are smaller than between random A and B whistles of the same sessions** for both pairs. This was a part of the two-part rule, but it is a weak cue: noise and distance change slowly, so any two whistles a second apart share conditions.
+
+### How strong the null is (descriptive, not part of the verdict)
+
+The circular shift breaks every link between B's timing and A's except the session they share. Against it, **33 of the 42 ordered pairs of signature types** beat their 97.5th percentile, including both controls. Labeled whistles come in bursts within a session, and any two types that are both labeled in a burst look linked. A sensitivity null that moves B only 5 to 60 s either way (keeps minute-scale co-activity; not in the plan) still leaves 26 of 42 above their 97.5th. The two pairs still stand out: under the local null Neo then Dana is 74 against a mean of 20.0 (97.5th 29), Nana then Yosefa 70 against 14.6 (97.5th 24), and among the ordered pairs with at least 10 observed, the two pairs and their reverses are four of the five highest observed-to-null-mean ratios (Nana then Yosefa 39.7, Yosefa then Nana 22.0, Neo then Dana 19.9, Nikita then Dana 14.0, Dana then Neo 13.5). Rarer pairs can have higher ratios on a handful of whistles (Shy then Yosefa 31.3 on 8). So "beats the null" says little; the size of the excess and its shape are what single these pairs out. Full table: script output; percentiles: [all-pairs-percentile.png](../../assets/figures/h10/all-pairs-percentile.png).
+
+### What the pairs look like (25 random pairs each)
+
+Spectrograms of A's and B's clips (scipy STFT, 1,024-sample Hann window, 87.5% overlap, 2 to 22 kHz) drawn on one time axis at their real onsets. The clips hold only the labeled box, so the audio between two non-overlapping whistles cannot be seen. Where boxes overlap, the shared audio is the same recording: the overlapping samples correlate at 0.98 to 1.00 within 5 samples of the expected alignment for all 8 overlapping pairs read.
+
+**Neo then Dana: two different whistles, in a fixed order, about a second apart.** 25 of 25 pairs are two separate sounds. Neo's whistle is a short climb to about 10.5 kHz, a slow fall, then a step down to a flat tone near 7.5 kHz (often with its harmonic near 14 to 20 kHz). Dana's is a long downsweep from about 16 kHz to about 9 kHz; when the clip catches its start it opens with a fast upsweep from about 6 to 16 kHz and a short plateau. Dana starts 5 to 10 kHz above where Neo ended, so the two do not join into one contour. Both shapes are very stereotyped from pair to pair. In plain terms: you would hear a "whee-oo" at mid pitch, a beat of about a second, then a high falling "eeeoww".
+
+![Neo then Dana, pairs 1 to 5](../../assets/figures/h10/pairs-neo-dana-1.png)
+
+**Nana then Yosefa: three different things under one label pair.**
+- 19 of 25 are two separate sounds, mostly back to back (14 of the 19 gaps under 0.5 s; one, NAYO16, has touching boxes but no overlapping sound). Nana's whistle is a slow rise from about 7 to 10 kHz, then a quick rise to about 16 kHz, a short plateau or arch and a drop; Yosefa's is a slow, nearly straight rise from about 6 to 7 kHz to 10 to 12 kHz, sometimes with an upturn at the end. **Yosefa's whistle looks like the first half of Nana's.**
+- In 3 of those 19 (NAYO05, NAYO06, NAYO10) the whistle labeled Yosefa has Nana's full shape: slow rise, arch to about 16 kHz, drop. One of these Yosefa clips (index 1265) is matched by two different Nana whistles.
+- 6 of the 7 overlapping pairs read are **one contour carrying both labels**: the Yosefa box sits on the tail (or, in NAYO22, most) of a contour that the Nana box also holds, and holds nothing new. The seventh (NAYO16) is two sounds whose boxes touch: Yosefa's contour starts about 0.06 s after Nana's ends. Dataset-wide, 18 box pairs labeled Nana and Yosefa share at least half of the shorter box (104 such pairs over all type combinations, 18 Luna and Nikita, 16 Luna and NSW_1).
+
+![Nana then Yosefa, pairs 21 to 25 (four of the five overlap)](../../assets/figures/h10/pairs-nana-yosefa-5.png)
+
+Other things seen: one Neo box (NEDA19) holds the tail of a Neo whistle followed by a different rising sweep to about 15 kHz; one Dana box (NEDA15) starts 0.7 s before Dana's contour and holds a separate fast upsweep; one Nana box (NAYO14) has a third, falling whistle crossing Nana's. Box edges do not always match the sound.
+
+### How the dolphins' whistling is laid out (descriptive)
+
+Rasters of every labeled whistle by type for the two sessions with most labels (Exp_04_Jan_2020_1345pm, 195; Exp_12_Dec_2019_1045am, 164) and the session at the median count (Exp_02_Mar_2020_1145am, 25), whole session and densest minute, plus the densest minute of each pair's busiest session.
+
+![Rasters, whole sessions](../../assets/figures/h10/raster-sessions.png)
+![Rasters, densest minute](../../assets/figures/h10/raster-densest-minute.png)
+![The busiest session of each pair](../../assets/figures/h10/raster-pair-sessions.png)
+
+- Labels come in bursts of a few minutes separated by long unlabeled stretches. Within a burst one type usually dominates and repeats every 1 to 5 s (17 Neo whistles in 41 s in Exp_04_Jan_2020_1345pm; Luna boxes almost end to end).
+- In Exp_01_Feb_2020_1545pm Neo whistles every 4 to 10 s for about a minute and Dana starts 0.86 to 1.56 s after three of the nine Neo whistles. In Exp_06_Dec_2019_1245pm Nana repeats every 1 to 2 s for a minute with Yosefa boxes slotted between or on top of Nana's.
+
+Repeat or switch, next labeled whistle in the same session:
+
+| Type | Whistles | Next within 2 s | Same type | Expected from session mix |
+| --- | ---: | ---: | ---: | ---: |
+| Luna | 2,934 | 1,570 | 0.853 | 0.578 |
+| Neo | 2,239 | 929 | 0.804 | 0.512 |
+| Nikita | 888 | 325 | 0.643 | 0.270 |
+| Yosefa | 626 | 202 | 0.406 | 0.150 |
+| Nana | 521 | 266 | 0.620 | 0.253 |
+| Dana | 335 | 120 | **0.200** | 0.108 |
+| Shy | 81 | 26 | 0.346 | 0.057 |
+| NSW_1 | 658 | 344 | 0.785 | 0.273 |
+
+Every type repeats itself more than its session share predicts, but Dana hardly repeats (20% of its quick follow-ups are Dana; Luna 85%, Neo 80%). Dana is the one signature type that mostly appears singly, and 22% of Dana whistles have a Neo whistle just before. S01 lists five dolphins (Luna, Nana, Nikita, Neo and Yosefa) but seven signature types; this repository has not found who Dana and Shy are.
+
+### Counterexamples
+
+- 3 of 74 Neo then Dana pairs break the 0.5 s floor (gaps −0.399, −0.077 and +0.124 s), and NEDA15, one of the two overlaps, overlaps only by box, not by sound.
+- Dana then Neo has no comparable floor: 12 of 47 gaps are below 0.5 s.
+- 9 of the 25 Nana then Yosefa pairs read are not two typical whistles: 6 are one contour with two labels, and in 3 the Yosefa clip has Nana's shape (two of those share one clip).
+- Luna then Nikita (111 pairs, 8.6 times its null mean) is the most frequent cross-type pair and was not among H6's carriers; its gaps are spread from overlap to 2 s.
+
+### What the data can't answer
+
+- **Who whistled.** A signature type is a label. Neo then Dana fits two animals taking turns, and also one animal producing its own whistle and then another whistle type (for example a copy of an absent animal's signature) a second later. Dana's rarity, its few self-repeats and its tie to Neo make the second reading live. Nana then Yosefa fits two animals with similar whistles, one animal with two variants, and labels that disagree on one sound.
+- **What happened in the gap.** Clips contain only labeled boxes; an unlabeled whistle between A and B is invisible, and a gap is not silence.
+- **Whether box overlap is sound overlap.** 176 of 758 Neo-to-next-Neo gaps are negative, which one animal cannot produce with one whistle at a time, so box overlap is a weak stand-in for overlapping sound. The plan's overlap rule therefore partly measures annotation habits; for Nana then Yosefa the reading shows most overlaps are one sound with two labels, which none of the three explanations predicted.
+- **Held-out confirmation.** The pairs were chosen in H6 on these recordings; the verdicts are exploratory. Confirmation needs other sessions or a later year of the same animals.
+
+### Next test
+
+Rerun on OpenWhistle's unlabeled later recordings with a fixed, non-learned contour template for Neo and Dana (built by hand from these 25 pairs) and ask whether the about-1-s Neo then Dana spacing and the 0.5 s floor hold in sessions never used here; ask the stewards who Dana and Shy are and how overlapping boxes of two types were meant (one sound or two).
