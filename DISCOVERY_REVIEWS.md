@@ -19,7 +19,7 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-22 | [#3](https://github.com/kirylsol/dolphins2human/pull/3) | @kirylsol | T02 | No discovery changed. |
 | 2026-12-22 | [#3](https://github.com/kirylsol/dolphins2human/pull/3) | @kirylsol | NEW-non-signature-context | No discovery changed. |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | T04 | No discovery changed. |
-| 2026-12-22 | draft | @kirylsol | T01 | No discovery changed; assets/progress.json left unchanged conservatively for maintainer review (Part A rules out within-band 3-22 kHz background shortcuts on the Eilat pool, while cross-year/second-setup transfer for T01 remains open). |
+| 2026-12-22 | [#15](https://github.com/kirylsol/dolphins2human/pull/15) | @kirylsol | T01 | No discovery changed; assets/progress.json left unchanged conservatively for maintainer review (Part A rules out within-band 3-22 kHz background shortcuts on the Eilat pool, while cross-year/second-setup transfer for T01 remains open). |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | NEW-bout-repetition | No discovery changed. |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | NEW-overlap-avoidance | No discovery changed. |
 | 2026-12-22 | [#3](https://github.com/kirylsol/dolphins2human/pull/3) | @kirylsol | NEW-signature-anatomy | No discovery changed. |
