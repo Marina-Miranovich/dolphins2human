@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: T05
 owner: @kirylsol
-pr: draft
+pr: 19
 question: Calibrated strictly on OpenWhistle (S01) train/validation (including short 80-140 ms faint clips), does 15-frame curved bidirectional DP ridge integration + duration-fair scoring + H12 gate at p_th=0.50 (T4) beat straight 13-frame ridge integration (T3_straight) and clear >=40% wild contour recall on S02 DCLDE 2011 at >=65% precision, <=150 Hz error, and <=3.0 FA/min?
 result: S02 eval (6 files, 782.44 s, 2,479 qualifying GT contours; 1,496 abstained): T4 traced 2,055 contours at 0.953 raw / 0.954 harmonic-aware precision, 54.7 Hz error, and 0.00 FA/min whistle-free (vs 22.95 FA/min ungated), beating T3_straight on 3/3 SoCal files (0.358 vs 0.350) and S01 test (0.963 recall, 0.29 FA/min), but overall recall was 0.367 vs T3_straight's 0.380 (Palmyra 0.374 vs 0.404; LOFO 0.356-0.388) because unconstrained max-DP widened ridge peaks and raised fragmentation (1.39 vs 1.22; 1-to-1 ratio 0.442 vs 0.625; best cov 0.75 vs 0.85)
 verdict: inconclusive
