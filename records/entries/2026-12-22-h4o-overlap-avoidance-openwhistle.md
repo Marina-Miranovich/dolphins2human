@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: NEW-overlap-avoidance
 owner: @kirylsol
-pr: pending
+pr: 2
 question: Do OpenWhistle whistle onsets fall strictly inside another labeled whistle less often than a ±5 s onset-jitter null predicts (H4o, replication of H4 on S01)?
 result: Test split, 1,253 whistles in 62 sessions: 12.37% of onsets inside another whistle vs a null median of 14.21% (2.5th percentile 12.45%, 1.5th percentile), but only 11 of 20 sessions with 20 or more whistles below their null median (14 needed); ±2 s 0.0th percentile, ±20 s 100th; between signature types 2.36% vs 3.24% (1.5th percentile); train 13.24% vs 16.21% with 60 of 104 sessions below
 verdict: inconclusive

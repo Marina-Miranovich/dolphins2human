@@ -2,7 +2,7 @@
 date: 2026-12-21
 id: S01
 owner: @kirylsol
-pr: pending
+pr: 2
 question: Do the OpenWhistle export and baseline run on the real data, and do the clip counts match the authors?
 result: Export fixed (image column) and run: 8,354 unbalanced and 3,000 balanced clips, every split and type count equal to the dataset card; baseline 33.1 ± 1.3 test macro-F1 beside the paper's 32.1 probe and 10.0 chance
 verdict: setup

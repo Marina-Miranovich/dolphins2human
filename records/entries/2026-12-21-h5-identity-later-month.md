@@ -2,7 +2,7 @@
 date: 2026-12-21
 id: T01
 owner: @kirylsol
-pr: pending
+pr: 2
 question: Does a signature-type rule fixed on OpenWhistle sessions from Nov 2019 to Jan 2020 still tell the seven types apart in March 2020, beyond a model that hears only the 100 Hz to 3 kHz background?
 result: March 2020 six-type macro-F1 0.739 (session bootstrap 0.668 to 0.778) on 769 whistles in 32 sessions, beside 0.710 within-period session-grouped CV (ratio 1.04, needed 0.75) and 0.150 for the noise-only model (difference 0.589, 0.515 to 0.632, needed 0.15); February 0.744 vs 0.176; leaving out the best March session moves it by 0.012; SW_Shy 0 of 5 in March
 verdict: supported

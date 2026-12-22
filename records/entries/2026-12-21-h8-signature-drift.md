@@ -2,7 +2,7 @@
 date: 2026-12-21
 id: NEW-signature-drift
 owner: @kirylsol
-pr: pending
+pr: 2
 question: Between November 2019 and March 2020, does each OpenWhistle signature subtype's session median contour become less similar as the day gap between sessions grows, beyond a date-shuffle null?
 result: 0 of 6 signature types show a positive gap-distance Spearman correlation with p < 0.05 against 2,000 date shuffles (plan needs 4 for support); rho Luna 0.067 (p 0.061, 111 sessions), Neo -0.013 (0.618), Nikita 0.113 (0.163), Nana -0.100 (0.897), Yosefa 0.141 (0.085), Dana 0.034 (0.327); median rho 0.0504 against the 0.05 refutation line; no type's SNR difference grows with the gap; pooled over subtypes Luna 0.103 (p 0.002) and Yosefa 0.101 (p 0.009)
 verdict: inconclusive

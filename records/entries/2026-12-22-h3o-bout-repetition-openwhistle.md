@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: NEW-bout-repetition
 owner: @kirylsol
-pr: pending
+pr: 2
 question: On OpenWhistle's 50 to 60 minute sessions, is a whistle closer in pitch-free contour shape to the next labelled whistle (0.1 to 10 s after it ends) than to whistles 60 to 300 s later, (A) among all whistles and (B) within one signature type?
 result: (A) supported: near closer in 17 of 18 qualifying test sessions (plan needs 70%), median of session medians -0.046 (session bootstrap 95% -0.070 to -0.034) vs shift-null 2.5th percentile -0.037 (null median -0.022, 0.1% of null at or below), 53 of 453 near pairs candidate repeats (11.7% vs 5%); (B) refuted: 5 of 7 sessions, -0.025 (-0.030 to +0.003, includes zero) vs null 2.5th percentile -0.033 over 4 sessions (54% of null at or below), 13 of 218 candidate repeats (6.0%); in A the near partner shares the whistle's label in 75% of pairs vs 42% of far candidates (exploratory)
 verdict: supported

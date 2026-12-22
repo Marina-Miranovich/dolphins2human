@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: T04
 owner: @kirylsol
-pr: pending
+pr: 2
 question: Rerunning round one's turning-point part test unchanged on OpenWhistle f0 tracks, do whistles reuse part tokens more and order them more predictably than smooth random contours matched per whistle?
 result: Test (1,221 whistles, 4,966 parts, 62 sessions; 32 of 1,253 clips abstained): top-10 coverage 0.765 vs 0.917 to 0.932 in 20 null replicates and next-token entropy 2.632 bits vs 2.183 to 2.237, both on the wrong side, in all 62 leave-one-session-out folds; non-signature whistles 0.811 vs 0.891 to 0.938 and 2.293 vs 1.887 to 2.137; signature entropy within type 2.111 vs 1.852 to 1.966
 verdict: failed

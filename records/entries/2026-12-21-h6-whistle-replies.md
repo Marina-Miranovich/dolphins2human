@@ -2,7 +2,7 @@
 date: 2026-12-21
 id: T02
 owner: @kirylsol
-pr: pending
+pr: 2
 question: When one OpenWhistle signature whistle is followed within W seconds by a different signature type, can the next type be predicted from the first better than from session base rates (H6)?
 result: Test, W = 2 s chosen on validation, 117 reply opportunities in 38 of 62 held-out sessions: +0.280 bits per opportunity over session base rates (session bootstrap 95% +0.092 to +0.477), above all 1,000 within-session label shuffles (97.5th percentile −0.089); +0.148 bits (+0.021 to +0.281) against type shares within ±60 s; the gain rests on Neo then Dana and Nana then Yosefa (+43.5 bits together, more than the +32.7 bit total), the other 91 opportunities lose −0.118 bits each
 verdict: supported
