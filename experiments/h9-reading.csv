@@ -1,0 +1,211 @@
+split,index,label_name,position,session,whistle_type,core_match,loop_count,notes
+train,994,SW_Dana,1,Exp_28_Nov_2019_1545pm,69,partly,1,only the lower half of the downsweep (12 to 9 kHz); short clip
+test,805,SW_Dana,2,Exp_06_Dec_2019_0945am,70,yes,1,"level top near 15 kHz, gap, then downsweep to 8.5 kHz"
+validation,164,SW_Dana,3,Exp_17_Jan_2020_1545pm,66,yes,1,
+train,69,SW_Dana,4,Exp_06_Feb_2020_1345pm,66,yes,1,fast rising onset 9 to 16 kHz before the top
+validation,1194,SW_Dana,5,Exp_01_Mar_2020_1545pm,66,yes,1,starts lower (14 kHz); slightly wavy
+train,949,SW_Dana,6,Exp_23_Nov_2019_1545pm,69,yes,1,no level top; plain downsweep 14 to 9.5 kHz
+train,5699,SW_Dana,7,Exp_12_Dec_2019_1045am,66,yes,1,
+validation,725,SW_Dana,8,Exp_15_Jan_2020_1545pm,66,yes,1,
+train,4412,SW_Dana,9,Exp_05_Feb_2020_1545pm,66,yes,1,small hook at the start
+train,1809,SW_Dana,10,Exp_12_Mar_2020_1345pm,66,yes,1,
+train,2904,SW_Dana,11,Exp_24_Nov_2019_1245pm,67,yes,1,short; ends near 11 kHz
+train,2401,SW_Dana,12,Exp_17_Dec_2019_1345pm,66,yes,1,a second rising whistle crosses it
+train,4491,SW_Dana,13,Exp_01_Jan_2020_1345pm,66,yes,1,almost straight 15 to 6.5 kHz
+train,1288,SW_Dana,14,Exp_16_Feb_2020_1345pm,66,yes,1,fast rising onset then level top at 16 kHz
+train,4693,SW_Dana,15,Exp_04_Mar_2020_1345pm,68,yes,1,faint
+train,1634,SW_Dana,16,Exp_28_Nov_2019_1545pm,68,yes,1,faint; start missing
+test,357,SW_Dana,17,Exp_08_Dec_2019_1545pm,66,yes,1,
+train,2082,SW_Dana,18,Exp_03_Jan_2020_1145am,67,partly,1,short; level step then steep drop 13.5 to 8.5 kHz
+train,2411,SW_Dana,19,Exp_04_Feb_2020_1145am,66,yes,1,shallow 12.5 to 9.5 kHz
+train,2482,SW_Dana,20,Exp_12_Mar_2020_1345pm,66,yes,1,
+test,647,SW_Dana,21,Exp_20_Nov_2019_1245pm,68,partly,1,level shelf at 14.5 kHz then steep drop to 4.5 kHz
+train,1988,SW_Dana,22,Exp_05_Dec_2019_1545pm,66,yes,1,
+train,1680,SW_Dana,23,Exp_01_Jan_2020_1345pm,66,yes,1,
+test,256,SW_Dana,24,Exp_08_Feb_2020_1045am,66,yes,1,fast rising onset 5 to 17 kHz; another whistle above
+train,1233,SW_Dana,25,Exp_06_Mar_2020_1545pm,66,yes,1,
+train,2570,SW_Dana,26,Exp_28_Nov_2019_1545pm,66,yes,1,level top with a gap
+test,716,SW_Dana,27,Exp_16_Dec_2019_1345pm,66,yes,1,another whistle crosses it
+train,2582,SW_Dana,28,Exp_16_Jan_2020_1345pm,66,yes,1,
+train,1781,SW_Dana,29,Exp_17_Feb_2020_1345pm,66,yes,1,short: 16 to 9.5 kHz in 0.56 s
+train,2055,SW_Dana,30,Exp_03_Mar_2020_1345pm,69,yes,1,faint
+validation,1199,SW_Luna,1,Exp_25_Nov_2019_0945am,42,partly,1,only the low downsweep 11.5 to 7.5 kHz
+train,908,SW_Luna,2,Exp_16_Dec_2019_1545pm,43,no,,two short faint falling strokes; no core part recognisable
+validation,1026,SW_Luna,3,Exp_03_Jan_2020_1045am,40,yes,1,
+validation,564,SW_Luna,4,Exp_01_Feb_2020_1345pm,43,partly,1,up-stroke and low downsweep; no high arch
+validation,1021,SW_Luna,5,Exp_11_Mar_2020_0945am,40,yes,1,all three parts clear
+train,832,SW_Luna,6,Exp_28_Nov_2019_1245pm,40,yes,1,
+train,1046,SW_Luna,7,Exp_12_Dec_2019_1245pm,40,yes,1,
+train,4965,SW_Luna,8,Exp_17_Jan_2020_1145am,40,partly,1,arch then a low V instead of the downsweep
+validation,1019,SW_Luna,9,Exp_01_Feb_2020_1345pm,40,yes,1,
+test,933,SW_Luna,10,Exp_02_Mar_2020_1145am,41,partly,1,low downsweep ending in steep drop to 4.5 kHz; arch not seen
+train,2445,SW_Luna,11,Exp_16_Nov_2019_1345pm,51,partly,1,arch runs straight into a steep drop to 4.5 kHz; no separate low part
+train,3728,SW_Luna,12,Exp_17_Dec_2019_1045am,42,yes,1,faint arch
+train,959,SW_Luna,13,Exp_16_Jan_2020_1345pm,40,yes,1,
+train,3126,SW_Luna,14,Exp_03_Feb_2020_1345pm,41,partly,1,only a faint low downsweep
+validation,658,SW_Luna,15,Exp_11_Mar_2020_0945am,40,yes,1,
+test,1222,SW_Luna,16,Exp_27_Nov_2019_1145am,40,yes,1,low part ends in a V near 6 kHz; noise burst after
+train,1516,SW_Luna,17,Exp_12_Dec_2019_1045am,41,partly,1,only the low downsweep
+train,3247,SW_Luna,18,Exp_08_Jan_2020_1345pm,40,yes,1,
+train,4283,SW_Luna,19,Exp_05_Feb_2020_1345pm,49,partly,1,loud pulsed noise; faint up-stroke and low downsweep only
+train,5034,SW_Luna,20,Exp_02_Mar_2020_1545pm,46,partly,1,pulsed noise; low downsweep late in the clip
+train,5734,SW_Luna,21,Exp_21_Nov_2019_1145am,51,partly,1,up-stroke then broken falling pieces
+test,761,SW_Luna,22,Exp_13_Dec_2019_1245pm,42,yes,1,
+train,2971,SW_Luna,23,Exp_02_Jan_2020_1245pm,40,yes,1,
+train,1566,SW_Luna,24,Exp_05_Feb_2020_1345pm,43,partly,1,low downsweep that turns up again (V)
+validation,452,SW_Luna,25,Exp_11_Mar_2020_0945am,40,yes,1,
+train,5515,SW_Luna,26,Exp_16_Nov_2019_1345pm,42,yes,1,arch seen only as its falling end; new up-stroke at the very end
+validation,890,SW_Luna,27,Exp_12_Dec_2019_0945am,40,yes,1,
+test,307,SW_Luna,28,Exp_07_Jan_2020_0945am,40,yes,1,
+train,4160,SW_Luna,29,Exp_06_Feb_2020_1345pm,41,partly,1,faint overlapping lines
+train,1098,SW_Luna,30,Exp_02_Mar_2020_1545pm,41,partly,1,only a short low downsweep
+train,5449,SW_Nana,1,Exp_21_Nov_2019_1345pm,16,yes,1,open end
+train,231,SW_Nana,2,Exp_17_Dec_2019_1345pm,22,yes,1,nearly straight 5.5 to 9 kHz
+train,4035,SW_Nana,3,Exp_05_Jan_2020_1545pm,19,yes,1,capped end: top near 16 kHz then sharp drop
+train,2212,SW_Nana,4,Exp_17_Feb_2020_1145am,17,yes,1,short dip before the rise; another whistle above
+train,5615,SW_Nana,5,Exp_07_Mar_2020_0845am,16,partly,1,faint broken pieces between 8 and 12 kHz
+train,5385,SW_Nana,6,Exp_21_Nov_2019_0945am,16,yes,1,
+validation,373,SW_Nana,7,Exp_14_Dec_2019_0945am,19,yes,1,second harmonic visible
+validation,789,SW_Nana,8,Exp_11_Jan_2020_0945am,16,yes,1,second harmonic visible
+train,5799,SW_Nana,9,Exp_17_Feb_2020_1145am,21,partly,1,"short: steep rise, cap at 16 kHz, drop (the end only)"
+train,4254,SW_Nana,10,Exp_11_Mar_2020_1145am,16,yes,1,
+test,392,SW_Nana,11,Exp_19_Nov_2019_1145am,16,yes,1,2.0 s; very slow and straight
+train,5193,SW_Nana,12,Exp_17_Dec_2019_1045am,16,yes,1,
+train,4518,SW_Nana,13,Exp_04_Jan_2020_1345pm,22,yes,1,
+validation,902,SW_Nana,14,Exp_09_Feb_2020_1345pm,17,yes,1,capped end
+test,851,SW_Nana,15,Exp_02_Mar_2020_1145am,20,yes,1,capped end
+train,2314,SW_Nana,16,Exp_21_Nov_2019_0945am,16,yes,1,
+train,260,SW_Nana,17,Exp_06_Dec_2019_1245pm,18,yes,1,dip before the rise; capped end
+train,3197,SW_Nana,18,Exp_16_Jan_2020_1245pm,16,yes,1,capped end
+validation,1203,SW_Nana,19,Exp_16_Feb_2020_1545pm,16,yes,1,
+test,64,SW_Nana,20,Exp_05_Mar_2020_1145am,24,yes,1,
+train,1360,SW_Nana,21,Exp_21_Nov_2019_1345pm,24,partly,1,0.23 s fragment: dip then rise
+validation,713,SW_Nana,22,Exp_13_Dec_2019_1345pm,20,yes,1,capped end
+train,593,SW_Nana,23,Exp_17_Jan_2020_1245pm,23,partly,1,faint; only the upper part of the rise
+train,3647,SW_Nana,24,Exp_17_Feb_2020_1145am,17,yes,1,capped end; another whistle above
+train,471,SW_Nana,25,Exp_09_Mar_2020_1545pm,17,yes,1,capped end
+test,593,SW_Nana,26,Exp_19_Nov_2019_0945am,21,partly,1,0.29 s; steep rise 11 to 17 kHz only
+train,5183,SW_Nana,27,Exp_13_Dec_2019_0945am,16,yes,1,
+train,3707,SW_Nana,28,Exp_04_Jan_2020_1345pm,16,yes,1,
+train,2358,SW_Nana,29,Exp_14_Feb_2020_1145am,16,yes,1,
+train,2578,SW_Nana,30,Exp_09_Mar_2020_1545pm,17,yes,1,rounded top near 16 kHz with slight fall
+train,2175,SW_Neo,1,Exp_19_Nov_2019_1545pm,4,partly,1,only the falling part; faint
+train,3367,SW_Neo,2,Exp_05_Dec_2019_1545pm,3,yes,1,low flat step faint
+test,1121,SW_Neo,3,Exp_15_Jan_2020_0945am,2,yes,1,
+train,3169,SW_Neo,4,Exp_17_Feb_2020_0945am,13,partly,1,arch falls to 8 kHz; no low flat step
+train,1859,SW_Neo,5,Exp_09_Mar_2020_1545pm,7,yes,1,
+train,3610,SW_Neo,6,Exp_23_Nov_2019_0945am,3,no,,large arch 6 to 11 to 3 kHz then rising again; not the Neo pattern
+validation,665,SW_Neo,7,Exp_09_Dec_2019_1145am,3,yes,1,
+train,3585,SW_Neo,8,Exp_08_Jan_2020_1245pm,2,yes,1,
+test,105,SW_Neo,9,Exp_06_Feb_2020_1145am,3,yes,1,
+train,1768,SW_Neo,10,Exp_12_Mar_2020_1345pm,2,yes,1,
+validation,74,SW_Neo,11,Exp_23_Nov_2019_1145am,10,partly,1,short: rising start and level 10.5 kHz only
+train,5536,SW_Neo,12,Exp_17_Dec_2019_1145am,10,partly,1,short falling piece only
+test,824,SW_Neo,13,Exp_09_Jan_2020_1145am,3,yes,1,
+train,5812,SW_Neo,14,Exp_09_Feb_2020_0945am,3,partly,1,long arch to 8.5 kHz; no low flat step
+test,868,SW_Neo,15,Exp_09_Mar_2020_0945am,13,partly,1,faint arch only
+train,5024,SW_Neo,16,Exp_23_Nov_2019_0945am,10,partly,1,short arch only
+train,290,SW_Neo,17,Exp_07_Dec_2019_1245pm,2,yes,1,
+train,5713,SW_Neo,18,Exp_08_Jan_2020_1245pm,3,yes,1,faint low step
+train,1290,SW_Neo,19,Exp_03_Feb_2020_1545pm,3,partly,1,long wavy plateau near 11 kHz then fall to 5 kHz; no step
+train,3258,SW_Neo,20,Exp_03_Mar_2020_1345pm,4,no,,"slow wave: rise, long dip, rise to a level end; 1.5 s"
+train,4494,SW_Neo,21,Exp_26_Nov_2019_1345pm,2,partly,1,faint level piece only
+train,4827,SW_Neo,22,Exp_07_Dec_2019_1245pm,3,yes,1,
+train,5118,SW_Neo,23,Exp_03_Jan_2020_1145am,8,partly,1,faint arch only
+train,2223,SW_Neo,24,Exp_01_Feb_2020_1545pm,3,yes,1,
+train,329,SW_Neo,25,Exp_07_Mar_2020_0945am,3,yes,1,
+validation,478,SW_Neo,26,13-11-19-1221,1,yes,1,the fall glides into the low flat part
+train,5042,SW_Neo,27,Exp_17_Dec_2019_1545pm,1,yes,1,
+test,40,SW_Neo,28,Exp_04_Jan_2020_0945am,1,yes,1,a large falling whistle crosses it
+validation,865,SW_Neo,29,Exp_03_Feb_2020_1045am,4,partly,1,noisy wavy arch near 11 to 12 kHz
+train,929,SW_Neo,30,Exp_03_Mar_2020_1345pm,4,partly,1,"rise, level, fall; no low step"
+validation,1184,SW_Nikita,1,Exp_22_Nov_2019_1345pm,39,no,,0.21 s: small low rise near 8 kHz only
+train,3495,SW_Nikita,2,Exp_12_Dec_2019_1045am,34,yes,1,falls in steps to 11.5 kHz
+train,5816,SW_Nikita,3,Exp_02_Jan_2020_1345pm,29,yes,1,
+train,1854,SW_Nikita,4,Exp_15_Feb_2020_1045am,39,yes,1,long fall to 8 kHz
+train,1905,SW_Nikita,5,Exp_11_Mar_2020_1145am,38,unreadable,,0.26 s near-vertical stroke
+test,536,SW_Nikita,6,Exp_23_Nov_2019_1245pm,34,yes,1,
+train,2284,SW_Nikita,7,Exp_17_Dec_2019_0945am,34,partly,1,high level piece only; separate low rise below
+train,3266,SW_Nikita,8,Exp_01_Jan_2020_1245pm,34,yes,1,short fall to 15 kHz
+train,26,SW_Nikita,9,Exp_17_Feb_2020_1045am,39,unreadable,,0.13 s
+validation,1186,SW_Nikita,10,Exp_07_Mar_2020_1345pm,37,partly,1,steep fall 15.5 to 7.5 kHz; top not seen
+validation,1189,SW_Nikita,11,Exp_23_Nov_2019_1145am,31,yes,1,
+train,5600,SW_Nikita,12,Exp_17_Dec_2019_0945am,25,yes,3,three high tops separated by deep drops to about 9 kHz; a parallel lower copy
+train,2559,SW_Nikita,13,Exp_16_Jan_2020_1245pm,33,yes,1,
+train,3164,SW_Nikita,14,Exp_02_Feb_2020_1245pm,34,partly,1,0.31 s; top only
+train,2159,SW_Nikita,15,Exp_11_Mar_2020_1145am,29,partly,1,a single deep V 16 to 7 to 15 kHz
+test,453,SW_Nikita,16,Exp_19_Nov_2019_1145am,32,yes,1,
+train,3213,SW_Nikita,17,Exp_17_Dec_2019_0945am,32,yes,1,
+test,101,SW_Nikita,18,Exp_09_Jan_2020_1145am,34,yes,1,
+train,4912,SW_Nikita,19,Exp_15_Feb_2020_1345pm,32,yes,1,
+train,1642,SW_Nikita,20,Exp_01_Mar_2020_1145am,33,yes,2,drop then rise to a second top cut by the clip end
+train,2873,SW_Nikita,21,Exp_28_Nov_2019_0945am,34,yes,1,
+train,4972,SW_Nikita,22,Exp_07_Dec_2019_0845am,28,unreadable,,very faint
+train,3622,SW_Nikita,23,Exp_02_Jan_2020_1345pm,25,yes,3,three tops near 17 kHz with deep drops to 5.5 kHz
+train,3432,SW_Nikita,24,Exp_15_Feb_2020_1045am,34,yes,1,
+train,130,SW_Nikita,25,Exp_09_Mar_2020_1545pm,26,no,,long rise 7 to 14 kHz then fall to 8 kHz; 1.3 s
+test,1022,SW_Nikita,26,Exp_19_Nov_2019_1145am,31,yes,2,drop to 7.5 kHz then a second shorter top at 15.5 kHz
+train,5754,SW_Nikita,27,Exp_07_Dec_2019_0845am,32,yes,1,
+validation,500,SW_Nikita,28,Exp_03_Jan_2020_1045am,33,yes,1,faint
+train,5472,SW_Nikita,29,Exp_02_Feb_2020_1245pm,28,partly,1,faint fall 13 to 7 kHz
+train,5486,SW_Nikita,30,Exp_11_Mar_2020_1145am,38,unreadable,,0.14 s
+train,1933,SW_Shy,1,Exp_16_Nov_2019_1045am,62,yes,1,dome higher than usual; top near 13.5 kHz
+train,5780,SW_Shy,2,Exp_11_Dec_2019_1145am,64,partly,1,rise only 5 to 9 kHz
+train,4707,SW_Shy,3,Exp_04_Jan_2020_1045am,62,yes,1,
+train,3244,SW_Shy,4,Exp_06_Feb_2020_1345pm,64,yes,1,harmonic above
+test,429,SW_Shy,5,Exp_10_Mar_2020_0845am,62,partly,1,very flat dome 8.5 to 10.5 kHz; 1.3 s
+train,950,SW_Shy,6,Exp_21_Nov_2019_1145am,62,yes,1,
+train,3186,SW_Shy,7,Exp_17_Dec_2019_1145am,64,yes,1,starts with a short fall
+train,1918,SW_Shy,8,Exp_02_Jan_2020_1245pm,62,yes,1,harmonic above
+train,2165,SW_Shy,9,Exp_17_Feb_2020_1345pm,64,yes,1,
+train,1931,SW_Shy,10,Exp_06_Mar_2020_1545pm,62,partly,1,rise only; accelerating to 12.5 kHz (Nana-like)
+validation,794,SW_Shy,11,Exp_26_Nov_2019_0845am,64,partly,1,rise only; straight 4 to 11.5 kHz
+train,811,SW_Shy,12,Exp_05_Dec_2019_1545pm,62,yes,1,"dome higher, near 15 kHz"
+train,5666,SW_Shy,13,Exp_01_Jan_2020_1345pm,63,yes,2,"dome then a second rise to 9 kHz at the end (cut, or another whistle)"
+train,232,SW_Shy,14,Exp_04_Feb_2020_1245pm,62,yes,1,shallow
+test,948,SW_Shy,15,Exp_11_Mar_2020_1545pm,65,no,,steep fall 14 to 8 kHz
+test,167,SW_Shy,16,Exp_27_Nov_2019_1345pm,65,partly,1,0.25 s rise only
+train,4029,SW_Shy,17,Exp_13_Dec_2019_1545pm,65,partly,1,faint low dome
+train,1836,SW_Shy,18,Exp_17_Jan_2020_1245pm,64,yes,1,
+train,183,SW_Shy,19,Exp_05_Feb_2020_0945am,62,yes,1,
+validation,37,SW_Shy,20,Exp_11_Mar_2020_0945am,64,unreadable,,faint V-shaped pieces
+validation,123,SW_Shy,21,13-11-19-1221,62,partly,1,faint dome late in a noisy clip
+train,9,SW_Shy,22,Exp_17_Dec_2019_1145am,63,yes,2,two domes each falling at the end; harmonic above
+train,3319,SW_Shy,23,Exp_17_Jan_2020_1345pm,64,partly,1,0.42 s slight rise
+train,1436,SW_Shy,24,Exp_15_Feb_2020_1045am,62,yes,1,
+train,1058,SW_Shy,25,Exp_05_Mar_2020_1545pm,62,yes,1,long bumpy rise
+test,699,SW_Shy,26,Exp_20_Nov_2019_1145am,64,yes,2,"dome, fall, then a second rise at the end; harmonic above"
+validation,866,SW_Shy,27,Exp_14_Dec_2019_0945am,62,yes,1,
+train,2754,SW_Shy,28,Exp_04_Jan_2020_1145am,64,yes,1,low shallow dome
+train,5150,SW_Shy,29,Exp_05_Feb_2020_1545pm,63,partly,1,fragmented rises
+test,390,SW_Shy,30,Exp_20_Nov_2019_1145am,64,yes,1,another falling whistle crosses it
+train,5781,SW_Yosefa,1,Exp_18_Nov_2019_1545pm,59,yes,1,short flat start near 5 kHz
+validation,569,SW_Yosefa,2,Exp_13_Dec_2019_1345pm,61,partly,1,0.35 s steep rise 4.5 to 7 kHz
+train,5299,SW_Yosefa,3,Exp_01_Jan_2020_1345pm,59,yes,1,short flat start
+train,1092,SW_Yosefa,4,Exp_04_Feb_2020_1145am,55,no,,noisy; short strokes and a high fragment; no clear upsweep
+train,941,SW_Yosefa,5,Exp_11_Mar_2020_1145am,60,yes,1,steep; noisy
+train,2734,SW_Yosefa,6,Exp_23_Nov_2019_1545pm,59,yes,1,second harmonic
+train,1039,SW_Yosefa,7,Exp_13_Dec_2019_1545pm,61,yes,1,
+train,2757,SW_Yosefa,8,Exp_07_Jan_2020_1545pm,57,yes,1,steep 6 to 17 kHz; broken
+train,2107,SW_Yosefa,9,Exp_15_Feb_2020_1345pm,61,yes,1,
+train,3329,SW_Yosefa,10,Exp_03_Mar_2020_1345pm,58,yes,1,steep 8 to 17.5 kHz
+test,939,SW_Yosefa,11,Exp_16_Nov_2019_0545am,56,yes,1,very steep start then slower; harmonic
+train,2499,SW_Yosefa,12,Exp_07_Dec_2019_0845am,61,yes,1,accelerating; harmonic
+test,1191,SW_Yosefa,13,Exp_09_Jan_2020_1145am,59,yes,1,slow; flat start
+train,5348,SW_Yosefa,14,Exp_03_Feb_2020_1545pm,54,no,,wavy shape 7 to 11 kHz with a dip and a bump
+train,5164,SW_Yosefa,15,Exp_04_Mar_2020_1345pm,58,yes,1,accelerating
+train,5703,SW_Yosefa,16,Exp_23_Nov_2019_0945am,59,yes,1,
+train,1409,SW_Yosefa,17,Exp_07_Dec_2019_0945am,58,yes,1,1.24 s; harmonic
+test,459,SW_Yosefa,18,Exp_09_Jan_2020_1145am,59,yes,1,
+train,279,SW_Yosefa,19,Exp_05_Feb_2020_1545pm,58,yes,1,
+validation,89,SW_Yosefa,20,Exp_04_Mar_2020_1545pm,59,yes,1,
+validation,534,SW_Yosefa,21,13-11-19-1221,58,yes,1,accelerating with a small cap and drop at the end (Nana-like)
+train,2544,SW_Yosefa,22,Exp_17_Dec_2019_1145am,57,partly,1,steep rise then dip; another line above
+train,3179,SW_Yosefa,23,Exp_06_Jan_2020_0845am,54,yes,1,
+validation,427,SW_Yosefa,24,Exp_17_Feb_2020_0845am,58,yes,1,
+train,5417,SW_Yosefa,25,Exp_09_Mar_2020_1545pm,56,partly,1,starts with a drop from 16 kHz then rises 6 to 9.5 kHz
+train,5814,SW_Yosefa,26,Exp_21_Nov_2019_1345pm,59,partly,1,0.34 s short rise
+train,4698,SW_Yosefa,27,Exp_17_Dec_2019_1345pm,59,yes,1,
+train,1489,SW_Yosefa,28,Exp_01_Jan_2020_1045am,59,yes,1,harmonic
+train,463,SW_Yosefa,29,Exp_06_Feb_2020_1345pm,60,unreadable,,heavy pulsed noise
+train,1389,SW_Yosefa,30,Exp_09_Mar_2020_1545pm,58,yes,1,accelerating to 15.5 kHz
