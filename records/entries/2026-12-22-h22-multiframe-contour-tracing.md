@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: T05
 owner: @kirylsol
-pr: draft
+pr: 18
 question: Calibrated strictly on OpenWhistle (S01) train/validation, does multi-frame 13-frame 2D oriented ridge integration + path-integrated SNR + H19 15 s temporal median + frozen H12 detector gating (T3) reach >=40% wild contour recall on S02 DCLDE 2011 with >=65% precision, <=150 Hz error, and <=3.0 FA/min on whistle-free ocean audio?
 result: S02 eval (6 files, 782.44 s, 2,479 qualifying GT contours; 1,496 abstained): T3 nearly tripled wild recall to 0.380 (+0.243 over H19 T2's 0.137; 3.3x over T1_fixed 0.116; 32.5x over B0 0.012; Palmyra 0.404, SoCal 0.350; 6/6 files and 6/6 LOFO 0.368-0.410 >= 0.35), with 0.964 raw / 0.965 harmonic-aware precision, 0.625 1-to-1 ratio, 54.1 Hz median error (0.08 st), 0.85/0.89 coverage, 1.22 fragments, and 0.00 FA/min (0 FA in 135.95 s, vs 24.72 FA/min without H12 gate); S01 test 0.958 recall & 0.0024 DET FPR (0.57 FA/min); passes 5/6 criteria, misses C1 (>=0.400) by 0.020
 verdict: inconclusive
