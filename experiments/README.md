@@ -376,3 +376,26 @@ Expected output (key lines):
 | Verdict | (1) holds, (2) does not hold: **inconclusive** |
 
 Figures written to `assets/figures/h11/`: `session-counts-vs-null.png`, `time-of-day.png`, `dense-session-timeline.png`, eleven contact sheets `sheet-*.png` (2.1 MB in all) and `sheet-index.csv`, which maps each tile to its clip. The hand codes for those tiles are in [h11-nsw-reading.csv](h11-nsw-reading.csv): one row per tile, with `shape` (downsweep, plateau-drop, hump, hump-drop, drop-flat, upsweep, flat, multi, unclear), rough `start_khz` and `end_khz` read off the tile, and `legibility` (clear, faint, unclear). They are manual and are not reproduced by the script.
+
+## H12 (T05): lagoon-to-wild whistle detector transfer
+
+Plan: [h12-wild-transfer-plan.md](h12-wild-transfer-plan.md). Track: [wild transfer](../theories/current/wild-transfer.md). Needs numpy, pandas, scipy, scikit-learn and soundfile. Reads OpenWhistle `Detection-Finetuning` ([S01](../SOURCES.md#s01), revision `c2e89807b51142e106b76d486f4cf620ec63c1fb`; `labels.csv` SHA-256 `e86b0165c8ef9a415af18d2feb1ed6ee7af428f8c572a7545699fb308d178a11`) and all six DCLDE 2011 bottlenose evaluation WAV + `.ann` pairs ([S02](../SOURCES.md#s02), verified against `manifest-2011.csv` and `manifest-eval-wavs.csv`).
+
+```sh
+python3 -I experiments/h12_wild_transfer.py "$D/S01/detection" "$D/S02"
+```
+
+Single-threaded, seeded (`20261222`) and deterministic (two runs printed identical output apart from the `runtime:` line; about 2 minutes on one core). It verifies all input SHA-256 checksums, selects one of eight classifiers and its F1 threshold strictly on OpenWhistle `train`/`validation` (38 gain-, tilt-, and pitch-location-invariant 3–22 kHz tonal ridge features), calibrates three simple energy baselines (`B1` peak-to-median, `B2` temporal burstiness, `B3` 3–22 vs 0.5–48 kHz band ratio) on OpenWhistle `validation`, and scores the frozen models once on OpenWhistle `test` and DCLDE 2011 evaluation (192 kHz WAVs polyphase-decimated 2:1 to 96 kHz, 0.500 s windows, 0.250 s hop).
+
+Expected output (chosen on OpenWhistle `validation`: `LR(C=10.0)`, frozen threshold `0.7200`, val PR-AUC `0.9979`; `B1` threshold `21.503 dB`):
+
+| Evaluation subset | Model | F1 | Recall | Precision | FPR | PR-AUC | ROC-AUC | Rec@FPR10 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| OpenWhistle `test` (840 clips) | OW `LR(C=10.0)` | 0.982 | 0.969 | 0.995 | 0.005 | 0.996 | 0.993 | 0.993 |
+| OpenWhistle `test` (840 clips) | `B1` (peak-med) | 0.753 | 0.931 | 0.633 | 0.540 | 0.721 | 0.778 | 0.295 |
+| DCLDE pooled (3,121 windows) | OW `LR(C=10.0)` | 0.844 | 0.732 | 0.995 | 0.008 | 0.982 | 0.956 | 0.903 |
+| DCLDE pooled (3,121 windows) | `B1` (peak-med) | 0.313 | 0.203 | 0.675 | 0.212 | 0.709 | 0.556 | 0.117 |
+| DCLDE Palmyra Atoll (1,608 windows) | OW `LR(C=10.0)` | 0.836 | 0.720 | 0.996 | 0.012 | 0.988 | 0.950 | 0.890 |
+| DCLDE Southern California (1,513 windows) | OW `LR(C=10.0)` | 0.855 | 0.751 | 0.994 | 0.006 | 0.979 | 0.967 | 0.928 |
+
+Event-level merged detections on DCLDE pooled (2,479 qualifying contours `>= 50 ms` in 3–22 kHz out of 3,975 total): OW contour recall `0.905` (`2,244/2,479`), merged-event recall `0.770` (`530/688`), predicted-event precision `0.994` (`171/172`), event F1 `0.868` (vs `B1` contour recall `0.296`, event F1 `0.312`). OW beats `B1` on F1 and PR-AUC in 6 of 6 files and all 6 leave-one-file-out folds (`dF1` `+0.475` to `+0.586`, `dPR-AUC` `+0.133` to `+0.315`). Non-overlapping 0.5 s windows (`n = 1,562`) give OW F1 `0.842` vs `B1` `0.319`. The last line reads `plan verdict: supported`. Choices the plan left open are listed in `OPEN_CHOICES` and printed at the top of the output.
