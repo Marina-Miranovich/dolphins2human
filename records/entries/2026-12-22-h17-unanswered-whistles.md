@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: T02
 owner: @kirylsol
-pr: draft
+pr: 11
 question: In OpenWhistle active multi-type stretches, does an unanswered signature whistle (no other type in 10 s) elicit contact-call persistence (D < 0) or conversation quit (D > 0) within 10 s after exact time-reversal control (D = F - R) and 200-world planted-reaction calibration (H17)?
 result: Held-out validation + test pooled (116 sessions, 802 forward / 765 backward opportunities, 47 / 49 qualifying sessions): raw F = -0.1456 (p_F = 0.0141) is weaker than backward R = -0.2029 (D_raw = +0.0573, p_D = 0.4341); history-adjusted F = -0.0389 (95% CI -0.1217 to +0.0499, p_F = 0.3934), R = -0.0936 (-0.1940 to +0.0119), net D = F - R = +0.0547 (-0.0576 to +0.1735, p_D = 0.3582); 0 of 6 common types and 0 of 12 (C, H) windows reach p_D <= 0.05; 200-world null false-alarm rate 4.5% (SD(D) = 0.0609), power <= 28.5% at +/-20% planted reactions (but >=15% contact-call repeats give D >= obs in <=2.5% of worlds)
 verdict: inconclusive
