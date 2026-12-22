@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: T05
 owner: @kirylsol
-pr: draft
+pr: 5
 question: Does a whistle detector fixed strictly on OpenWhistle lagoon clips transfer to wild DCLDE 2011 recordings from Palmyra Atoll and Southern California and beat a simple 3-22 kHz band-energy baseline?
 result: Pooled DCLDE evaluation window F1 0.844 (Rec 0.732, Prec 0.995, FPR 0.008, PR-AUC 0.982, ROC-AUC 0.956, Rec@FPR10 0.903; 3,121 windows, 2,134 positive) vs B1 peak-to-median energy baseline F1 0.313 (Rec 0.203, Prec 0.675, FPR 0.212, PR-AUC 0.709, ROC-AUC 0.556, Rec@FPR10 0.117); Palmyra F1 0.836 vs 0.312, SoCal F1 0.855 vs 0.313; contour recall 0.905 (2,244/2,479) and predicted-event precision 0.994 (171/172) vs B1 0.296 and 0.856; beats B1 on 6 of 6 files and all 6 LOO folds (dF1 +0.475 to +0.586); OpenWhistle test F1 0.982 vs 0.753
 verdict: supported
