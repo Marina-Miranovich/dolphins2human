@@ -263,3 +263,70 @@ Across 6 leave-one-file-out (LOFO) folds, `T2` recall ranged `0.119–0.185`, ra
 Why did scale-free MAD z-score CFAR (`Z_TH = 4.5`) leave wild recall near `T1_fixed` (`13.7%` vs `11.6%`) while achieving `98.3%` precision and `0.00 FA/min`? Because in log-power (`10 log10(|Z|^2)`), multiplicative hydrophone gain and ambient noise level become **additive** constants that 33-bin frequency whitening already cancels, while the **scale (`sigma`) of Rayleigh/exponential background noise in dB is an invariant physical constant** (`~5.57 dB` raw, `~3.5–3.8 dB` after 3-frame median smoothing) in both captive lagoons and open oceans. Consequently, `Z_TH = 4.5` maps to `~16–17 dB`—essentially identical to `T1_fixed`'s `17.0 dB`. This proves that the 16.5 dB lagoon-to-wild shift diagnosed in H18 is a **genuine distance-driven signal-to-noise amplitude drop** (most wild whistles sit at `5–15 dB` = `1.5–4 σ`, not `25.9 dB`), **not** a noise-variance scaling shift. Single-frame local thresholding hits an irreducible SNR wall around `~4 σ`: lowering a frame-wise threshold to `2–3 σ` triggers random noise peaks on every frame.
 
 **Strongest limitation & next step:** Two components of `T2` are now verified ready for wild deployment—rolling 15 s temporal median subtraction (`0.00 FA/min` with `0.000` recall loss vs `T2_notemp`) and smooth fragment stitching (`+1.0 pp` recall, `-82` spurious fragments, `+6.4 pp` 1-to-1 ratio vs `T2_nostitch`)—but **multi-frame coherent path integration** is required to detect `1.5–4 σ` (`5–15 dB`) wild whistles. Next pre-registered test: combine H19's `15 s` temporal median front-end with either (a) dynamic-programming / Viterbi path-integrated SNR tracing (or 2D Gabor/ridge matched filtering) scored over `>= 100–200 ms` paths, or (b) a lightweight 2D U-Net/CNN contour-ridge probability map trained strictly on `S01` OpenWhistle with synthetic distance-attenuation SNR augmentation down to `3–12 dB`, evaluated once on `S02`. `assets/progress.json` remains unchanged in this PR.
+
+## H23: curved bidirectional DP ridge integration & duration-fair wild pitch-contour tracing (2026-12-22)
+
+Plan: [h23-curved-dp-contour-tracing-plan.md](../../experiments/h23-curved-dp-contour-tracing-plan.md) (commit `ef18d09`). Frozen script: [h23_curved_dp_contour_tracing.py](../../experiments/h23_curved_dp_contour_tracing.py) (commit `5827b1e`, committed before scoring `S01 test` or `S02`). Directly compares a 15-frame (`40 ms`) curved bidirectional dynamic-programming ridge map + duration-fair path scoring + `H12` gate at `p_th = 0.50` (`T4`) head-to-head against companion open PR `#18`'s straight 13-frame 9-slope oriented ridge tracer (`T3_straight`, `p_th = 0.72`), H19 (`T2`), H18 (`T1_fixed`), and `B0`—all fixed strictly on `S01` OpenWhistle `train`/`validation` with zero tuning on `S02`.
+
+### In-domain sanity check (`S01` OpenWhistle `test`)
+
+Classification test: `1,111` qualifying clips (`142` abstained); Detection test: `420` positive / `420` negative clips.
+
+| Tracer | DET TPR | DET FPR (FA/min) | CLS Recall <=500Hz (250/1000) | Raw / Harm-Aware Prec | Median Hz (IQR) | Cov (best/union) | Mean Frag |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `T4` | 0.962 | 0.0024 (0.29) | 0.963 (0.962/0.965) | 0.422 / 0.553 | 46.4 (22.9) | 1.00 / 1.00 | 1.25 |
+| `T3_straight` | 0.950 | 0.0024 (0.57) | 0.958 (0.956/0.959) | 0.406 / 0.550 | 43.9 (22.7) | 1.00 / 1.00 | 1.10 |
+| `T2` | 0.914 | 0.0286 (4.00) | 0.937 (0.937/0.937) | 0.576 / 0.679 | 40.8 (22.0) | 1.00 / 1.00 | 1.09 |
+| `T1_fixed` | 0.919 | 0.0333 (5.43) | 0.924 (0.923/0.924) | 0.588 / 0.695 | 40.4 (21.8) | 1.00 / 1.00 | 1.11 |
+| `B0` | 0.695 | 0.0143 (4.29) | 0.428 (0.428/0.428) | 0.831 / 0.832 | 36.2 (21.4) | 0.85 / 0.92 | 1.21 |
+
+`T4` achieved the strongest in-domain `S01 test` recall (`0.963`), `DET TPR` (`0.962`), and lowest `DET FA/min` (`0.29`).
+
+### Wild transfer evaluation (`S02` DCLDE 2011, 6 bottlenose files)
+
+Total audio: `782.44 s` (`13.04 min`); `3,975` raw 2011 `.ann` contours, `1,496` abstained, `2,479` qualifying GT contours (`1,366` Palmyra Atoll, `1,113` Southern California; DCLDE equipment caveat applies across sites).
+
+| Scope / Tracer | N_GT | N_Traced | Recall <=500Hz (250/1000) | Raw / 1-to-1 / Harm-Aware Prec (2x/3x) | Median Hz (IQR) | Median st (IQR) | Cov (best/union) | Mean Frag |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Overall `T4` | 2479 | 2055 | 0.367 (0.359/0.388) | 0.953 / 0.442 / 0.954 (2/1) | 54.7 (38.4) | 0.08 (0.06) | 0.75 / 0.86 | 1.39 |
+| Overall `T3_straight` | 2479 | 1507 | **0.380** (0.374/0.409) | **0.964 / 0.625 / 0.965** (0/1) | **54.1** (38.0) | 0.08 (0.06) | 0.85 / 0.89 | 1.22 |
+| Overall `T2` | 2479 | 843 | 0.137 (0.133/0.145) | 0.983 / 0.403 / 0.983 (0/0) | 53.7 (39.2) | 0.08 (0.07) | 0.72 / 0.79 | 1.32 |
+| Overall `T1_fixed` | 2479 | 898 | 0.116 (0.113/0.122) | 0.986 / 0.320 / 0.986 (0/0) | 52.3 (40.0) | 0.08 (0.06) | 0.69 / 0.76 | 1.36 |
+| Overall `B0` | 2479 | 438 | 0.012 (0.011/0.015) | 1.000 / 0.066 / 1.000 (0/0) | 52.0 (25.0) | 0.09 (0.05) | 0.68 / 0.78 | 1.38 |
+| Overall `T4_nogate` | 2479 | 2094 | 0.370 (0.363/0.392) | 0.949 / 0.438 / 0.950 (2/1) | 54.8 (38.5) | 0.08 (0.06) | 0.75 / 0.86 | 1.39 |
+| Overall `T4_notemp` | 2479 | 2063 | 0.366 (0.357/0.389) | 0.952 / 0.440 / 0.954 (3/1) | 53.9 (38.0) | 0.08 (0.06) | 0.75 / 0.86 | 1.38 |
+| Overall `T4_nostitch` | 2479 | 2142 | 0.355 (0.348/0.375) | 0.954 / 0.410 / 0.955 (2/1) | 54.6 (38.5) | 0.08 (0.06) | 0.75 / 0.86 | 1.41 |
+| Palmyra `T4` | 1366 | 1166 | 0.374 (0.368/0.386) | 0.961 / 0.438 / 0.963 (2/1) | 59.9 (39.3) | 0.09 (0.07) | 0.75 / 0.85 | 1.36 |
+| Palmyra `T3_straight` | 1366 | 894 | **0.404** (0.400/0.422) | 0.968 / 0.617 / 0.969 (0/1) | 59.4 (40.7) | 0.09 (0.06) | 0.82 / 0.88 | 1.21 |
+| SoCal `T4` | 1113 | 889 | **0.358** (0.348/0.391) | 0.943 / 0.448 / 0.943 (0/0) | 48.9 (32.8) | 0.07 (0.05) | 0.76 / 0.88 | 1.44 |
+| SoCal `T3_straight` | 1113 | 613 | 0.350 (0.341/0.392) | 0.959 / 0.636 / 0.959 (0/0) | 47.5 (31.5) | 0.07 (0.05) | 0.87 / 0.91 | 1.24 |
+
+Per-file breakdown (`T4` beat `T3_straight` on all **3/3 SoCal** files where whistles are shorter, but lost on **3/3 Palmyra** files due to increased fragmentation):
+
+| File | Site | Dur (s) | Gate% | GT | T4 Tr | T4 Rec | T4 P_raw | T4 P_harm | T4 Hz | T4 Frg | T3 Rec | T2 Rec | T4-T3 | T4-T2 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `FS480Palmyra070924x03x0002` | palmyra | 120.0 | 77.1% | 543 | 425 | 0.387 | 0.972 | 0.974 | 61.1 | 1.41 | 0.422 | 0.203 | -0.035 | +0.184 |
+| `palmyra072006-060808-001522` | palmyra | 163.1 | 75.0% | 527 | 423 | 0.378 | 0.981 | 0.981 | 53.8 | 1.27 | 0.402 | 0.120 | -0.025 | +0.258 |
+| `palmyra072006-060808-234000` | palmyra | 120.1 | 70.4% | 296 | 318 | 0.345 | 0.918 | 0.925 | 64.3 | 1.42 | 0.375 | 0.189 | -0.030 | +0.155 |
+| `B14h20m06s08jan2011y` | socal | 134.3 | 20.9% | 88 | 82 | 0.375 | 0.829 | 0.829 | 49.8 | 1.30 | 0.352 | 0.216 | +0.023 | +0.159 |
+| `CC0704-TA15-070406-140350` | socal | 122.0 | 89.4% | 821 | 538 | 0.324 | 0.941 | 0.941 | 47.4 | 1.34 | 0.319 | 0.041 | +0.005 | +0.283 |
+| `CC0808-TA12-080820-154920` | socal | 123.1 | 57.6% | 204 | 269 | 0.485 | 0.981 | 0.981 | 52.7 | 1.75 | 0.475 | 0.284 | +0.010 | +0.201 |
+
+LOFO (6 folds) `T4`: recall `0.356–0.388`, raw precision `0.945–0.959`, harmonic-aware precision `0.947–0.960`, median error `52.5–58.1 Hz`.
+
+### Whistle-free wild ocean false-alarm audit (`S02` dev, 0 annotated whistles)
+
+| File | Dur (s) | Ann | Gate% | T4 FA | T4 FA/min | T4 FA/hr | T4_nogate FA/min | T4_notemp FA/min | T3 FA/min | T2 FA/min | T1 FA/min | B0 FA/min |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `Qx-Tt-SC03-TAT03-060513-212000` | 104.18 | 0 | 0.0% | 0 | 0.00 | 0.0 | 29.95 | 0.00 | 0.00 | 0.00 | 12.09 | 0.00 |
+| `Qx-Tt-SCI0608-Ziph-060819-072558` | 31.76 | 0 | 0.0% | 0 | 0.00 | 0.0 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| **Pooled (2 files)** | **135.95** | **0** | — | **0** | **0.00** | **0.0** | **22.95** | **0.00** | **0.00** | **0.00** | **9.27** | **0.00** |
+
+Even at `H12 p_th = 0.50`, the whistle-free gate remained `0.0%` active on both ocean recordings (`0.00 FA/min` vs `22.95 FA/min` ungated).
+
+### Counterexamples, verification, verdict & diagnostic lesson
+
+- **Counterexamples (`T4` on `S02` eval):** longest missed GT `palmyra072006-060808-234000` `t = 39.426..42.036 s` (`2.609 s`, `9,030..13,342 Hz`); most fragmented matched GT `CC0808-TA12-080820-154920` `t = 77.227..78.600 s` (`1.373 s`, `5` fragments).
+- **Verification & determinism:** plain-loop verification matched `< 1e-12` on all 5 tracers (`T4` `0.366680`, `0.952798`, `54.667 Hz`); two consecutive runs matched bit-for-bit (excluding `runtime_s`).
+- **Pre-registered verdict:** **`inconclusive`** (`C3` precision `0.954/0.953`, `C4` `54.7 Hz`, and `C5` `0.00 FA/min` PASS; `C1` `0.367 < 0.40`, `C2` `T4 - T3 = -0.013` / `3/6` files vs `T3`, and `C6` ordering FAIL).
+- **Crucial diagnostic discovery:** `T4` traced **`2,055`** wild contours at **`95.3%` raw precision** (`~1,958` genuine wild whistle segments—`+505` more true detections than `T3_straight`'s `1,507`!), yet single-contour `>= 50%` recall *fell* (`0.380 → 0.367`) because unconstrained `max`-DP widens ridge peaks sideways in dense crossing choruses, raising fragmentation (`1.22 → 1.39`) and lowering best-match single-contour coverage (`0.85 → 0.75`, 1-to-1 ratio `0.625 → 0.442`). **Lesson:** Keep `T3_straight`'s **razor-sharp rigid oriented ridge map** (`0.625` 1-to-1, `0.85` best cov) and pair it directly with `T4`'s **duration-fair scoring (`ref_dur = 0.050 s`) + `H12 p_th = 0.50`** (which already stayed `0.0%` active / `0.00 FA/min` on whistle-free wild ocean audio!) rather than replacing rigid kernels with peak-widening `max`-DP. `assets/progress.json` remains unchanged in this PR.

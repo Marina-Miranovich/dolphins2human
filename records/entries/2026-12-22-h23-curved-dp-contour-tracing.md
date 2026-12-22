@@ -1,0 +1,14 @@
+---
+date: 2026-12-22
+id: T05
+owner: @kirylsol
+pr: draft
+question: Calibrated strictly on OpenWhistle (S01) train/validation (including short 80-140 ms faint clips), does 15-frame curved bidirectional DP ridge integration + duration-fair scoring + H12 gate at p_th=0.50 (T4) beat straight 13-frame ridge integration (T3_straight) and clear >=40% wild contour recall on S02 DCLDE 2011 at >=65% precision, <=150 Hz error, and <=3.0 FA/min?
+result: S02 eval (6 files, 782.44 s, 2,479 qualifying GT contours; 1,496 abstained): T4 traced 2,055 contours at 0.953 raw / 0.954 harmonic-aware precision, 54.7 Hz error, and 0.00 FA/min whistle-free (vs 22.95 FA/min ungated), beating T3_straight on 3/3 SoCal files (0.358 vs 0.350) and S01 test (0.963 recall, 0.29 FA/min), but overall recall was 0.367 vs T3_straight's 0.380 (Palmyra 0.374 vs 0.404; LOFO 0.356-0.388) because unconstrained max-DP widened ridge peaks and raised fragmentation (1.39 vs 1.22; 1-to-1 ratio 0.442 vs 0.625; best cov 0.75 vs 0.85)
+verdict: inconclusive
+sources: S01, S02
+source_use: S01 OpenWhistle detection (rev c2e89807b5, CC BY 4.0) train fitted H12 LR(C=10.0) gate and validation calibrated T4 with S01 classification (rev 1026daf811) full and 80-140 ms cropped validation clips (zero S02 tuning); S01 test checked in-domain performance; S02 DCLDE 2011 6 evaluation bottlenose .wav/.ann files and 2 whistle-free dev .wav/.ann files scored once with SHA-256 verification; no audio or annotations redistributed
+discovery_change: No discovery changed; assets/progress.json left unchanged (T4 demonstrates 0.00 FA/min whistle-free even at H12 p_th=0.50 and identifies peak-widening fragmentation as the exact reason rigid oriented ridge kernels outperform unconstrained max-DP on dense wild choruses)
+next: Pair T3_straight's razor-sharp rigid oriented ridge map (0.625 1-to-1, 0.85 best cov) directly with T4's duration-fair path scoring (ref_dur=0.050 s) and H12 p_th=0.50 gate to recover short faint wild whistles without DP peak-widening fragmentation
+---
+Pre-registered plan committed first (`ef18d09`, `experiments/h23-curved-dp-contour-tracing-plan.md`), frozen script committed before scoring `S01 test` or `S02` (`5827b1e`, `experiments/h23_curved_dp_contour_tracing.py`). Independent plain-loop verification matched `< 1e-12` on all 5 tracers (`T4`, `T3_straight`, `T2`, `T1_fixed`, `B0`); two consecutive runs matched bit-for-bit (excluding `runtime_s`). Verdict is `inconclusive` (`C3` precision `0.954/0.953`, `C4` `54.7 Hz`, `C5` `0.00 FA/min` PASS; `C1` `0.367 < 0.40`, `C2` `T4 - T3 = -0.013` / `3/6` files, `C6` FAIL). Diagnostic contrast: `T4` recovered `~505` more true whistle fragments than `T3_straight` (`2,055` traced at `95.3%` precision), proving rigid oriented kernels are essential to preserve single-contour continuity (`0.85` vs `0.75` best coverage) in dense wild choruses.

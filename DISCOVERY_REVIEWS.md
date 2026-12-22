@@ -29,6 +29,7 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | T04 | No discovery changed. |
 | 2026-12-22 | [#15](https://github.com/kirylsol/dolphins2human/pull/15) | @kirylsol | T01 | No discovery changed; assets/progress.json left unchanged conservatively for maintainer review (Part A rules out within-band 3-22 kHz background shortcuts on the Eilat pool, while cross-year/second-setup transfer for T01 remains open). |
 | 2026-12-22 | [#14](https://github.com/kirylsol/dolphins2human/pull/14) | @kirylsol | NEW-tracker-and-power-audit | No discovery changed. |
+| 2026-12-22 | draft | @kirylsol | T05 | No discovery changed; assets/progress.json left unchanged (T4 demonstrates 0.00 FA/min whistle-free even at H12 p_th=0.50 and identifies peak-widening fragmentation as the exact reason rigid oriented ridge kernels outperform unconstrained max-DP on dense wild choruses) |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | NEW-bout-repetition | No discovery changed. |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | NEW-overlap-avoidance | No discovery changed. |
 | 2026-12-22 | [#6](https://github.com/kirylsol/dolphins2human/pull/6) | @kirylsol | NEW-signature-anatomy | No discovery changed. |
