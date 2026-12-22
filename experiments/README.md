@@ -683,6 +683,13 @@ Plan: [h23-curved-dp-contour-tracing-plan.md](h23-curved-dp-contour-tracing-plan
 
 ```sh
 python3 -I experiments/h23_curved_dp_contour_tracing.py \
+
+## H25 (T05): rigid 2D oriented ridge kernels with duration-fair wild pitch-contour tracing
+
+Plan: [h25-rigid-durfair-contour-tracing-plan.md](h25-rigid-durfair-contour-tracing-plan.md). Track: [wild transfer](../theories/current/wild-transfer.md#h24-rigid-2d-oriented-ridge-kernels-with-duration-fair-wild-tracing-2026-12-22). Needs `numpy`, `pandas`, `scipy`, `scikit-learn`, and `soundfile`, plus local `S01` classification-unbalanced (`rev 1026daf811`), `S01` detection (`rev c2e89807b5`), and `S02` DCLDE 2011 (`manifest-2011.csv`, `manifest-eval-wavs.csv`, `manifest-empty-dev-wavs.csv`, all SHA-256 verified inside the script).
+
+```sh
+python3 -I experiments/h25_rigid_durfair_contour_tracing.py \
     "$D/S01/classification-unbalanced" \
     "$D/S01/detection" \
     "$D/S02"
@@ -715,3 +722,12 @@ About 5.5 minutes on one core; deterministic (two consecutive runs match bit-for
 | `S02 eval` `B0` | 438 | 0.012 (0.011/0.015) | 1.000 / 0.066 / 1.000 | 52.0 (25.0) | 0.68 / 0.78 | 1.38 | 0.00 (`0` FA) |
 
 `T4` beat `T3_straight` on 3/3 SoCal files (`0.358` vs `0.350`) and `S01 test` (`0.963`, `0.29 FA/min`) while keeping `0.00 FA/min` whistle-free at `H12 p_th = 0.50`, but lost on 3/3 Palmyra files (`0.374` vs `0.404`) because unconstrained `max`-DP widened ridge peaks and increased fragmentation (`1.39` vs `1.22`). The last line reads `plan verdict: inconclusive`.
+
+| `S01 test` `T5` | | **0.973** (0.971/0.974) | 0.330 / — / 0.478 | 44.1 (23.0) | 1.00 / 1.00 | 1.12 | 3.14 (`DET` FPR 0.0119) |
+| **`S02 eval` `T5`** | **2026** | **0.495** (0.485/0.521) | **0.935 / 0.605 / 0.938** | **55.2** (41.2) | **0.84 / 0.89** | **1.25** | **0.00** (`0` FA) |
+| `S02 eval` `T5_nogate` | 2075 | 0.499 (0.490/0.526) | 0.929 / 0.596 / 0.932 | 55.3 (41.7) | 0.84 / 0.89 | 1.25 | 52.52 (`119` FA) |
+| `S02 eval` `T3_straight` | 1507 | 0.380 (0.374/0.409) | 0.964 / 0.625 / 0.965 | 54.1 (38.0) | 0.85 / 0.89 | 1.22 | 0.00 (`0` FA) |
+| `S02 eval` `T2` | 843 | 0.137 (0.133/0.145) | 0.983 / 0.403 / 0.983 | 53.7 (39.2) | 0.72 / 0.79 | 1.32 | 0.00 (`0` FA) |
+| `S02 eval` `B0` | 438 | 0.012 (0.011/0.015) | 1.000 / 0.066 / 1.000 | 52.0 (25.0) | 0.68 / 0.78 | 1.38 | 0.00 (`0` FA) |
+
+`T5` passed all 6 pre-registered criteria: `0.495` overall wild recall (`Palmyra 0.503`, `SoCal 0.484`, `6/6` files `0.422–0.569`, `6/6` LOFO `0.478–0.509`), `+0.115` over `T3_straight`, `+0.357` (`3.6×`) over `T2`, `42.3×` over `B0`, `0.938` harmonic-aware precision, `55.2 Hz` median pitch error, and `0.00 FA/min` on whistle-free ocean audio. The last line reads `plan verdict: supported`.
