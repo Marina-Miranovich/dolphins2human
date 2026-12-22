@@ -5,7 +5,7 @@ needs: (a) A leakage-verified masked-f0 within-band (3–22 kHz) background-cond
 ---
 # NEW-within-band-identity-control · Within-band (`3–22 kHz`) identity control & subtype-mix drift resolution
 
-**Stage:** [WHO](../../README.md#what-can-one-dolphin-tell-another) (hardening [T01](whose-whistle.md) H5 and resolving [NEW-signature-drift](signature-drift.md) H8). **Status:** open proposal (not yet tested; no result counted).
+**Stage:** [WHO](../../README.md#what-can-one-dolphin-tell-another) (hardening [T01](whose-whistle.md) H5 and resolving [NEW-signature-drift](signature-drift.md) H8). **Status:** tested in **H20** (merged PR `#15`, 2026-12-22): **Part A supported** (March `whistle` `0.739` vs within-band `3–22 kHz` masked-`f0` background `0.196`, `+0.543` margin; mask-only leakage `0.195`); **Part B refuted** (subtype-turnover rival rejected—small within-subtype drift survives in `SW_Luna` `p = 0.042` and `SW_Yosefa` `p = 0.011`). Full tables in [whose-whistle.md](whose-whistle.md) and [signature-drift.md](signature-drift.md).
 
 ## Premise
 
