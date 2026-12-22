@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: T02
 owner: @kirylsol
-pr: draft
+pr: 10
 question: Across all seven OpenWhistle signature types, does an omnibus multi-scale cross-type timing and acoustic-mark scorer fit on train survive wide (±5–60 s) and tight (±0.5–2.5 s) own-rhythm-preserving twins, pair/overlap ablations, and synthetic shadow-bout rivals on held-out validation + test sessions (H16)?
 result: Held-out val+test pooled (62 qualifying sessions, 44 days, 1,926 SW whistles): PrimaryTiming (10 bins excl <0.5 s) positive in 48/62 sessions (77.4%, 39/44 days, mean +2.035, p_day 0.0001) vs Wide twins and 50/62 (80.6%, 39/44 days, mean +0.582, day 95% CI +0.427 to +0.747, p_day 0.0001, LOSO +0.548..+0.604) vs Tight twins; peaks at on_1_2 (2.637x Wide, 1.510x Tight) and e2s_0.5_1 (3.031x Wide, 1.834x Tight), while co_0_0.5 is depleted (0.354x Wide, 0.176x Tight) due to a hard 0.400 s inter-onset dead-time across all SW labels; MarksOnly collapses to null vs Tight twins (24/62, mean +0.095, p_sess 0.2143, p_day 0.4730); survives dropping Neo<->Dana, Nana<->Yosefa and >=50% box-overlap pairs simultaneously (41/62, 66.1%, Tight mean +0.458, p_day 0.0001); synthetic shadow-bout rivals (shared 30 s bouts, 0.4 s dead-time, 20–40% phase resets) pass frozen Tight in 0–2/10 replicates and never reach real e2s_0.5_1 (max 1.42x vs real 1.834x)
 verdict: supported
