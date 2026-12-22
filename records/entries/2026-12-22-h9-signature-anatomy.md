@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: NEW-signature-anatomy
 owner: @kirylsol
-pr: TBD
+pr: 3
 question: Read by eye from our own spectrograms (no model, no dataset pitch track), does each OpenWhistle signature type have one core shape seen in most renditions, with renditions differing mainly in loop count?
 result: Of 30 seeded clips per type (210, all five months, at most 3 per session), the core shape was seen (yes or partly) in Dana 30 of 30, Luna 29 of 30, Nana 30 of 30, Neo 28 of 30, Nikita 24 of 26 readable, Yosefa 27 of 29 (6 of 6 types at 80% or more; needs 5), but loop count varied in 0 of 6 types (only Nikita repeats, 4 of 26 clips at 2 or 3 loops; needs 3 types); yes-only shares 0.53 (Luna, Neo) to 0.90 (Dana); Neo and Dana separate by start frequency (median 8.3 vs 16.0 kHz) while Nana and Yosefa share a rising shape and start (6.4 vs 6.7 kHz) and differ only in how high they end (11.8 vs 9.8 kHz)
 verdict: inconclusive

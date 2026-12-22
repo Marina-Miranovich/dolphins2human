@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: NEW-non-signature-context
 owner: @kirylsol
-pr: TBD
+pr: 3
 question: Are OpenWhistle's non-signature whistles (NSW_1 to NSW_3) event whistles, concentrated in a minority of sessions and sitting in denser stretches of labeled whistles than signature whistles of the same sessions (H11)?
 result: Concentration holds (top 20% of sessions hold 0.768 of 730 NSWs vs null median 0.540, 97.5th 0.568; share variance 0.02082 vs 97.5th 0.01530; both 100th percentile; holds in 3 of 4 labeling-rate quartiles) but density does not (NSW median of other whistles within ±10 s higher in 50 of 133 sessions, 0.376 vs 0.65 needed, sign test p = 0.26); six of seven signature types are concentrated by the same test; NSW_1 repeats its own type (0.72 nearest-neighbor self share vs 0.25 shuffled) and sits next to SW_Dana more than chance (16 vs 7.0)
 verdict: inconclusive

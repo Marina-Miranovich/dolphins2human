@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: T02
 owner: @kirylsol
-pr: TBD
+pr: 3
 question: Are H6's Neo then Dana and Nana then Yosefa pairs (within 2 s) exchanges, two-part whistles or shared bouts, judged from label timing, a circular time-shift null and direct spectrogram reading with no trained model (H10)?
 result: All 261 sessions; Neo then Dana 74 pairs vs shift-null median 3 (97.5th 9), gap median +1.13 s (IQR 0.665), 2.7% overlap, reverse 47 vs null median 3, 3 of 74 gaps under 0.5 s, 25 of 25 read pairs two distinct whistles; Nana then Yosefa 70 vs null median 1 (97.5th 9), gap median +0.26 s (IQR 0.752), 30.0% overlap, reverse 34 vs 1, 6 of 7 overlapping read pairs one contour carrying both labels; 33 of 42 ordered signature pairs beat the same null (26 of 42 against a 5 to 60 s shift)
 verdict: inconclusive
