@@ -281,3 +281,98 @@ It runs in about 6 s on one core, is deterministic (seed 20261222 with the sessi
 Test sessions with 20 or more whistles below their null median: 11 of 20 (the rule needed 14). The last line reads `plan verdict on test: inconclusive`.
 
 Choices the plan did not fix, written into the script before its first run: "strictly inside" means onset_other < onset < offset_other, so equal onsets do not cover each other (round one counted start_other <= onset); "below the session's null median" is strict; every statistic is read off the same jitter replicates; all sessions count in the pooled share, including one-whistle sessions; signature type is `label_name` (SW_*), and the between-type secondary ignores non-signature whistles on both sides; the dense quarter is local rate at or above each session's own 75th percentile, as round one; avoidance "shows" in a density stratum when its pooled share is below its null 2.5th percentile. Reused from round one: the jitter bounds, the seeding pattern, `summary()` and `local_rate()`; the overlap test itself is new because it is strict. Exploratory additions: same-type overlap, leave one qualifying session out, and a count of sessions tied with their null median (added after the first run; 6 of 20 on test tie, and counting ties as below would give 17 of 20, which is not the planned rule).
+
+## H9 signature anatomy (read by eye)
+
+Plan: [h9-signature-anatomy-plan.md](h9-signature-anatomy-plan.md). Track: [signature anatomy](../theories/current/signature-anatomy.md). Hand codes: [h9-reading.csv](h9-reading.csv); core descriptions: [h9-core-shapes.md](h9-core-shapes.md). Needs numpy, scipy, matplotlib (with Pillow) and pandas; no trained model and no `f0.csv`.
+
+```sh
+python3 -I experiments/h9_signature_anatomy.py "$D/S01/classification-unbalanced"
+# add --reading-dir "$HOME/h9-reading" to also write the unlabeled sheets the reader coded
+# (positions 1 to 10 and 11 to 30 per type) and contour-overlay check sheets
+```
+
+It checks the labels.csv SHA-256 (55fd5fe3...), draws the seeded sample (210 clips: 30 per type, 6 per month, Shy 7/6/6/6/5), computes the verdict from the hand codes, prints the automatic contour features and pair comparisons, and rewrites the 10 PNGs in `assets/figures/h9/` (about 1.5 MB). About 15 to 20 s on 4 cores with the wavs cached, about 1 minute cold. Deterministic: two runs print identical output. Expect:
+
+| Type | Readable | Yes | Partly | No | Unreadable | Match | Loop counts |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| SW_Dana | 30 | 27 | 3 | 0 | 0 | 1.000 | 1:30 |
+| SW_Luna | 30 | 16 | 13 | 1 | 0 | 0.967 | 1:29 |
+| SW_Nana | 30 | 25 | 5 | 0 | 0 | 1.000 | 1:30 |
+| SW_Neo | 30 | 16 | 12 | 2 | 0 | 0.933 | 1:28 |
+| SW_Nikita | 26 | 19 | 5 | 2 | 4 | 0.923 | 1:20 2:2 3:2 |
+| SW_Yosefa | 29 | 23 | 4 | 2 | 1 | 0.931 | 1:27 |
+| SW_Shy | 29 | 19 | 9 | 1 | 1 | 0.966 | 1:25 2:3 |
+
+and the line `types with >=80% match: 6 of 6 (need 5); types with >=2 loop counts each >=10%: 0 of 6 (need 3); types below 60% match: 0 of 6 (refuted at 3). Verdict: inconclusive`. Pair check: Neo vs Dana start 8.31 vs 16.03 kHz (p 6.71e-10); Nana vs Yosefa start 6.40 vs 6.68 kHz (p 0.265), end 11.80 vs 9.78 kHz (p 0.00343). The hand codes are a manual step: rerunning the script repeats the tables from the committed CSV, not the reading.
+
+## H10 (T02): pair timing and direct reading
+
+Asks whether H6's two carrying pairs, Neo then Dana and Nana then Yosefa within 2 s, look like exchanges, two-part whistles or shared bouts ([plan](h10-pair-timing-plan.md), [result](../theories/current/whistle-replies.md#round-three-timing-and-direct-reading-h10-2026-12-22)). No classifier, embedding or trained model, and no `f0.csv`. Reads `labels.csv` from the OpenWhistle export (classification, unbalanced, revision 1026daf811; SHA-256 55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa, checked by the script) and, for the spectrogram sheets, the wav clips beside it.
+
+Numbers only (numpy and pandas):
+
+```sh
+python3 -I experiments/h10_pair_timing.py "$D/S01/classification-unbalanced" --no-figures
+```
+
+Numbers and figures (also needs matplotlib, scipy and soundfile; writes 16 PNGs, about 2.6 MB, to `assets/figures/h10/`):
+
+```sh
+python3 -I experiments/h10_pair_timing.py "$D/S01/classification-unbalanced"
+```
+
+Where matplotlib, scipy or soundfile are installed only in the user site, `-I` hides them; run the second command as `python3 -E -P …` instead (no script or current directory on the path, environment variables ignored). Add `--sample-csv FILE` to write the 50 sampled pairs.
+
+It takes about 12 s without figures and about 30 s with them on one core, and is deterministic (seed 20261222): two runs gave identical output apart from the runtime line, and the figure run prints the same tables. With numpy 2.5.3, pandas 3.0.5, scipy 1.18.1, matplotlib 3.11.2 and soundfile 0.14.0 expect:
+
+| A then B | Observed | Null median | Null 97.5th | Percentile below | Gap median (s) | Gap IQR | Overlap share | A-then-B share | Pair / random abs SNR diff (dB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Neo then Dana | 74 | 3 | 9 | 100.0 | +1.130 | 0.665 | 0.027 | 0.612 | 3.98 / 5.14 |
+| Nana then Yosefa | 70 | 1 | 9 | 100.0 | +0.261 | 0.752 | 0.300 | 0.673 | 2.72 / 4.22 |
+| Dana then Neo (reverse) | 47 | 3 | 9 | 100.0 | +0.928 | 0.599 | 0.085 | | |
+| Yosefa then Nana (reverse) | 34 | 1 | 8 | 100.0 | +0.548 | 0.918 | 0.294 | | |
+| Luna then Nana (control) | 22 | 5 | 16 | 99.2 | | | | | |
+| Dana then Nikita (control) | 11 | 1 | 4 | 100.0 | | | | | |
+
+The verdict lines read `Neo then Dana: exchange.` and `Nana then Yosefa: inconclusive.`; the all-pairs table ends `Ordered pairs above their null 97.5th: 33 of 42; above the local null's 97.5th: 26 of 42`.
+
+Choices the plan did not fix, written into the script docstring:
+
+- B is the first B whistle whose onset is strictly after A's onset; each A counts at most once; one B whistle may be matched by two A whistles (it happens: Yosefa index 1265).
+- The null shifts B's onsets modulo the session length (`recording_duration`); A's windows are not wrapped. The percentile is the share of draws strictly below the observed count. The reverse pair shifts A's whistles.
+- "Two control pairs" was read as one per main pair: A′ then B′, A′ the other signature type with the closest whistle count to A, B′ the remaining type closest to B (counts over all splits): Luna then Nana and Dana then Nikita.
+- Joint occurrences for the order share are the A-then-B pairs plus the B-then-A pairs, each counted by the same rule.
+- The random SNR baseline is the median absolute difference over all A × B whistle combinations within the sessions that have at least one pair (missing SNR dropped).
+- Direct reading: 25 pairs per main pair drawn without replacement with the seed, in sheets of 5; STFT with a 1,024-sample Hann window and 87.5% overlap, 2 to 22 kHz, colour range from each clip's 75th to 99.8th dB percentile. Notes were written by hand from the sheets plus larger scratch renders of 12 pairs; they are a manual step another person should repeat, not a computed result.
+- Raster sessions: the two sessions with most labeled whistles and the session at the median count (sorted by count, index len // 2), whole session and densest 60 s; plus each main pair's session with most pairs (ties by name), densest 60 s of those two types.
+
+Descriptive additions, not part of the verdict: the all-pairs table, a sensitivity null that shifts B by 5 to 60 s either way, splits and leave-the-busiest-session-out, gap bins and self-repeat gaps, box-overlap sharing and dataset-wide double labels, Neo then Dana then Neo chains, and the repeat-or-switch table.
+
+## H11: when and where the non-signature whistles happen
+
+Plan: [h11-non-signature-context-plan.md](h11-non-signature-context-plan.md). Track: [non-signature context](../theories/current/non-signature-context.md). No classifier, embedding or trained model, and `f0.csv` is not read. The statistics need only numpy; `--figures` also needs matplotlib. Spectrograms and the sign test are written out in numpy.
+
+`$D` is the OpenWhistle classification, unbalanced config ([S01](../SOURCES.md#s01)) as written by `openwhistle_export.py`: `labels.csv` (sha256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`, checked by the script) and `train/`, `validation/`, `test/` wav clips named `<index>.wav` with six digits.
+
+```sh
+python3 -I experiments/h11_non_signature_context.py "$D"                                   # statistics, about 20 s
+python3 -I experiments/h11_non_signature_context.py "$D" --figures assets/figures/h11 --peaks  # plus figures and peak tracks
+```
+
+On the machine this was run on, matplotlib was installed only in the user's site-packages, which `-I` hides, so the second command was run as `python3 -P ...` (no script or working folder on the import path, user site kept). With figures and peak tracks it took about 80 s, most of it reading about 1,600 wav clips from a network folder. The seed is fixed (20261222); two runs print identical statistics.
+
+Expected output (key lines):
+
+| Step | Expected |
+| --- | --- |
+| Counts | 8,354 labeled whistles, 261 sessions, 730 NSW (NSW_1 658, NSW_2 27, NSW_3 45) |
+| (1) Top-20% share | 0.768 (null median 0.540, 97.5th 0.568, percentile 100.0); 561 of 730 NSWs in the top 52 sessions |
+| (1) Share variance | 0.02082 (null median 0.00839, 97.5th 0.01530, percentile 100.0) |
+| (2) n10 per session | NSW higher in 50, lower in 63, tied in 20 of 133 sessions (0.376); two-sided sign test p = 0.2589 |
+| (2) k10 per session | 40 higher, 48 lower, 45 tied (0.301); p = 0.4557 |
+| Coverage | labeled per minute 0.667 with NSW vs 0.285 without; concentration holds in quartiles 2, 3 and 4 (3 of 4) |
+| Self-neighbors | NSW_1 473 of 658 (0.719) vs null mean 163.6 |
+| Verdict | (1) holds, (2) does not hold: **inconclusive** |
+
+Figures written to `assets/figures/h11/`: `session-counts-vs-null.png`, `time-of-day.png`, `dense-session-timeline.png`, eleven contact sheets `sheet-*.png` (2.1 MB in all) and `sheet-index.csv`, which maps each tile to its clip. The hand codes for those tiles are in [h11-nsw-reading.csv](h11-nsw-reading.csv): one row per tile, with `shape` (downsweep, plateau-drop, hump, hump-drop, drop-flat, upsweep, flat, multi, unclear), rough `start_khz` and `end_khz` read off the tile, and `legibility` (clear, faint, unclear). They are manual and are not reproduced by the script.

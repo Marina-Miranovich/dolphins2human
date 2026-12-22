@@ -1,0 +1,163 @@
+tile,split,index,label_name,whistle_type,session,duration_s,shape,start_khz,end_khz,legibility,note
+NSW_1a-01,test,77,NSW_1,71,Exp_02_Mar_2020_1145am,1.025,plateau-drop,12.5,3,clear,"brief rise, plateau 11 to 9 kHz, steep fall at 0.9 s"
+NSW_1a-02,test,235,NSW_1,71,Exp_23_Nov_2019_1245pm,0.707,hump-drop,13,7,faint,"dip to 11, hump near 12.5 at 0.3 s, then fall"
+NSW_1a-03,test,410,NSW_1,71,Exp_09_Jan_2020_1145am,0.755,plateau-drop,12.5,6,clear,"gentle fall 11 to 9 kHz, steep end; faint harmonic near 20"
+NSW_1a-04,test,428,NSW_1,71,Exp_17_Jan_2020_0945am,0.596,plateau-drop,11,9,faint,"short, 0.3 to 0.5 s visible"
+NSW_1a-05,test,1130,NSW_1,71,Exp_20_Nov_2019_1145am,0.715,plateau-drop,11,2,clear,flat 11 kHz to 0.3 s then steep fall
+NSW_1a-06,train,287,NSW_1,71,Exp_17_Jan_2020_1345pm,0.691,plateau-drop,12,8,clear,
+NSW_1a-07,train,325,NSW_1,72,Exp_08_Dec_2019_1045am,1.025,downsweep,13,8,clear,plus a separate rising element 5 to 9 kHz near 0.9 s
+NSW_1a-08,train,346,NSW_1,74,Exp_11_Mar_2020_1145am,0.781,plateau-drop,10.5,7,clear,"short, starts at 0.4 s"
+NSW_1a-09,train,357,NSW_1,71,Exp_05_Dec_2019_1145am,1.025,unclear,11,9,faint,fragments; faint hump near 18 kHz at 0.6 s
+NSW_1a-10,train,524,NSW_1,73,Exp_02_Mar_2020_1545pm,1.025,downsweep,13,3,faint,very noisy tile
+NSW_1a-11,train,901,NSW_1,73,Exp_07_Mar_2020_1145am,1.320,downsweep,13,7,clear,faint high component near 20 kHz
+NSW_1a-12,train,1132,NSW_1,71,Exp_14_Feb_2020_1145am,0.545,plateau-drop,11.5,7,clear,short
+NSW_1a-13,train,1464,NSW_1,71,Exp_11_Mar_2020_1145am,0.812,plateau-drop,15,3,clear,"plateau near 12 kHz, steep end; faint harmonic"
+NSW_1a-14,train,1603,NSW_1,71,Exp_17_Dec_2019_1245pm,0.662,downsweep,11,6,faint,
+NSW_1a-15,train,1909,NSW_1,79,Exp_02_Mar_2020_1545pm,0.525,downsweep,12,9,faint,noisy
+NSW_1a-16,train,1950,NSW_1,80,Exp_17_Dec_2019_1245pm,0.700,downsweep,11,4,clear,short and steep
+NSW_1b-01,train,2111,NSW_1,71,Exp_21_Nov_2019_0945am,1.478,downsweep,11.5,8,clear,visible only from 0.75 s of a 1.4 s clip
+NSW_1b-02,train,2117,NSW_1,76,Exp_02_Mar_2020_1545pm,1.240,downsweep,11.5,9.5,clear,shallow; visible only from 1.0 s of the clip
+NSW_1b-03,train,2120,NSW_1,79,Exp_11_Mar_2020_1145am,1.603,plateau-drop,12,7,clear,visible from 0.8 s; faint harmonic
+NSW_1b-04,train,2348,NSW_1,71,Exp_17_Feb_2020_1345pm,0.605,plateau-drop,11,8,clear,short
+NSW_1b-05,train,2467,NSW_1,71,Exp_15_Feb_2020_0945am,1.055,plateau-drop,13,4,clear,
+NSW_1b-06,train,2475,NSW_1,71,Exp_16_Jan_2020_1145am,0.574,plateau-drop,13,5,clear,
+NSW_1b-07,train,2617,NSW_1,71,Exp_21_Nov_2019_1345pm,0.686,downsweep,11,9,faint,shallow
+NSW_1b-08,train,2688,NSW_1,78,Exp_15_Jan_2020_1045am,1.095,plateau-drop,12,7,clear,starts at 0.6 s
+NSW_1b-09,train,2772,NSW_1,82,Exp_02_Jan_2020_1345pm,0.941,downsweep,12,9,clear,
+NSW_1b-10,train,2834,NSW_1,76,Exp_17_Dec_2019_1245pm,0.682,downsweep,13,10,clear,small hook at the start
+NSW_1b-11,train,2877,NSW_1,74,Exp_16_Nov_2019_1345pm,0.590,downsweep,11,9.5,faint,noisy
+NSW_1b-12,train,3062,NSW_1,72,Exp_04_Feb_2020_1145am,1.484,downsweep,12,8,clear,"long and gentle, 0.6 to 1.4 s"
+NSW_1b-13,train,3248,NSW_1,74,Exp_04_Jan_2020_1345pm,0.519,downsweep,13,9,clear,
+NSW_1b-14,train,3502,NSW_1,71,Exp_08_Jan_2020_1245pm,0.795,plateau-drop,12,5,clear,
+NSW_1b-15,train,3572,NSW_1,71,Exp_17_Dec_2019_1245pm,0.459,downsweep,12,9,clear,harmonic near 19.5 kHz
+NSW_1b-16,train,3717,NSW_1,72,Exp_05_Jan_2020_1345pm,1.105,downsweep,12,7,faint,very noisy tile
+NSW_1c-01,train,4171,NSW_1,75,Exp_15_Dec_2019_1245pm,0.775,downsweep,11,10,faint,short visible part
+NSW_1c-02,train,4392,NSW_1,74,Exp_07_Jan_2020_1345pm,0.474,unclear,13,9,faint,noisy smear
+NSW_1c-03,train,4448,NSW_1,71,Exp_21_Nov_2019_0945am,0.859,plateau-drop,13,7,clear,
+NSW_1c-04,train,4708,NSW_1,71,Exp_16_Jan_2020_1145am,1.235,downsweep,12,8,clear,gentle
+NSW_1c-05,train,5072,NSW_1,79,Exp_16_Nov_2019_1045am,1.205,plateau-drop,11.5,7,clear,"long, steepens at the end"
+NSW_1c-06,train,5137,NSW_1,71,Exp_08_Feb_2020_1345pm,1.025,plateau-drop,13,3,clear,plateau near 10.5 kHz to 0.75 s then steep fall; harmonic
+NSW_1c-07,train,5437,NSW_1,73,Exp_17_Dec_2019_1245pm,1.164,hump-drop,13,6,clear,
+NSW_1c-08,train,5745,NSW_1,76,Exp_05_Feb_2020_1345pm,1.040,unclear,12,7,faint,very noisy tile
+NSW_1c-09,train,5840,NSW_1,71,Exp_16_Nov_2019_1345pm,1.262,unclear,12,9,faint,very noisy tile
+NSW_1c-10,validation,92,NSW_1,71,Exp_16_Dec_2019_1145am,0.560,plateau-drop,14,7,clear,
+NSW_1c-11,validation,136,NSW_1,71,Exp_01_Feb_2020_1345pm,0.725,downsweep,11,10,clear,"shallow, long"
+NSW_1c-12,validation,140,NSW_1,74,Exp_11_Mar_2020_0945am,0.675,downsweep,14,9,faint,blurred trace
+NSW_1c-13,validation,647,NSW_1,76,Exp_13_Dec_2019_1345pm,0.590,downsweep,15,9,clear,
+NSW_1c-14,validation,863,NSW_1,71,Exp_14_Dec_2019_0945am,0.781,downsweep,12,9,clear,
+NSW_1c-15,validation,1003,NSW_1,75,Exp_15_Jan_2020_1245pm,1.025,downsweep,15,9,clear,
+NSW_1c-16,validation,1073,NSW_1,75,Exp_13_Dec_2019_1345pm,0.596,downsweep,14,9,clear,
+NSW_2a-01,test,66,NSW_2,90,Exp_06_Jan_2020_0945am,0.375,upsweep,4,9,faint,"short, about 0.2 s"
+NSW_2a-02,test,173,NSW_2,90,Exp_01_Jan_2020_0945am,0.425,unclear,7,7,faint,short hook
+NSW_2a-03,test,658,NSW_2,90,Exp_06_Jan_2020_0945am,0.322,unclear,12,12,faint,noisy smear
+NSW_2a-04,test,738,NSW_2,90,Exp_01_Jan_2020_0945am,0.564,unclear,8,8,faint,tiny trace
+NSW_2a-05,train,245,NSW_2,90,Exp_07_Jan_2020_1345pm,1.220,upsweep,7,9,faint,short element near 0.9 s
+NSW_2a-06,train,569,NSW_2,90,Exp_05_Dec_2019_1245pm,0.297,upsweep,9,13,clear,short
+NSW_2a-07,train,671,NSW_2,90,Exp_07_Jan_2020_1345pm,0.854,hump,8,9,clear,rises to 12.5 kHz at 0.55 s then falls
+NSW_2a-08,train,679,NSW_2,90,Exp_17_Dec_2019_1145am,0.935,flat,7,7,faint,
+NSW_2a-09,train,989,NSW_2,90,Exp_03_Mar_2020_1345pm,1.216,multi,10,11,clear,two similar humped elements near 11 kHz
+NSW_2a-10,train,1106,NSW_2,90,Exp_11_Mar_2020_1145am,0.944,hump,4,8,clear,"rises to 13 kHz at 0.25 s, long slow fall"
+NSW_2a-11,train,1188,NSW_2,90,Exp_07_Dec_2019_0945am,1.875,unclear,16,8,faint,fragments
+NSW_2a-12,train,2109,NSW_2,90,Exp_01_Mar_2020_1145am,0.222,unclear,,,unclear,"nothing visible, very short clip"
+NSW_2a-13,train,2512,NSW_2,90,Exp_08_Feb_2020_1345pm,0.473,unclear,7,9,faint,smear
+NSW_2a-14,train,2551,NSW_2,90,Exp_05_Dec_2019_1145am,0.403,hump,13,15,clear,"steep rise to 19 kHz then fall, short"
+NSW_2a-15,train,2704,NSW_2,90,Exp_01_Feb_2020_1145am,1.312,multi,11,10.5,clear,"flat, dip to 5 kHz, flat again, dip; wavy"
+NSW_2a-16,train,2987,NSW_2,90,Exp_05_Dec_2019_1145am,0.322,upsweep,10,17,clear,short
+NSW_2b-01,train,3353,NSW_2,90,Exp_07_Dec_2019_1145am,0.241,unclear,,,unclear,"nothing visible, very short clip"
+NSW_2b-02,train,3976,NSW_2,90,Exp_05_Dec_2019_1245pm,0.484,upsweep,5,9,clear,short
+NSW_2b-03,train,5080,NSW_2,90,Exp_17_Dec_2019_1145am,0.777,hump,7,7,clear,rises to 11 kHz at 0.55 s; harmonic
+NSW_2b-04,train,5414,NSW_2,90,Exp_07_Dec_2019_1245pm,0.488,unclear,13,11,faint,short with hook
+NSW_2b-05,train,5579,NSW_2,90,Exp_05_Dec_2019_1145am,0.358,hump,8,10,clear,steep rise to 16 kHz then a falling fragment
+NSW_2b-06,train,5684,NSW_2,90,Exp_05_Dec_2019_1145am,0.303,unclear,13,13,faint,smear
+NSW_2b-07,train,5751,NSW_2,90,Exp_07_Dec_2019_0945am,0.344,unclear,12,12,faint,smear
+NSW_2b-08,validation,317,NSW_2,90,Exp_11_Mar_2020_0945am,0.917,flat,11,10,clear,wiggle at the end
+NSW_2b-09,validation,721,NSW_2,90,Exp_03_Jan_2020_1045am,0.569,upsweep,7,10,faint,smear
+NSW_2b-10,validation,807,NSW_2,90,Exp_22_Nov_2019_0845am,0.374,unclear,12,12,faint,smear
+NSW_2b-11,validation,857,NSW_2,90,Exp_11_Mar_2020_0945am,0.625,downsweep,12,9,faint,looks like NSW_1
+NSW_3a-01,test,151,NSW_3,85,Exp_15_Feb_2020_1245pm,0.486,downsweep,20,5,clear,steep
+NSW_3a-02,test,302,NSW_3,89,Exp_15_Feb_2020_1245pm,0.565,downsweep,19,4,clear,"steep, short flat tail near 4 kHz"
+NSW_3a-03,test,617,NSW_3,87,Exp_12_Mar_2020_1545pm,0.753,downsweep,15,9,clear,"long and smooth, like SW_Dana"
+NSW_3a-04,test,627,NSW_3,85,Exp_23_Nov_2019_1245pm,0.567,downsweep,21,5,faint,"steep, broken"
+NSW_3a-05,test,787,NSW_3,85,Exp_23_Nov_2019_1245pm,0.520,hump-drop,10,8,clear,"rises to 19 kHz at 0.15 s, steep fall, flat tail near 8 kHz"
+NSW_3a-06,test,827,NSW_3,85,Exp_13_Jan_2020_1145am,0.520,downsweep,11,6,clear,
+NSW_3a-07,test,1108,NSW_3,88,Exp_15_Feb_2020_1245pm,0.455,downsweep,12,5,faint,steep
+NSW_3a-08,train,127,NSW_3,85,Exp_16_Nov_2019_1045am,0.605,downsweep,12,8,clear,higher parallel line 20 to 15 kHz
+NSW_3a-09,train,440,NSW_3,88,Exp_12_Mar_2020_1345pm,0.590,downsweep,16,11,faint,
+NSW_3a-10,train,909,NSW_3,85,Exp_15_Feb_2020_1045am,0.611,downsweep,18,4,clear,steep
+NSW_3a-11,train,928,NSW_3,86,Exp_06_Feb_2020_1345pm,0.687,hump,7,13,clear,"rises to 17 kHz, flat, then falls"
+NSW_3a-12,train,1032,NSW_3,88,Exp_15_Feb_2020_1345pm,0.335,downsweep,15,5,clear,steep
+NSW_3a-13,train,1076,NSW_3,85,Exp_12_Mar_2020_1345pm,0.897,downsweep,15,8,clear,"long and smooth, like SW_Dana"
+NSW_3a-14,train,1341,NSW_3,86,Exp_17_Jan_2020_1245pm,0.743,downsweep,15,4,faint,steep
+NSW_3a-15,train,1386,NSW_3,89,Exp_01_Jan_2020_1245pm,0.373,downsweep,20,8,faint,"steep strokes, fragment"
+NSW_3a-16,train,1416,NSW_3,89,Exp_15_Jan_2020_1045am,0.370,upsweep,5,12,faint,
+NSW_3b-01,train,1558,NSW_3,88,Exp_13_Dec_2019_1545pm,0.955,downsweep,14,11,faint,noisy
+NSW_3b-02,train,1564,NSW_3,85,Exp_15_Feb_2020_1345pm,0.601,downsweep,16,5,clear,steep
+NSW_3b-03,train,1978,NSW_3,85,Exp_03_Jan_2020_1145am,0.504,plateau-drop,16.5,4,clear,brief high plateau then steep fall
+NSW_3b-04,train,2875,NSW_3,86,Exp_17_Feb_2020_1545pm,0.788,drop-flat,19,7,clear,near-vertical fall then long flat near 7 kHz; harmonic near 14.5
+NSW_3b-05,train,3016,NSW_3,87,Exp_13_Dec_2019_0945am,0.673,downsweep,16,8,clear,second parallel line
+NSW_3b-06,train,3029,NSW_3,85,Exp_16_Feb_2020_1245pm,0.571,downsweep,19,6,clear,smooth
+NSW_3b-07,train,3590,NSW_3,84,Exp_16_Jan_2020_1045am,0.575,downsweep,13,5,clear,
+NSW_3b-08,train,3630,NSW_3,85,Exp_08_Jan_2020_1245pm,0.736,downsweep,18,3,clear,steep
+NSW_3b-09,train,3690,NSW_3,87,Exp_16_Jan_2020_1045am,0.465,downsweep,18,6.5,clear,
+NSW_3b-10,train,3706,NSW_3,85,Exp_01_Jan_2020_1245pm,0.938,downsweep,19,4,clear,two lines
+NSW_3b-11,train,3719,NSW_3,85,Exp_01_Jan_2020_1245pm,0.485,plateau-drop,18,5,clear,brief high plateau then steep fall
+NSW_3b-12,train,3787,NSW_3,86,Exp_16_Jan_2020_1245pm,0.676,downsweep,12.5,4.5,clear,smooth
+NSW_3b-13,train,3997,NSW_3,84,Exp_05_Jan_2020_1045am,1.025,drop-flat,18,7,clear,fall then long flat near 7 kHz; harmonic near 14
+NSW_3b-14,train,4056,NSW_3,86,Exp_16_Nov_2019_1045am,0.350,unclear,5,15,faint,"noisy, perhaps rising"
+NSW_3b-15,train,4146,NSW_3,87,Exp_16_Feb_2020_1345pm,0.823,downsweep,14,8,clear,"long and smooth, like SW_Dana"
+NSW_3b-16,train,4164,NSW_3,86,Exp_12_Jan_2020_1545pm,0.601,downsweep,16,10,clear,
+NSW_3c-01,train,4330,NSW_3,87,Exp_15_Feb_2020_1045am,1.112,downsweep,15,5,clear,long and smooth; second element 15 to 8 kHz near 0.7 s
+NSW_3c-02,train,4557,NSW_3,88,Exp_13_Dec_2019_1545pm,0.510,downsweep,13,6,faint,noisy
+NSW_3c-03,train,4788,NSW_3,85,Exp_24_Nov_2019_1245pm,0.638,downsweep,19,4,clear,double line
+NSW_3c-04,train,4865,NSW_3,89,Exp_01_Jan_2020_1245pm,0.327,plateau-drop,17.5,8,clear,high plateau then fall
+NSW_3c-05,train,4900,NSW_3,85,Exp_15_Feb_2020_1345pm,0.727,downsweep,9,4,clear,higher line 17 to 8 kHz
+NSW_3c-06,train,5374,NSW_3,85,Exp_15_Feb_2020_1045am,0.601,hump-drop,11,6,clear,rises to 17 kHz then steep fall
+NSW_3c-07,validation,44,NSW_3,89,Exp_11_Jan_2020_0945am,0.430,upsweep,7,13,faint,short
+NSW_3c-08,validation,371,NSW_3,88,Exp_11_Mar_2020_0945am,0.520,flat,8.5,8.5,faint,short
+NSW_3c-09,validation,459,NSW_3,85,Exp_03_Jan_2020_1045am,0.808,downsweep,19,4,clear,double line
+NSW_3c-10,validation,1086,NSW_3,86,Exp_03_Jan_2020_1045am,0.599,downsweep,19,7,clear,
+NSW_3c-11,validation,1172,NSW_3,85,Exp_11_Mar_2020_0945am,0.615,downsweep,10.5,8.5,clear,shallow
+NSW_3c-12,validation,1192,NSW_3,85,Exp_11_Mar_2020_0945am,0.627,unclear,9,9,faint,smear
+NSW_3c-13,validation,1202,NSW_3,87,Exp_11_Mar_2020_0945am,1.012,downsweep,18,10,clear,falls to 5 kHz then turns up to 10 kHz
+signaturea-01,train,6,SW_Dana,66,Exp_16_Jan_2020_1345pm,1.270,downsweep,16.5,8,clear,
+signaturea-02,train,3558,SW_Dana,66,Exp_04_Feb_2020_1245pm,0.921,downsweep,14,10,clear,
+signaturea-03,train,3766,SW_Dana,69,Exp_28_Nov_2019_1345pm,0.469,downsweep,11,9,faint,short
+signaturea-04,train,4661,SW_Dana,66,Exp_17_Feb_2020_1245pm,1.220,downsweep,17,4,clear,extra flat line near 17 kHz before it
+signaturea-05,train,5298,SW_Dana,68,Exp_04_Jan_2020_1545pm,0.634,downsweep,13,9,clear,
+signaturea-06,validation,681,SW_Dana,66,Exp_27_Nov_2019_1545pm,1.018,downsweep,16.5,8.5,clear,
+signaturea-07,test,197,SW_Luna,41,Exp_14_Dec_2019_0845am,0.404,unclear,10,9,faint,short
+signaturea-08,train,1052,SW_Luna,40,Exp_05_Jan_2020_1145am,0.771,multi,18,9,clear,"fragments 18, 15 then 11 to 9 kHz"
+signaturea-09,train,3519,SW_Luna,40,Exp_17_Dec_2019_1145am,1.229,multi,8,9,clear,"rise, high segment near 17 kHz, fall 11 to 8, upturn"
+signaturea-10,train,5061,SW_Luna,40,Exp_05_Feb_2020_1345pm,1.283,multi,17,9,clear,high segment then 10.5 to 9 kHz fall
+signaturea-11,train,5090,SW_Luna,48,Exp_05_Jan_2020_1145am,1.202,multi,17,12,clear,"high segment, fall 11 to 6, upturn to 12"
+signaturea-12,validation,1009,SW_Luna,41,Exp_25_Nov_2019_0945am,0.697,multi,15,9,faint,
+signaturea-13,test,305,SW_Nana,20,Exp_15_Dec_2019_1545pm,0.947,upsweep,8.5,15.5,clear,
+signaturea-14,test,622,SW_Nana,18,Exp_15_Dec_2019_1545pm,1.776,upsweep,7,15,clear,
+signaturea-15,test,863,SW_Nana,17,Exp_19_Nov_2019_1145am,1.234,upsweep,7,10,clear,
+signaturea-16,test,942,SW_Nana,16,Exp_27_Nov_2019_1145am,1.138,upsweep,7,13,clear,
+signatureb-01,train,1157,SW_Nana,16,Exp_17_Feb_2020_1145am,0.831,upsweep,7,16.5,clear,
+signatureb-02,train,1846,SW_Nana,16,Exp_21_Nov_2019_1345pm,0.926,upsweep,6.5,12.5,clear,
+signatureb-03,test,671,SW_Neo,11,Exp_06_Jan_2020_0945am,0.780,unclear,8,11,faint,
+signatureb-04,test,1086,SW_Neo,6,Exp_01_Jan_2020_1545pm,0.998,flat,11,9.5,clear,wavy
+signatureb-05,train,1839,SW_Neo,3,Exp_07_Jan_2020_1545pm,0.896,flat,11,7,clear,"two steps, 11 then 7 kHz"
+signatureb-06,train,2758,SW_Neo,4,Exp_06_Feb_2020_1345pm,1.620,flat,10.5,10.5,clear,long and wavy
+signatureb-07,train,5487,SW_Neo,3,Exp_04_Mar_2020_1345pm,0.966,flat,7,7.5,clear,"rise, flat 11 kHz, step down to 7.5"
+signatureb-08,validation,213,SW_Neo,8,Exp_08_Jan_2020_0945am,1.032,flat,11,8,clear,flat then fall
+signatureb-09,test,217,SW_Nikita,32,Exp_09_Jan_2020_1345pm,0.555,hump-drop,10,7,clear,rises to 17 kHz then falls
+signatureb-10,test,767,SW_Nikita,33,Exp_09_Dec_2019_1245pm,0.393,unclear,,,unclear,very noisy
+signatureb-11,train,241,SW_Nikita,34,Exp_01_Jan_2020_1045am,0.569,downsweep,17,13,faint,
+signatureb-12,train,1695,SW_Nikita,25,Exp_22_Nov_2019_1245pm,0.701,upsweep,5,15,clear,near-vertical rise then high segment
+signatureb-13,train,4249,SW_Nikita,30,Exp_01_Feb_2020_0945am,0.892,multi,17,13,clear,"fall 17 to 8, gap, rise 8 to 13"
+signatureb-14,validation,183,SW_Nikita,34,Exp_23_Nov_2019_1345pm,0.481,downsweep,18,5,clear,steep end
+signatureb-15,train,183,SW_Shy,62,Exp_05_Feb_2020_0945am,1.025,hump,8,5,clear,peak 11 kHz
+signatureb-16,train,1436,SW_Shy,62,Exp_15_Feb_2020_1045am,0.591,hump,4,7,clear,peak 12 kHz
+signaturec-01,train,1520,SW_Shy,64,Exp_01_Jan_2020_1345pm,0.435,upsweep,7,12,clear,
+signaturec-02,train,2165,SW_Shy,64,Exp_17_Feb_2020_1345pm,0.735,hump,6,5,faint,peak 12 kHz
+signaturec-03,train,3186,SW_Shy,64,Exp_17_Dec_2019_1145am,0.873,hump,6,6,faint,peak 11 kHz
+signaturec-04,train,3991,SW_Shy,64,Exp_15_Jan_2020_1045am,1.025,hump,6,5,clear,slow rise to 9 then down-stroke
+signaturec-05,test,620,SW_Yosefa,58,Exp_05_Mar_2020_1145am,0.915,upsweep,9,12,faint,
+signaturec-06,test,931,SW_Yosefa,59,Exp_27_Nov_2019_1145am,0.445,upsweep,7,9,clear,
+signaturec-07,train,3072,SW_Yosefa,59,Exp_21_Nov_2019_1345pm,0.780,upsweep,6,9,clear,
+signaturec-08,train,3405,SW_Yosefa,58,Exp_04_Jan_2020_1145am,0.795,upsweep,7.5,10,faint,
+signaturec-09,validation,54,SW_Yosefa,59,Exp_11_Jan_2020_0945am,0.515,upsweep,6.5,7.5,clear,gentle
+signaturec-10,validation,936,SW_Yosefa,61,Exp_13_Dec_2019_1345pm,1.090,multi,5,10,clear,repeated small upsweep loops then rise
