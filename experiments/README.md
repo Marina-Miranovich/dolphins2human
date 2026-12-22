@@ -625,6 +625,58 @@ About 3 minutes on one core; deterministic (two consecutive runs give identical 
 
 `T2` beat both `T1_fixed` and `B0` on 6 of 6 files (`Palmyra 0.168 vs 0.141 / 0.013`, `SoCal 0.100 vs 0.085 / 0.010`), eliminated 100% of stationary-line false alarms (`0.00 FA/min`), and maintained `98.3%` precision and `53.7 Hz` median error, but overall wild recall (`0.137`) missed the `>= 0.40` support bar and fell below the `< 0.25` refutation floor. The last line reads `plan verdict: refuted`.
 
+## H24 (T02): ending-drop cue and next-whistle timing
+
+Renumbered from local H22 to H24 before submission because open PRs #18/#19 claimed H22/H23; no design change.
+
+Plan: [h24-ending-drop-replies-plan.md](h24-ending-drop-replies-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#ending-drop-cue-h24-2026-12-22).
+Needs numpy and pandas, and only `labels.csv` and `f0.csv` from the
+OpenWhistle classification (unbalanced) export above (revision `1026daf811`;
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`,
+`f0.csv` SHA-256 `0b4cf15fe25432582b505ef7a6386d3f6d9af58f02cf4a48f48bc64ca643b3cb`,
+both verified by the script). No audio is read and no source files are
+redistributed.
+
+```sh
+python3 -I experiments/h24_ending_drop_replies.py "$D/S01/classification-unbalanced"
+```
+
+About 55 s on one core, deterministic (seed `20261222`; two runs produced
+identical output apart from `runtime_s`). It fits a no-drop ridge logistic
+baseline on train sessions only, scores validation + test once, and prints the
+attrition funnel, primary within-session × type contrast, latency profile,
+placebo/pre-window/same-type/rise controls, local time shifts, pair and
+clean-turn sensitivities, exploratory threshold/confidence sensitivities,
+first-B identity log-loss, planted-effect calibration, counterexamples, and an
+independent plain-loop recount. Expected key outputs:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 4,757; held-out 1,979 (1,110 drop, 869 non-drop, 155 outcomes) |
+| Primary strata | 1,635 opportunities (941 drop, 694 non-drop), 165 strata, 86 sessions, 55 days |
+| Primary raw RD | +0.0046 |
+| Primary adjusted RD | **−0.0034**, session-bootstrap 95% CI [−0.0244,+0.0187], day CI [−0.0236,+0.0190], permutation p = 0.7755 |
+| Validation / test adjusted RD | +0.0108 / −0.0179 |
+| Placebo (5,10] s adjusted RD | +0.0010 |
+| Same-type adjusted RD | +0.0031; cross-minus-same −0.0064 |
+| Identity gain `P(B|A,drop)` vs `P(B|A)` | −0.0650 bits/B opportunity, 95% CI [−0.1353,−0.0096] |
+| Independent recount | PASS (eligible 1,979; drop 1,110; outcomes 155; raw RD +0.004578) |
+| Verdict | `plan verdict: failed` |
+
+The failure rule is the pre-registered meaningful-effect rule: the adjusted
+estimate is at or below zero and its session-bootstrap upper bound (+0.0187)
+is below +0.03, ruling out a turn-yielding lift of at least 3 percentage
+points on these labels. It is not evidence for a significant negative
+bout-termination effect.
+
+## H22 (T05): multi-frame coherent 2D ridge & detector-gated wild pitch-contour tracing
+
+Plan: [h22-multiframe-contour-tracing-plan.md](h22-multiframe-contour-tracing-plan.md). Track: [wild transfer](../theories/current/wild-transfer.md#h22-multi-frame-coherent-2d-ridge--detector-gated-wild-pitch-contour-tracing-2026-12-22). Needs `numpy`, `pandas`, `scipy`, `scikit-learn`, and `soundfile`, plus the `S01` OpenWhistle unbalanced classification export (`revision 1026daf811`), `S01` OpenWhistle detection export (`revision c2e89807b5`), and `S02` DCLDE 2011 annotations + audio (`manifest-2011.csv`, `manifest-eval-wavs.csv`, `manifest-empty-dev-wavs.csv`, all SHA-256 verified inside the script).
+
+```sh
+python3 -I experiments/h22_multiframe_contour_tracing.py \
+
 ## H23 (T05): curved bidirectional DP ridge integration & duration-fair wild pitch-contour tracing
 
 Plan: [h23-curved-dp-contour-tracing-plan.md](h23-curved-dp-contour-tracing-plan.md). Track: [wild transfer](../theories/current/wild-transfer.md#h23-curved-bidirectional-dp-ridge-integration--duration-fair-wild-pitch-contour-tracing-2026-12-22). Needs `numpy`, `pandas`, `scipy`, `scikit-learn`, and `soundfile`, plus local `S01` classification-unbalanced (`rev 1026daf811`), `S01` detection (`rev c2e89807b5`), and `S02` DCLDE 2011 (`manifest-2011.csv`, `manifest-eval-wavs.csv`, `manifest-empty-dev-wavs.csv`, all SHA-256 verified inside the script).
@@ -635,6 +687,21 @@ python3 -I experiments/h23_curved_dp_contour_tracing.py \
     "$D/S01/detection" \
     "$D/S02"
 ```
+
+About 7 minutes on one core; deterministic (two consecutive runs produce identical output excluding `runtime_s`) and includes an independent plain-loop contour-matching verification check (`< 1e-12`). Expected key output (`S02` DCLDE 2011 evaluation: `2,479` qualifying GT contours across 6 files, `782.44 s`; whistle-free audit: `2` dev files, `135.95 s`, `0` annotated contours):
+
+| Scope / Tracer | N_Traced | Recall <=500Hz (250/1000) | Raw / 1-to-1 / Harm-Aware Prec | Median Hz (IQR) | Mean Frag | Whistle-Free FA/min |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `S01 test` `T3` | | 0.958 (0.956/0.959) | 0.406 / — / 0.550 | 43.9 (22.7) | 1.10 | 0.57 (`DET` neg, FPR 0.0024) |
+| `S02 eval` `T3` | 1507 | **0.380** (0.374/0.409) | **0.964 / 0.625 / 0.965** | **54.1** (38.0) | 1.22 | **0.00** (`0` FA) |
+| `S02 eval` `T3_nogate` | 1541 | 0.387 (0.380/0.418) | 0.960 / 0.623 / 0.961 | 53.7 (38.1) | 1.22 | 24.72 (`56` FA) |
+| `S02 eval` `T3_notemp` | 1506 | 0.379 (0.373/0.406) | 0.966 / 0.624 / 0.967 | 52.9 (38.3) | 1.22 | 0.00 (`0` FA) |
+| `S02 eval` `T3_nostitch` | 1594 | 0.371 (0.365/0.399) | 0.964 / 0.577 / 0.965 | 54.7 (38.7) | 1.26 | |
+| `S02 eval` `T2` | 843 | 0.137 (0.133/0.145) | 0.983 / 0.403 / 0.983 | 53.7 (39.2) | 1.32 | 0.00 (`0` FA) |
+| `S02 eval` `T1_fixed` | 898 | 0.116 (0.113/0.122) | 0.986 / 0.320 / 0.986 | 52.3 (40.0) | 1.36 | 9.27 (`21` FA) |
+| `S02 eval` `B0` | 438 | 0.012 (0.011/0.015) | 1.000 / 0.066 / 1.000 | 52.0 (25.0) | 1.38 | 0.00 (`0` FA) |
+
+`T3` passed 5 of 6 pre-registered criteria (`C2` +0.243 over `T2` on 6/6 files & both sites, `C3` 0.965/0.964 prec, `C4` 54.1 Hz, `C5` 0.00 FA/min, `C6` 6/6 LOFO `0.368–0.410 >= 0.35`) and missed `C1` (`>= 0.400`) by `0.020` (`0.380`; Palmyra `0.404`, SoCal `0.350`). The last line reads `plan verdict: inconclusive`.
 
 About 5.5 minutes on one core; deterministic (two consecutive runs match bit-for-bit excluding `runtime_s`) with plain-loop verification (`< 1e-12`). Expected key output (`S02` DCLDE 2011 eval: `2,479` qualifying GT contours across 6 files, `782.44 s`; whistle-free audit: `2` dev files, `135.95 s`, `0` annotated contours):
 
