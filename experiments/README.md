@@ -126,3 +126,27 @@ It prints the bin edges, counts, a smoothness check of the null against the real
 | socal | 1430 | 1905 | 0.779 | 0.762 to 0.778 | 2.299 | 2.352 to 2.448 |
 
 Bin edges 0.080 and 0.190 s, 1114 and 4069 Hz (from 5551 development parts); 878 of 3975 evaluation contours abstain. The last line reads `plan verdict on evaluation: refuted`. See [T04](../theories/current/contour-parts.md#result-2026-12-21) and [F01](../theories/failed/F01-contour-parts.md).
+
+## H4o: overlap avoidance on OpenWhistle
+
+Reruns H4 on OpenWhistle labels ([plan](h4o-overlap-avoidance-openwhistle-plan.md), [result](../theories/current/overlap-avoidance.md#replication-on-openwhistle-2026-12-22)). Needs numpy only (it imports `summary` and `local_rate` from [h4_overlap_avoidance.py](h4_overlap_avoidance.py)) and reads only `labels.csv` from the OpenWhistle export above.
+
+```sh
+python3 -I experiments/h4o_overlap_avoidance_openwhistle.py "$D/S01/classification-unbalanced"
+```
+
+It runs in about 6 s on one core, is deterministic (seed 20261222 with the session name and jitter) and checks the SHA-256 of `labels.csv` (expected `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`, revision 1026daf811). With numpy 2.x and 1,000 replicates expect:
+
+| Set | Onsets | Observed % | Null median % | Null 2.5th % | Percentile below |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| test, all whistles, ±5 s | 1253 | 12.37 | 14.21 | 12.45 | 1.5 |
+| test, ±2 s | 1253 | 12.37 | 16.28 | 14.76 | 0.0 |
+| test, ±20 s | 1253 | 12.37 | 9.26 | 7.90 | 100.0 |
+| test, between signature types, ±5 s | 1143 | 2.36 | 3.24 | 2.36 | 1.5 |
+| test, dense quarter, ±5 s | 492 | 20.93 | 21.75 | 18.70 | 28.7 |
+| test, rest, ±5 s | 761 | 6.83 | 9.33 | 7.49 | 0.3 |
+| train, all whistles, ±5 s (check) | 5848 | 13.24 | 16.21 | 15.48 | 0.0 |
+
+Test sessions with 20 or more whistles below their null median: 11 of 20 (the rule needed 14). The last line reads `plan verdict on test: inconclusive`.
+
+Choices the plan did not fix, written into the script before its first run: "strictly inside" means onset_other < onset < offset_other, so equal onsets do not cover each other (round one counted start_other <= onset); "below the session's null median" is strict; every statistic is read off the same jitter replicates; all sessions count in the pooled share, including one-whistle sessions; signature type is `label_name` (SW_*), and the between-type secondary ignores non-signature whistles on both sides; the dense quarter is local rate at or above each session's own 75th percentile, as round one; avoidance "shows" in a density stratum when its pooled share is below its null 2.5th percentile. Reused from round one: the jitter bounds, the seeding pattern, `summary()` and `local_rate()`; the overlap test itself is new because it is strict. Exploratory additions: same-type overlap, leave one qualifying session out, and a count of sessions tied with their null median (added after the first run; 6 of 20 on test tie, and counting ties as below would give 17 of 20, which is not the planned rule).
