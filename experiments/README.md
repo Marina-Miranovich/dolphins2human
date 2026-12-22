@@ -376,3 +376,21 @@ Expected output (key lines):
 | Verdict | (1) holds, (2) does not hold: **inconclusive** |
 
 Figures written to `assets/figures/h11/`: `session-counts-vs-null.png`, `time-of-day.png`, `dense-session-timeline.png`, eleven contact sheets `sheet-*.png` (2.1 MB in all) and `sheet-index.csv`, which maps each tile to its clip. The hand codes for those tiles are in [h11-nsw-reading.csv](h11-nsw-reading.csv): one row per tile, with `shape` (downsweep, plateau-drop, hump, hump-drop, drop-flat, upsweep, flat, multi, unclear), rough `start_khz` and `end_khz` read off the tile, and `legibility` (clear, faint, unclear). They are manual and are not reproduced by the script.
+
+## H17 (T02): unanswered signature whistles with time-reversal control
+
+Tests whether an unanswered signature whistle in an active multi-type stretch causes the caller to repeat sooner (contact-call persistence, `D < 0`) or fall silent (conversation quit, `D > 0`), guarded by exact time reversal (`D = F − R`) and a 200-world planted-reaction calibration ([plan](h17-unanswered-whistles-plan.md), [result](../theories/current/whistle-replies.md#round-four-unanswered-signature-whistles-and-time-reversal-control-h17-2026-12-22)). Needs numpy and pandas, and reads only `labels.csv` from the OpenWhistle classification (unbalanced) export ([S01](../SOURCES.md#s01), revision `1026daf811`; `labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`, verified at runtime).
+
+```sh
+python3 -I experiments/h17_unanswered_whistles.py --self-test
+python3 -I experiments/h17_unanswered_whistles.py "$D/S01/classification-unbalanced"
+```
+
+Runs in about 32 s on one core and is strictly deterministic (seed `20261222`; two runs produced byte-for-byte identical output). Includes an exact involution check (`max |Fwd(mirror) − Rev(orig)| = 0.00e+00`), an independent zero-shared-code plain-loop recount (max abs diff `5.551e-17`), per-signature-type breakdown, leave-one-session-out bounds, a 12-cell `(C, H)` window sensitivity grid, and a 200-world planted-reaction calibration on the 116 held-out session timelines. Expected primary results (`C = 10 s`, `H = 10 s`, `P = 60 s`, `M = 60 s`, 802 forward / 765 backward held-out opportunities across 116 sessions):
+
+| Estimator | Forward `F` (95% CI) | `p_F` | Backward `R` (95% CI) | Net `D = F − R` (95% CI) | `p_D` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Raw within-session | −0.1456 [−0.2504, −0.0376] | 0.0141 | −0.2029 [−0.3240, −0.0705] | +0.0573 [−0.0813, +0.2000] | 0.4341 |
+| History-adjusted (primary) | −0.0389 [−0.1217, +0.0499] | 0.3934 | −0.0936 [−0.1940, +0.0119] | +0.0547 [−0.0576, +0.1735] | 0.3582 |
+
+200-world calibration on the 116 held-out timelines: 0% null false-alarm rate 0.045 (`Mean D = +0.0033`, `SD(D) = 0.0609`); power reaches 0.285 at +20% quit (`Mean D = +0.0848`) and 0.180 at −20% contact-call repeat (`Mean D = −0.0637`, `TailVsObs = 0.025`; −15% repeat `TailVsObs = 0.005`). The last line reads `plan verdict: inconclusive`.
