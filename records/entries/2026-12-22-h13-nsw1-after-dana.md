@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: NEW-non-signature-context
 owner: @kirylsol
-pr: draft
+pr: 7
 question: Do NSW_1 bouts start right after an SW_Dana whistle more often than after other signature whistles of the same session, beyond circular and local within-session time-shift nulls (H13)?
 result: On 116 held-out validation+test sessions (18 with both NSW_1 and SW_Dana, 46 NSW_1 bouts at frozen G = 5 s, W = 2 s), only 2 NSW_1 bouts start after SW_Dana vs E_circ 0.11 (circular 97.5th = 1.0, 99.4th pct; passes C1) and local shift mean 0.35 (local 97.5th = 2.0, 95.5th pct; fails C2); excess rate over pooled other 6 signature types in the same 18 sessions is +3.37 per 100 whistles (95% session bootstrap CI -0.95 to +8.43; fails C3); 1 of 2 hits is an 83%-overlapping box (-0.485 s), validation has 0 hits, 16 of 18 sessions have 0 hits, and reverse NSW_1 -> SW_Dana occurs 5 times (100th pct circular and local; forward share 0.286)
 verdict: inconclusive
