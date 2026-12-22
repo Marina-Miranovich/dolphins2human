@@ -18,9 +18,17 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-21 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | S01 | No discovery changed. |
 | 2026-12-22 | [#3](https://github.com/kirylsol/dolphins2human/pull/3) | @kirylsol | T02 | No discovery changed. |
 | 2026-12-22 | [#3](https://github.com/kirylsol/dolphins2human/pull/3) | @kirylsol | NEW-non-signature-context | No discovery changed. |
+| 2026-12-22 | [#5](https://github.com/kirylsol/dolphins2human/pull/5) | @kirylsol | T05 | No discovery changed. Stage 1 (HEAR) remains at level 0 because H12 tests whistle detection (windows and merged events) rather than individual pitch-contour tracing. |
+| 2026-12-22 | [#7](https://github.com/kirylsol/dolphins2human/pull/7) | @kirylsol | NEW-non-signature-context | No discovery changed. |
+| 2026-12-22 | [#8](https://github.com/kirylsol/dolphins2human/pull/8) | @somemorrow | T02 | No discovery changed. |
+| 2026-12-22 | [#9](https://github.com/kirylsol/dolphins2human/pull/9) | @kirylsol | NEW-whistle-ending | No discovery changed; assets/progress.json left unchanged conservatively pending a larger multi-site wild sample because the S02 evaluation 6-file cluster 95% CI (-3.6 to +8.6 pp) and within-file CI (-0.4 to +8.2 pp) span zero. |
+| 2026-12-22 | [#10](https://github.com/kirylsol/dolphins2human/pull/10) | @kirylsol | T02 | No discovery changed. A timing correlation among signature labels passes no progress-bar check from Stage 4 (REPLY) onward; assets/progress.json unchanged. |
+| 2026-12-22 | [#11](https://github.com/kirylsol/dolphins2human/pull/11) | @kirylsol | T02 | No discovery changed. |
 | 2026-12-22 | [#13](https://github.com/kirylsol/dolphins2human/pull/13) | @kirylsol | T05 | No discovery changed; assets/progress.json left unchanged conservatively for maintainer review. Alongside companion open PR #5 (H12 cross-ocean whistle detection), H18 shows that multi-ridge pitch-tracing geometry transfers accurately (52.3 Hz median error, 98.6% precision, 10x recall over B0 on 6/6 files) supporting Stage 1 HEAR found/held on high-SNR whistles, but refutes direct lagoon-threshold transfer to low-SNR wild ocean contours (16.5 dB median SNR shift) and stationary-line whistle-free recordings, so full Stage 1 contour-tracing transferred remains open |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | T04 | No discovery changed. |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | NEW-bout-repetition | No discovery changed. |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | NEW-overlap-avoidance | No discovery changed. |
+| 2026-12-22 | [#6](https://github.com/kirylsol/dolphins2human/pull/6) | @kirylsol | NEW-signature-anatomy | No discovery changed. |
 | 2026-12-22 | [#3](https://github.com/kirylsol/dolphins2human/pull/3) | @kirylsol | NEW-signature-anatomy | No discovery changed. |
+| 2026-12-22 | [#12](https://github.com/kirylsol/dolphins2human/pull/12) | @kirylsol | Proposal | No discovery changed. |
 | 2026-12-22 | [#4](https://github.com/kirylsol/dolphins2human/pull/4) | @kirylsol | Setup | No discovery changed. |
