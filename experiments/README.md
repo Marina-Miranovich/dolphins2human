@@ -126,3 +126,21 @@ It prints the bin edges, counts, a smoothness check of the null against the real
 | socal | 1430 | 1905 | 0.779 | 0.762 to 0.778 | 2.299 | 2.352 to 2.448 |
 
 Bin edges 0.080 and 0.190 s, 1114 and 4069 Hz (from 5551 development parts); 878 of 3975 evaluation contours abstain. The last line reads `plan verdict on evaluation: refuted`. See [T04](../theories/current/contour-parts.md#result-2026-12-21) and [F01](../theories/failed/F01-contour-parts.md).
+
+## H5 (T01): identity a month later
+
+Tests whether a rule fixed on November 2019 to January 2020 still tells the seven OpenWhistle signature types apart in March 2020, beside a model that hears only 100 Hz to 3 kHz background ([plan](h5-identity-later-month-plan.md), [result](../theories/current/whose-whistle.md#result-2026-12-21)). Needs numpy, pandas, scikit-learn and soundfile, and the export from the OpenWhistle section above.
+
+```sh
+python3 -I experiments/h5_identity_later_month.py "$D/S01/classification-unbalanced"
+```
+
+Single thread, seeded and deterministic (two runs printed identical numbers). About 85 s with the clips in the file cache; the first read of the 7,624 wav clips can take several minutes on slow storage (8.5 minutes on the first run here). It prints counts per type and period, abstentions, the model-choice table, February and March scores with session-bootstrap intervals, per-type F1, an exploratory March confusion table, the leave-one-session-out table and a final `plan verdict:` line. Expected with OpenWhistle classification revision 1026daf811 (labels.csv SHA-256 55fd5fe3...feaafa), numpy, pandas and scikit-learn 1.10.0:
+
+| Score (six-type macro-F1) | Whistles / sessions | Whistle model | Noise-only | Whistle minus noise (95% session bootstrap) |
+| --- | ---: | ---: | ---: | --- |
+| Fit period, session-grouped CV | 5327 / 173 | 0.710 | 0.186 | |
+| February 2020 | 1528 / 56 | 0.744 | 0.176 | 0.568 (0.520 to 0.606) |
+| March 2020 | 769 / 32 | 0.739 | 0.150 | 0.589 (0.515 to 0.632) |
+
+Chosen: f0 confidence threshold 0.1, gradient boosting depth 3 for both feature sets. Abstentions 93 / 31 / 18. Leaving out the March session with the most correct predictions moves March to 0.752. The last line reads `plan verdict: supported`. Choices the plan left open (abstentions counted as wrong, selection on the six-type score, band layout, boosting learning rate 0.1, bootstrap details) are listed in the script's docstring and were fixed before March was scored.
