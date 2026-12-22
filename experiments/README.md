@@ -376,3 +376,27 @@ Expected output (key lines):
 | Verdict | (1) holds, (2) does not hold: **inconclusive** |
 
 Figures written to `assets/figures/h11/`: `session-counts-vs-null.png`, `time-of-day.png`, `dense-session-timeline.png`, eleven contact sheets `sheet-*.png` (2.1 MB in all) and `sheet-index.csv`, which maps each tile to its clip. The hand codes for those tiles are in [h11-nsw-reading.csv](h11-nsw-reading.csv): one row per tile, with `shape` (downsweep, plateau-drop, hump, hump-drop, drop-flat, upsweep, flat, multi, unclear), rough `start_khz` and `end_khz` read off the tile, and `legibility` (clear, faint, unclear). They are manual and are not reproduced by the script.
+
+## H19 (T05): adaptive scale-free wild pitch-contour tracing
+
+Plan: [h19-adaptive-contour-tracing-plan.md](h19-adaptive-contour-tracing-plan.md). Track: [wild transfer](../theories/current/wild-transfer.md#h19-adaptive-scale-free-pitch-contour-tracing-2026-12-22). Needs `numpy`, `pandas`, `scipy`, and `soundfile`, plus the `S01` OpenWhistle unbalanced classification export (`revision 1026daf811`), `S01` OpenWhistle detection export (`revision c2e89807b5`), and `S02` DCLDE 2011 annotations + audio (`manifest-2011.csv`, `manifest-eval-wavs.csv`, `manifest-empty-dev-wavs.csv`, verified by SHA-256 inside the script).
+
+```sh
+python3 -I experiments/h19_adaptive_contour_tracing.py \
+    "$D/S01/classification-unbalanced" \
+    "$D/S01/detection" \
+    "$D/S02"
+```
+
+About 3 minutes on one core; deterministic (two consecutive runs give identical output excluding `runtime_s`) and includes an independent plain-loop contour-matching verification check (`< 1e-12`). Expected key output (`S02` DCLDE 2011 evaluation: `2,479` qualifying GT contours across 6 files, `782.44 s`; whistle-free audit: `2` dev files, `135.95 s`, `0` annotated contours):
+
+| Scope / Tracer | N_Traced | Recall <=500Hz (250/1000) | Raw / 1-to-1 / Harm-Aware Prec | Median Hz (IQR) | Mean Frag | Whistle-Free FA/min |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `S01 test` `T2` | | 0.937 (0.937/0.937) | 0.576 / — / 0.679 | 40.8 (22.0) | 1.09 | 4.00 (`DET` neg) |
+| `S02 eval` `T2` | 843 | 0.137 (0.133/0.145) | 0.983 / 0.403 / 0.983 | 53.7 (39.2) | 1.32 | **0.00** (`0` FA) |
+| `S02 eval` `T2_nostitch` | 925 | 0.127 (0.123/0.134) | 0.984 / 0.339 / 0.984 | 53.6 (40.3) | 1.38 | |
+| `S02 eval` `T2_notemp` | 838 | 0.137 (0.134/0.144) | 0.983 / 0.406 / 0.983 | 53.8 (39.2) | 1.31 | 0.88 (`2` FA) |
+| `S02 eval` `T1_fixed` | 898 | 0.116 (0.113/0.122) | 0.986 / 0.320 / 0.986 | 52.3 (40.0) | 1.36 | 9.27 (`21` FA) |
+| `S02 eval` `B0` | 438 | 0.012 (0.011/0.015) | 1.000 / 0.066 / 1.000 | 52.0 (25.0) | 1.38 | 0.00 (`0` FA) |
+
+`T2` beat both `T1_fixed` and `B0` on 6 of 6 files (`Palmyra 0.168 vs 0.141 / 0.013`, `SoCal 0.100 vs 0.085 / 0.010`), eliminated 100% of stationary-line false alarms (`0.00 FA/min`), and maintained `98.3%` precision and `53.7 Hz` median error, but overall wild recall (`0.137`) missed the `>= 0.40` support bar and fell below the `< 0.25` refutation floor. The last line reads `plan verdict: refuted`.
