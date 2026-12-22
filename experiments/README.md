@@ -463,3 +463,21 @@ python3 -P experiments/h14_challenge.py "$WORK"
 | `sheet` | 63 pairs drawn |
 
 `-P` keeps the working folder off the import path; the scripts import each other, so `-I` also works. Two manual steps: the threshold was chosen after reading 34 development detections by eye, and the 63 counted pairs were read by eye (one reader, an agent, not blind to the question). A second count in plain loops, written separately and kept out of the repository, gave the same 44, 37 and null (34, 97.5th 39). The `score test` command exists because the plan foresaw it; it was never run.
+
+## H13 (NEW-non-signature-context): do `NSW_1` bouts start right after `SW_Dana`?
+
+Pre-registered test of whether `NSW_1` bout onsets start within `W` seconds after an `SW_Dana` whistle more often than after other signature whistles of the same session, beyond circular and local (`±5` to `±60 s`) within-session time-shift nulls ([plan](h13-nsw1-after-dana-plan.md), [result](../theories/current/non-signature-context.md#h13-do-nsw_1-bouts-start-right-after-sw_dana-2026-12-22)). Needs only numpy and pandas, and reads only `labels.csv` from the OpenWhistle unbalanced export ([S01](../SOURCES.md#s01), revision `1026daf811`; `labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`, checked by the script). No classifier, embedding, trained model, audio, or `f0.csv`.
+
+```sh
+python3 -I experiments/h13_nsw1_after_dana.py "$D/S01/classification-unbalanced"
+```
+
+Runs in under 1 s on one core and is deterministic (seed `20261222`; two runs printed identical output apart from the runtime line). Parameters frozen on `train` (145 sessions): bout gap `G = 5.0 s`, trigger window `W = 2.0 s`. Scored once on `validation + test` pooled (116 held-out sessions: 39 with `NSW_1` -> 98 bouts; 18 with both `NSW_1` and `SW_Dana`, holding 50 `SW_Dana` whistles and 46 `NSW_1` bouts). Expected on held-out:
+
+| Trigger (same 18 sessions) | SW | Obs | E_circ | Circ 97.5th | Circ pct | R_circ | Loc mean | Loc 97.5th | Loc pct | Exc/100 SW |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SW_Dana | 50 | 2 | 0.11 | 1.0 | 99.4 | 4.12 | 0.35 | 2.0 | 95.5 | +3.79 |
+| SW_Luna | 284 | 4 | 0.70 | 3.0 | 98.7 | 3.75 | 2.65 | 6.0 | 72.7 | +1.16 |
+| Other6_pooled | 637 | 4 | 1.36 | 4.0 | 94.5 | 2.43 | 4.09 | 8.0 | 40.6 | +0.42 |
+
+Key diagnostics: `delta_exc_rate = +3.37` per 100 whistles (95% session bootstrap CI `-0.95` to `+8.43`); 1 of 2 matched `SW_Dana -> NSW_1` bouts overlaps (`-0.485 s`, 83% of shorter box); reverse `NSW_1 -> SW_Dana` occurs 5 times (`100.0th` circular and local; forward share `0.286`); 0 hits in `validation`, 2 in `test`; 16 of 18 qualifying sessions have 0 hits; across all 39 held-out `NSW_1` sessions, `SW_Luna` has 12 hits (`R_circ = 7.92`, `100.0th` circular, `99.7th` local). The last line reads `plan verdict: inconclusive`.
