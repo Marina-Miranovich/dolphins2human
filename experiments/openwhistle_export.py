@@ -9,15 +9,15 @@ are the ones the OpenWhistle authors pinned for their published benchmark.
 
 The output has one folder per split with the original audio bytes, and
 labels.csv with split, row index, label id, label name, file name, SHA-256 and
-every other scalar column that the dataset provides (for example a session or
-date field, if present). The audio is written exactly as stored on the Hub,
-without decoding or resampling.
+every other scalar column that the dataset provides (in the classification
+set: the session name, onset and offset in the session recording, duration,
+whistle subtype and, for unbalanced, snr_db). Per-frame columns such as the
+f0 track go to f0.csv (one row per frame, keyed by split and index); image
+columns such as the rendered f0 spectrogram are skipped. The audio is written
+exactly as stored on the Hub, without decoding or resampling.
 
-Status: written against the OpenWhistle code (sumbre-lab/OpenWhistle,
-experiments/benchmark/src/hf_datasets.py) but not yet run end to end, because
-the session that wrote it could not reach huggingface.co. The first person to
-run it should check the counts against the OpenWhistle paper and record them
-in experiments/README.md.
+Status: run end to end on 2026-12-21 (classification, unbalanced and
+balanced). Counts are in experiments/README.md.
 """
 
 from __future__ import annotations
@@ -63,10 +63,26 @@ def main(argv: list[str] | None = None) -> int:
     ds = ds.cast_column("audio", Audio(decode=False))
     features = ds["train"].features
     label_names = features["label"].names if isinstance(features.get("label"), ClassLabel) else None
-    scalar_cols = [c for c in ds["train"].column_names if c != "audio"]
+    # Keep scalar columns in labels.csv; put per-frame sequences in f0.csv; drop images.
+    scalar_cols, seq_cols = [], []
+    for c, feat in features.items():
+        if c == "audio" or type(feat).__name__ == "Image":
+            continue
+        if type(feat).__name__ in ("Sequence", "List", "LargeList"):
+            seq_cols.append(c)
+        else:
+            scalar_cols.append(c)
+    skipped = [c for c in features if c != "audio" and c not in scalar_cols and c not in seq_cols]
+    if skipped:
+        ds = ds.remove_columns(skipped)
+        print(f"skipping image columns: {skipped}")
 
     a.out.mkdir(parents=True, exist_ok=True)
     rows_written = 0
+    seq_file = (a.out / "f0.csv").open("w", newline="") if seq_cols else None
+    sw = csv.writer(seq_file) if seq_file else None
+    if sw:
+        sw.writerow(["split", "index", "frame", *seq_cols])
     with (a.out / "labels.csv").open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["split", "index", "label_name", "file", "sha256", *scalar_cols])
@@ -86,7 +102,13 @@ def main(argv: list[str] | None = None) -> int:
                 label = row.get("label")
                 label_name = label_names[label] if label_names is not None and isinstance(label, int) else ""
                 w.writerow([split, i, label_name, name, hashlib.sha256(data).hexdigest(), *[row[c] for c in scalar_cols]])
+                if sw:
+                    seqs = [row[c] or [] for c in seq_cols]
+                    for k in range(max((len(q) for q in seqs), default=0)):
+                        sw.writerow([split, i, k, *[q[k] if k < len(q) else "" for q in seqs]])
                 rows_written += 1
+    if seq_file:
+        seq_file.close()
     print(f"{repo}@{REVISIONS[repo][:10]} config={config}: {rows_written} clips written to {a.out}")
     return 0
 
