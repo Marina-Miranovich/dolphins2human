@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: T05
 owner: @kirylsol
-pr: draft
+pr: 21
 question: Calibrated strictly on OpenWhistle (S01) train/validation, does pairing H22's rigid 13-frame 9-slope 2D oriented ridge kernels with duration-fair path scoring (ref_dur=0.050 s), H19's 15 s rolling temporal median + stitching, and H12's frozen gate at p_th=0.50 (T5) clear >=40% wild contour recall on S02 DCLDE 2011 while preserving >=65% precision, <=150 Hz error, and <=3.0 FA/min whistle-free?
 result: S02 eval (6 files, 782.44 s, 2,479 qualifying GT contours; 1,496 abstained): T5 cleared all 6 pre-registered criteria—0.495 overall wild recall (Palmyra 0.503, SoCal 0.484; 6/6 files 0.422-0.569; 6/6 LOFO 0.478-0.509), beating T3_straight (+0.115), T2 (+0.357, 3.6x), T1_fixed (4.3x), and B0 (42.3x) on 6/6 files and both sites, with 0.935 raw / 0.938 harmonic-aware precision, 0.605 1-to-1 ratio, 55.2 Hz median error (0.08 st), 0.84/0.89 coverage, 1.25 fragments, and 0.00 FA/min whistle-free (0 FA in 135.95 s, vs 52.52 FA/min ungated); S01 test 0.973 recall & 0.974 DET TPR
 verdict: supported
