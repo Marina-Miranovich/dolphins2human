@@ -5,7 +5,7 @@ needs: A reply forecast that beats each dolphin's own whistle rate and a within-
 ---
 # T02 · Whistle replies
 
-**Stage:** [REPLY](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. Tested on OpenWhistle test sessions (H6, 2026-12-21: supported by the plan's rule, resting on two pairs; [Result 2026-12-21](#result-2026-12-21)), directly read and time-shifted (H10, 2026-12-22: Neo then Dana exchange, Nana then Yosefa inconclusive; [Round three](#round-three-timing-and-direct-reading-h10-2026-12-22)), searched in continuous audio (H14, 2026-12-22: inconclusive—Neo marks Dana nearby in 2019–2020 without preferred order, and Dana is absent in 2021–2024; [H14](#continuous-audio-h14-2026-12-22)), and tested with an omnibus multi-scale timing + marks + shadow-bout control across all seven signature types (H16, 2026-12-22: supported on held-out timing beyond tight twins and pair/overlap ablations, marks alone null under tight twins; [Round four](#round-four-omnibus-multi-scale-timing-marks-and-shadow-bout-control-h16-2026-12-22)).
+**Stage:** [REPLY](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. Tested on OpenWhistle test sessions (H6, 2026-12-21: supported by the plan's rule, resting on two pairs; [Result 2026-12-21](#result-2026-12-21)), directly read and time-shifted (H10, 2026-12-22: Neo then Dana exchange, Nana then Yosefa inconclusive; [Round three](#round-three-timing-and-direct-reading-h10-2026-12-22)), searched in continuous audio (H14, 2026-12-22: inconclusive—Neo marks Dana nearby in 2019–2020 without preferred order, and Dana is absent in 2021–2024; [H14](#continuous-audio-h14-2026-12-22)), tested with an omnibus multi-scale timing + marks + shadow-bout control across all seven signature types (H16, 2026-12-22: supported on held-out timing beyond tight twins and pair/overlap ablations, marks alone null under tight twins; [Round four](#round-four-omnibus-multi-scale-timing-marks-and-shadow-bout-control-h16-2026-12-22)), and tested for an H15 ending-drop turn-yielding cue (H24, 2026-12-22: failed for a ≥+0.03 cross-type onset lift; [Ending-drop cue](#ending-drop-cue-h24-2026-12-22)).
 
 ## The question
 
@@ -497,3 +497,155 @@ The permutation test is well calibrated (`4.5%` false alarm at 0%, `Mean D = +0.
 ### Next test (H17 follow-up)
 
 Run the exact same symmetric time-reversal scorer (`D = F − R`) on exhaustively annotated continuous multi-dolphin stretches (or localized multi-hydrophone / DTAG recordings where every whistle in the 60 s window is verified in the audio), targeting ≥2,500 active held-out opportunities so that ±10% planted reactions reach ≥80% power.
+
+## Ending-drop cue (H24, 2026-12-22)
+
+Numbering note: this was drafted locally as H22; it was renumbered to H24 before submission because open PRs #18 and #19 claimed H22 and H23 while the work was in progress. The hypothesis, feature, window, estimator, and verdict rules were not changed by the renumbering.
+
+**Question.** H15 showed that a pitch drop of at least 3.0 semitones below a
+whistle's opening median forecasts that the whistle itself is about to end.
+Does that ending drop also act as a listener-facing turn-yielding cue: after a
+signature whistle A with the drop, does a different signature type B start
+0.5–2.0 s after A ends more often than after a comparable A whistle without
+the drop? The rival bout-termination reading predicts fewer or slower
+cross-type onsets after drop whistles.
+
+**Verdict: failed, by the plan's rule.** On held-out validation + test
+sessions, the adjusted risk difference was **−0.0034** (session-bootstrap 95%
+CI **−0.0244 to +0.0187**; day-bootstrap −0.0236 to +0.0190; within-stratum
+permutation p = 0.7755). The upper confidence bound is below the
+pre-registered +0.03 minimum meaningful positive effect, so a turn-yielding
+effect of at least 3 percentage points is refuted on these labels. The data do
+not show a significant negative effect either, so bout termination is not
+supported as a positive finding; the honest reading is no detectable
+cross-type reply signal from the drop, with effects larger than about
++1.9 percentage points ruled out by the session-bootstrap interval.
+
+Plan, committed before downloading the export for this test or inspecting any
+drop–outcome relationship:
+[h24-ending-drop-replies-plan.md](../../experiments/h24-ending-drop-replies-plan.md)
+(commit `a530214`). Frozen script, committed before scoring:
+[h24_ending_drop_replies.py](../../experiments/h24_ending_drop_replies.py)
+(commit `4d7ca7b`; deterministic across two runs apart from runtime; seed
+`20261222`). Data: OpenWhistle classification (unbalanced) export, revision
+`1026daf811` ([S01](../../SOURCES.md#s01)), `labels.csv` (SHA-256
+`55fd5fe3…`) and `f0.csv` (SHA-256 `0b4cf15f…`) only; no audio was read by
+H24 and no source files are redistributed. An independent plain-loop recount
+inside the script matched eligible counts, drop counts, outcome counts,
+contributing strata, and the raw contrast exactly.
+
+### Design in brief
+
+- **Feature:** H15's frozen causal contour rule (`f0_conf >= 0.2`, causal
+  despiking, 20 ms grid, opening median over 0–100 ms); `drop = 1` if pitch
+  falls at least 3.0 semitones below opening at or after 120 ms.
+- **Prediction moment:** A offset. **Outcome:** a clean labeled signature
+  whistle of a different type starts in `[A.offset + 0.5, A.offset + 2.0]` s.
+  Whistles in ≥50% cross-type box-overlap pairs were excluded as A and from
+  the B pool.
+- **Split:** a no-drop ridge logistic baseline (A type, duration, SNR, opening
+  pitch/slope, session progress, prior 60 s same/other/all labeled signature
+  activity, and recency of prior same/other types) was fitted only on train
+  sessions. Validation + test were scored once.
+- **Primary estimator:** harmonic-weighted mean residual difference
+  (drop − non-drop) within held-out session × A-type strata. Uncertainty by
+  session bootstrap, day bootstrap, and 20,000 drop-label permutations within
+  strata.
+
+### Counts
+
+| Split | Labeled | Signature | Contour-eligible | Overlap-clean eligible A | Sessions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| train | 5,848 | 5,338 | 4,870 | 4,757 | 145 |
+| validation | 1,253 | 1,143 | 1,005 | 985 | 54 |
+| test | 1,253 | 1,143 | 1,019 | 994 | 61 |
+
+Held-out eligible opportunities: 1,979 in 115 sessions and 64 days; 1,110
+drop and 869 non-drop; 155 had a different type starting in the primary
+window. The primary within-stratum contrast used 1,635 opportunities
+(941 drop, 694 non-drop) in 165 session × type strata, 86 sessions, and
+55 days. Pooled held-out rates were 92/1,110 = 8.29% after drop whistles and
+63/869 = 7.25% after non-drop whistles (+1.04 percentage points pooled), but
+that pooled difference did not survive within-session × type comparison and
+baseline adjustment.
+
+### Primary and secondary results
+
+| Score | Adjusted RD | 95% CI | Notes |
+| --- | ---: | --- | --- |
+| **Primary cross-type [0.5,2.0] s** | **−0.0034** | session [−0.0244,+0.0187]; day [−0.0236,+0.0190] | raw within-stratum RD +0.0046; permutation p = 0.7755 |
+| Latency [0.5,1.0) s | −0.0006 | [−0.0143,+0.0122] | no short-lag peak |
+| Latency [1.0,1.5) s | −0.0044 | [−0.0223,+0.0123] |  |
+| Latency [1.5,2.0] s | +0.0019 | [−0.0104,+0.0138] |  |
+| Latency (2.0,4.0] s | −0.0098 | [−0.0334,+0.0124] |  |
+| Latency (4.0,8.0] s | +0.0018 | [−0.0247,+0.0285] |  |
+| Placebo future (5,10] s | +0.0010 | [−0.0311,+0.0320] | no large placebo effect |
+| Pre-window [−10,−5) s | +0.0135 | [−0.0199,+0.0415] | past onsets cannot be caused by the drop |
+| Same-type [0.5,2.0] s | +0.0031 | [−0.0408,+0.0448] | cross-minus-same = −0.0064 |
+| Placebo ≥3 st rise | +0.0129 | [−0.0106,+0.0357] | generic excursion is, if anything, more positive |
+
+Equal-session RD was +0.0067 and equal-day RD +0.0111, both small and
+inconsistent with the harmonic-weighted primary estimate. Validation-only
+adjusted RD was +0.0108; test-only was −0.0179. Leave-one-session-out RD
+ranged from −0.0062 to +0.0009, leave-one-day-out from −0.0070 to +0.0024,
+and leave-one-type-out from −0.0160 (without Neo) to +0.0167 (without Luna).
+No single session, day, or type rescues a meaningful positive effect.
+
+Conditional on a B occurring in the window, drop status also did not help say
+who B was. A train-fitted `P(B | A, drop)` model lost **0.0650 bits** per
+held-out B opportunity to `P(B | A)` alone (session-bootstrap 95% CI for the
+gain −0.1353 to −0.0096; top-1 accuracy 80/155 for both). Excluding
+Nana–Yosefa outcomes made the gain −0.0757 bits; excluding Neo–Dana made it
+−0.1134 bits.
+
+### Attempts to disprove / rescue the hypothesis
+
+- **Confusable and double-labeled pairs:** excluding Nana–Yosefa outcomes
+  gave adjusted RD −0.0060; excluding Neo–Dana gave −0.0066; excluding both
+  gave −0.0092; excluding Nana/Yosefa as A or B gave −0.0018.
+- **Clean turns:** requiring no different-type onset in
+  `[A.onset, A.offset + 0.5)` gave +0.0058 (95% CI −0.0131 to +0.0256),
+  still below the +0.03 meaningful-effect line.
+- **Trigger timing:** median trigger-to-offset time among held-out drop
+  whistles was 0.322 s; restricting drop whistles to triggers within 240 ms
+  of offset gave +0.0075 against non-drop whistles, with no pre-registered
+  support claim.
+- **Local time shifts:** circularly shifting the B pool by +30 s gave raw RD
+  +0.0080 and by +60 s gave −0.0058, comparable to the real raw +0.0046.
+- **Exploratory thresholds:** 2.0 st drop gave adjusted RD +0.0054, 4.0 st
+  gave +0.0025, `f0_conf >= 0.1` gave +0.0081, and `f0_conf >= 0.3` gave
+  −0.0134. None approaches the pre-registered support rule and none was used
+  to choose the primary threshold.
+- **Power calibration:** planted-effect simulations on the held-out strata
+  recovered mean estimates of 0.0000, +0.0303, and +0.0503 for planted RDs of
+  0, +0.03, and +0.05, with detection shares 0.046, 0.725, and 0.975 under
+  the plan's fixed-SE criterion. The test was therefore capable of seeing an
+  effect at the pre-registered meaningful size most of the time.
+
+### Counterexamples
+
+Per-type adjusted RDs were heterogeneous and mostly based on small strata:
+Dana +0.0854 (15 opportunities in primary strata), Nana +0.1516 (44), Neo
++0.0200 (577), Nikita +0.0203 (174), Luna −0.0257 (746), and Yosefa −0.1111
+(79); Shy had no contributing stratum. The largest positive session
+contributions came from `Exp_27_Nov_2019_1145am` (RD +0.0897) and
+`Exp_11_Jan_2020_1145am` (RD +0.9005 on only 2 drop and 2 non-drop
+opportunities), while `Exp_09_Jan_2020_1145am` (RD −0.0636, 55 drop and 46
+non-drop) and `Exp_16_Dec_2019_1345pm` (RD −0.5494) pulled strongly the
+other way. These are exactly the kind of session/type mixtures the primary
+within-stratum estimator was designed not to over-read.
+
+### Limits and next test
+
+Signature type is not caller identity, annotation is incomplete and possibly
+selective, and `f0.csv` tracker error is common (H21). A missing B label is
+not proven silence, and one hydrophone cannot show who heard A. The result
+refutes a ≥3-percentage-point cross-type onset lift after the H15 drop in
+these labeled sessions; it does not prove that dolphins ignore ending cues in
+continuous exchanges, other populations, or behavioral responses.
+
+The next decisive test is the same frozen drop feature on exhaustively
+detected continuous audio with localized callers (or an independent
+population), scoring cross-type onset timing without clean-clip selection or
+the 0.400 s label dead-time. Until then, H15's drop remains a production-side
+ending forecast, not evidence for a listener-facing turn-yielding signal.
