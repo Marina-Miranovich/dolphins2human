@@ -126,3 +126,24 @@ It prints the bin edges, counts, a smoothness check of the null against the real
 | socal | 1430 | 1905 | 0.779 | 0.762 to 0.778 | 2.299 | 2.352 to 2.448 |
 
 Bin edges 0.080 and 0.190 s, 1114 and 4069 Hz (from 5551 development parts); 878 of 3975 evaluation contours abstain. The last line reads `plan verdict on evaluation: refuted`. See [T04](../theories/current/contour-parts.md#result-2026-12-21) and [F01](../theories/failed/F01-contour-parts.md).
+
+## H8 (NEW): signature drift
+
+Tests whether each OpenWhistle signature subtype's session median contour grows less similar with the day gap between sessions ([plan](h8-signature-drift-plan.md), [track](../theories/current/signature-drift.md)). Needs numpy, scipy and pandas. Uses the OpenWhistle export above (`labels.csv` and `f0.csv`, revision 1026daf811).
+
+```sh
+python3 -I experiments/h8_signature_drift.py "$D/S01/classification-unbalanced"
+```
+
+About 8 minutes on one core, most of it the 1-nearest-neighbour DTW on train that chooses the confidence threshold. Seeded and deterministic (two runs gave identical output). It prints the threshold choice, the primary table, a distance-by-gap table, the SNR condition check, the pooled-subtype secondary and `plan verdict: inconclusive`. Threshold chosen on train: 0.1 (1-NN accuracy 0.779, against 0.774 at 0.3 and 0.753 at 0.5). Expected primary results:
+
+| Type | Dominant subtype | Sessions | Days | Pairs | Spearman rho | p | SNR rho | SNR p |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SW_Luna | 40 | 111 | 54 | 6011 | 0.067 | 0.0610 | 0.001 | 0.4505 |
+| SW_Neo | 3 | 63 | 39 | 1922 | -0.013 | 0.6180 | -0.001 | 0.4775 |
+| SW_Nikita | 32 | 21 | 18 | 207 | 0.113 | 0.1625 | 0.165 | 0.0725 |
+| SW_Nana | 16 | 24 | 19 | 271 | -0.100 | 0.8970 | -0.039 | 0.6885 |
+| SW_Yosefa | 58 | 28 | 16 | 363 | 0.141 | 0.0845 | -0.044 | 0.6650 |
+| SW_Dana | 66 | 28 | 21 | 371 | 0.034 | 0.3270 | 0.051 | 0.1945 |
+
+0 of 6 types positive with p < 0.05; median rho 0.0504, just above the 0.05 refutation line. SW_Shy has no session with 3 whistles of its dominant subtype and is not reported. Pooled over subtypes, SW_Luna (rho 0.103, p 0.0015) and SW_Yosefa (0.101, p 0.0090) are positive. Choices the plan left open are listed in the script's docstring; the day-block shuffle, leave-one-session-out range and gap-band table are labelled additions.

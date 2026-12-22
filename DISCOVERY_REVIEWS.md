@@ -10,4 +10,5 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-21 | [#1](https://github.com/kirylsol/dolphins2human/pull/1) | @kirylsol | NEW-species-shape | No discovery changed. |
 | 2026-12-21 | [#1](https://github.com/kirylsol/dolphins2human/pull/1) | @kirylsol | NEW-bout-repetition | No discovery changed. |
 | 2026-12-21 | [#1](https://github.com/kirylsol/dolphins2human/pull/1) | @kirylsol | NEW-overlap-avoidance | No discovery changed. |
+| 2026-12-21 | pending | @kirylsol | NEW-signature-drift | No discovery changed. |
 | 2026-12-21 | launch | @kirylsol | Setup | No discovery changed. All progress stages start at 0. |
