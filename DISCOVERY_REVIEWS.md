@@ -17,3 +17,4 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-21 | launch | @kirylsol | Setup | No discovery changed. All progress stages start at 0. |
 | 2026-12-22 | pending | @kirylsol | T04 | No discovery changed. |
 | 2026-12-22 | pending | @kirylsol | NEW-bout-repetition | No discovery changed. |
+| 2026-12-22 | pending | @kirylsol | NEW-overlap-avoidance | No discovery changed. |
