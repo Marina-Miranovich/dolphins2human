@@ -1,18 +1,18 @@
-"""H12 (T02): Neo then Dana in continuous OpenWhistle audio from later years.
+"""H14 (T02): Neo then Dana in continuous OpenWhistle audio from later years.
 
-Plan: experiments/h12-neo-dana-later-years-plan.md. Detector: h12_detector.py.
+Plan: experiments/h14-neo-dana-later-years-plan.md. Detector: h14_detector.py.
 Needs numpy, scipy, soundfile, pyarrow (and fsspec, aiohttp for `early`). CLS and PRE are folders of the original
 parquet shards (commands and revisions in experiments/README.md), WORK is a
 folder outside the repository.
 
-    python3 -P h12_neo_dana_later_years.py labeled CLS WORK     # ridge maps of labeled clips
-    python3 -P h12_neo_dana_later_years.py segments PRE WORK    # ridge maps of continuous segments
-    python3 -P h12_neo_dana_later_years.py early WORK           # stream the 2019-2020 train-split segments (about 41 GB)
-    python3 -P h12_neo_dana_later_years.py check WORK [validation|test]   # detector on labeled clips
-    python3 -P h12_neo_dana_later_years.py score WORK count     # 2021 onward: number of Dana only
-    python3 -P h12_neo_dana_later_years.py score WORK dev|early|test  # 2019-2020 validation | 2019-2020 train | 2021 onward
-    python3 -P h12_neo_dana_later_years.py repertoire WORK      # type rates and contour direction by year (after dev and count)
-    python3 -P h12_neo_dana_later_years.py sheet WORK early OUT.png   # every counted pair, for reading (needs matplotlib)
+    python3 -P h14_neo_dana_later_years.py labeled CLS WORK     # ridge maps of labeled clips
+    python3 -P h14_neo_dana_later_years.py segments PRE WORK    # ridge maps of continuous segments
+    python3 -P h14_neo_dana_later_years.py early WORK           # stream the 2019-2020 train-split segments (about 41 GB)
+    python3 -P h14_neo_dana_later_years.py check WORK [validation|test]   # detector on labeled clips
+    python3 -P h14_neo_dana_later_years.py score WORK count     # 2021 onward: number of Dana only
+    python3 -P h14_neo_dana_later_years.py score WORK dev|early|test  # 2019-2020 validation | 2019-2020 train | 2021 onward
+    python3 -P h14_neo_dana_later_years.py repertoire WORK      # type rates and contour direction by year (after dev and count)
+    python3 -P h14_neo_dana_later_years.py sheet WORK early OUT.png   # every counted pair, for reading (needs matplotlib)
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import h12_detector as H  # noqa: E402
+import h14_detector as H  # noqa: E402
 
 SEED, N_TEMPLATES, THR, W, N_DRAW, CORES = 20261222, 150, 0.55, 2.0, 2000, 6
 LABELS = ["NSW_3", "NSW_2", "NSW_1", "SW_Dana", "SW_Luna", "SW_Nana", "SW_Neo", "SW_Nikita", "SW_Shy", "SW_Yosefa"]

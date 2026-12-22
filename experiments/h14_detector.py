@@ -1,4 +1,4 @@
-"""H12 whistle-type detector: fixed contour templates, no neural network.
+"""H14 whistle-type detector: fixed contour templates, no neural network.
 
 Every recording becomes a ridge map: STFT (23 ms window, 10 ms hop) on a
 common 100 Hz grid from 4 to 20 kHz, in dB, minus the median of each frequency

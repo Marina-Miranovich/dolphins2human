@@ -1,6 +1,8 @@
-# H12 plan (T02): does Neo's whistle still predict Dana's, in that order, in 2021 to 2024?
+# H14 plan (T02): does Neo's whistle still predict Dana's, in that order, in 2021 to 2024?
 
 Written 2026-12-22, before any audio of the Pretraining subset was opened or scored.
+
+*Committed as H12 (fb054a2, amendments 2da5c66 and 0f1164c) and renamed H14 on the same day, because PRs 5 and 7 had taken H12 and H13. Only the number and file names changed.*
 
 **Why this test.** H6 and H10 left one candidate: a Dana whistle starts about 1 s after a Neo whistle ends (74 pairs, reverse order 47). The pair was chosen and tested on the same 261 labeled sessions (November 2019 to March 2020), and unlabeled sound between the whistles could not be seen. The Pretraining subset of OpenWhistle ([S01](../SOURCES.md#s01)) has continuous segments (mean 13 s) from 2021, 2023 and 2024, never used here.
 
