@@ -564,3 +564,21 @@ Deterministic (~83 s on CPU; two runs printed identical output apart from `runti
 | `S02` eval `B0` (6 files) | 2,479 | 438 | 0.012 (0.011 / 0.015) | 1.000 / 1.000 | 52.0 (25.0) | 1.38 | 0.00 (0.0) on 2 empty dev files |
 
 `S02` evaluation counts: 3,975 raw `.ann` contours, 1,496 abstained (`< 50 ms` or outside `3–22 kHz`), 2,479 qualifying (`1,366` Palmyra, `1,113` SoCal). `T1` beats `B0` on 6 of 6 files and 6 of 6 leave-one-file-out folds (LOFO `T1` recall `0.099–0.155`), with `0` false alarms in `Qx-Tt-SCI0608-Ziph-060819-072558` and `21` in `Qx-Tt-SC03-TAT03-060513-212000`. The final line reads `plan verdict: refuted`.
+
+## H21: OpenWhistle `f0.csv` raw-audio tracker audit and 42-pair reply power ceiling
+
+Plan: [h21-tracker-and-power-audit-plan.md](h21-tracker-and-power-audit-plan.md). Track: [tracker and power audit](../theories/current/tracker-and-power-audit.md). Adapts `whales2human`'s `audio-ipi.md` and `T-978` (`listener-ceiling.md`, [S10](../SOURCES.md#s10)) to OpenWhistle ([S01](../SOURCES.md#s01), classification unbalanced rev `1026daf811`). Needs numpy, pandas, scipy and soundfile; reads `labels.csv`, `f0.csv`, and the `test` + H9 wav clips.
+
+```sh
+python3 -I experiments/h21_tracker_and_power_audit.py "$D/S01/classification-unbalanced"
+```
+
+Runs in about 36 s on one core, verifies both SHA-256 checksums and an independent plain-loop recount of all 1,253 `test` clips and 264 census cells, and is deterministic (seed `20261222`; two runs produce byte-identical tables). Expected key outputs:
+
+| Check | Expected |
+| --- | --- |
+| Part A (`test`, `1,229` `>=2f` clips) | `any_tracker_error` **48.3%** (`593/1,229`), `severe` **26.8%** (`329/1,229`), isolated 1–2 frame spikes **23.9%**, `2x` harmonic **5.5%** (`0.30%` frames), `0.5x` subharmonic **2.4%** |
+| `f0_ok` sensitivity | **0.2%** (`1/593`) on `any_tracker_error`, **0.0%** (`0/329`) on `severe_tracker_error` (all `24` `f0_ok=False` flags are `low_confidence`) |
+| H1o despiking impact | `mean \|df/dt\|` drops **−18.1%** (`29,413 -> 24,096 Hz/s`), top-10 cov `0.765 -> 0.835` (null `0.908–0.922`), entropy `2.632 -> 2.491` (null `2.256–2.306`), verdict stays **refuted** |
+| Part B (`val+test`, 42 signature pairs) | `W = 2 s`: **0/42** adequately powered (`MDRR <= 2.0x`), **0/42** moderate (`<= 3.5x`), **42/42** underpowered (best: `Nikita -> Luna` `4.23x`; `Neo -> Dana` `6.07x`; `Nana -> Yosefa` `16.39x`); `W = 5 s`: **0/42** adequate, **2/42** moderate (`Luna <-> Yosefa` `3.23–3.45x`) |
+| Verdict | `plan verdict: supported` (A1, A2, B1 all pass; H1o despiking flip `False`) |
