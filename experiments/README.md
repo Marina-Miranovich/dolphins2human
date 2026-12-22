@@ -126,3 +126,20 @@ It prints the bin edges, counts, a smoothness check of the null against the real
 | socal | 1430 | 1905 | 0.779 | 0.762 to 0.778 | 2.299 | 2.352 to 2.448 |
 
 Bin edges 0.080 and 0.190 s, 1114 and 4069 Hz (from 5551 development parts); 878 of 3975 evaluation contours abstain. The last line reads `plan verdict on evaluation: refuted`. See [T04](../theories/current/contour-parts.md#result-2026-12-21) and [F01](../theories/failed/F01-contour-parts.md).
+
+## H3o: bout repetition on OpenWhistle
+
+Plan: [h3o-bout-repetition-openwhistle-plan.md](h3o-bout-repetition-openwhistle-plan.md). Track: [bout repetition](../theories/current/bout-repetition.md#replication-on-openwhistle-2026-12-22). Needs numpy and pandas, and the `labels.csv` and `f0.csv` written by `openwhistle_export.py` (S01 revision 1026daf811). It reuses `dtw_batch` and `allowed_shifts` from `h3_bout_repetition.py` and round one's duration weight 0.15.
+
+```sh
+python3 -I experiments/h3o_bout_repetition_openwhistle.py "$D/S01/classification-unbalanced"
+```
+
+About 3 s on one core. It checks both input checksums, prints the 14 choices fixed before scoring, a per-session table for (A) all whistles and (B) same signature type, labelled sensitivity lines, two counterexamples and the lines `plan verdict (A): supported` and `plan verdict (B): refuted`. Seeded and deterministic (two runs gave identical output). Expected on the published test split (1,253 whistles, 62 sessions, 37 abstain):
+
+| Part | Qualifying sessions | Near closer | Median of session medians (near minus mean far) | Bootstrap 95% | Shift null 2.5th percentile | Share of null at or below observed | Candidate repeats |
+| --- | ---: | ---: | ---: | --- | ---: | ---: | ---: |
+| (A) all whistles | 18 | 17 of 18 | -0.046 | -0.070 to -0.034 | -0.037 | 0.001 | 53 of 453 (11.7%) |
+| (B) same signature type | 7 | 5 of 7 | -0.025 | -0.030 to +0.003 | -0.033 (4 sessions) | 0.536 | 13 of 218 (6.0%) |
+
+With far as a median over candidates instead of the planned mean (sensitivity): (A) -0.024, (B) -0.004.
