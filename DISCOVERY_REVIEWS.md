@@ -34,4 +34,5 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-22 | [#6](https://github.com/kirylsol/dolphins2human/pull/6) | @kirylsol | NEW-signature-anatomy | No discovery changed. |
 | 2026-12-22 | [#3](https://github.com/kirylsol/dolphins2human/pull/3) | @kirylsol | NEW-signature-anatomy | No discovery changed. |
 | 2026-12-22 | [#12](https://github.com/kirylsol/dolphins2human/pull/12) | @kirylsol | Proposal | No discovery changed. |
+| 2026-12-22 | [#17](https://github.com/kirylsol/dolphins2human/pull/17) | @kirylsol | Progress | Progress bar updated from 0/28 (0%) to 6/28 (21%): HEAR 0->2 (found + held), WHO 0->2 (found + held), PATTERN 0->2 (found + held), REPLY held at 0/4; README discovery table populated with verified findings and negatives from H1-H21 |
 | 2026-12-22 | [#4](https://github.com/kirylsol/dolphins2human/pull/4) | @kirylsol | Setup | No discovery changed. |

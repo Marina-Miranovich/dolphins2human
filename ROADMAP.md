@@ -1,8 +1,8 @@
-# Research Roadmap: Moving `dolphins2human` Beyond 0 / 28
+# Research Roadmap: Moving `dolphins2human` Beyond 6 / 28 (21%)
 
-This roadmap synthesizes where `dolphins2human` stands across the seven translation stages (`HEAR` through `TRANSLATE`), separates merged `main` evidence from open pull requests awaiting maintainer review, records the key methodological guards imported from [whales2human (S10)](SOURCES.md#s10), and lays out prioritized Tier 1–3 next experiments designed to move the [progress bar](README.md#what-can-one-dolphin-tell-another) without relaxing any falsification rule.
+This roadmap synthesizes where `dolphins2human` stands across the seven translation stages (`HEAR` through `TRANSLATE`) after merging PRs `#1`–`#16`, records the key methodological guards imported from [whales2human (S10)](SOURCES.md#s10), and lays out prioritized Tier 1–3 next experiments designed to move the [progress bar](README.md#what-can-one-dolphin-tell-another) without relaxing any falsification rule.
 
-> **Status boundary (read carefully):** On `main`, the progress bar stands at **0 of 28 checks (0%)**, reflecting merged PRs `#1`–`#4`. Numbers cited below from open PRs [`#5`](https://github.com/kirylsol/dolphins2human/pull/5)–[`#11`](https://github.com/kirylsol/dolphins2human/pull/11) and in-progress companion work (**H18**) are **not yet merged on `main`** and have not moved the progress bar; they await daily review under [REVIEW.md](REVIEW.md).
+> **Status boundary (updated 2026-12-22 after merging PRs `#5`–`#16`):** On `main`, the progress bar now stands at **6 of 28 checks (21%)**: `HEAR` `2/4`, `WHO` `2/4`, `PATTERN` `2/4`, `REPLY` `0/4`, `CAUSE` `0/4`, `MEANING` `0/4`, `TRANSLATE` `0/4`. Since the initial roadmap proposal (PR `#12`), Tier 1.1 (`H18` PR `#13`, `H19` PR `#16`), Tier 1.2 (`H20` PR `#15`), and Tier 2.1 (`H21` PR `#14`) have been executed and merged on `main`. The top immediate bottlenecks are now: (1) **multi-frame path integration for wild pitch-contour tracing** (`T05`, solving H19's single-frame `~4 σ` SNR wall), (2) **continuous-audio turn-taking without the `0.400 s` dead-time** ([NEW-continuous-turn-taking](theories/current/continuous-turn-taking.md)), and (3) **cross-population signature transfer** (`T01` on wild known callers).
 
 ---
 

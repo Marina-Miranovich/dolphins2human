@@ -8,43 +8,43 @@
     {"name": "transferred", "meaning": "it held in an independent collection or population"},
     {"name": "settled", "meaning": "the strongest rival explanation is ruled out"}
   ],
-  "frontier": "HEAR",
-  "frontier_note": "WE ARE HERE: NOTHING CHECKED IN THIS REPOSITORY YET",
+  "frontier": "REPLY",
+  "frontier_note": "WE ARE HERE: HEAR, WHO & PATTERN HELD (2/4 EACH); WILD TRACING & REPLIES OPEN",
   "stages": [
     {
       "name": "HEAR",
       "goal": "Find whistles in a recording and trace each one's pitch contour.",
-      "level": 0,
-      "note": "PUBLISHED DETECTORS EXIST. NOT YET CHECKED HERE",
-      "status": "Published contour annotations ([S02](SOURCES.md#s02)) and detectors ([S01](SOURCES.md#s01), [S03](SOURCES.md#s03)) exist. This repository has only read the DCLDE contours so far. See [T05](theories/current/wild-transfer.md)."
+      "level": 2,
+      "note": "DETECTOR TRANSFERRED (H12); WILD CONTOUR TRACING OPEN (H19)",
+      "status": "Whistle-presence detection trained on Eilat lagoon audio ([S01](SOURCES.md#s01)) held in-domain (`0.982` F1) and transferred unchanged to wild DCLDE 2011 Palmyra & SoCal files ([S02](SOURCES.md#s02), `0.844` F1 / `0.982` PR-AUC / `0.905` contour recall vs `0.313` energy baseline, H12). Pitch-contour tracing held in-domain (`0.937` recall, `40.8 Hz`) and eliminated stationary-line false alarms (`0.00 FA/min`, `98.3%` wild precision, `53.7 Hz`, H19), but wild contour recall (`0.137`) still needs multi-frame path integration before `HEAR` passes `transferred`. See [T05](theories/current/wild-transfer.md)."
     },
     {
       "name": "WHO",
       "goal": "Tell which dolphin made a whistle.",
-      "level": 0,
-      "note": "SIGNATURE WHISTLES PUBLISHED. NOT YET CHECKED HERE",
-      "status": "Signature whistles that identify individuals are well documented ([S04](SOURCES.md#s04)), and OpenWhistle labels five dolphins ([S01](SOURCES.md#s01)). [T01](theories/current/whose-whistle.md) asks whether identity holds across sessions and years."
+      "level": 2,
+      "note": "HELD ACROSS MONTHS (H5) & WITHIN-BAND CONTROL (H20); NEEDS WILD",
+      "status": "Signature classification on [S01](SOURCES.md#s01) held across unseen later months (`0.739` March 2020 six-type macro-F1, H5), survived a strictly blind second-reader spectrogram audit (`76.2%` 7-way accuracy, `0/60` Neo–Dana swaps, `21.7%` Nana–Yosefa swaps, H9), and beat both low-band (`0.150`, H5) and within-band `3–22 kHz` masked-`f0` background rivals (`0.196`, `+0.543` margin, H20). Awaits an independent population for `transferred`. See [T01](theories/current/whose-whistle.md)."
     },
     {
       "name": "PATTERN",
       "goal": "Forecast the whistle sequence itself: which type comes next and when.",
-      "level": 0,
-      "note": "OPEN",
-      "status": "Open. [T04](theories/current/contour-parts.md) asks whether contours reuse parts."
+      "level": 2,
+      "note": "ENDING FORECAST (H15) & 0.5-1S TIMING (H16) HELD; TRANSFER OPEN",
+      "status": "Three pre-registered patterns held out-of-sample on [S01](SOURCES.md#s01): bout repetition across whistles (H3o; refuted within signature type), an online zero-ML `3.0`-semitone pitch-drop ending forecaster (`+11.3 pp` on `S01`, `+3.8 pp` unchanged on wild `S02` across 5/6 files with 6-file CI crossing zero, H15), and a `0.5–1.0 s` cross-type post-offset timing peak (`1.83×` tight / `3.03×` wide surviving 40 shadow-bout rivals, H16). Turning-point contour parts failed on both `S02` and `S01` (H1, H1o, H21). Needs tighter multi-day wild transfer. See [T04](theories/current/contour-parts.md) and [whistle-ending](theories/current/whistle-ending.md)."
     },
     {
       "name": "REPLY",
       "goal": "Forecast another dolphin's vocal reply from a whistle, beyond each animal's own habits and the session.",
       "level": 0,
-      "note": "OPEN. THIS IS THE FIRST QUESTION",
-      "status": "Open. [T02](theories/current/whistle-replies.md) and [T03](theories/current/copies.md) are the first questions."
+      "note": "OPEN. TIMING ALONE NOT ENOUGH; 0/42 PAIRS POWERED AT 2S (H21)",
+      "status": "Open (timing correlation alone passes no check from `REPLY` onward). H6 found a small held-out reply gain driven by two pairs, but continuous audio found no Neo→Dana order preference and no Dana after 2020 (H14), cross-type acoustic marks were null under tight twins (H16, `p = 0.21`), exact time-reversal erased the naive unanswered-whistle contact-call effect (H17, `p = 0.36`, ruling out `>= 15%` repeats), and `0/42` signature pairs are powered at `W = 2 s` on `S01` labels (H21). Needs exhaustively detected continuous audio without the `0.400 s` dead-time. See [T02](theories/current/whistle-replies.md) and [continuous-turn-taking](theories/current/continuous-turn-taking.md)."
     },
     {
       "name": "CAUSE",
       "goal": "Show that the whistle, and not the shared situation, produces the response.",
       "level": 0,
       "note": "NOT STARTED. NEEDS PLAYBACK, NOT AUTHORIZED HERE",
-      "status": "Not started. It needs playback or a natural experiment, and this repository [does not authorize playback](AGENTS.md#credit-data-and-animals)."
+      "status": "Not started. It needs archival playback or a natural experiment, and this repository [does not authorize playback](AGENTS.md#credit-data-and-animals)."
     },
     {
       "name": "MEANING",
