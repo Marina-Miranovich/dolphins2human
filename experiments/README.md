@@ -676,6 +676,13 @@ Plan: [h22-multiframe-contour-tracing-plan.md](h22-multiframe-contour-tracing-pl
 
 ```sh
 python3 -I experiments/h22_multiframe_contour_tracing.py \
+
+## H23 (T05): curved bidirectional DP ridge integration & duration-fair wild pitch-contour tracing
+
+Plan: [h23-curved-dp-contour-tracing-plan.md](h23-curved-dp-contour-tracing-plan.md). Track: [wild transfer](../theories/current/wild-transfer.md#h23-curved-bidirectional-dp-ridge-integration--duration-fair-wild-pitch-contour-tracing-2026-12-22). Needs `numpy`, `pandas`, `scipy`, `scikit-learn`, and `soundfile`, plus local `S01` classification-unbalanced (`rev 1026daf811`), `S01` detection (`rev c2e89807b5`), and `S02` DCLDE 2011 (`manifest-2011.csv`, `manifest-eval-wavs.csv`, `manifest-empty-dev-wavs.csv`, all SHA-256 verified inside the script).
+
+```sh
+python3 -I experiments/h23_curved_dp_contour_tracing.py \
     "$D/S01/classification-unbalanced" \
     "$D/S01/detection" \
     "$D/S02"
@@ -695,3 +702,16 @@ About 7 minutes on one core; deterministic (two consecutive runs produce identic
 | `S02 eval` `B0` | 438 | 0.012 (0.011/0.015) | 1.000 / 0.066 / 1.000 | 52.0 (25.0) | 1.38 | 0.00 (`0` FA) |
 
 `T3` passed 5 of 6 pre-registered criteria (`C2` +0.243 over `T2` on 6/6 files & both sites, `C3` 0.965/0.964 prec, `C4` 54.1 Hz, `C5` 0.00 FA/min, `C6` 6/6 LOFO `0.368–0.410 >= 0.35`) and missed `C1` (`>= 0.400`) by `0.020` (`0.380`; Palmyra `0.404`, SoCal `0.350`). The last line reads `plan verdict: inconclusive`.
+
+About 5.5 minutes on one core; deterministic (two consecutive runs match bit-for-bit excluding `runtime_s`) with plain-loop verification (`< 1e-12`). Expected key output (`S02` DCLDE 2011 eval: `2,479` qualifying GT contours across 6 files, `782.44 s`; whistle-free audit: `2` dev files, `135.95 s`, `0` annotated contours):
+
+| Scope / Tracer | N_Traced | Recall <=500Hz (250/1000) | Raw / 1-to-1 / Harm-Aware Prec | Median Hz (IQR) | Cov (best/union) | Mean Frag | Whistle-Free FA/min |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `S01 test` `T4` | | 0.963 (0.962/0.965) | 0.422 / — / 0.553 | 46.4 (22.9) | 1.00 / 1.00 | 1.25 | 0.29 (`DET` FPR 0.0024) |
+| `S02 eval` `T4` | 2055 | 0.367 (0.359/0.388) | 0.953 / 0.442 / 0.954 | 54.7 (38.4) | 0.75 / 0.86 | 1.39 | **0.00** (`0` FA) |
+| `S02 eval` `T3_straight` | 1507 | **0.380** (0.374/0.409) | **0.964 / 0.625 / 0.965** | **54.1** (38.0) | 0.85 / 0.89 | 1.22 | **0.00** (`0` FA) |
+| `S02 eval` `T4_nogate` | 2094 | 0.370 (0.363/0.392) | 0.949 / 0.438 / 0.950 | 54.8 (38.5) | 0.75 / 0.86 | 1.39 | 22.95 (`52` FA) |
+| `S02 eval` `T2` | 843 | 0.137 (0.133/0.145) | 0.983 / 0.403 / 0.983 | 53.7 (39.2) | 0.72 / 0.79 | 1.32 | 0.00 (`0` FA) |
+| `S02 eval` `B0` | 438 | 0.012 (0.011/0.015) | 1.000 / 0.066 / 1.000 | 52.0 (25.0) | 0.68 / 0.78 | 1.38 | 0.00 (`0` FA) |
+
+`T4` beat `T3_straight` on 3/3 SoCal files (`0.358` vs `0.350`) and `S01 test` (`0.963`, `0.29 FA/min`) while keeping `0.00 FA/min` whistle-free at `H12 p_th = 0.50`, but lost on 3/3 Palmyra files (`0.374` vs `0.404`) because unconstrained `max`-DP widened ridge peaks and increased fragmentation (`1.39` vs `1.22`). The last line reads `plan verdict: inconclusive`.
