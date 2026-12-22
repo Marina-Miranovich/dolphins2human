@@ -376,3 +376,24 @@ Expected output (key lines):
 | Verdict | (1) holds, (2) does not hold: **inconclusive** |
 
 Figures written to `assets/figures/h11/`: `session-counts-vs-null.png`, `time-of-day.png`, `dense-session-timeline.png`, eleven contact sheets `sheet-*.png` (2.1 MB in all) and `sheet-index.csv`, which maps each tile to its clip. The hand codes for those tiles are in [h11-nsw-reading.csv](h11-nsw-reading.csv): one row per tile, with `shape` (downsweep, plateau-drop, hump, hump-drop, drop-flat, upsweep, flat, multi, unclear), rough `start_khz` and `end_khz` read off the tile, and `legibility` (clear, faint, unclear). They are manual and are not reproduced by the script.
+
+## H18 (T05): lagoon-to-wild pitch-contour tracing and whistle-free false-alarm audit
+
+Tests whether a multi-ridge tonal contour tracer (`T1`), fixed strictly on OpenWhistle (`S01` train/validation), traces individual wild bottlenose whistle contours `f0(t)` in DCLDE 2011 (`S02`) better than a matched single-peak energy-gated baseline rival (`B0`) while keeping false alarms low on whistle-free wild ocean recordings ([plan](h18-wild-contour-tracing-plan.md), [result](../theories/current/wild-transfer.md#h18--lagoon-to-wild-pitch-contour-tracing-and-whistle-free-false-alarm-audit-2026-12-22)). Needs `numpy`, `pandas`, `scipy` and `soundfile`, plus local exports of `S01` classification-unbalanced (rev `1026daf811`), `S01` detection (rev `c2e89807b5`) and `S02` DCLDE 2011 (`manifest-2011.csv`, `manifest-eval-wavs.csv`, `manifest-empty-dev-wavs.csv`, all checked by SHA-256).
+
+```sh
+python3 -I experiments/h18_wild_contour_tracing.py \
+    "$D/S01/classification-unbalanced" "$D/S01/detection" "$D/S02"
+# add --verify-val to also rerun the S01 validation sanity table
+```
+
+Deterministic (~83 s on CPU; two runs printed identical output apart from `runtime_s`). Includes an independent plain-loop contour-matching verification check (`PASS`). Expected output:
+
+| Dataset / Tracer | N_GT | N_Traced | Recall `<=500 Hz` (`250`/`1000`) | Raw / Harm-Aware Prec | Median Hz (IQR) | Mean Frag | Whistle-free FA/min (FA/hr) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `S01` test `T1` | 2,143 | 3,159 | 0.924 (0.923 / 0.924) | 0.588 / 0.695 | 40.4 (21.8) | 1.11 | 5.43 (325.7) on 420 noise clips |
+| `S01` test `B0` | 2,143 | 2,265 | 0.428 (0.428 / 0.428) | 0.831 / 0.832 | 36.2 (21.4) | 1.21 | 4.29 (257.1) on 420 noise clips |
+| `S02` eval `T1` (6 files) | 2,479 | 898 | 0.116 (0.113 / 0.122) | 0.986 / 0.986 | 52.3 (40.0) | 1.36 | 9.27 (556.1) on 2 empty dev files |
+| `S02` eval `B0` (6 files) | 2,479 | 438 | 0.012 (0.011 / 0.015) | 1.000 / 1.000 | 52.0 (25.0) | 1.38 | 0.00 (0.0) on 2 empty dev files |
+
+`S02` evaluation counts: 3,975 raw `.ann` contours, 1,496 abstained (`< 50 ms` or outside `3–22 kHz`), 2,479 qualifying (`1,366` Palmyra, `1,113` SoCal). `T1` beats `B0` on 6 of 6 files and 6 of 6 leave-one-file-out folds (LOFO `T1` recall `0.099–0.155`), with `0` false alarms in `Qx-Tt-SCI0608-Ziph-060819-072558` and `21` in `Qx-Tt-SC03-TAT03-060513-212000`. The final line reads `plan verdict: refuted`.
