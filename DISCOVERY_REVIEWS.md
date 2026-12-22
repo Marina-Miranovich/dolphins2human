@@ -23,6 +23,7 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-22 | [#8](https://github.com/kirylsol/dolphins2human/pull/8) | @somemorrow | T02 | No discovery changed. |
 | 2026-12-22 | [#9](https://github.com/kirylsol/dolphins2human/pull/9) | @kirylsol | NEW-whistle-ending | No discovery changed; assets/progress.json left unchanged conservatively pending a larger multi-site wild sample because the S02 evaluation 6-file cluster 95% CI (-3.6 to +8.6 pp) and within-file CI (-0.4 to +8.2 pp) span zero. |
 | 2026-12-22 | [#10](https://github.com/kirylsol/dolphins2human/pull/10) | @kirylsol | T02 | No discovery changed. A timing correlation among signature labels passes no progress-bar check from Stage 4 (REPLY) onward; assets/progress.json unchanged. |
+| 2026-12-22 | [#11](https://github.com/kirylsol/dolphins2human/pull/11) | @kirylsol | T02 | No discovery changed. |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | T04 | No discovery changed. |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | NEW-bout-repetition | No discovery changed. |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | NEW-overlap-avoidance | No discovery changed. |

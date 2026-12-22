@@ -410,3 +410,90 @@ Synthetic shadow-bout rivals (10 replicates each on held-out session rhythms, sc
 ### Next test
 
 Run the same multi-scale onset/end-to-start lag-ratio profile and tight-twin test on an **exhaustively annotated** or **multi-hydrophone localized** bottlenose whistle dataset (without clean-clip overlap selection or a `0.400 s` onset dead-time), and directly model a soft overlap-censoring rival (`P(keep)` as a function of spectrogram box overlap) to see whether the `0.5–1.0 s` end-to-start peak persists when every overlapping whistle is kept.
+
+## Round four: unanswered signature whistles and time-reversal control (H17, 2026-12-22)
+
+**Question.** When signature type A whistles inside an active multi-type stretch (another signature type B ≠ A started 10 to 60 s earlier), does going unanswered for the last `C = 10 s` make dolphin A repeat its own signature sooner (contact-call persistence, `D < 0`) or fall silent for the next `H = 10 s` (conversation quit, `D > 0`)? Adapted from `whales2human` T-1317 ([S10](../../SOURCES.md#s10)) with an exact time-reversal control (`t -> recording_duration − t`, `D = F − R`) and a 200-world planted-reaction calibration.
+
+**Verdict: inconclusive, by the plan's rule.** On the 116 held-out OpenWhistle sessions (`validation + test` pooled, scored once; 802 forward active opportunities across 82 sessions, 47 with both unanswered and answered whistles), raw stop rates look like a large contact-call effect: 43.8% (255/582) after unanswered whistles versus 64.1% (141/220) after answered whistles, giving a within-session raw contrast `F_raw = −0.1456` (95% bootstrap CI −0.2504 to −0.0376, `p_F = 0.0141`). **Reading the exact same sessions backwards in time produces an even stronger negative contrast:** `R_raw = −0.2029` (−0.3240 to −0.0705; raw backward stop rates 43.8% vs 65.6%), leaving `D_raw = F_raw − R_raw = +0.0573` (`p_D = 0.4341`). After adjusting for a history baseline fitted strictly on `train` (own last gap, own prior 60 s count, other-type count in `[10, 60)` s, burst elapsed time, session progress, and signature-type indicators), forward `F = −0.0389` (−0.1217 to +0.0499, `p_F = 0.3934`), backward `R = −0.0936` (−0.1940 to +0.0119), and **`D = F − R = +0.0547` (95% CI −0.0576 to +0.1735, `p_D = 0.3582`)**. Neither contact-call persistence nor conversation quit is supported; the verdict is **inconclusive** (rather than refuted) because `|D| = 0.0547` exceeds the pre-registered 0.05 equivalence bound and the 200-world calibration shows `SD(D) = 0.061` with low power for conversation-quit reactions on these sparse held-out sessions, though large contact-call repeat reactions (≥15% stop-to-repeat conversion) are strongly incompatible with the data (`TailVsObs <= 0.025`).
+
+Plan, committed before any `validation` or `test` sequence was inspected: [h17-unanswered-whistles-plan.md](../../experiments/h17-unanswered-whistles-plan.md) (commit `4cd0b72`). Frozen script, committed before scoring held-out sessions: [h17_unanswered_whistles.py](../../experiments/h17_unanswered_whistles.py) (commit `b4b2fdf`; ~32 s, deterministic, seed `20261222`). Data: OpenWhistle classification (unbalanced) export, revision `1026daf811` ([S01](../../SOURCES.md#s01)), `labels.csv` only (SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`), seven signature types only. Exact involution check on `train`: `max |Fwd(mirror) − Rev(orig)| = 0.00e+00`. Independent zero-shared-code plain-loop recount inside the script matches all counts and `F`, `R`, `D` (raw and adjusted) to `5.551e-17`.
+
+### Primary counts and scores (`C = 10 s`, `H = 10 s`, `P = 60 s`, `M = 60 s`)
+
+| Split / direction | Opportunities | Active sessions | Qualifying (both) | Unanswered (stops, rate) | Answered (stops, rate) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| train, forward | 2,063 | 128 | 92 | 1,363 (548, 0.4021) | 700 (375, 0.5357) |
+| train, backward | 1,915 | 128 | 95 | 1,228 (535, 0.4357) | 687 (366, 0.5328) |
+| held-out, forward | 802 | 82 | 47 | 582 (255, 0.4381) | 220 (141, 0.6409) |
+| held-out, backward | 765 | 81 | 49 | 541 (237, 0.4381) | 224 (147, 0.6562) |
+
+| Estimator (116 held-out sessions) | Forward `F` (95% CI) | `p_F` | Backward `R` (95% CI) | Net `D = F − R` (95% CI) | `p_D` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Raw within-session | −0.1456 [−0.2504, −0.0376] | 0.0141 | −0.2029 [−0.3240, −0.0705] | +0.0573 [−0.0813, +0.2000] | 0.4341 |
+| **History-adjusted (primary)** | **−0.0389 [−0.1217, +0.0499]** | **0.3934** | **−0.0936 [−0.1940, +0.0119]** | **+0.0547 [−0.0576, +0.1735]** | **0.3582** |
+| Equal-session weighted | −0.0575 (17 pos / 30 neg of 47) | | −0.1165 (18 pos / 31 neg of 49) | +0.0589 | |
+| Within-`(session × type)` | +0.0052 (52 strata) | | −0.0876 (68 strata) | +0.0927 | 0.2568 |
+| No-type history model | −0.0625 | 0.1991 | −0.1216 | +0.0591 [−0.0554, +0.1865] | 0.3440 |
+
+- **Split consistency:** `validation` (54 sessions, 396 Fwd) gives `F = −0.0924`, `R = −0.0497`, `D = −0.0427` (`p_D = 0.6147`); `test` (62 sessions, 406 Fwd) gives `F = +0.0133`, `R = −0.1439`, `D = +0.1571` (`p_D = 0.0554`). The two halves pull in opposite directions.
+- **Held-out log-likelihood:** adding `unanswered` to the history model gains +0.00017 bits/opportunity in forward time, less than the +0.00223 bits/opportunity gained in backward time.
+- **Leave-one-session-out (116 folds):** `D` stays between `+0.0307` (without `Exp_09_Dec_2019_1245pm`) and `+0.0739` (without `Exp_05_Dec_2019_0945am`); 116 of 116 folds are positive.
+
+### Per-signature-type breakdown (held-out, `C = 10 s`, `H = 10 s`)
+
+| Signature type | Fwd opps (Un / An) | Raw stop rate (Un / An) | Rev opps | `F_adj` | `R_adj` | `D_adj` | `p_D` | Qualifying sessions (F / R) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SW_Dana | 49 (14 / 35) | 0.929 / 0.886 | 63 | +0.2542 | +0.3116 | −0.0574 | 0.5711 | 6 / 7 |
+| SW_Luna | 321 (258 / 63) | 0.283 / 0.413 | 276 | +0.0132 | −0.0754 | +0.0886 | 0.4793 | 16 / 17 |
+| SW_Nana | 45 (29 / 16) | 0.690 / 0.750 | 48 | −0.3024 | −0.3349 | +0.0324 | 0.8746 | 3 / 5 |
+| SW_Neo | 230 (191 / 39) | 0.419 / 0.538 | 203 | −0.1001 | −0.1113 | +0.0112 | 0.9574 | 17 / 15 |
+| SW_Nikita | 92 (55 / 37) | 0.636 / 0.622 | 94 | +0.3065 | −0.0880 | +0.3945 | 0.0712 | 7 / 13 |
+| SW_Yosefa | 58 (31 / 27) | 0.968 / 0.926 | 66 | +0.0137 | −0.1537 | +0.1674 | 0.2973 | 3 / 8 |
+
+None of the six common signature types reaches `p_D <= 0.05`. `SW_Shy` has 7 forward opportunities (4 unanswered, 3 answered, all 7 stopped) across 0 sessions containing both cue states (`F_adj` and `D_adj` undefined; 15 backward opportunities across 3 qualifying sessions, `R_adj = −0.3897`).
+
+### Window sensitivity (`C in {5, 10, 15, 20}` s × `H in {10, 30, 60}` s)
+
+| `C` (s) | `H` (s) | Fwd / Rev opps | `F_raw` | `R_raw` | `D_raw` | `F_adj` | `R_adj` | `D_adj` | `p_D` |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 | 10 | 917 / 896 | −0.1495 | −0.2286 | +0.0791 | −0.0161 | −0.0935 | +0.0774 | 0.1468 |
+| 5 | 30 | 917 / 896 | −0.1729 | −0.1854 | +0.0125 | −0.0243 | −0.0425 | +0.0182 | 0.7399 |
+| 5 | 60 | 917 / 896 | −0.1306 | −0.1631 | +0.0325 | +0.0184 | −0.0237 | +0.0421 | 0.3897 |
+| **10** | **10** | **802 / 765** | **−0.1456** | **−0.2029** | **+0.0573** | **−0.0389** | **−0.0936** | **+0.0547** | **0.3582** |
+| 10 | 30 | 802 / 765 | −0.1753 | −0.2195 | +0.0442 | −0.0568 | −0.1014 | +0.0446 | 0.4649 |
+| 10 | 60 | 802 / 765 | −0.1432 | −0.2110 | +0.0678 | −0.0289 | −0.0991 | +0.0703 | 0.2244 |
+| 15 | 10 | 745 / 691 | −0.1224 | −0.1794 | +0.0570 | −0.0404 | −0.0532 | +0.0128 | 0.8062 |
+| 15 | 30 | 745 / 691 | −0.1619 | −0.1869 | +0.0250 | −0.0648 | −0.0471 | −0.0177 | 0.7335 |
+| 15 | 60 | 745 / 691 | −0.1413 | −0.1703 | +0.0290 | −0.0458 | −0.0371 | −0.0087 | 0.8926 |
+| 20 | 10 | 666 / 625 | −0.0966 | −0.2043 | +0.1077 | −0.0286 | −0.0640 | +0.0354 | 0.5385 |
+| 20 | 30 | 666 / 625 | −0.1720 | −0.2070 | +0.0351 | −0.0903 | −0.0513 | −0.0390 | 0.4765 |
+| 20 | 60 | 666 / 625 | −0.1524 | −0.2056 | +0.0532 | −0.0726 | −0.0535 | −0.0191 | 0.7389 |
+
+Note: the primary `(10, 10)` row reports `p_D = 0.3582` from 20,000 direction-flips (`0.3655` in the 5,000-flip grid pass). All 12 cells have `p_D >= 0.1468`, and `D_adj` changes sign between `C = 10 s` and `C = 15–20 s`.
+
+### 200-world planted-reaction calibration (116 held-out timelines, `C = 10 s`, `H = 10 s`)
+
+| Planted reaction | Mean `F` | Mean `R` | Mean `D` | `SD(D)` | False alarm / power (`p_D <= 0.05`) | Share of worlds as extreme as obs `D` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0% (null) | −0.0650 | −0.0683 | +0.0033 | 0.0609 | 0.045 (false alarm) | 0.380 (`\|D\| >= 0.0547`) |
+| +5% quit | −0.0367 | −0.0637 | +0.0270 | 0.0560 | 0.065 | 0.735 (`D <= +0.0547`) |
+| +10% quit | −0.0135 | −0.0536 | +0.0401 | 0.0579 | 0.105 | 0.635 (`D <= +0.0547`) |
+| +15% quit | +0.0114 | −0.0560 | +0.0674 | 0.0666 | 0.240 | 0.440 (`D <= +0.0547`) |
+| +20% quit | +0.0351 | −0.0497 | +0.0848 | 0.0611 | 0.285 | 0.320 (`D <= +0.0547`) |
+| −5% repeat | −0.0868 | −0.0692 | −0.0176 | 0.0560 | 0.050 | 0.085 (`D >= +0.0547`) |
+| −10% repeat | −0.1097 | −0.0676 | −0.0421 | 0.0555 | 0.080 | 0.050 (`D >= +0.0547`) |
+| −15% repeat | −0.1279 | −0.0676 | −0.0603 | 0.0548 | 0.160 | 0.005 (`D >= +0.0547`) |
+| −20% repeat | −0.1383 | −0.0746 | −0.0637 | 0.0531 | 0.180 | 0.025 (`D >= +0.0547`) |
+
+The permutation test is well calibrated (`4.5%` false alarm at 0%, `Mean D = +0.0033`), and on the sparse 116-session held-out set no tested effect up to ±20% reaches 80% detection power (max 28.5% for +20% quit and 18.0% for −20% repeat). However, because observed `D = +0.0547` leans opposite to the contact-call sign, −15% to −20% contact-call repeat reactions rarely produce `D >= +0.0547` (0.5% to 2.5% of worlds), whereas even +20% conversation-quit reactions remain compatible (`D <= +0.0547` in 32.0% of worlds).
+
+### Counterexamples and strongest limit
+
+- **Opportunity counterexamples:** In held-out forward time (`C = 10 s, H = 10 s`), 255 of 582 unanswered whistles still stopped within 10 s (43.8%), and 79 of 220 answered whistles still repeated within 10 s (35.9%).
+- **Session counterexamples:** Qualifying sessions split sharply in both directions, from `Exp_08_Feb_2020_1045am` (`F_s = −0.387, R_s = +0.592, D_s = −0.979`) and `Exp_05_Dec_2019_0945am` (`D_s = −0.706`) on the contact-call side to `Exp_09_Dec_2019_1245pm` (`F_s = +0.412, R_s = −0.445, D_s = +0.857`) and `Exp_11_Feb_2020_0945am` (`D_s = +0.815`) on the conversation-quit side.
+- **Strongest limitation — sparse, non-exhaustive annotation coverage.** The 116 held-out sessions contain only 2,286 labeled signature whistles (~20 per 55-minute session) and only 47 forward sessions with both cue states, producing two compounding problems: (1) missing labels turn genuinely answered whistles into "unanswered" and genuine repeats into "stops", attenuating any real reaction toward zero; and (2) the low active opportunity count yields `SD(D) = 0.061`, leaving low statistical power (≤28.5% at ±20% planted reactions) to rule out moderate effects. Single-hydrophone labels also cannot verify who heard whom or separate an animal's own whistle from a copy.
+
+### Next test (H17 follow-up)
+
+Run the exact same symmetric time-reversal scorer (`D = F − R`) on exhaustively annotated continuous multi-dolphin stretches (or localized multi-hydrophone / DTAG recordings where every whistle in the 60 s window is verified in the audio), targeting ≥2,500 active held-out opportunities so that ±10% planted reactions reach ≥80% power.
