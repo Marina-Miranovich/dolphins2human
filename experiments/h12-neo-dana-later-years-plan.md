@@ -32,3 +32,32 @@ Written 2026-12-22, before any audio of the Pretraining subset was opened or sco
 **Controls.** (a) The same counts on development segments, as a positive control that the detector can see the known pattern. (b) The same two scores for every ordered pair of types with enough detections, to see whether Neo and Dana are special. (c) Results by year and hydrophone, and without the largest block.
 
 **Limits known now.** The same pod and site as H6 and H10, so this is new recordings of the same animals, not a new population. Detector errors that depend on what came just before (for example a Neo harmonic scored as Dana) could imitate an order effect; the direct reading is there to catch that. No timing result shows that one dolphin answered another.
+
+---
+
+## Amendment 1, 2026-12-22: detector frozen, P1 replaced, sample-size rule
+
+Written after work on labeled clips and the 298 development segments (2019 and 2020) only. No segment from 2021 onward had been passed through the detector.
+
+**Detector, version 1, rejected.** 80 templates per type, raw ridge score of at least 0.60. On labeled validation clips it looked clean (Dana found in 66% of Dana clips, in 0% of Neo and 3% of Luna clips), but reading all 34 of its Dana detections in development segments showed only 11 real ones. The others were mostly Luna's arch plus downsweep, or broadband pulses.
+
+**Detector, version 2, frozen.** Up to 150 templates per type; contrast score (path minus the cells 800 Hz above and below) of at least 0.55; no break longer than 150 ms. The threshold was picked on those 34 detections and the labeled validation clips. Share of clips detected as each type:
+
+| Labeled clips | Split | n | as Neo | as Dana |
+| --- | --- | ---: | ---: | ---: |
+| Neo | validation / test | 336 / 336 | 0.56 / 0.50 | 0.00 / 0.00 |
+| Dana | validation / test | 50 / 50 | 0.00 / 0.00 | 0.44 / 0.34 |
+| Luna | validation / test | 440 / 440 | 0.00 / 0.00 | 0.00 / 0.00 |
+| NSW_1 | validation / test | 99 / 99 | 0.00 / 0.00 | 0.01 / 0.00 |
+
+In development segments it finds 103 Neo and 10 Dana; by eye 9 of the 10 Dana are right. It misses at least half of the real whistles, which lowers counts and power but does not depend on order. Other types are found less reliably (Luna 5%), so control (b) is weak.
+
+**P1 as first planned has no power and is replaced.** Applied to the labeled sequences, where H10 found the pattern, the within-segment shift gave 73 forward pairs against a null median of 67 (97.5th percentile 76): segments last a few seconds, so shifted Dana whistles still land after Neo. It would have failed whatever the truth. It is still reported.
+
+**P1, amended.** Every time stays fixed. The types of all detected whistles other than Dana are shuffled within each recording block. Score: the number of Neo whistles followed by a Dana start within 0 to 2 s. Passes above the null's 97.5th percentile. This asks the track's question directly: does it matter that the whistle before was Neo's? On the labeled sequences it gives 73 against a median of 54 (97.5th 62), and it stays at the 98.9th to 99.3rd percentile when labels are thinned to 70% (Neo), 60% (Dana) and 40% (others). A stricter shuffle within each *segment* is reported but not in the verdict: it had no power there (29th to 80th percentile).
+
+**P2 is unchanged.** On the labeled sequences it gives a log ratio of +0.50 (+0.27 to +0.77).
+
+**Development segments are no positive control for the pattern:** 4 forward and 3 backward pairs are too few to show it either way.
+
+**Sample size, decided from the Dana count alone.** Run the detector on the 2021+ validation segments and print only the number of Dana detections. If below 400, add shards of the Pretraining `train` split, spaced evenly over its 142 shards, enough to expect 400, at most 40 shards. Pairs and order are not computed until the sample is fixed. Then score once. The rules for supported, failed and inconclusive stay as written, with the amended P1.
