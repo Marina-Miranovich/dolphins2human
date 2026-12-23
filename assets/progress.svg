@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="342" viewBox="0 0 880 342" font-family="monospace">
 <rect width="880" height="342" fill="#0b2a3c"/>
 <text x="20" y="34" fill="#e8f4f8" font-size="22" font-weight="bold">DOLPHINS TO HUMAN · TRANSLATION PROGRESS</text>
-<text x="20" y="60" fill="#9cc9d9" font-size="14">6 of 28 checks passed, 21% · 100% = WE UNDERSTAND WHAT THE DOLPHINS SAY</text>
+<text x="20" y="60" fill="#9cc9d9" font-size="14">7 of 28 checks passed, 25% · 100% = WE UNDERSTAND WHAT THE DOLPHINS SAY</text>
 <rect x="20" y="70" width="840" height="8" fill="#16465f"/>
-<rect x="20" y="70" width="180.0" height="8" fill="#4fd1c5"/>
+<rect x="20" y="70" width="210.0" height="8" fill="#4fd1c5"/>
 <text x="20" y="110" fill="#e8f4f8" font-size="14">1 · HEAR</text>
 <rect x="150" y="92" width="26" height="26" fill="#4fd1c5"/>
 <rect x="180" y="92" width="26" height="26" fill="#4fd1c5"/>
-<rect x="210" y="92" width="26" height="26" fill="#16465f"/>
+<rect x="210" y="92" width="26" height="26" fill="#4fd1c5"/>
 <rect x="240" y="92" width="26" height="26" fill="#16465f"/>
-<text x="282" y="110" fill="#9cc9d9" font-size="12">DETECTOR TRANSFERRED (H12); WILD CONTOUR TRACING OPEN (H19)</text>
+<text x="282" y="110" fill="#9cc9d9" font-size="12">DETECTOR (H12) &amp; WILD CONTOUR TRACING (H25) TRANSFERRED</text>
 <text x="20" y="140" fill="#e8f4f8" font-size="14">2 · WHO</text>
 <rect x="150" y="122" width="26" height="26" fill="#4fd1c5"/>
 <rect x="180" y="122" width="26" height="26" fill="#4fd1c5"/>
@@ -46,5 +46,5 @@
 <rect x="210" y="272" width="26" height="26" fill="#16465f"/>
 <rect x="240" y="272" width="26" height="26" fill="#16465f"/>
 <text x="282" y="290" fill="#9cc9d9" font-size="12">NOT STARTED</text>
-<text x="20" y="328" fill="#ffd166" font-size="12">WE ARE HERE: HEAR, WHO &amp; PATTERN HELD (2/4 EACH); WILD TRACING &amp; REPLIES OPEN</text>
+<text x="20" y="328" fill="#ffd166" font-size="12">WE ARE HERE: HEAR TRANSFERRED (3/4); WHO &amp; PATTERN HELD (2/4); REPLIES OPEN</text>
 </svg>
