@@ -731,3 +731,49 @@ About 5.5 minutes on one core; deterministic (two consecutive runs match bit-for
 | `S02 eval` `B0` | 438 | 0.012 (0.011/0.015) | 1.000 / 0.066 / 1.000 | 52.0 (25.0) | 0.68 / 0.78 | 1.38 | 0.00 (`0` FA) |
 
 `T5` passed all 6 pre-registered criteria: `0.495` overall wild recall (`Palmyra 0.503`, `SoCal 0.484`, `6/6` files `0.422–0.569`, `6/6` LOFO `0.478–0.509`), `+0.115` over `T3_straight`, `+0.357` (`3.6×`) over `T2`, `42.3×` over `B0`, `0.938` harmonic-aware precision, `55.2 Hz` median pitch error, and `0.00 FA/min` on whistle-free ocean audio. The last line reads `plan verdict: supported`.
+
+## H26 (T02): repetition insistence and next-whistle timing
+
+Renumbered from local H25 to H26 before submission because merged PR #21 claimed H25; no design change.
+
+Plan: [h26-repetition-insistence-plan.md](h26-repetition-insistence-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#repetition-insistence-h26-2026-12-22).
+Needs numpy and pandas, and only `labels.csv` from the OpenWhistle
+classification (unbalanced) export above (revision `1026daf811`;
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`,
+verified by the script). No audio is read and no source files are
+redistributed.
+
+```sh
+python3 -I experiments/h26_repetition_insistence.py "$D/S01/classification-unbalanced"
+```
+
+About 60 s on one core, deterministic (seed `20261222`; two runs produced
+identical output apart from `runtime_s`). It compares signature whistles
+with at least two same-type onsets in the previous 10 s against whistles
+with none, within session × A-type strata, for a different type starting
+0.5–2.0 s after offset. A no-exposure ridge logistic baseline is fitted on
+train sessions only; validation + test are scored once. It prints the
+attrition funnel, primary contrast, dose, latency profile,
+placebo/pre-window/same-type controls, local time shifts, pair and
+clean-turn sensitivities, exploratory run-window/threshold sensitivities,
+first-B identity log-loss, planted-effect calibration, counterexamples, and
+an independent plain-loop recount. Expected key outputs:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 4,722; held-out 2,067 (531 exposed, 462 dose-1, 1,074 comparison, 160 outcomes) |
+| Primary strata | 1,054 opportunities (528 exposed, 526 comparison, 53 outcomes), 104 strata, 69 sessions, 52 days |
+| Primary raw RD | +0.0080 |
+| Primary adjusted RD | **+0.0082**, session-bootstrap 95% CI [−0.0210,+0.0387], day CI [−0.0185,+0.0368], permutation p = 0.5875 two-sided / 0.2955 one-sided |
+| Validation / test adjusted RD | +0.0037 / +0.0134 |
+| Placebo (5,10] s adjusted RD | −0.0100 |
+| Same-type adjusted RD | −0.0461; cross-minus-same +0.0543 |
+| Identity gain `P(B|A,exposed)` vs `P(B|A)` | −0.0529 bits/B opportunity, 95% CI [−0.1616,+0.0681] |
+| Independent recount | PASS (eligible 2,067; exposed 531; dose-1 462; comparison 1,074; outcomes 160; raw RD +0.008050) |
+| Verdict | `plan verdict: inconclusive` |
+
+The estimate is positive but far below the pre-registered +0.03
+meaningful-effect bar, and its interval covers both zero and +0.03, so by
+the plan's rules the solicitation reading is neither supported nor
+refuted at that effect size on these labels.

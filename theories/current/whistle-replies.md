@@ -5,7 +5,7 @@ needs: A reply forecast that beats each dolphin's own whistle rate and a within-
 ---
 # T02 · Whistle replies
 
-**Stage:** [REPLY](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. Tested on OpenWhistle test sessions (H6, 2026-12-21: supported by the plan's rule, resting on two pairs; [Result 2026-12-21](#result-2026-12-21)), directly read and time-shifted (H10, 2026-12-22: Neo then Dana exchange, Nana then Yosefa inconclusive; [Round three](#round-three-timing-and-direct-reading-h10-2026-12-22)), searched in continuous audio (H14, 2026-12-22: inconclusive—Neo marks Dana nearby in 2019–2020 without preferred order, and Dana is absent in 2021–2024; [H14](#continuous-audio-h14-2026-12-22)), tested with an omnibus multi-scale timing + marks + shadow-bout control across all seven signature types (H16, 2026-12-22: supported on held-out timing beyond tight twins and pair/overlap ablations, marks alone null under tight twins; [Round four](#round-four-omnibus-multi-scale-timing-marks-and-shadow-bout-control-h16-2026-12-22)), and tested for an H15 ending-drop turn-yielding cue (H24, 2026-12-22: failed for a ≥+0.03 cross-type onset lift; [Ending-drop cue](#ending-drop-cue-h24-2026-12-22)).
+**Stage:** [REPLY](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. Tested on OpenWhistle test sessions (H6, 2026-12-21: supported by the plan's rule, resting on two pairs; [Result 2026-12-21](#result-2026-12-21)), directly read and time-shifted (H10, 2026-12-22: Neo then Dana exchange, Nana then Yosefa inconclusive; [Round three](#round-three-timing-and-direct-reading-h10-2026-12-22)), searched in continuous audio (H14, 2026-12-22: inconclusive—Neo marks Dana nearby in 2019–2020 without preferred order, and Dana is absent in 2021–2024; [H14](#continuous-audio-h14-2026-12-22)), tested with an omnibus multi-scale timing + marks + shadow-bout control across all seven signature types (H16, 2026-12-22: supported on held-out timing beyond tight twins and pair/overlap ablations, marks alone null under tight twins; [Round four](#round-four-omnibus-multi-scale-timing-marks-and-shadow-bout-control-h16-2026-12-22)), and tested for an H15 ending-drop turn-yielding cue (H24, 2026-12-22: failed for a ≥+0.03 cross-type onset lift; [Ending-drop cue](#ending-drop-cue-h24-2026-12-22)), and tested for repetition insistence (H26, 2026-12-22: inconclusive for a ≥+0.03 cross-type onset lift after a repeated signature; [Repetition insistence](#repetition-insistence-h26-2026-12-22)).
 
 ## The question
 
@@ -649,3 +649,95 @@ detected continuous audio with localized callers (or an independent
 population), scoring cross-type onset timing without clean-clip selection or
 the 0.400 s label dead-time. Until then, H15's drop remains a production-side
 ending forecast, not evidence for a listener-facing turn-yielding signal.
+
+## Repetition insistence (H26, 2026-12-22)
+
+Numbering note: drafted locally as H25; renumbered to H26 before submission because merged PR #21 claimed H25. Hypothesis, exposure, window, estimator, and verdict rules were not changed.
+
+**Question.** When signature type A has already whistled at least twice in
+the previous 10 s — the current A is at least the third same-type whistle
+in a short run — does a different signature type B start 0.5–2.0 s after A
+ends more often than after an A with no same-type whistle in the previous
+10 s? Solicitation/contact-call insistence predicts a positive lift;
+own-bout continuation predicts same-type continuation and fewer or slower
+cross-type onsets.
+
+**Verdict: inconclusive, by the plan's rule.** On held-out validation+test
+sessions scored once (2,067 eligible opportunities in 115 sessions/64
+days; primary within-session × A-type strata 1,054 opportunities — 528
+exposed, 526 comparison, 53 outcomes — in 104 strata, 69 sessions, 52
+days), the adjusted risk difference was **+0.0082** (session-bootstrap 95%
+CI −0.0210 to +0.0387; day CI −0.0185 to +0.0368; permutation p = 0.5875
+two-sided, 0.2955 one-sided), beside raw within-stratum RD +0.0080. The
+estimate is positive but well below the pre-registered +0.03
+meaningful-effect bar, and the interval covers both zero and +0.03, so
+solicitation at that effect size is neither supported nor refuted here.
+Pooled rates actually run the other way (exposed 24/531 = 4.52% vs
+comparison 98/1,074 = 9.12%); the small positive contrast appears only
+within session × type strata, because repeated whistles concentrate in
+types and sessions with low cross-type rates (notably Luna).
+
+Plan, committed before inspecting any exposure–outcome relationship:
+[h26-repetition-insistence-plan.md](../../experiments/h26-repetition-insistence-plan.md).
+Script: [h26_repetition_insistence.py](../../experiments/h26_repetition_insistence.py)
+(about 60 s, deterministic, seed `20261222`; two runs identical apart from
+runtime). Data: OpenWhistle classification (unbalanced) export, revision
+`1026daf811` ([S01](../../SOURCES.md#s01)), `labels.csv` only (SHA-256
+verified in the script); no audio read, no source files redistributed.
+Train sessions fit the no-exposure baseline (held-out log-loss 0.3601 bits
+vs 0.3893 intercept-only and 0.3748 A-type-only); validation-only adjusted
+RD +0.0037, test-only +0.0134. Independent plain-loop recount passed.
+
+### Trying to break it
+
+- **Dose does not climb.** Mean residuals by prior same-type count:
+  0 → −0.0032, 1 → +0.0034, 2+ → −0.0168; dose-1 vs 0 adjusted RD
+  +0.0088. A solicitation gradient should rise with repetition; it does
+  not.
+- **No short-lag peak.** Latency adjusted RDs: [0.5,1.0)s −0.0051,
+  [1.0,1.5)s +0.0042, [1.5,2.0]s −0.0017, (2,4]s −0.0190, (4,8]s
+  +0.0147. Placebo (5,10]s −0.0100; pre-window [−10,−5)s +0.0010.
+- **Same-type goes the other way.** Same-type onset in [0.5,2.0]s
+  adjusted RD −0.0461, cross-minus-same +0.0543 — against simple own-bout
+  continuation, but also consistent with a run ending (the repeated A is
+  often the last of its bout) rather than an answer arriving.
+- **Shifts and pairs.** Local B-pool circular shifts give raw RD −0.0059
+  (+30 s) and −0.0008 (+60 s) vs real +0.0080. Excluding Neo–Dana
+  outcomes flips the estimate to −0.0051 (both pairs −0.0022); excluding
+  Nana–Yosefa gives +0.0110; excluding Nana/Yosefa as A or B +0.0077.
+  No-overlap +0.0104; clean-turn +0.0111.
+- **Influence is type-driven.** Leave-one-session-out stays positive
+  (+0.0017 to +0.0146) and leave-one-day-out too (+0.0040 to +0.0148),
+  but leave-one-type-out runs from −0.0209 without Neo to +0.0480 without
+  Luna. Per-type stratum-weighted estimates: Neo +0.0703, Luna −0.0289,
+  Nana −0.2120 (7 strata), Dana +0.3997 (2 strata, 7 exposed).
+- **Identity does not sharpen.** First-B identity gain
+  `P(B|A,exposed)` vs `P(B|A)` was −0.0529 bits/B opportunity (95% CI
+  −0.1616 to +0.0681; 53 B opportunities; top-1 25/53 both ways).
+- **Exploratory sensitivities:** run window 5 s +0.0053, 20 s +0.0208;
+  ≥1 vs 0 +0.0069; ≥3 vs 0 −0.0022. None reaches the +0.03 bar.
+- **Calibration:** planted RDs 0 / +0.03 / +0.05 were recovered as mean
+  estimates +0.0001 / +0.0322 / +0.0481 (SD ≈ 0.017–0.022); a true +0.03
+  effect clears the +0.03 estimate bar in only 56% of worlds, so this
+  design cannot settle effects near the bar.
+
+### Counterexamples and strongest limit
+
+Counterexample strata include `Exp_09_Feb_2020_1345pm` Luna (21 exposed,
+16 comparison, diff −0.0981) and `Exp_03_Jan_2020_1045am` Luna (12/24,
+−0.0976) against `Exp_09_Jan_2020_1145am` Luna (37/14, +0.0932). The
+strongest limitation is the usual one, sharpened by the exposure itself:
+selective annotation in dense stretches can manufacture or erase
+"repetition", labels are types rather than verified callers/listeners on
+one hydrophone, and a missing B label is not silence. The pooled-vs-strata
+sign flip also warns that who repeats, and in which sessions, dominates
+the raw counts.
+
+### Next test (H26 follow-up)
+
+Run the same frozen exposure (≥2 same-type onsets in 10 s vs none,
+0.5–2.0 s cross-type window) on exhaustively detected continuous audio
+with localized callers or an independent population, where repetition and
+answers are both verified in the audio rather than inferred from sparse
+labels; target enough primary-strata outcomes that a +0.03 lift is
+detectable with ≥80% power.
