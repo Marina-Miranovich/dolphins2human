@@ -5,7 +5,17 @@ needs: A reply forecast that beats each dolphin's own whistle rate and a within-
 ---
 # T02 · Whistle replies
 
-**Stage:** [REPLY](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. Tested on OpenWhistle test sessions (H6, 2026-12-21: supported by the plan's rule, resting on two pairs; [Result 2026-12-21](#result-2026-12-21)), directly read and time-shifted (H10, 2026-12-22: Neo then Dana exchange, Nana then Yosefa inconclusive; [Round three](#round-three-timing-and-direct-reading-h10-2026-12-22)), searched in continuous audio (H14, 2026-12-22: inconclusive—Neo marks Dana nearby in 2019–2020 without preferred order, and Dana is absent in 2021–2024; [H14](#continuous-audio-h14-2026-12-22)), tested with an omnibus multi-scale timing + marks + shadow-bout control across all seven signature types (H16, 2026-12-22: supported on held-out timing beyond tight twins and pair/overlap ablations, marks alone null under tight twins; [Round four](#round-four-omnibus-multi-scale-timing-marks-and-shadow-bout-control-h16-2026-12-22)), and tested for an H15 ending-drop turn-yielding cue (H24, 2026-12-22: failed for a ≥+0.03 cross-type onset lift; [Ending-drop cue](#ending-drop-cue-h24-2026-12-22)), and tested for repetition insistence (H26, 2026-12-22: inconclusive for a ≥+0.03 cross-type onset lift after a repeated signature; [Repetition insistence](#repetition-insistence-h26-2026-12-22)), and tested for bout initiation (H33, 2026-12-23: adjusted RD −0.0116, inconclusive, interval just covering +0.03; [Bout initiation](#bout-initiation-h33-2026-12-23)).
+**Stage:** [REPLY](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. Tested on OpenWhistle test sessions (H6, 2026-12-21: supported by the plan's rule, resting on two pairs; [Result 2026-12-21](#result-2026-12-21)), directly read and time-shifted (H10, 2026-12-22: Neo then Dana exchange, Nana then Yosefa inconclusive; [Round three](#round-three-timing-and-direct-reading-h10-2026-12-22)), searched in continuous audio (H14, 2026-12-22: inconclusive—Neo marks Dana nearby in 2019–2020 without preferred order, and Dana is absent in 2021–2024; [H14](#continuous-audio-h14-2026-12-22)), tested with an omnibus multi-scale timing + marks + shadow-bout control across all seven signature types (H16, 2026-12-22: supported on held-out timing beyond tight twins and pair/overlap ablations, marks alone null under tight twins; [Round four](#round-four-omnibus-multi-scale-timing-marks-and-shadow-bout-control-h16-2026-12-22)), and tested for an H15 ending-drop turn-yielding cue (H24, 2026-12-22: failed for a ≥+0.03 cross-type onset lift; [Ending-drop cue](#ending-drop-cue-h24-2026-12-22)), and tested for repetition insistence (H26, 2026-12-22: inconclusive for a ≥+0.03 cross-type onset lift after a repeated signature; [Repetition insistence](#repetition-insistence-h26-2026-12-22)), and tested for SNR audibility (H31, 2026-12-23: inconclusive for a ≥+0.03 cross-type onset lift after a high-SNR signature, with annotation-bias probes live; [SNR audibility](#snr-audibility-h31-2026-12-23)), and tested for duration effort (H32, 2026-12-23: adjusted RD +0.0259 below the +0.03 bar, inconclusive, with any-label placebo and same-type rises keeping dense-stretch annotation live; [Duration effort](#duration-effort-h32-2026-12-23)), and tested for bout initiation (H33, 2026-12-23: adjusted RD −0.0116, inconclusive, interval just covering +0.03; [Bout initiation](#bout-initiation-h33-2026-12-23)).
+
+## Whistle order and caller identity (H28, 2026-12-23)
+
+[H28 results and counterexamples](../failed/F28-whistle-order.md) qualify H6 and
+H10 below. Dana and Shy were absent during recording. Their signature types
+cannot identify them as callers. Of H6's 117 test pairs, 39 involved these
+names and 12 paired Nana with Yosefa. The remaining 66 lost 13.66 bits in
+total against H6's baseline. With five labels, past activity and unordered
+pair preferences, adding direction failed to improve next-label prediction
+across 40 days. The question of actual callers remains open.
 
 ## The question
 
@@ -741,6 +751,176 @@ with localized callers or an independent population, where repetition and
 answers are both verified in the audio rather than inferred from sparse
 labels; target enough primary-strata outcomes that a +0.03 lift is
 detectable with ≥80% power.
+
+## SNR audibility (H31, 2026-12-23)
+
+**Question.** Does a high-SNR signature whistle A — above its type's
+train upper tercile cut — predict a different signature type B starting
+0.5–2.0 s after A ends more often than a low-SNR A (at or below the lower
+cut)? Audibility/proximity-to-group predicts a positive lift; annotation
+bias predicts the same sign because clear clips and their neighbours are
+preferentially labeled, so the plan required bias probes to fail before
+audibility could be supported.
+
+**Verdict: inconclusive, by the plan's rule.** On held-out validation+test
+sessions scored once (2,067 eligible opportunities in 115 sessions/64
+days; primary within-session × A-type strata 978 opportunities — 514
+high-SNR, 464 low-SNR, 64 outcomes — in 126 strata, 71 sessions, 48
+days), the adjusted risk difference was **+0.0032** (session-bootstrap 95%
+CI −0.0309 to +0.0361; day CI −0.0338 to +0.0382; permutation p = 0.8511
+two-sided, 0.4217 one-sided), beside raw within-stratum RD +0.0125 and
+pooled rates 51/607 = 8.40% vs 59/740 = 7.97%. The interval covers both
+zero and the +0.03 meaningful-effect bar, so a ≥+3-point audibility lift
+is neither supported nor refuted. Validation-only was −0.0231 and
+test-only +0.0302 — the split disagreement alone blocks support.
+
+Plan: [h31-snr-audibility-plan.md](../../experiments/h31-snr-audibility-plan.md). The branch was snapshot-pushed (plan `49289e7`, script+result `697e101`, record `80a3dc8`); the original local commits are not in the pushed history and the plan and evidence commits landed seconds apart, so plan-before-scoring order can't be verified from the pushed history.
+Script: [h31_snr_audibility.py](../../experiments/h31_snr_audibility.py)
+(about 100 s, deterministic, seed `20261223`; two runs identical apart
+from runtime). Data: OpenWhistle classification (unbalanced) export,
+revision `1026daf811` ([S01](../../SOURCES.md#s01)), `labels.csv` only
+(SHA-256 verified in the script); no audio read, no source files
+redistributed. SNR tercile cuts were frozen from train sessions within
+type (Shy used the preregistered overall fallback). Train sessions fit
+the no-SNR baseline (held-out log-loss 0.3777 bits vs 0.4084
+intercept-only and 0.3915 A-type-only). Independent plain-loop recount
+passed. Post-review, the overlap scan was fixed to check all earlier
+boxes (it stopped at the first earlier box ending before A, missing a
+longer earlier overlapping box) and the script rerun: train eligible
+4,722 → 4,721, held-out counts and the primary estimate/interval
+unchanged, a few control values shifting in the fourth decimal
+(permutation p, same-type, any-label placebo, leave-one-type-out);
+verdict unchanged.
+
+### Trying to break it
+
+- **Dose does not climb.** Mean residuals by SNR tercile: low −0.0005,
+  middle −0.0146, high −0.0040; middle vs low adjusted RD +0.0035.
+  Continuous within-stratum slope was +0.0054 per +10 dB.
+- **No short-lag peak.** Latency adjusted RDs: [0.5,1.0)s +0.0112,
+  [1.0,1.5)s −0.0082, [1.5,2.0]s +0.0053, (2,4]s −0.0181, (4,8]s
+  −0.0033. Placebo (5,10]s −0.0033; pre-window [−10,−5)s +0.0019;
+  same-type +0.0065, cross-minus-same −0.0033.
+- **Annotation-bias probes stay live.** Any-label onset rate in the
+  placebo window was higher after high-SNR A (adjusted RD +0.0201, raw
+  +0.0497), and the first B label after a high-SNR A was itself much
+  clearer (mean 16.50 dB vs 11.74 dB after low-SNR A; placebo window
+  16.80 vs 10.98 dB). Neighbouring labels cluster in SNR, exactly as
+  selective labeling / shared conditions predict. Adding local labeled
+  density to the baseline left the primary estimate at +0.0028, and
+  session-median SNR at +0.0032, so those adjustments do not explain the
+  small positive point estimate — but they also cannot certify it.
+- **Shifts, pairs, clean turns.** B-pool circular shifts give raw RD
+  +0.0121 (+30 s) and +0.0041 (+60 s) vs real +0.0125. Pair exclusions
+  raise the estimate (+0.0075 Nana–Yosefa, +0.0123 Neo–Dana, +0.0169
+  both); no-overlap −0.0021 and clean-turn −0.0088 flip it negative.
+- **Influence is type-driven.** Leave-one-session-out −0.0035 to +0.0104;
+  leave-one-day-out −0.0071 to +0.0109; leave-one-type-out −0.0192
+  without Luna to +0.0159 without Neo. Per-type estimates are wildly
+  heterogeneous on small strata (Dana −0.2918, Nana −0.2567, Nikita
+  +0.0868, Luna +0.0321).
+- **Identity does not sharpen.** First-B identity gain
+  `P(B|A,high-SNR)` vs `P(B|A)` was −0.0328 bits/B opportunity (95% CI
+  −0.1681 to +0.0953; 64 B opportunities; top-1 32/64 both ways).
+- **Exploratory sensitivities:** overall terciles +0.0135, median split
+  +0.0071, top-vs-bottom quartile +0.0205, [0.5,4.0]s window −0.0129.
+  None reaches the +0.03 bar.
+- **Calibration:** planted RDs 0 / +0.03 / +0.05 were recovered as mean
+  estimates −0.0013 / +0.0313 / +0.0506 (SD ≈ 0.018–0.021); a true
+  +0.03 effect clears the +0.03 estimate bar in only 52% of worlds.
+
+### Counterexamples and strongest limit
+
+Counterexample strata include `Exp_16_Feb_2020_1545pm` Neo (7 high, 2 low,
+diff −0.5091) and `Exp_12_Dec_2019_0945am` Nikita (−1.1176) against
+`Exp_09_Jan_2020_1145am` Luna (22/20, +0.0947). The strongest limitation
+is the exposure itself: SNR at one hydrophone mixes caller loudness,
+distance to the hydrophone, noise, and annotator selection, and the
+neighbour-SNR clustering above shows the labels cannot separate
+"heard by dolphins" from "clear to annotators". Labels are types rather
+than verified callers/listeners, and a missing B label is not silence.
+
+### Next test (H31 follow-up)
+
+Run the same frozen SNR-tercile exposure on exhaustively detected
+continuous audio with localized callers, where detection completeness
+does not depend on clip clarity and distance to other dolphins — not
+just to the hydrophone — can be estimated; target enough primary-strata
+outcomes that a +0.03 lift is detectable with ≥80% power.
+
+## Duration effort (H32, 2026-12-23)
+
+**Question.** Does a long signature whistle A (above its type's train
+upper duration tercile) predict a different signature type B starting
+0.5–2.0 s after A ends more often than a short A (at/below the lower
+tercile), beyond session/type/local activity/SNR/repetition? Effort or
+solicitation predicts a positive lift; bout ending predicts the opposite;
+box-duration measurement, subtype mix, and annotation in dense stretches
+can mimic either sign.
+
+Plan: [h32-duration-effort-plan.md](../../experiments/h32-duration-effort-plan.md). The branch was snapshot-pushed (plan `7be4183`, script+bugfix+result `acd5f57`, record `ec4a744`); the original local commits are not in the pushed history and the plan and evidence commits landed seconds apart, so plan-before-scoring order can't be verified from the pushed history.
+Script: [h32_duration_effort.py](../../experiments/h32_duration_effort.py)
+(S01 `labels.csv` only, revision `1026daf811`). Train sessions froze
+within-type duration terciles (Shy used the preregistered overall fallback)
+and fit a no-duration baseline; validation+test were scored once.
+
+**Verdict: inconclusive by the preregistered rules — the closest to
+support of the reply-cue tests so far, but below the bar and with the
+annotation rival live.** Held-out eligible 2,067 (681 long, 669 middle,
+717 short, 160 outcomes); primary session × A-type strata 1,046
+opportunities (512 long, 534 short, 64 outcomes; 142 strata, 73 sessions,
+48 days). Pooled rates 69/681 = 10.13% after long vs 37/717 = 5.16%
+after short; raw within-stratum RD **+0.0361**, adjusted RD **+0.0259**
+(session-bootstrap 95% CI [+0.0011,+0.0507]; day CI [+0.0035,+0.0497];
+permutation p = 0.0865 two-sided, 0.0431 one-sided). The estimate is
+below the +0.03 meaningful-effect bar, so effort at that size is neither
+supported nor refuted; the interval also covers +0.03.
+
+What helps the effort reading: dose is monotone (mean residuals short
+−0.0251, middle −0.0048, long +0.0121; middle vs short +0.0155),
+validation (+0.0342) and test (+0.0175) agree in sign, leave-one-session
+(+0.0197 to +0.0298), leave-one-day (+0.0198 to +0.0304), and
+leave-one-type (+0.0180 without Neo to +0.0397 without Luna) ranges stay
+positive, placebo (5,10] s is −0.0018, B-pool shifts (+0.0089/+30 s,
+−0.0022/+60 s raw) sit well below the real raw RD, and pair exclusions
+stay positive (+0.0096 excluding both confusable pairs). No-overlap
+(+0.0312) and clean-turn (+0.0211) sensitivities hold up.
+
+What blocks support, beyond the sub-bar estimate: same-type onsets rise
+even more after long A (+0.0344), so cross-minus-same is **−0.0085** —
+long whistles mark generally active stretches, not specifically
+cross-type replies. The latency profile is not a short-lag peak
+([0.5,1) +0.0153, [1,1.5) +0.0091, [1.5,2] +0.0091, (2,4] +0.0318).
+Any-label placebo (5,10] s adjusted RD is **+0.0561** and any-label
+pre-window +0.0127, so labelled activity of every kind is elevated around
+long A, as dense-stretch annotation predicts. Subtype adjustment cuts the
+estimate to +0.0146, though local-density (+0.0257) and
+session-median-duration/SNR (+0.0254) baselines do not move it. First-B
+duration/SNR barely differ (0.88 vs 0.81 s; 13.81 vs 13.54 dB), but
+placebo-window labels after long A are higher-SNR (15.66 vs 13.03 dB).
+B identity gain is −0.0983 bits/B opportunity (95% CI [−0.2384,+0.0265];
+top-1 35/64 baseline vs 31/64 with exposure). Per-type estimates are
+heterogeneous: Dana +0.2501 and Nana +0.1374 on few strata, Yosefa
+−0.0995, Luna +0.0104 on the most data. Exploratory thresholds/windows
+range +0.0084 (quartile) to +0.0512 ([0.5,4] s window). Planted
+calibration: a true +0.03 clears the +0.03 estimate bar in 53% of worlds.
+Independent plain-loop recount passed after it caught an overlap-scan bug
+(one train Neo opportunity; primary estimate unchanged at +0.0259); two
+runs identical apart from runtime.
+
+**Strongest limitation.** Labeled box duration mixes caller effort,
+subtype, merged contours, and annotator selection in dense stretches;
+labels are types on one hydrophone, not verified callers/listeners, and a
+missing B label is not silence. The any-label placebo and same-type rise
+mean "long A sits in busy, well-labeled stretches" remains a live rival
+to "long A solicits a reply".
+
+### Next test (H32 follow-up)
+
+Run the same frozen duration-tercile exposure on exhaustively detected
+continuous audio with localized callers, where detection completeness does
+not depend on stretch density, powered ≥80% at +0.03, and pre-register
+cross-minus-same > 0 as a support condition.
 
 ## Bout initiation (H33, 2026-12-23)
 

@@ -803,6 +803,179 @@ Runs in ~66 s on one core, deterministic (seed `20261222`; two consecutive runs 
 | Independent recount | PASS on all 5 collections (`max_diff <= 1.93e-12`) |
 | Verdict | `plan verdict: inconclusive` (`ledger verdict: inconclusive`) |
 
+## H28 whistle order
+
+[Plan](h28-whistle-order-plan.md) · [Results and exclusions](../theories/failed/F28-whistle-order.md).
+Use the [S01](../SOURCES.md#s01) unbalanced classification export above, revision
+`1026daf811`. Only `labels.csv` is read and its SHA-256 is checked. Tested with
+Python 3.14, NumPy 2.5.5, pandas 3.1.2 and SciPy 1.18.1. In a virtual environment run
+
+```sh
+python3 -m pip install numpy pandas scipy
+python3 -I experiments/h28_whistle_order.py "$D/S01/classification-unbalanced" --details
+python3 -I -m unittest discover -s tests -p 'test_h28.py' -v
+```
+
+Omit `--details` for summary tables. With it, every forecast lists the session,
+pair of zero-based export rows, observed labels, top picks and log2 probabilities.
+Expect H6 +32.71413 bits over 117 test pairs and H28 −0.000340 bits per pair
+for direction over unordered pairing (111 validation and test pairs, 40 days).
+The synthetic tests cover timing, date exclusion, pooling and known direction.
+
+## H29 continuous audio
+
+[Plan](h29-continuous-timing-plan.md) · [Results](../theories/current/continuous-turn-taking.md#h29-continuous-audio-test).
+Use the original [S01](../SOURCES.md#s01) unbalanced classification
+Parquet files, revision `1026daf811f1f134d98a977e0cdd1e1129692497`.
+The H14 commands above fetch them into `$C` (only train and validation
+needed). Keep all work products outside the repository. Python 3.11+
+with curl, tested on 3.14. In a virtual environment run
+
+```sh
+python3 -m pip install numpy scipy pyarrow soundfile pillow
+WORK="$D/h29"
+python3 -I experiments/h29_audio.py "$WORK"
+python3 -I experiments/h29_detect.py "$C" "$WORK" --score
+python3 -I experiments/h29_audit.py "$WORK"
+python3 -I experiments/h29_audit.py "$WORK" --ratings experiments/h29-blind.csv
+python3 -I experiments/h29_timing.py "$WORK"
+python3 -I -m unittest discover -s tests -v
+```
+
+The first script streams about 8.4 GB of validation shards at the pinned
+Pretraining revision and converts one shard at a time to ridge maps.
+Start with a fresh work directory. Existing maps are reused. To supply
+shards offline put the original validation Parquets in that directory.
+`h29_detect.py` without `--score` runs calibration alone. For a fresh
+blind screen read the shuffled PNGs before viewing ratings or totals.
+Use the panel IDs and categories described in the results. Only the
+manual screen requires judgment. Expect 78/200 short mixtures recovered,
+5,942 later detections, counts 208/230/319/618/1,734 and 70 peak pairs
+after pooling the two rising types. The automatic tests use synthetic
+data, including identical onsets and a check of all shifted lag bins.
+
+## H30 Oltremare behavioral context
+
+[Plan](h30-oltremare-context-plan.md) · [Results and limitations](../theories/current/oltremare-context.md) ·
+[S12 credits and SHA-256](../SOURCES.md#s12). This uses the two small files
+released by Di Nardo, De Marco and Scaradozzi (2025) under CC BY 4.0.
+No waveform download or manual labeling is required. With `D` set to a
+directory outside the checkout, in a Python virtual environment run
+
+```sh
+python3 -m pip install numpy openpyxl
+mkdir -p "$D/S12"
+base=https://www.seanoe.org/data/00979/109081/data
+curl -fsSL "$base/122870.xlsx" -o "$D/S12/122870.xlsx"
+curl -fsSL "$base/122902.zip" -o "$D/S12/122902.zip"
+python3 -I experiments/h30_oltremare.py "$D/S12"
+python3 -I -m unittest discover -s tests -p 'test_h30.py' -v
+```
+
+Tested on Python 3.14 with NumPy 2.5.5 and openpyxl 3.1.5. The script
+checks the hashes before reading either file. Expect 287 label files,
+176 assigned activity rows, 3 eligible restarts and mean rank 0.50667
+versus 0.66667 for recent count, rotation p = 0.48881. It prints the
+clock mismatches, all missed starts, controls and contextual timing bins.
+
+## H31 (T02): SNR audibility and next-whistle timing
+
+Plan: [h31-snr-audibility-plan.md](h31-snr-audibility-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#snr-audibility-h31-2026-12-23).
+Needs numpy and pandas, and only `labels.csv` from the OpenWhistle
+classification (unbalanced) export above (revision `1026daf811`;
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`,
+verified by the script). No audio is read and no source files are
+redistributed.
+
+```sh
+python3 -I experiments/h31_snr_audibility.py "$D/S01/classification-unbalanced"
+```
+
+About 100 s on one core, deterministic (seed `20261223`; two runs produced
+identical output apart from `runtime_s`). Post-review overlap-scan fix
+(scan all earlier boxes, as in H32) and rerun: train eligible
+4,722 → 4,721, held-out counts and primary estimate/interval unchanged,
+verdict unchanged. It compares signature whistles
+above their type's train upper SNR tercile cut against whistles at or
+below the lower cut, within session × A-type strata, for a different type
+starting 0.5–2.0 s after offset. A no-SNR ridge logistic baseline is
+fitted on train sessions only; validation + test are scored once. It
+prints the SNR cuts, attrition funnel, primary contrast, dose, continuous
+SNR slope, latency profile, placebo/pre-window/same-type controls,
+annotation-bias probes (any-label placebo/pre rates, neighbour-label SNR,
+local labeled-density and session-median-SNR baselines), local time
+shifts, pair and clean-turn sensitivities, exploratory
+threshold/window sensitivities, first-B identity log-loss, planted-effect
+calibration, counterexamples, and an independent plain-loop recount.
+Expected key outputs:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 4,721; held-out 2,067 (607 high, 720 middle, 740 low, 160 outcomes) |
+| Primary strata | 978 opportunities (514 high, 464 low, 64 outcomes), 126 strata, 71 sessions, 48 days |
+| Primary raw RD | +0.0125 |
+| Primary adjusted RD | **+0.0032**, session-bootstrap 95% CI [−0.0309,+0.0361], day CI [−0.0338,+0.0382], permutation p = 0.8511 two-sided / 0.4217 one-sided |
+| Validation / test adjusted RD | −0.0231 / +0.0302 |
+| Placebo (5,10] s adjusted RD | −0.0033; any-label placebo +0.0201 |
+| Same-type adjusted RD | +0.0065; cross-minus-same −0.0033 |
+| First-B SNR after high vs low A | 16.50 vs 11.74 dB |
+| Identity gain `P(B|A,high-SNR)` vs `P(B|A)` | −0.0328 bits/B opportunity, 95% CI [−0.1681,+0.0953] |
+| Independent recount | PASS (eligible 2,067; high 607; middle 720; low 740; outcomes 160; raw RD +0.012482) |
+| Verdict | `plan verdict: inconclusive` |
+
+The estimate is near zero and its interval covers both zero and +0.03, so
+by the plan's rules the audibility reading is neither supported nor
+refuted at that effect size on these labels; neighbour-label SNR
+clustering keeps annotation bias a live explanation for any small
+positive signal.
+
+## H32 (T02): duration effort and next-whistle timing
+
+Plan: [h32-duration-effort-plan.md](h32-duration-effort-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#duration-effort-h32-2026-12-23).
+Needs numpy and pandas, and only `labels.csv` from the OpenWhistle
+classification (unbalanced) export above (revision `1026daf811`;
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`,
+verified by the script). No audio is read and no source files are
+redistributed.
+
+```sh
+python3 -I experiments/h32_duration_effort.py "$D/S01/classification-unbalanced"
+```
+
+About 100 s on one core, deterministic (seed `20261223`; two runs
+identical apart from `runtime_s`). Compares long signature whistles
+(above their type's train upper duration tercile) against short ones
+(at/below the lower tercile), within session × A-type strata, for a
+different type starting 0.5–2.0 s after offset. A no-duration ridge
+logistic baseline (SNR included) is fitted on train sessions only;
+validation + test are scored once. Prints attrition, primary contrast,
+dose, latency, placebo/pre-window/same-type controls, B-pool shifts, pair
+and clean-turn sensitivities, measurement/annotation-bias probes
+(any-label windows, neighbour duration/SNR, density/session-median/
+subtype baselines), identity log-loss, planted calibration,
+counterexamples, and an independent plain-loop recount. Expected:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 4,721; held-out 2,067 (681 long, 669 middle, 717 short, 160 outcomes) |
+| Primary strata | 1,046 opportunities (512 long, 534 short, 64 outcomes), 142 strata, 73 sessions, 48 days |
+| Primary raw RD | +0.0361 |
+| Primary adjusted RD | **+0.0259**, session 95% CI [+0.0011,+0.0507], day CI [+0.0035,+0.0497], permutation p = 0.0865 two-sided / 0.0431 one-sided |
+| Validation / test adjusted RD | +0.0342 / +0.0175 |
+| Placebo (5,10] s / any-label placebo | −0.0018 / +0.0561 |
+| Same-type adjusted RD | +0.0344; cross-minus-same −0.0085 |
+| Subtype-adjusted RD | +0.0146 |
+| Identity gain | −0.0983 bits/B opportunity, 95% CI [−0.2384,+0.0265] |
+| Independent recount | PASS (eligible 2,067; long 681; middle 669; short 717; outcomes 160; raw RD +0.036091) |
+| Verdict | `plan verdict: inconclusive` |
+
+The estimate is positive with monotone dose but below the preregistered
++0.03 meaningful-effect bar, same-type onsets rise more than cross-type,
+and any-label placebo elevation keeps dense-stretch annotation live, so
+effort/solicitation is neither supported nor refuted at that effect size.
+
 ## H33 (T02): bout initiation and next-whistle timing
 
 Plan: [h33-bout-initiation-plan.md](h33-bout-initiation-plan.md).
