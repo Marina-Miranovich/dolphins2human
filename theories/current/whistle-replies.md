@@ -757,15 +757,14 @@ sessions scored once (2,067 eligible opportunities in 115 sessions/64
 days; primary within-session × A-type strata 978 opportunities — 514
 high-SNR, 464 low-SNR, 64 outcomes — in 126 strata, 71 sessions, 48
 days), the adjusted risk difference was **+0.0032** (session-bootstrap 95%
-CI −0.0309 to +0.0361; day CI −0.0338 to +0.0382; permutation p = 0.8509
-two-sided, 0.4216 one-sided), beside raw within-stratum RD +0.0125 and
+CI −0.0309 to +0.0361; day CI −0.0338 to +0.0382; permutation p = 0.8511
+two-sided, 0.4217 one-sided), beside raw within-stratum RD +0.0125 and
 pooled rates 51/607 = 8.40% vs 59/740 = 7.97%. The interval covers both
 zero and the +0.03 meaningful-effect bar, so a ≥+3-point audibility lift
 is neither supported nor refuted. Validation-only was −0.0231 and
 test-only +0.0302 — the split disagreement alone blocks support.
 
-Plan, committed before inspecting any exposure–outcome relationship:
-[h31-snr-audibility-plan.md](../../experiments/h31-snr-audibility-plan.md).
+Plan: [h31-snr-audibility-plan.md](../../experiments/h31-snr-audibility-plan.md). The branch was snapshot-pushed (plan `49289e7`, script+result `697e101`, record `80a3dc8`); the original local commits are not in the pushed history and the plan and evidence commits landed seconds apart, so plan-before-scoring order can't be verified from the pushed history.
 Script: [h31_snr_audibility.py](../../experiments/h31_snr_audibility.py)
 (about 100 s, deterministic, seed `20261223`; two runs identical apart
 from runtime). Data: OpenWhistle classification (unbalanced) export,
@@ -775,7 +774,13 @@ redistributed. SNR tercile cuts were frozen from train sessions within
 type (Shy used the preregistered overall fallback). Train sessions fit
 the no-SNR baseline (held-out log-loss 0.3777 bits vs 0.4084
 intercept-only and 0.3915 A-type-only). Independent plain-loop recount
-passed.
+passed. Post-review, the overlap scan was fixed to check all earlier
+boxes (it stopped at the first earlier box ending before A, missing a
+longer earlier overlapping box) and the script rerun: train eligible
+4,722 → 4,721, held-out counts and the primary estimate/interval
+unchanged, a few control values shifting in the fourth decimal
+(permutation p, same-type, any-label placebo, leave-one-type-out);
+verdict unchanged.
 
 ### Trying to break it
 
@@ -785,9 +790,9 @@ passed.
 - **No short-lag peak.** Latency adjusted RDs: [0.5,1.0)s +0.0112,
   [1.0,1.5)s −0.0082, [1.5,2.0]s +0.0053, (2,4]s −0.0181, (4,8]s
   −0.0033. Placebo (5,10]s −0.0033; pre-window [−10,−5)s +0.0019;
-  same-type +0.0064, cross-minus-same −0.0032.
+  same-type +0.0065, cross-minus-same −0.0033.
 - **Annotation-bias probes stay live.** Any-label onset rate in the
-  placebo window was higher after high-SNR A (adjusted RD +0.0200, raw
+  placebo window was higher after high-SNR A (adjusted RD +0.0201, raw
   +0.0497), and the first B label after a high-SNR A was itself much
   clearer (mean 16.50 dB vs 11.74 dB after low-SNR A; placebo window
   16.80 vs 10.98 dB). Neighbouring labels cluster in SNR, exactly as
@@ -801,8 +806,8 @@ passed.
   both); no-overlap −0.0021 and clean-turn −0.0088 flip it negative.
 - **Influence is type-driven.** Leave-one-session-out −0.0035 to +0.0104;
   leave-one-day-out −0.0071 to +0.0109; leave-one-type-out −0.0192
-  without Luna to +0.0160 without Neo. Per-type estimates are wildly
-  heterogeneous on small strata (Dana −0.2918, Nana −0.2566, Nikita
+  without Luna to +0.0159 without Neo. Per-type estimates are wildly
+  heterogeneous on small strata (Dana −0.2918, Nana −0.2567, Nikita
   +0.0868, Luna +0.0321).
 - **Identity does not sharpen.** First-B identity gain
   `P(B|A,high-SNR)` vs `P(B|A)` was −0.0328 bits/B opportunity (95% CI

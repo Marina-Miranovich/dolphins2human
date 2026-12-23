@@ -123,13 +123,13 @@ def build_opportunities(labels: pd.DataFrame) -> pd.DataFrame:
 
             # max overlap fraction with any other signature whistle
             max_overlap = 0.0
-            j = i - 1
-            while j >= 0 and offsets[j] > onset:
-                if j != i:
+            # scan all earlier boxes: a long earlier box can overlap A even
+            # when the immediately preceding box ends before A starts
+            for j in range(i):
+                if offsets[j] > onset:
                     ov = min(offset, offsets[j]) - max(onset, onsets[j])
                     if ov > 0:
                         max_overlap = max(max_overlap, ov / min(dur, offsets[j] - onsets[j]))
-                j -= 1
             j = i + 1
             while j < len(g) and onsets[j] < offset:
                 ov = min(offset, offsets[j]) - max(onset, onsets[j])

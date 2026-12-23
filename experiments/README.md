@@ -818,7 +818,10 @@ python3 -I experiments/h31_snr_audibility.py "$D/S01/classification-unbalanced"
 ```
 
 About 100 s on one core, deterministic (seed `20261223`; two runs produced
-identical output apart from `runtime_s`). It compares signature whistles
+identical output apart from `runtime_s`). Post-review overlap-scan fix
+(scan all earlier boxes, as in H32) and rerun: train eligible
+4,722 → 4,721, held-out counts and primary estimate/interval unchanged,
+verdict unchanged. It compares signature whistles
 above their type's train upper SNR tercile cut against whistles at or
 below the lower cut, within session × A-type strata, for a different type
 starting 0.5–2.0 s after offset. A no-SNR ridge logistic baseline is
@@ -834,13 +837,13 @@ Expected key outputs:
 
 | Check | Expected |
 | --- | --- |
-| Eligible opportunities | train 4,722; held-out 2,067 (607 high, 720 middle, 740 low, 160 outcomes) |
+| Eligible opportunities | train 4,721; held-out 2,067 (607 high, 720 middle, 740 low, 160 outcomes) |
 | Primary strata | 978 opportunities (514 high, 464 low, 64 outcomes), 126 strata, 71 sessions, 48 days |
 | Primary raw RD | +0.0125 |
-| Primary adjusted RD | **+0.0032**, session-bootstrap 95% CI [−0.0309,+0.0361], day CI [−0.0338,+0.0382], permutation p = 0.8509 two-sided / 0.4216 one-sided |
+| Primary adjusted RD | **+0.0032**, session-bootstrap 95% CI [−0.0309,+0.0361], day CI [−0.0338,+0.0382], permutation p = 0.8511 two-sided / 0.4217 one-sided |
 | Validation / test adjusted RD | −0.0231 / +0.0302 |
-| Placebo (5,10] s adjusted RD | −0.0033; any-label placebo +0.0200 |
-| Same-type adjusted RD | +0.0064; cross-minus-same −0.0032 |
+| Placebo (5,10] s adjusted RD | −0.0033; any-label placebo +0.0201 |
+| Same-type adjusted RD | +0.0065; cross-minus-same −0.0033 |
 | First-B SNR after high vs low A | 16.50 vs 11.74 dB |
 | Identity gain `P(B|A,high-SNR)` vs `P(B|A)` | −0.0328 bits/B opportunity, 95% CI [−0.1681,+0.0953] |
 | Independent recount | PASS (eligible 2,067; high 607; middle 720; low 740; outcomes 160; raw RD +0.012482) |
