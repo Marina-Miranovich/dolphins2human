@@ -975,3 +975,49 @@ The estimate is positive with monotone dose but below the preregistered
 +0.03 meaningful-effect bar, same-type onsets rise more than cross-type,
 and any-label placebo elevation keeps dense-stretch annotation live, so
 effort/solicitation is neither supported nor refuted at that effect size.
+
+## H33 (T02): bout initiation and next-whistle timing
+
+Plan: [h33-bout-initiation-plan.md](h33-bout-initiation-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#bout-initiation-h33-2026-12-23).
+Needs numpy and pandas, and only `labels.csv` from the OpenWhistle
+classification (unbalanced) export above (revision `1026daf811`;
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`,
+verified by the script). No audio is read and no source files are
+redistributed.
+
+```sh
+python3 -I experiments/h33_bout_initiation.py "$D/S01/classification-unbalanced"
+```
+
+About 95 s on one core, deterministic (seed `20261223`; two runs
+identical apart from `runtime_s`). Compares bout-opening signature
+whistles (no labeled signature onset in the prior 60 s, onset ≥60 s)
+against mid-bout ones (previous labeled signature onset 10–60 s earlier),
+within session × A-type strata, for a different type starting 0.5–2.0 s
+after offset. A no-prior-gap ridge logistic baseline (duration/SNR
+included) is fitted on train sessions only; validation + test are scored
+once. Prints attrition, primary contrast, prior-gap dose bands, latency,
+placebo/pre-window/same-type controls, B-pool shifts, pair and clean-turn
+sensitivities, annotation-restart and density/session-phase/subtype/
+duration-SNR-matching probes, identity log-loss, planted calibration,
+counterexamples, and an independent plain-loop recount. Expected:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 4,609; held-out 2,024 (447 bout-opening, 375 mid-bout, 1,202 gap<10 s, 155 outcomes) |
+| Primary strata | 555 opportunities (243 exposed, 312 comparison, 26 outcomes), 126 strata, 73 sessions, 50 days |
+| Primary raw RD | −0.0150 |
+| Primary adjusted RD | **−0.0116**, session 95% CI [−0.0506,+0.0301], day CI [−0.0515,+0.0323], permutation p = 0.5638 two-sided / 0.7108 one-sided |
+| Validation / test adjusted RD | −0.0470 / +0.0296 |
+| Placebo (5,10] s / any-label placebo | +0.0123 / +0.0214 |
+| Same-type adjusted RD | +0.0311; cross-minus-same −0.0427 |
+| Annotation-restart split | any-label gap −0.0122; non-signature label in prior 60 s +0.0095 (27 exposed) |
+| Identity gain | +0.0044 bits/B opportunity, 95% CI [−0.2452,+0.2852] |
+| Independent recount | PASS (eligible 2,024; bout-opening 447; mid-bout 375; gap<10 s 1,202; outcomes 155; raw RD −0.014965) |
+| Verdict | `plan verdict: inconclusive` |
+
+The estimate is negative with dose running against initiation, but the
+interval just covers the preregistered +0.03 meaningful-effect bar, so a
+≥+3-point contact-call initiation lift is neither supported nor quite
+refuted on these labels.
