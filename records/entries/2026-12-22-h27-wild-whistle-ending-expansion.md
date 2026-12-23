@@ -2,7 +2,7 @@
 date: 2026-12-22
 id: NEW-whistle-ending
 owner: @kirylsol
-pr: draft
+pr: 24
 question: Does H15's exact frozen 3.0-semitone online whistle-ending rule hold unchanged on DCLDE 2025 revised bottlenose annotations (S02-2025) and Indian Ocean wild Indo-Pacific bottlenose dolphins (S05 Fremantle, extracted with frozen H25 T5), clearing a 95% cluster CI above zero across 3 ocean basins, and does it generalize across 48 untouched non-bottlenose wild delphinid files?
 result: Inconclusive as planned (S05 power gate failed: 231 eligible, 8 issued, 5 matched vs >=30 required; 5/7 criteria passed). S02-2025 dev (untouched, 10f) holds at +3.3 pp (231/645 vs 209.83, hazard 35.5%, non-ceiling +3.6 pp, 8/8 LOFO > 0; Palmyra +7.9 pp [+1.5 to +11.6], SoCal -0.2 pp). Pooled non-overlapping 3-ocean wild BN (eval + 2025 + S05, 15g) lifts +3.5 pp (474/1,254 vs 429.50, cluster 95% CI +0.2 to +7.3 pp, equal-group +3.6 pp [+0.1 to +7.2], hazard 36.9%, 15/15 LOGO > 0), driven by Palmyra (+5.8 pp [+2.0 to +9.3], 8f) while SoCal is uncertain (+1.2 pp [-5.5 to +7.0], 6f). S05 spreadsheet audit shows 88.4% (266/301) of >=200 ms Fremantle whistles are upsweeps (only 6.3% ever dip >=3 st below start) plus overlapping padded bout clips. Secondary 48 untouched non-bottlenose files (1,668 matched): pooled +1.0 pp (-1.9 to +4.0 pp) — melon-headed +6.6 pp (+2.9 to +10.5 pp, 12f), spinner +1.2 pp (12f), common -1.6 pp (22f), spotted -10.7 pp (2f); T-1374 D = rho1 - rho2 > 0 in 62/62 (100%) wild files/days across all 5 species and 4 oceans.
 verdict: inconclusive
