@@ -279,7 +279,7 @@ def select_s05_primary_contour(contours: list[h19.TracedContour]) -> h19.TracedC
         kept = list(contours)
 
     def rank_key(c: h19.TracedContour) -> tuple[float, float, float]:
-        rank_score = float(c.score) * math.sqrt(max(c.dur / h25.T5_REF_DUR_S, 1.0))
+        rank_score = float(c.med_score) * math.sqrt(max(c.dur / h25.T5_REF_DUR_S, 1.0))
         return (rank_score, c.dur, -c.t0)
 
     return max(kept, key=rank_key)
