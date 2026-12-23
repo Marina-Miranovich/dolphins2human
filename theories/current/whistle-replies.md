@@ -752,8 +752,7 @@ solicitation predicts a positive lift; bout ending predicts the opposite;
 box-duration measurement, subtype mix, and annotation in dense stretches
 can mimic either sign.
 
-Plan: [h32-duration-effort-plan.md](../../experiments/h32-duration-effort-plan.md),
-committed before inspecting any duration exposure–outcome relationship.
+Plan: [h32-duration-effort-plan.md](../../experiments/h32-duration-effort-plan.md). The branch was snapshot-pushed (plan `7be4183`, script+bugfix+result `acd5f57`, record `ec4a744`); the original local commits are not in the pushed history and the plan and evidence commits landed seconds apart, so plan-before-scoring order can't be verified from the pushed history.
 Script: [h32_duration_effort.py](../../experiments/h32_duration_effort.py)
 (S01 `labels.csv` only, revision `1026daf811`). Train sessions froze
 within-type duration terciles (Shy used the preregistered overall fallback)
