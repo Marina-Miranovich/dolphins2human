@@ -44,3 +44,4 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-22 | [#23](https://github.com/kirylsol/dolphins2human/pull/23) | @kirylsol | Progress | Progress bar updated from 6/28 (21%) to 7/28 (25%): Stage 1 HEAR promoted 2->3 (transferred) via merged H12 + H25; README discovery table and ROADMAP.md updated with H24 and H25 |
 | 2026-12-22 | [#4](https://github.com/kirylsol/dolphins2human/pull/4) | @kirylsol | Setup | No discovery changed. |
 | 2026-12-23 | [#25](https://github.com/kirylsol/dolphins2human/pull/25) | @kirylsol | T02 | Qualified the README's signature and reply findings. Seven types cannot identify seven callers. No progress check changed. |
+| 2026-12-23 | [#26](https://github.com/kirylsol/dolphins2human/pull/26) | @kirylsol | T02 | No discovery changed. The timing rise did not establish vocal replies. |

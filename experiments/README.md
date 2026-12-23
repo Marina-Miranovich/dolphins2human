@@ -821,3 +821,35 @@ pair of zero-based export rows, observed labels, top picks and log2 probabilitie
 Expect H6 +32.71413 bits over 117 test pairs and H28 −0.000340 bits per pair
 for direction over unordered pairing (111 validation and test pairs, 40 days).
 The synthetic tests cover timing, date exclusion, pooling and known direction.
+
+## H29 continuous audio
+
+[Plan](h29-continuous-timing-plan.md) · [Results](../theories/current/continuous-turn-taking.md#h29-continuous-audio-test).
+Use the original [S01](../SOURCES.md#s01) unbalanced classification
+Parquet files, revision `1026daf811f1f134d98a977e0cdd1e1129692497`.
+The H14 commands above fetch them into `$C` (only train and validation
+needed). Keep all work products outside the repository. Python 3.11+
+with curl, tested on 3.14. In a virtual environment run
+
+```sh
+python3 -m pip install numpy scipy pyarrow soundfile pillow
+WORK="$D/h29"
+python3 -I experiments/h29_audio.py "$WORK"
+python3 -I experiments/h29_detect.py "$C" "$WORK" --score
+python3 -I experiments/h29_audit.py "$WORK"
+python3 -I experiments/h29_audit.py "$WORK" --ratings experiments/h29-blind.csv
+python3 -I experiments/h29_timing.py "$WORK"
+python3 -I -m unittest discover -s tests -v
+```
+
+The first script streams about 8.4 GB of validation shards at the pinned
+Pretraining revision and converts one shard at a time to ridge maps.
+Start with a fresh work directory. Existing maps are reused. To supply
+shards offline put the original validation Parquets in that directory.
+`h29_detect.py` without `--score` runs calibration alone. For a fresh
+blind screen read the shuffled PNGs before viewing ratings or totals.
+Use the panel IDs and categories described in the results. Only the
+manual screen requires judgment. Expect 78/200 short mixtures recovered,
+5,942 later detections, counts 208/230/319/618/1,734 and 70 peak pairs
+after pooling the two rising types. The automatic tests use synthetic
+data, including identical onsets and a check of all shifted lag bins.
