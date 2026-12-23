@@ -803,6 +803,25 @@ Runs in ~66 s on one core, deterministic (seed `20261222`; two consecutive runs 
 | Independent recount | PASS on all 5 collections (`max_diff <= 1.93e-12`) |
 | Verdict | `plan verdict: inconclusive` (`ledger verdict: inconclusive`) |
 
+## H28 whistle order
+
+[Plan](h28-whistle-order-plan.md) · [Results and exclusions](../theories/failed/F28-whistle-order.md).
+Use the [S01](../SOURCES.md#s01) unbalanced classification export above, revision
+`1026daf811`. Only `labels.csv` is read and its SHA-256 is checked. Tested with
+Python 3.14, NumPy 2.5.5, pandas 3.1.2 and SciPy 1.18.1. In a virtual environment run
+
+```sh
+python3 -m pip install numpy pandas scipy
+python3 -I experiments/h28_whistle_order.py "$D/S01/classification-unbalanced" --details
+python3 -I -m unittest discover -s tests -p 'test_h28.py' -v
+```
+
+Omit `--details` for summary tables. With it, every forecast lists the session,
+pair of zero-based export rows, observed labels, top picks and log2 probabilities.
+Expect H6 +32.71413 bits over 117 test pairs and H28 −0.000340 bits per pair
+for direction over unordered pairing (111 validation and test pairs, 40 days).
+The synthetic tests cover timing, date exclusion, pooling and known direction.
+
 ## H29 continuous audio
 
 [Plan](h29-continuous-timing-plan.md) · [Results](../theories/current/continuous-turn-taking.md#h29-continuous-audio-test).
