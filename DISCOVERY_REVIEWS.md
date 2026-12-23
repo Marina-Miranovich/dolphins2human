@@ -34,6 +34,7 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-22 | [#20](https://github.com/kirylsol/dolphins2human/pull/20) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-22 | [#21](https://github.com/kirylsol/dolphins2human/pull/21) | @kirylsol | T05 | No discovery changed in this PR (assets/progress.json left unchanged for maintainer review); together with merged H12, H25 completes lagoon-to-wild detection + pitch-contour tracing transfer across both DCLDE Pacific sites and supports promoting Stage 1 HEAR from 2/4 (held) to 3/4 (transferred) |
 | 2026-12-22 | [#22](https://github.com/kirylsol/dolphins2human/pull/22) | @Marina-Miranovich | T02 | No discovery changed. |
+| 2026-12-22 | draft | @kirylsol | NEW-whistle-ending | No discovery changed; assets/progress.json left unchanged (PATTERN remains 2/4 held) because S05 failed the pre-registered >=30 matched power gate and the wild bottlenose 95% CI clearance rests on Palmyra Atoll (+5.8 pp) while SoCal bottlenose (+1.2 pp) and SoCal common dolphins (-1.6 pp) are flat/uncertain. |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | NEW-bout-repetition | No discovery changed. |
 | 2026-12-22 | [#2](https://github.com/kirylsol/dolphins2human/pull/2) | @kirylsol | NEW-overlap-avoidance | No discovery changed. |
 | 2026-12-22 | [#6](https://github.com/kirylsol/dolphins2human/pull/6) | @kirylsol | NEW-signature-anatomy | No discovery changed. |

@@ -777,3 +777,28 @@ The estimate is positive but far below the pre-registered +0.03
 meaningful-effect bar, and its interval covers both zero and +0.03, so by
 the plan's rules the solicitation reading is neither supported nor
 refuted at that effect size on these labels.
+
+## H27 (NEW-whistle-ending): multi-ocean wild expansion and cross-species generalization
+
+Plan: [h27-wild-whistle-ending-expansion-plan.md](h27-wild-whistle-ending-expansion-plan.md). Track: [whistle ending](../theories/current/whistle-ending.md#h27-multi-ocean--cross-species-expansion-2026-12-22). Needs `numpy`, `scipy`, and `soundfile`. Fetch all five DCLDE 2011 species, the 2025 revised bottlenose annotations, and the S05 Fremantle Inner Harbour dataset (286.78 MB, CC BY 4.0) outside the repository first:
+
+```sh
+python3 -I experiments/fetch_dclde.py --out "$D/S02" \
+    --species bottlenose --species common --species spinner --species spotted --species melon-headed
+python3 -I experiments/fetch_dclde.py --out "$D/S02-2025" --annotations 2025
+python3 -I experiments/fetch_fremantle.py --out "$D/S05"
+python3 -I experiments/h27_wild_whistle_ending_expansion.py "$D/S02" "$D/S02-2025" "$D/S05"
+```
+
+Runs in ~66 s on one core, deterministic (seed `20261222`; two consecutive runs are bit-for-bit identical apart from `runtime_s`). Verifies every loaded `.ann`, `.wav`, and `.xlsx` against pinned manifest SHA-256 digests (`manifest-2011.csv` `35e2b59f...`, `manifest-2025.csv` `158a86fa...`, `manifest-fremantle.csv` `b02194ae...`). Applies H15's exact frozen zero-ML `3.0 st` rule unchanged and extracts `S05` contours with frozen H25 `T5` unchanged (`gate_mask=None`), then validates all five primary/secondary collections with an independent zero-shared-code plain-Python recount. Expected key outputs:
+
+| Check | Expected |
+| --- | --- |
+| `S02-2025 dev` (untouched, 10f, 8 non-empty) | `231/645` (35.8%) vs `209.83` (32.5%), **`+3.3 pp`** (95% cluster CI `-2.2 to +8.8 pp`), hazard `35.5%`, equal-file `+2.4 pp`, non-ceiling `+3.6 pp`; Palmyra **`+7.9 pp`** (`+1.5 to +11.6 pp`), SoCal `-0.2 pp` |
+| `S05 Fremantle` (untouched, 336 clips, WA) | `T5` traced `327/336` (97.3%), `231` eligible `>=200 ms`, only `8` issued / `5` matched (1 day: `1/5` vs `0.33`, `+13.3 pp`, hazard `51.1%`) — fails pre-registered `>=30` matched power gate (hand spreadsheet is `88.4%` upsweeps, only `6.3%` ever dip `>=3 st` below start) |
+| Untouched wild BN (`S02-2025 + S05`) | `232/650` (35.7%) vs `210.17` (32.3%), **`+3.4 pp`** (95% cluster CI `-1.1 to +8.6 pp`), hazard `36.8%`, equal-group `+3.6 pp` (9g) |
+| 3-ocean wild BN (`eval + 2025 + S05`, 15g) | `474/1,254` (37.8%) vs `429.50` (34.3%), **`+3.5 pp`** (cluster CI **`+0.2 to +7.3 pp`**, equal-group CI `+0.1 to +7.2 pp`, whistle CI `+0.5 to +6.6 pp`), hazard `36.9%`, non-ceiling `+3.5 pp`, `15/15` LOGO > 0; Palmyra `+5.8 pp` (`+2.0 to +9.3 pp`, 8f), SoCal `+1.2 pp` (`-5.5 to +7.0 pp`, 6f) |
+| Non-bottlenose wild (48 untouched files, 4 spp) | Pooled `702/1,668` (42.1%) vs `684.67` (41.0%), **`+1.0 pp`** (CI `-1.9 to +4.0 pp`): `melon-headed` **`+6.6 pp`** (`+2.9 to +10.5 pp`, 12f), `spinner` `+1.2 pp` (12f), `common` `-1.6 pp` (22f), `spotted` `-10.7 pp` (2f) |
+| T-1374 60 ms slope `D = rho1 - rho2` | Positive in `62/62` wild files/days (`100%`) across all 5 species and 4 oceans (`+0.177` to `+0.314`) |
+| Independent recount | PASS on all 5 collections (`max_diff <= 1.93e-12`) |
+| Verdict | `plan verdict: inconclusive` (`ledger verdict: inconclusive`) |
