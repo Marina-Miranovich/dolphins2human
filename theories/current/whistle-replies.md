@@ -5,7 +5,7 @@ needs: A reply forecast that beats each dolphin's own whistle rate and a within-
 ---
 # T02 · Whistle replies
 
-**Stage:** [REPLY](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. Tested on OpenWhistle test sessions (H6, 2026-12-21: supported by the plan's rule, resting on two pairs; [Result 2026-12-21](#result-2026-12-21)), directly read and time-shifted (H10, 2026-12-22: Neo then Dana exchange, Nana then Yosefa inconclusive; [Round three](#round-three-timing-and-direct-reading-h10-2026-12-22)), searched in continuous audio (H14, 2026-12-22: inconclusive—Neo marks Dana nearby in 2019–2020 without preferred order, and Dana is absent in 2021–2024; [H14](#continuous-audio-h14-2026-12-22)), tested with an omnibus multi-scale timing + marks + shadow-bout control across all seven signature types (H16, 2026-12-22: supported on held-out timing beyond tight twins and pair/overlap ablations, marks alone null under tight twins; [Round four](#round-four-omnibus-multi-scale-timing-marks-and-shadow-bout-control-h16-2026-12-22)), and tested for an H15 ending-drop turn-yielding cue (H24, 2026-12-22: failed for a ≥+0.03 cross-type onset lift; [Ending-drop cue](#ending-drop-cue-h24-2026-12-22)), and tested for repetition insistence (H26, 2026-12-22: inconclusive for a ≥+0.03 cross-type onset lift after a repeated signature; [Repetition insistence](#repetition-insistence-h26-2026-12-22)).
+**Stage:** [REPLY](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. Tested on OpenWhistle test sessions (H6, 2026-12-21: supported by the plan's rule, resting on two pairs; [Result 2026-12-21](#result-2026-12-21)), directly read and time-shifted (H10, 2026-12-22: Neo then Dana exchange, Nana then Yosefa inconclusive; [Round three](#round-three-timing-and-direct-reading-h10-2026-12-22)), searched in continuous audio (H14, 2026-12-22: inconclusive—Neo marks Dana nearby in 2019–2020 without preferred order, and Dana is absent in 2021–2024; [H14](#continuous-audio-h14-2026-12-22)), tested with an omnibus multi-scale timing + marks + shadow-bout control across all seven signature types (H16, 2026-12-22: supported on held-out timing beyond tight twins and pair/overlap ablations, marks alone null under tight twins; [Round four](#round-four-omnibus-multi-scale-timing-marks-and-shadow-bout-control-h16-2026-12-22)), and tested for an H15 ending-drop turn-yielding cue (H24, 2026-12-22: failed for a ≥+0.03 cross-type onset lift; [Ending-drop cue](#ending-drop-cue-h24-2026-12-22)), tested for repetition insistence (H26, 2026-12-22: inconclusive for a ≥+0.03 cross-type onset lift after a repeated signature; [Repetition insistence](#repetition-insistence-h26-2026-12-22)), and tested for duration effort (H32, 2026-12-23: adjusted RD +0.0259 below the +0.03 bar, inconclusive, with any-label placebo and same-type rises keeping dense-stretch annotation live; [Duration effort](#duration-effort-h32-2026-12-23)).
 
 ## The question
 
@@ -741,3 +741,78 @@ with localized callers or an independent population, where repetition and
 answers are both verified in the audio rather than inferred from sparse
 labels; target enough primary-strata outcomes that a +0.03 lift is
 detectable with ≥80% power.
+
+## Duration effort (H32, 2026-12-23)
+
+**Question.** Does a long signature whistle A (above its type's train
+upper duration tercile) predict a different signature type B starting
+0.5–2.0 s after A ends more often than a short A (at/below the lower
+tercile), beyond session/type/local activity/SNR/repetition? Effort or
+solicitation predicts a positive lift; bout ending predicts the opposite;
+box-duration measurement, subtype mix, and annotation in dense stretches
+can mimic either sign.
+
+Plan: [h32-duration-effort-plan.md](../../experiments/h32-duration-effort-plan.md),
+committed before inspecting any duration exposure–outcome relationship.
+Script: [h32_duration_effort.py](../../experiments/h32_duration_effort.py)
+(S01 `labels.csv` only, revision `1026daf811`). Train sessions froze
+within-type duration terciles (Shy used the preregistered overall fallback)
+and fit a no-duration baseline; validation+test were scored once.
+
+**Verdict: inconclusive by the preregistered rules — the closest to
+support of the reply-cue tests so far, but below the bar and with the
+annotation rival live.** Held-out eligible 2,067 (681 long, 669 middle,
+717 short, 160 outcomes); primary session × A-type strata 1,046
+opportunities (512 long, 534 short, 64 outcomes; 142 strata, 73 sessions,
+48 days). Pooled rates 69/681 = 10.13% after long vs 37/717 = 5.16%
+after short; raw within-stratum RD **+0.0361**, adjusted RD **+0.0259**
+(session-bootstrap 95% CI [+0.0011,+0.0507]; day CI [+0.0035,+0.0497];
+permutation p = 0.0865 two-sided, 0.0431 one-sided). The estimate is
+below the +0.03 meaningful-effect bar, so effort at that size is neither
+supported nor refuted; the interval also covers +0.03.
+
+What helps the effort reading: dose is monotone (mean residuals short
+−0.0251, middle −0.0048, long +0.0121; middle vs short +0.0155),
+validation (+0.0342) and test (+0.0175) agree in sign, leave-one-session
+(+0.0197 to +0.0298), leave-one-day (+0.0198 to +0.0304), and
+leave-one-type (+0.0180 without Neo to +0.0397 without Luna) ranges stay
+positive, placebo (5,10] s is −0.0018, B-pool shifts (+0.0089/+30 s,
+−0.0022/+60 s raw) sit well below the real raw RD, and pair exclusions
+stay positive (+0.0096 excluding both confusable pairs). No-overlap
+(+0.0312) and clean-turn (+0.0211) sensitivities hold up.
+
+What blocks support, beyond the sub-bar estimate: same-type onsets rise
+even more after long A (+0.0344), so cross-minus-same is **−0.0085** —
+long whistles mark generally active stretches, not specifically
+cross-type replies. The latency profile is not a short-lag peak
+([0.5,1) +0.0153, [1,1.5) +0.0091, [1.5,2] +0.0091, (2,4] +0.0318).
+Any-label placebo (5,10] s adjusted RD is **+0.0561** and any-label
+pre-window +0.0127, so labelled activity of every kind is elevated around
+long A, as dense-stretch annotation predicts. Subtype adjustment cuts the
+estimate to +0.0146, though local-density (+0.0257) and
+session-median-duration/SNR (+0.0254) baselines do not move it. First-B
+duration/SNR barely differ (0.88 vs 0.81 s; 13.81 vs 13.54 dB), but
+placebo-window labels after long A are higher-SNR (15.66 vs 13.03 dB).
+B identity gain is −0.0983 bits/B opportunity (95% CI [−0.2384,+0.0265];
+top-1 35/64 baseline vs 31/64 with exposure). Per-type estimates are
+heterogeneous: Dana +0.2501 and Nana +0.1374 on few strata, Yosefa
+−0.0995, Luna +0.0104 on the most data. Exploratory thresholds/windows
+range +0.0084 (quartile) to +0.0512 ([0.5,4] s window). Planted
+calibration: a true +0.03 clears the +0.03 estimate bar in 53% of worlds.
+Independent plain-loop recount passed after it caught an overlap-scan bug
+(one train Neo opportunity; primary estimate unchanged at +0.0259); two
+runs identical apart from runtime.
+
+**Strongest limitation.** Labeled box duration mixes caller effort,
+subtype, merged contours, and annotator selection in dense stretches;
+labels are types on one hydrophone, not verified callers/listeners, and a
+missing B label is not silence. The any-label placebo and same-type rise
+mean "long A sits in busy, well-labeled stretches" remains a live rival
+to "long A solicits a reply".
+
+### Next test (H32 follow-up)
+
+Run the same frozen duration-tercile exposure on exhaustively detected
+continuous audio with localized callers, where detection completeness does
+not depend on stretch density, powered ≥80% at +0.03, and pre-register
+cross-minus-same > 0 as a support condition.
