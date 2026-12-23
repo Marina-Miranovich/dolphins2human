@@ -62,3 +62,22 @@ single contours and harmonics. Missing reliable type validation or
 >25% questionable peak pairs blocks biological interpretation.
 No progress check. Next step is independently localized caller audio
 with dated continuous coverage and blind verification of individual types.
+
+### Implementation decisions before scoring the continuous sample
+
+Calibration alone has now run. It passed the three numerical checks (254
+correct of 316 called, 78/200 joint short recoveries versus 57/100 longer,
+75 measured short). Low recall and differences between types are serious
+limits. No tuning. Use all pair combinations, order tied onsets by end
+and type. In tight controls anchor one randomly chosen type per segment
+and move each other type by an independent signed 50–250 frames, so
+non-anchor pairs can see differences outside that range. Broad controls
+rotate all types independently. Wrap onsets only, preserving durations.
+Use actual 10 ms grid lengths. For aligned shadows put the first onset
+of each type around a common random center and wrap all onsets. A censor
+greedily keeps the first start, then any start >=40 frames after the last
+kept. Fewer than 30 later-year segments with any cross-type pair in
+the scored bins means inconclusive. Report counts without a biological
+verdict even if the detector test fails. For the blind screen, use H14
+ridge maps with no template or group overlay. Treat unclear cases as
+questionable. No claim of blind identity verification from these maps.
