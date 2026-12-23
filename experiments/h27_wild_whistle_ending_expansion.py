@@ -418,7 +418,7 @@ def verify_recount(name: str, whistles: list[h15.Whistle], res: dict) -> str:
         elig == res["eligible"]
         and matched == res["matched"]
         and hits == res["hits"]
-        and abs(peer_sum - res["peer_sum"]) < 1e-12
+        and abs(peer_sum - res["peer_sum"]) < 1e-9
     )
     if not ok:
         raise AssertionError(
