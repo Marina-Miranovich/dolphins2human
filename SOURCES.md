@@ -45,6 +45,7 @@ The original researchers collected and released these data. The predictions, sel
 | 2026-12-22 | @kirylsol · [#17](https://github.com/kirylsol/dolphins2human/pull/17) | Progress | [S01](SOURCES.md#s01), [S02](SOURCES.md#s02) · Summary of merged S01 OpenWhistle and S02 DCLDE 2011 evidence from PRs #1 through #16; no new data runs or redistributed files |
 | 2026-12-22 | @kirylsol · [#23](https://github.com/kirylsol/dolphins2human/pull/23) | Progress | [S01](SOURCES.md#s01), [S02](SOURCES.md#s02) · Summary of merged S01 OpenWhistle and S02 DCLDE 2011 evidence from PRs #18 through #21; no new data runs or redistributed files |
 | 2026-12-22 | @kirylsol · [#4](https://github.com/kirylsol/dolphins2human/pull/4) | Setup | [S01](SOURCES.md#s01) · S01 credit and license terms only; no new data used and no files redistributed beyond those already committed |
+| 2026-12-23 | @kirylsol · [#26](https://github.com/kirylsol/dolphins2human/pull/26) | T02 | [S01](SOURCES.md#s01), [S10](SOURCES.md#s10) · S01 Mustun et al., OpenWhistle unbalanced classification 1026daf811 train templates and validation mixtures, Pretraining 54c553f649 validation audio for continuous detections and 100 blind panels. Adapted S10 displaced and reversal controls via H16/H17. No whale data, audio, maps or source rows redistributed. |
 
 ## Credits
 
