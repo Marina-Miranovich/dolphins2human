@@ -70,3 +70,16 @@ touching 05:00–07:00. Check counts with a second implementation.
 Run `python3 -I experiments/h30_oltremare.py "$D/S12"`. Report file
 coverage and time alignment. Next test is another day with independently
 logged trainer arrivals and animal behavior before and after each event.
+
+## Exploratory checks added after scoring
+
+The frozen forecast averaged 0.507 versus 0.667 for recent level.
+The final session's seven totals all align one file later, so retain
+nearest time as primary and also report that alternative. Count W by
+onset in its file, including labels ending fractionally after 300 s.
+Report a sensitivity excluding these. The single empty file falls at
+night. In a separate descriptive check, compare each of the three
+complete ORD runs to the same number of immediately preceding daytime
+files. Show W per file and the share of W pairs with 0–1 s gaps that
+fall in the second half-second. Repeat the last alignment correction.
+No forecast claim, new threshold, significance test or progress check.
