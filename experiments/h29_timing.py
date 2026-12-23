@@ -141,6 +141,54 @@ def analyze(rows):
                                   for _, t, c in rows.values() for s, e, _ in c))
 
 
+def mirror(length, calls):
+    return sorted((length - e, length - s, k) for s, e, k in calls)
+
+
+def cues(length, calls):
+    """Eligibility only for H17. A segment must have both cue states."""
+    states = []
+    for s, e, k in calls:
+        if s < 6000 or length - e < 6000:
+            continue
+        lags = [e - start for start, _, other in calls if k != other]
+        if any(1000 <= t < 6000 for t in lags):
+            states.append(any(0 <= t < 1000 for t in lags))
+    return states
+
+
+def order(calls):
+    return Counter((a[2], b[2]) for a, b, gap in pairs(calls) if 50 <= gap < 100)
+
+
+def direction(rows, pooled):
+    contrasts = []
+    totals = Counter()
+    for _, t, c in rows.values():
+        if pooled:
+            c = [(s, e, "NY" if k in {"Nana", "Yosefa"} else k)
+                 for s, e, k in c if k not in {"Dana", "Shy"}]
+        fwd, rev = order(c), order(mirror(t, c))
+        assert fwd == Counter({(b, a): n for (a, b), n in rev.items()})
+        totals.update(fwd)
+        if fwd:
+            contrasts.append({(a, b): fwd[a, b] - rev[a, b]
+                              for a, b in set(fwd) | set(rev) if a < b})
+    keys = sorted(set().union(*contrasts))
+    if not keys:
+        print("No directed contrasts")
+        return
+    x = np.array([[d.get(k, 0) for k in keys] for d in contrasts])
+    denom = np.maximum(1, np.linalg.norm(x, axis=0))
+    obs = np.abs(x.sum(0)) / denom
+    rng = np.random.default_rng(29)
+    flips = rng.choice([-1, 1], (9999, len(x)))
+    maximum = (np.abs(flips @ x) / denom).max(axis=1)
+    print("pooled and roster-filtered", pooled, "pair, forward, reverse, adjusted p")
+    for (a, b), z in zip(keys, obs):
+        print(a, b, totals[a, b], totals[b, a], (1 + np.sum(maximum >= z)) / 10000)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("work", type=Path)
@@ -148,7 +196,14 @@ def main():
     for year in sorted({r[0] for r in rows.values()}):
         summarize({k: r for k, r in rows.items() if r[0] == year}, year)
     summarize({k: r for k, r in rows.items() if r[0] < 2021}, "training era")
-    analyze({k: r for k, r in rows.items() if r[0] >= 2021})
+    later = {k: r for k, r in rows.items() if r[0] >= 2021}
+    analyze(later)
+    for backward in [False, True]:
+        states = [cues(t, mirror(t, c) if backward else c) for _, t, c in later.values()]
+        print("H17 reverse, active, both states in segment", backward,
+              sum(map(len, states)), sum(len(set(v)) == 2 for v in states))
+    direction(later, False)
+    direction(later, True)
 
 
 if __name__ == "__main__":

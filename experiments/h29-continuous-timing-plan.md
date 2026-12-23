@@ -93,3 +93,14 @@ using a whole-segment direction flip and a maximum absolute standardized
 contrast across pairs (9,999 flips). Repeat with Nana/Yosefa pooled and
 Dana/Shy removed. A difference in orders could also reflect runs, label
 errors or the detector. No threshold changes or new confirmatory tests.
+
+### Exploratory label control
+
+The two rising types alone accounted for 249 of 319 peak pairs and
+126 versus 123 in opposite orders. To check whether their event times
+would produce a similar peak with arbitrary assignment of these two
+names, shuffle only Nana and Yosefa within each segment 999 times
+(seed 29), preserving counts and all times and durations. Compare their
+peak count and peak minus preceding count to the shuffle distribution.
+This is conditional on the detected events, not a simulation of actual
+classification errors. It cannot identify emitters.

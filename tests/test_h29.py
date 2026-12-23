@@ -37,3 +37,10 @@ class ContinuousTiming(unittest.TestCase):
             for s, score in zip(starts, batch):
                 events = [(x, x + d, c[2]) for x, d, c in zip(s, dur, calls)]
                 self.assertEqual(list(score), list(timing.histogram(events)))
+
+    def test_reversal_preserves_gap_and_exchanges_order(self):
+        calls = [(40, 90, "A"), (170, 180, "B"), (200, 280, "A")]
+        rev = timing.mirror(300, calls)
+        self.assertEqual(timing.mirror(300, rev), calls)
+        self.assertEqual(timing.order(calls), {("A", "B"): 1})
+        self.assertEqual(timing.order(rev), {("B", "A"): 1})
