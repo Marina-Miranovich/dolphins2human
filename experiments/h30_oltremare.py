@@ -114,6 +114,7 @@ def forecast(blocks, start, stop, tags, drop_empty=False):
 
 
 def evaluate(blocks, spans, title, tags=SINGLE, drop_empty=False, details=False):
+    # Each rotation moves exactly one candidate into the final position.
     nulls = []
     levels = []
     for start, stop in spans:
@@ -135,12 +136,12 @@ def evaluate(blocks, spans, title, tags=SINGLE, drop_empty=False, details=False)
     rotations = np.array(list(itertools.product(*nulls))).mean(1)
     p = (rotations >= observed.mean() - 1e-12).mean()
     level = np.mean(levels)
-    gain = observed.mean()
-    print(title, "rise, level, rotations, p", round(gain, 5), round(level, 5),
+    mean_auc = observed.mean()
+    print(title, "rise, level, rotations, p", round(mean_auc, 5), round(level, 5),
           len(rotations), round(p, 5), "by restart", observed.round(4))
     if details:
-        print("leave one out", [round(np.delete(observed, i).mean(), 5) for i in range(len(spans))])
-    return gain, level, p, observed
+        print("leave one out", [round(float(np.delete(observed, i).mean()), 5) for i in range(len(spans))])
+    return mean_auc, level, p, observed
 
 
 def gap_counts(events, rng=None):
@@ -188,6 +189,30 @@ def timing(blocks, tags):
         print(context, files, labels, counts, round(null.mean(), 2), np.quantile(null, [.025, .975]))
 
 
+def describe(blocks):
+    """Group-level activity and timing in a contiguous set of files."""
+    counts = np.zeros(4, int)
+    for b in blocks:
+        counts += gap_counts([(s, e) for s, e, tag in b.labels if tag == "W"])[0]
+    n = sum(b.count(SINGLE) for b in blocks)
+    near = counts[1] + counts[2]
+    return (n, round(n / len(blocks), 2), int(counts[2]), int(near))
+
+
+def compare_context(blocks, spans):
+    print("Exploratory: W, W/file, pairs at 0.5–1 s, pairs at 0–1 s")
+    for start, stop in spans:
+        end = stop
+        while end < len(blocks) and blocks[end].activity == "ORD":
+            end += 1
+        size = end - stop
+        assert size <= stop - start
+        for delta in ([0, 1] if (start, stop) == spans[-1] else [0]):
+            first = stop + delta
+            print(blocks[first].time, size, "before", describe(blocks[first-size:first]),
+                  "during", describe(blocks[first:first+size]))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
@@ -195,13 +220,20 @@ def main():
     coverage(blocks, mapped)
     spans = list(breaks(blocks))
     print("breaks [start, stop)", spans)
-    evaluate(blocks, spans, "primary", details=True)
+    mean_auc, level, p_value, by_start = evaluate(blocks, spans, "primary", details=True)
+    candidate = mean_auc >= .75 and mean_auc > level and np.all(by_start > .5) and p_value <= .05
+    # Any candidate still needs an independent alignment check.
+    print("numerical rule", "failed" if mean_auc <= .5 else
+          "candidate pending alignment" if candidate and len(spans) >= 3 else "inconclusive")
     evaluate(blocks, spans, "W+MW", BOTH)
     evaluate(blocks, spans, "exclude empty", drop_empty=True)
     evaluate(blocks, spans[:-1], "omit irregular restart")
     for delta in [-1, 1]:
         evaluate(blocks, [(s, t+delta) for s, t in spans], f"all starts {delta:+d}")
     evaluate(blocks, spans[:-1] + [(spans[-1][0], spans[-1][1]+1)], "last start +1")
+    trimmed = [Block(b.time, [e for e in b.labels if e[1] <= 5 * MINUTE], b.activity) for b in blocks]
+    evaluate(trimmed, spans, "exclude overrun")
+    compare_context(blocks, spans)
     for tags in [SINGLE, BOTH]:
         timing(blocks, tags)
 

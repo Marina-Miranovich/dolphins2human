@@ -802,3 +802,27 @@ Runs in ~66 s on one core, deterministic (seed `20261222`; two consecutive runs 
 | T-1374 60 ms slope `D = rho1 - rho2` | Positive in `62/62` wild files/days (`100%`) across all 5 species and 4 oceans (`+0.177` to `+0.314`) |
 | Independent recount | PASS on all 5 collections (`max_diff <= 1.93e-12`) |
 | Verdict | `plan verdict: inconclusive` (`ledger verdict: inconclusive`) |
+
+## H30 Oltremare behavioral context
+
+[Plan](h30-oltremare-context-plan.md) · [Results and limitations](../theories/current/oltremare-context.md) ·
+[S12 credits and SHA-256](../SOURCES.md#s12). This uses the two small files
+released by Di Nardo, De Marco and Scaradozzi (2025) under CC BY 4.0.
+No waveform download or manual labeling is required. With `D` set to a
+directory outside the checkout, in a Python virtual environment run
+
+```sh
+python3 -m pip install numpy openpyxl
+mkdir -p "$D/S12"
+base=https://www.seanoe.org/data/00979/109081/data
+curl -fsSL "$base/122870.xlsx" -o "$D/S12/122870.xlsx"
+curl -fsSL "$base/122902.zip" -o "$D/S12/122902.zip"
+python3 -I experiments/h30_oltremare.py "$D/S12"
+python3 -I -m unittest discover -s tests -p 'test_h30.py' -v
+```
+
+Tested on Python 3.14 with NumPy 2.5.5 and openpyxl 3.1.5. The script
+checks the hashes before reading either file. Expect 287 label files,
+176 assigned activity rows, 3 eligible restarts and mean rank 0.50667
+versus 0.66667 for recent count, rotation p = 0.48881. It prints the
+clock mismatches, all missed starts, controls and contextual timing bins.
