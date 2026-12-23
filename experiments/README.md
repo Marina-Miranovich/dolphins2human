@@ -877,3 +877,55 @@ checks the hashes before reading either file. Expect 287 label files,
 176 assigned activity rows, 3 eligible restarts and mean rank 0.50667
 versus 0.66667 for recent count, rotation p = 0.48881. It prints the
 clock mismatches, all missed starts, controls and contextual timing bins.
+
+## H31 (T02): SNR audibility and next-whistle timing
+
+Plan: [h31-snr-audibility-plan.md](h31-snr-audibility-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#snr-audibility-h31-2026-12-23).
+Needs numpy and pandas, and only `labels.csv` from the OpenWhistle
+classification (unbalanced) export above (revision `1026daf811`;
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`,
+verified by the script). No audio is read and no source files are
+redistributed.
+
+```sh
+python3 -I experiments/h31_snr_audibility.py "$D/S01/classification-unbalanced"
+```
+
+About 100 s on one core, deterministic (seed `20261223`; two runs produced
+identical output apart from `runtime_s`). Post-review overlap-scan fix
+(scan all earlier boxes, as in H32) and rerun: train eligible
+4,722 → 4,721, held-out counts and primary estimate/interval unchanged,
+verdict unchanged. It compares signature whistles
+above their type's train upper SNR tercile cut against whistles at or
+below the lower cut, within session × A-type strata, for a different type
+starting 0.5–2.0 s after offset. A no-SNR ridge logistic baseline is
+fitted on train sessions only; validation + test are scored once. It
+prints the SNR cuts, attrition funnel, primary contrast, dose, continuous
+SNR slope, latency profile, placebo/pre-window/same-type controls,
+annotation-bias probes (any-label placebo/pre rates, neighbour-label SNR,
+local labeled-density and session-median-SNR baselines), local time
+shifts, pair and clean-turn sensitivities, exploratory
+threshold/window sensitivities, first-B identity log-loss, planted-effect
+calibration, counterexamples, and an independent plain-loop recount.
+Expected key outputs:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 4,721; held-out 2,067 (607 high, 720 middle, 740 low, 160 outcomes) |
+| Primary strata | 978 opportunities (514 high, 464 low, 64 outcomes), 126 strata, 71 sessions, 48 days |
+| Primary raw RD | +0.0125 |
+| Primary adjusted RD | **+0.0032**, session-bootstrap 95% CI [−0.0309,+0.0361], day CI [−0.0338,+0.0382], permutation p = 0.8511 two-sided / 0.4217 one-sided |
+| Validation / test adjusted RD | −0.0231 / +0.0302 |
+| Placebo (5,10] s adjusted RD | −0.0033; any-label placebo +0.0201 |
+| Same-type adjusted RD | +0.0065; cross-minus-same −0.0033 |
+| First-B SNR after high vs low A | 16.50 vs 11.74 dB |
+| Identity gain `P(B|A,high-SNR)` vs `P(B|A)` | −0.0328 bits/B opportunity, 95% CI [−0.1681,+0.0953] |
+| Independent recount | PASS (eligible 2,067; high 607; middle 720; low 740; outcomes 160; raw RD +0.012482) |
+| Verdict | `plan verdict: inconclusive` |
+
+The estimate is near zero and its interval covers both zero and +0.03, so
+by the plan's rules the audibility reading is neither supported nor
+refuted at that effect size on these labels; neighbour-label SNR
+clustering keeps annotation bias a live explanation for any small
+positive signal.

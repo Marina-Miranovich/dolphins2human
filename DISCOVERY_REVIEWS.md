@@ -46,3 +46,4 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-23 | [#25](https://github.com/kirylsol/dolphins2human/pull/25) | @kirylsol | T02 | Qualified the README's signature and reply findings. Seven types cannot identify seven callers. No progress check changed. |
 | 2026-12-23 | [#26](https://github.com/kirylsol/dolphins2human/pull/26) | @kirylsol | T02 | No discovery changed. The timing rise did not establish vocal replies. |
 | 2026-12-23 | [#27](https://github.com/kirylsol/dolphins2human/pull/27) | @kirylsol | T-27 | No discovery changed. Group context from one observation day cannot establish whistle meaning. |
+| 2026-12-23 | [#28](https://github.com/kirylsol/dolphins2human/pull/28) | @Marina-Miranovich | T02 | No discovery changed. |
