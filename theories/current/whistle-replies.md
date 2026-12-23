@@ -753,9 +753,7 @@ Contact-call initiation predicts a positive lift; isolation or an
 annotation gap predicts the opposite; annotation-cluster restart can
 mimic initiation.
 
-Plan: [h33-bout-initiation-plan.md](../../experiments/h33-bout-initiation-plan.md),
-committed before inspecting any bout-initiation exposure–outcome
-relationship. Script:
+Plan: [h33-bout-initiation-plan.md](../../experiments/h33-bout-initiation-plan.md). The branch was snapshot-pushed (plan `7e0025b`, script+result `e6b9278`, record `e8f7bc6`); the original local commits are not in the pushed history and the plan and evidence commits landed seconds apart, so plan-before-scoring order can't be verified from the pushed history. Script:
 [h33_bout_initiation.py](../../experiments/h33_bout_initiation.py)
 (S01 `labels.csv` only, revision `1026daf811`). Train sessions fit a
 no-prior-gap baseline (duration/SNR included; features encoding the
