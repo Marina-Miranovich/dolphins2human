@@ -7,6 +7,16 @@ needs: A reply forecast that beats each dolphin's own whistle rate and a within-
 
 **Stage:** [REPLY](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. Tested on OpenWhistle test sessions (H6, 2026-12-21: supported by the plan's rule, resting on two pairs; [Result 2026-12-21](#result-2026-12-21)), directly read and time-shifted (H10, 2026-12-22: Neo then Dana exchange, Nana then Yosefa inconclusive; [Round three](#round-three-timing-and-direct-reading-h10-2026-12-22)), searched in continuous audio (H14, 2026-12-22: inconclusive—Neo marks Dana nearby in 2019–2020 without preferred order, and Dana is absent in 2021–2024; [H14](#continuous-audio-h14-2026-12-22)), tested with an omnibus multi-scale timing + marks + shadow-bout control across all seven signature types (H16, 2026-12-22: supported on held-out timing beyond tight twins and pair/overlap ablations, marks alone null under tight twins; [Round four](#round-four-omnibus-multi-scale-timing-marks-and-shadow-bout-control-h16-2026-12-22)), and tested for an H15 ending-drop turn-yielding cue (H24, 2026-12-22: failed for a ≥+0.03 cross-type onset lift; [Ending-drop cue](#ending-drop-cue-h24-2026-12-22)), and tested for repetition insistence (H26, 2026-12-22: inconclusive for a ≥+0.03 cross-type onset lift after a repeated signature; [Repetition insistence](#repetition-insistence-h26-2026-12-22)).
 
+## Whistle order and caller identity (H28, 2026-12-23)
+
+[H28 results and counterexamples](../failed/F28-whistle-order.md) qualify H6 and
+H10 below. Dana and Shy were absent during recording. Their signature types
+cannot identify them as callers. Of H6's 117 test pairs, 39 involved these
+names and 12 paired Nana with Yosefa. The remaining 66 lost 13.66 bits in
+total against H6's baseline. With five labels, past activity and unordered
+pair preferences, adding direction failed to improve next-label prediction
+across 40 days. The question of actual callers remains open.
+
 ## The question
 
 After dolphin A makes its signature whistle, is the next signature whistle within a short window more often from a particular dolphin B than you would expect from how often B whistles in that session anyway?

@@ -45,6 +45,7 @@ The original researchers collected and released these data. The predictions, sel
 | 2026-12-22 | @kirylsol · [#17](https://github.com/kirylsol/dolphins2human/pull/17) | Progress | [S01](SOURCES.md#s01), [S02](SOURCES.md#s02) · Summary of merged S01 OpenWhistle and S02 DCLDE 2011 evidence from PRs #1 through #16; no new data runs or redistributed files |
 | 2026-12-22 | @kirylsol · [#23](https://github.com/kirylsol/dolphins2human/pull/23) | Progress | [S01](SOURCES.md#s01), [S02](SOURCES.md#s02) · Summary of merged S01 OpenWhistle and S02 DCLDE 2011 evidence from PRs #18 through #21; no new data runs or redistributed files |
 | 2026-12-22 | @kirylsol · [#4](https://github.com/kirylsol/dolphins2human/pull/4) | Setup | [S01](SOURCES.md#s01) · S01 credit and license terms only; no new data used and no files redistributed beyond those already committed |
+| 2026-12-23 | @kirylsol · pending | T02 | [S01](SOURCES.md#s01) · S01 Mustun et al., OpenWhistle Figures 1B and 5B for group membership and unbalanced classification revision 1026daf811 for labels, session times and splits. Reproduced H6 and refit conditional models excluding each scoring date. No data redistributed. |
 
 ## Credits
 
@@ -63,6 +64,8 @@ The original researchers collected and released these data. The predictions, sel
 About 180,000 whistles (114 hours) recorded 2019 to 2024 from a stable pod of five dolphins (Luna, Nana, Nikita, Neo and the visitor Yosefa) in a semi-natural enclosure open to the sea. 8,354 whistles are expert-labeled into 7 signature and 3 non-signature types; the labeled whistles were recorded between 2019-11-13 and 2020-03-12 in 261 sessions, and the later years appear only in the unlabeled Pretraining subset. Benchmark splits are fixed and separate recording sessions. Subsets on the Hub: Pretraining, Classification-Finetuning (configs unbalanced and balanced), Detection-Finetuning (0.5 s windows, 7 labels) and CNN. Raw recordings were 96 kHz.
 
 **Pretraining subset, as read for H14 (2026-12-22).** 31,780 continuous mono segments at 96 kHz (114.3 h, mean 13 s, usually several whistles each) from 2019, 2020, 2021, 2023 and 2024, with start and end time in the recording, year and hydrophone. There are no whistle labels, no session names and no dates. Most of it is from 2021 (16,196 segments) and 2023 (10,940). Only 2,638 segments are from 2019 and 2020, the period of the labeled whistles, and they are spread over 138 of the 142 `train` shards. The mix of whistle shapes differs strongly between 2019 to 2020 and later years; see [T02, H14](../theories/current/whistle-replies.md#continuous-audio-h14-2026-12-22).
+
+**Caller identity (H28).** Mustun et al., [OpenWhistle, Figures 1B and 5B](https://sumbre-lab.github.io/assets/papers/openwhistle-paper.pdf?v=20261113#page=15), distinguish the five animals present during the study from former members Dana and Shy. The labels `SW_Dana` and `SW_Shy` describe whistle types. They cannot identify the named animals as emitters during these recordings. See H28 for the effect on next-label prediction.
 
 <a id="s02"></a>
 ### S02 · DCLDE 2011 annotated odontocete whistles
