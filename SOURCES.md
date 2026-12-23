@@ -47,6 +47,7 @@ The original researchers collected and released these data. The predictions, sel
 | 2026-12-22 | @kirylsol · [#4](https://github.com/kirylsol/dolphins2human/pull/4) | Setup | [S01](SOURCES.md#s01) · S01 credit and license terms only; no new data used and no files redistributed beyond those already committed |
 | 2026-12-23 | @kirylsol · [#25](https://github.com/kirylsol/dolphins2human/pull/25) | T02 | [S01](SOURCES.md#s01) · S01 Mustun et al., OpenWhistle Figures 1B and 5B for group membership and unbalanced classification revision 1026daf811 for labels, session times and splits. Reproduced H6 and refit conditional models excluding each scoring date. No data redistributed. |
 | 2026-12-23 | @kirylsol · [#26](https://github.com/kirylsol/dolphins2human/pull/26) | T02 | [S01](SOURCES.md#s01), [S10](SOURCES.md#s10) · S01 Mustun et al., OpenWhistle unbalanced classification 1026daf811 train templates and validation mixtures, Pretraining 54c553f649 validation audio for continuous detections and 100 blind panels. Adapted S10 displaced and reversal controls via H16/H17. No whale data, audio, maps or source rows redistributed. |
+| 2026-12-23 | @kirylsol · [#27](https://github.com/kirylsol/dolphins2human/pull/27) | T-27 | [S12](SOURCES.md#s12) · S12 Di Nardo, De Marco and Scaradozzi (2025), CC BY 4.0. Matched training and activity times in 122870.xlsx to 287 files of vocalization annotations in 122902.zip, counted W and checked MW sensitivity. No source files redistributed. |
 
 ## Credits
 
@@ -204,3 +205,23 @@ This repository's layout, contribution rules, review routine and progress bar ar
 - **Record:** [S11-autoresearch.md](sources/S11-autoresearch.md)
 
 The bundled research skill follows this loop, rewritten for dolphin whistles.
+
+<a id="s12"></a>
+### S12 · Bottlenose Dolphin Vocalizations in Controlled Environments: A Dataset for Behavioral Classification
+
+- **Researchers or stewards:** Francesco Di Nardo, Rocco De Marco and David Scaradozzi, recorded at Oltremare Marine Park, Riccione, Italy
+- **Year:** 2025
+- **Link:** https://doi.org/10.17882/109081
+- **Version or checksum:** SEANOE record 109081, files 122870.xlsx and 122902.zip retrieved 2026-12-23. SHA-256 digests below.
+- **Terms:** CC BY 4.0 per SEANOE and DataCite (https://api.datacite.org/dois/10.17882/109081)
+- **Access:** Public download from https://www.seanoe.org/data/00979/109081/
+- **Cite as:** Di Nardo F, De Marco R, Scaradozzi D (2025), SEANOE, doi:10.17882/109081. Methods by Screpanti L et al. (2025), PLOS ONE 20(12) e0336419, doi:10.1371/journal.pone.0336419.
+- **Record:** [S12-oltremare.md](sources/S12-oltremare.md)
+
+Seven bottlenose dolphins, one hydrophone and a single observation spanning
+20–21 November 2021. [Study and methods](https://doi.org/10.1371/journal.pone.0336419).
+Activity codes describe the group's schedule. They do not identify a
+caller or an individual animal's behavior.
+
+* [Activity workbook](https://www.seanoe.org/data/00979/109081/data/122870.xlsx), SHA-256 `a04d4f7a4f21d45d488ff7d43e186486049188ad4248b2e0f41e439b42297bfc`
+* [Vocalization labels](https://www.seanoe.org/data/00979/109081/data/122902.zip), SHA-256 `f0bea2470f6974ac716487c1bfed0af38ba03ae94aad56d39e074fdeb876b215`
