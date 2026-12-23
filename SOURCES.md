@@ -45,6 +45,7 @@ The original researchers collected and released these data. The predictions, sel
 | 2026-12-22 | @kirylsol · [#17](https://github.com/kirylsol/dolphins2human/pull/17) | Progress | [S01](SOURCES.md#s01), [S02](SOURCES.md#s02) · Summary of merged S01 OpenWhistle and S02 DCLDE 2011 evidence from PRs #1 through #16; no new data runs or redistributed files |
 | 2026-12-22 | @kirylsol · [#23](https://github.com/kirylsol/dolphins2human/pull/23) | Progress | [S01](SOURCES.md#s01), [S02](SOURCES.md#s02) · Summary of merged S01 OpenWhistle and S02 DCLDE 2011 evidence from PRs #18 through #21; no new data runs or redistributed files |
 | 2026-12-22 | @kirylsol · [#4](https://github.com/kirylsol/dolphins2human/pull/4) | Setup | [S01](SOURCES.md#s01) · S01 credit and license terms only; no new data used and no files redistributed beyond those already committed |
+| 2026-12-23 | @Marina-Miranovich · [#28](https://github.com/kirylsol/dolphins2human/pull/28) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification unbalanced revision 1026daf811, labels.csv only (SHA-256 55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa) from the local export outside the repository; train sessions froze within-type SNR tercile cuts and fit the no-SNR baseline, validation+test sessions were scored once; H31 read no audio and redistributed no files |
 
 ## Credits
 
