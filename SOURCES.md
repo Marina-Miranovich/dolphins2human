@@ -45,7 +45,7 @@ The original researchers collected and released these data. The predictions, sel
 | 2026-12-22 | @kirylsol · [#17](https://github.com/kirylsol/dolphins2human/pull/17) | Progress | [S01](SOURCES.md#s01), [S02](SOURCES.md#s02) · Summary of merged S01 OpenWhistle and S02 DCLDE 2011 evidence from PRs #1 through #16; no new data runs or redistributed files |
 | 2026-12-22 | @kirylsol · [#23](https://github.com/kirylsol/dolphins2human/pull/23) | Progress | [S01](SOURCES.md#s01), [S02](SOURCES.md#s02) · Summary of merged S01 OpenWhistle and S02 DCLDE 2011 evidence from PRs #18 through #21; no new data runs or redistributed files |
 | 2026-12-22 | @kirylsol · [#4](https://github.com/kirylsol/dolphins2human/pull/4) | Setup | [S01](SOURCES.md#s01) · S01 credit and license terms only; no new data used and no files redistributed beyond those already committed |
-| 2026-12-23 | @kirylsol · pending | T02 | [S01](SOURCES.md#s01) · S01 Mustun et al., OpenWhistle Figures 1B and 5B for group membership and unbalanced classification revision 1026daf811 for labels, session times and splits. Reproduced H6 and refit conditional models excluding each scoring date. No data redistributed. |
+| 2026-12-23 | @kirylsol · [#25](https://github.com/kirylsol/dolphins2human/pull/25) | T02 | [S01](SOURCES.md#s01) · S01 Mustun et al., OpenWhistle Figures 1B and 5B for group membership and unbalanced classification revision 1026daf811 for labels, session times and splits. Reproduced H6 and refit conditional models excluding each scoring date. No data redistributed. |
 
 ## Credits
 
