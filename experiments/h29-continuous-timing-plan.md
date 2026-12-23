@@ -81,3 +81,15 @@ the scored bins means inconclusive. Report counts without a biological
 verdict even if the detector test fails. For the blind screen, use H14
 ridge maps with no template or group overlay. Treat unclear cases as
 questionable. No claim of blind identity verification from these maps.
+
+### Exploratory direction check after Part A
+
+The peak differed by 89 pairs from the preceding bin, falling to 5
+after pooling. Only 18 later-year detections had H17's symmetric edge
+coverage. Count H17 active contexts and estimable strata in both time
+directions before considering an unanswered-whistle statistic. Separately
+show the time-asymmetry of the [0.5,1) s pairs for each type combination,
+using a whole-segment direction flip and a maximum absolute standardized
+contrast across pairs (9,999 flips). Repeat with Nana/Yosefa pooled and
+Dana/Shy removed. A difference in orders could also reflect runs, label
+errors or the detector. No threshold changes or new confirmatory tests.
