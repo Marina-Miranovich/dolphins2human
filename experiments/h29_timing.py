@@ -189,6 +189,27 @@ def direction(rows, pooled):
         print(a, b, totals[a, b], totals[b, a], (1 + np.sum(maximum >= z)) / 10000)
 
 
+def shuffle_rising(rows):
+    """Hold all event times fixed and permute only the two rising labels."""
+    rng = np.random.default_rng(29)
+    counts = np.zeros((1000, 2), int)
+    for _, _, events in rows.values():
+        selected = [(s, e, k) for s, e, k in events if k in {"Nana", "Yosefa"}]
+        if len({k for _, _, k in selected}) < 2:
+            continue
+        labels = np.array([k == "Nana" for s, e, k in selected])
+        worlds = np.tile(labels, (1000, 1))
+        worlds[1:] = rng.permuted(worlds[1:], axis=1)
+        for j, (s, _, _) in enumerate(selected):
+            for i, (_, e, _) in enumerate(selected[:j]):
+                if 0 <= s - e < 100:
+                    counts[:, (s-e)//50] += worlds[:, i] != worlds[:, j]
+    for label, values in [("peak", counts[:, 1]), ("difference", counts[:, 1] - counts[:, 0])]:
+        print("rising shuffle", label, "real, mean, interval, upper-tail p",
+              values[0], values[1:].mean(), np.quantile(values[1:], [.025, .975]),
+              (1 + np.sum(values[1:] >= values[0])) / 1000)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("work", type=Path)
@@ -204,6 +225,7 @@ def main():
               sum(map(len, states)), sum(len(set(v)) == 2 for v in states))
     direction(later, False)
     direction(later, True)
+    shuffle_rising(later)
 
 
 if __name__ == "__main__":
