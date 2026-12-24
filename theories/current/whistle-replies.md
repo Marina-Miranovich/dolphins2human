@@ -1016,7 +1016,7 @@ Distinct from H26 (same-type count in prior 10 s) and H33 (no labeled
 signature onset of any type in prior 60 s).
 
 Plan: [h37-same-type-reentry-plan.md](../../experiments/h37-same-type-reentry-plan.md).
-Pushed commits: TBD. The
+Pushed commits: plan `7f98551`, script+result `e557ae0`, record entry to follow. The
 branch was snapshot-pushed, so the original local commits are not in
 the pushed history and the plan and evidence commits landed seconds
 apart; plan-before-scoring order therefore can't be verified from the
