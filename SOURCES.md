@@ -62,6 +62,7 @@ The original researchers collected and released these data. The predictions, sel
 | 2026-12-24 | @Marina-Miranovich · [#42](https://github.com/kirylsol/dolphins2human/pull/42) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv only (SHA-256 verified), outside repo; exploratory combo of H32/H43 cues chosen on same splits; no audio, no redistribution |
 | 2026-12-24 | @Marina-Miranovich · [#43](https://github.com/kirylsol/dolphins2human/pull/43) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv only (SHA-256 verified), outside repo; no audio, no redistribution |
 | 2026-12-24 | @Marina-Miranovich · [#45](https://github.com/kirylsol/dolphins2human/pull/45) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv only (SHA-256 verified by script), read outside the repo; train fits no-share baseline and tercile cuts, validation+test scored once; no audio read, no files redistributed |
+| 2026-12-24 | @Marina-Miranovich · [#46](https://github.com/kirylsol/dolphins2human/pull/46) | T02 | [S01](SOURCES.md#s01), [S02](SOURCES.md#s02), [S03](SOURCES.md#s03), [S04](SOURCES.md#s04), [S05](SOURCES.md#s05), [S06](SOURCES.md#s06), [S07](SOURCES.md#s07), [S08](SOURCES.md#s08), [S12](SOURCES.md#s12) · Ledger entries read for feasibility audit only; no audio downloaded, no files redistributed, no biological outcome scored |
 
 ## Credits
 
