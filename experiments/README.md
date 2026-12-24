@@ -1207,3 +1207,13 @@ independent plain-loop recount. Expected:
 | Identity gain | −0.0672 bits/B opportunity, 95% CI [−0.1985,+0.0754] |
 | Independent recount | PASS (eligible 1,958; diverse 121; D=2 282; sparse 1,555; outcomes 150; raw RD −0.001629) |
 | Verdict | `plan verdict: inconclusive` |
+
+## H39 (T02): non-signature priming and next-whistle timing
+
+Plan: [h39-nsw-priming-plan.md](h39-nsw-priming-plan.md). Tests whether a signature whistle A preceded by ≥1 non-signature (NSW_1/2/3) onset in the prior 5 s predicts a different signature type starting 0.5–2.0 s after A offset more often than A with no NSW onset in the prior 60 s, within session × A-type strata, beyond a train-fit activity/duration/SNR/history baseline ([S01](../SOURCES.md#s01), labels.csv only).
+
+```sh
+python3 -I experiments/h39_nsw_priming.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 2,024 (48 primed, 168 recency-only, 1,808 no-NSW-60 s, 155 outcomes); primary strata 400 opportunities (42 exposed, 358 comparison, 19 outcomes, 24 sessions) — abstention triggered. Adjusted RD −0.0076, session CI [−0.0612,+0.0477], permutation p=0.8542 two-sided. Dose/recency reversed, pre-window +0.1078, placebo +0.0155, same-type −0.1781, activity-matched −0.0526. Recount PASS; two runs deterministic apart from runtime. Verdict: **inconclusive** (underpowered). Ends `plan verdict: inconclusive`.
