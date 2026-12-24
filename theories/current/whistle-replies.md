@@ -1571,3 +1571,48 @@ Frozen LR-vs-SI exposure and interaction on exhaustively detected
 continuous audio with localized callers or an independent population
 where neither cue was selected, ≥80% power at +0.03, any-label
 pre-window preregistered.
+
+## Exchange chain (H46, 2026-12-24)
+
+Plan: [h46-exchange-chain-plan.md](../../experiments/h46-exchange-chain-plan.md).
+Pushed commits: plan `ba37de0`, script+result `4795f1b`, record entry to follow (snapshot-push placeholder; original local commits
+are not in the pushed history, so plan-before-scoring order can't be
+verified from it). Script:
+[h46_exchange_chain.py](../../experiments/h46_exchange_chain.py).
+
+Question: does A preceded by a different-type onset within the prior
+2 s (exchange underway) predict another different type starting
+0.5–2.0 s after offset vs A with no cross-type onset in the prior
+10 s, beyond session/type/activity/duration/SNR/habits? Distinct from
+H16 (timing peak), H17 (unanswered, time reversal), H28 (order and
+identity).
+
+Result: inconclusive. Held-out eligible 2,024 (142 exchange, 267
+middle, 1,615 quiet-cross, 155 outcomes, 115 sessions/64 days);
+primary strata 817 (111/706, 65 outcomes, 76 strata, 49 sessions/39
+days). Pooled 29/142 = 20.42% vs 97/1,615 = 6.01%; raw RD +0.0742;
+adjusted RD +0.0595, session CI [−0.0157,+0.1338], day CI
+[−0.0179,+0.1415], permutation p=0.1063/0.0565. Estimate exceeds the
++0.03 bar but the interval covers zero, so chain continuation is
+neither supported nor refuted. Dose residuals
++0.0753/+0.0184/−0.0308/−0.0184 across since-cross bands; latency
+[0.5,1) +0.0451 decaying to [1.5,2] +0.0164 but (4,8] +0.0521;
+placebo +0.0289; same-type −0.0637, cross-minus-same +0.1232;
+any-label placebo −0.0206; B-pool shifts +0.0011/−0.0147 vs raw
++0.0742; pair exclusions +0.0646 to +0.1023; clean-turn +0.0674;
+identity gain +0.0484 bits/B, CI covers 0.
+
+Rivals: pre-window +0.1524 and any-label pre +0.2473 — exposed A is
+by construction inside a dense labeled stretch, so co-activity /
+annotation density remains the strongest rival despite activity
+adjustment; validation +0.1011 vs test +0.0129; the effect rests on
+Luna strata (+0.1974) against Neo (−0.1472), leave-Luna-out −0.0351.
+Counterexample strata are in script output. Planted +0.03 clears the
+bar 44% (SD 0.036). Recount PASS, two runs deterministic.
+
+Strongest limitation: exposure selects dense labeled stretches, so
+chain continuation and annotation co-activity are entangled; types on
+one hydrophone, missing B ≠ silence. Next: frozen since-cross
+exposure on exhaustively detected continuous audio with localized
+callers, ≥80% power at +0.03, Luna/Neo heterogeneity and any-label
+pre-window preregistered. No discovery/progress change.

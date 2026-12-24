@@ -1365,3 +1365,29 @@ interaction LR−LI−SR+SI preregistered. Expected:
 Pooled rates look striking but primary strata hold only 3 outcomes and
 the interaction is negative: no super-additive combo signal, and the
 test is underpowered/exploratory.
+
+## H46 (T02): exchange chain and next-whistle timing
+
+Plan: [h46-exchange-chain-plan.md](h46-exchange-chain-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#exchange-chain-h46-2026-12-24).
+Needs numpy/pandas, only `labels.csv` (revision `1026daf811`, SHA-256
+verified). Exposure: different-type labeled onset within prior 2 s of
+A's onset (exchange underway) vs no different-type onset in prior 10 s.
+Outcome: different type onset 0.5–2.0 s after offset, within
+session × A-type strata, no-since-cross ridge baseline train only.
+
+```sh
+python3 -I experiments/h46_exchange_chain.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 2,024 (142 exchange, 267 middle, 1,615 quiet-cross,
+155 outcomes); primary strata 817 (111/706, 65 outcomes, 49 sessions).
+Pooled 29/142 = 20.42% vs 97/1,615 = 6.01%; adjusted RD +0.0595,
+session CI [−0.0157,+0.1338], day CI [−0.0179,+0.1415], permutation
+p=0.1063 two-sided / 0.0565 one-sided: inconclusive — estimate above
+the +0.03 bar but CI covers zero. Dose residuals
++0.0753/+0.0184/−0.0308/−0.0184; same-type −0.0637 (cross-minus-same
++0.1232); placebo +0.0289; pre-window +0.1524 (partly mechanical:
+exposure is itself a recent cross-type onset); validation +0.1011,
+test +0.0129; Luna strata +0.1974 vs Neo −0.1472, leave-Luna-out
+−0.0351. Recount PASS; deterministic apart from runtime.
