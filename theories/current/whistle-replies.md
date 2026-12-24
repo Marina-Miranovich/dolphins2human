@@ -1033,4 +1033,4 @@ biological result is claimed and no REPLY check passes. Next step:
 request S04 access with this protocol, asking specifically about
 receiver presence/caller assignment per event, and ask S01 stewards
 whether multi-hydrophone recordings with animal positions exist.
-Pushed commits: TBD (snapshot-push disclosure placeholder).
+Pushed commits: plan `f9ff769`, script+result `582df3e`, record entry to follow (snapshot-push disclosure placeholder).
