@@ -999,3 +999,79 @@ Run the same frozen prior-gap exposure on exhaustively detected
 continuous audio with localized callers, where a 60 s gap is verified
 quiet rather than missing labels, powered ≥80% at +0.03, with the
 same-type repetition contrast pre-registered alongside cross-type onset.
+
+## Pitch height (H34, 2026-12-23)
+
+**Question.** Does a signature whistle A whose median f0 (frames with
+`f0_conf >= 0.2`, at least 5 frames) is in its type's train upper tercile
+predict a different signature type B starting 0.5–2.0 s after A ends more
+often than A in the lower tercile, beyond session/type/local
+activity/duration/SNR/repetition? Pitch-height salience predicts a
+positive lift; subtype/identity marking and tracker/annotation
+measurement are the strongest rivals.
+
+Plan: [h34-pitch-height-plan.md](../../experiments/h34-pitch-height-plan.md).
+Pushed commits: TBD. Snapshot-pushed: the branch is snapshot-pushed, so plan-before-scoring
+order can't be verified from the snapshot-pushed history. Script:
+[h34_pitch_height.py](../../experiments/h34_pitch_height.py)
+(S01 `labels.csv` + `f0.csv`, revision `1026daf811`). Train sessions fit
+the tercile cuts (Shy used the overall fallback) and a no-pitch baseline
+(duration/SNR included); validation+test were scored once.
+
+**Verdict: failed by the preregistered rules for a meaningful
+pitch-height effect.** Held-out eligible 1,958 (613 high, 611 middle,
+734 low, 155 outcomes; 115 sessions/64 days); primary session × A-type
+strata 1,039 opportunities (472 exposed, 567 comparison, 69 outcomes;
+140 strata, 79 sessions, 51 days). Pooled rates 45/613 = 7.34% after
+high vs 62/734 = 8.45% after low; raw within-stratum RD **−0.0017**,
+adjusted RD **−0.0051** (session-bootstrap 95% CI [−0.0367,+0.0258];
+day CI [−0.0369,+0.0300]; permutation p = 0.7636 two-sided, 0.6158
+one-sided). The estimate is at/below zero and the session interval's
+upper bound sits below the +0.03 meaningful-effect bar, so a ≥+3-point
+pitch-height lift is refuted on these labels; smaller effects are not.
+
+Controls run against salience: dose residuals fall with pitch (low
++0.0003, middle −0.0059, high −0.0144) and the continuous slope is
+−0.0045 per semitone. Latency is near zero at short lags ([0.5,1)
+−0.0032, [1,1.5) −0.0023, [1.5,2] +0.0073; (2,4] −0.0045, (4,8]
+−0.0184), placebo (5,10] −0.0137, pre-window −0.0382. Same-type onsets
+rise after high A (+0.0390), so cross-minus-same is **−0.0441**: a
+higher rendition tends to be followed by its own type, not another.
+Validation (−0.0197) and test (+0.0095) disagree in sign;
+leave-one-session (−0.0107 to +0.0013), leave-one-day (−0.0112 to
++0.0025), and leave-one-type (−0.0292 without Neo to +0.0051 without
+Yosefa) ranges stay near zero. Pair exclusions give −0.0021
+(Nana–Yosefa), −0.0031 (Neo–Dana), −0.0002 (both), −0.0010 (Nana/Yosefa
+as A or B); no-overlap +0.0066, clean-turn −0.0061. Exploratory variants
+agree (overall terciles −0.0572, median split −0.0007, quartiles
+−0.0023, `f0_conf` 0.1/0.3 −0.0145/−0.0072, mean f0 −0.0159,
+`f0_ok`-only −0.0051). B-pool shifts (+30 s +0.0074, +60 s +0.0081 raw)
+sit above the real raw RD.
+
+Bias probes do not rescue salience: any-label placebo adjusted RD is
++0.0062 with any-label pre-window −0.0573, density (−0.0054),
+session-median-pitch/SNR (−0.0046), and subtype-adjusted (−0.0023)
+baselines leave the estimate negative. First B after high A is
+higher-pitched (11,932 vs 11,326 Hz; placebo window 11,816 vs
+11,034 Hz), so pitch clusters in time regardless of the reply window —
+consistent with session/subtype pitch drift, not a reply cue. B
+identity gain is +0.1040 bits/B opportunity (95% CI [−0.0205,+0.2401];
+top-1 35/69 vs 38/69), interval covering zero. Per-type estimates are
+heterogeneous and sparse (Dana −0.3618 on 8 strata, Nana +0.1215,
+Yosefa −0.1443, Neo +0.0422, Luna −0.0070 on the most strata). Planted
+calibration: a true +0.03 clears the +0.03 estimate bar in 56% of
+worlds (SD ≈0.020). Independent plain-loop recount passed (overlap
+scan checks all earlier boxes); two runs identical apart from runtime.
+
+**Strongest limitation.** Median f0 from `f0.csv` mixes rendition pitch
+with subtype mix and tracker octave/harmonic error (H21); labels are
+types on one hydrophone, not verified callers/listeners, and a missing
+B label is not silence. The day-bootstrap interval just reaches +0.03,
+so the refutation rests on the preregistered session interval.
+
+### Next test (H34 follow-up)
+
+Run the same frozen median-f0 tercile exposure on exhaustively detected
+continuous audio with localized callers and independently tracked
+contours, powered ≥80% at +0.03, with the same-type repetition contrast
+pre-registered alongside cross-type onset.
