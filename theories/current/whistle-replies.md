@@ -1015,7 +1015,7 @@ Plan: [h38-chorus-diversity-plan.md](../../experiments/h38-chorus-diversity-plan
 The original prior-10 s window was amended to 120 s before outcome
 scoring because the 10 s exposure almost never occurs (3 held-out
 exposed; counts only inspected, disclosed in the plan). The branch is to
-be snapshot-pushed (pushed commits: TBD); the original local
+be snapshot-pushed (pushed commits: plan `92ecbc0`, script+result `f762f33`, record entry to follow); the original local
 commits will not be in the pushed history and plan/evidence commits may
 land seconds apart, so plan-before-scoring order can't be verified from
 the pushed history. Script:
