@@ -1021,3 +1021,50 @@ The estimate is negative with dose running against initiation, but the
 interval just covers the preregistered +0.03 meaningful-effect bar, so a
 ≥+3-point contact-call initiation lift is neither supported nor quite
 refuted on these labels.
+
+## H35 (T02): FM extent and next-whistle timing
+
+Plan: [h35-fm-extent-plan.md](h35-fm-extent-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#fm-extent-h35-2026-12-23).
+Needs numpy and pandas, and `labels.csv` + `f0.csv` from the OpenWhistle
+classification (unbalanced) export above (revision `1026daf811`;
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`,
+`f0.csv` SHA-256 `0b4cf15fe25432582b505ef7a6386d3f6d9af58f02cf4a48f48bc64ca643b3cb`,
+both verified by the script). No audio is read and no source files are
+redistributed.
+
+```sh
+python3 -I experiments/h35_fm_extent.py "$D/S01/classification-unbalanced"
+```
+
+A few minutes on one core, deterministic (seed `20261223`; two runs
+identical apart from `runtime_s`). Compares wide-extent signature whistles
+(robust f0 range, 95th−5th percentile of the H15-cleaned 20 ms contour at
+`f0_conf ≥ 0.2`, above the type's train upper tercile) against narrow ones
+(at/below the lower tercile), within session × A-type strata, for a
+different type starting 0.5–2.0 s after offset. A no-extent ridge logistic
+baseline (duration/SNR/activity included) is fitted on train sessions
+only; validation + test are scored once. Prints attrition, tercile cuts,
+primary contrast, dose, latency/placebo/pre-window/same-type controls,
+B-pool shifts, pair/clean-turn sensitivities, f0-variant sensitivities,
+annotation-bias and matching probes, identity log-loss, planted
+calibration, counterexamples, and an independent plain-loop recount.
+Expected:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 4,183; held-out 1,786 (557 wide, 551 middle, 678 narrow, 142 outcomes) |
+| Primary strata | 887 opportunities (436 exposed, 451 comparison, 55 outcomes), 115 strata, 73 sessions, 52 days |
+| Primary raw RD | +0.0194 |
+| Primary adjusted RD | **+0.0068**, session 95% CI [−0.0278,+0.0408], day CI [−0.0238,+0.0389], permutation p = 0.6948 two-sided / 0.3466 one-sided |
+| Validation / test adjusted RD | +0.0150 / −0.0002 |
+| Placebo (5,10] s / any-label placebo | +0.0068 / +0.0463 |
+| Same-type adjusted RD | −0.0330; cross-minus-same +0.0398 |
+| Identity gain | −0.0756 bits/B opportunity, 95% CI [−0.2011,+0.0749] |
+| Independent recount | PASS (eligible 1,786; wide 557; middle 551; narrow 678; outcomes 142; raw RD +0.019444) |
+| Verdict | `plan verdict: inconclusive` |
+
+The point estimate is small-positive but the interval covers zero and the
+preregistered +0.03 meaningful-effect bar, and the any-label placebo is
+larger than the primary, so a ≥+3-point wide-sweep solicitation lift is
+neither supported nor refuted on these labels.
