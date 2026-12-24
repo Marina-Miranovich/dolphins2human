@@ -1009,7 +1009,7 @@ day CI [−0.0903,−0.0026], permutation p = 0.0058 two-sided. A ≥+3-point
 same-type-chorus solicitation lift is refuted on these labels.
 
 Plan: [h41-overlap-chorus-plan.md](../../experiments/h41-overlap-chorus-plan.md).
-Pushed commits: TBD (branch snapshot-pushed; original local commits are
+Pushed commits: plan `5492585`, script+result `c548729`, record entry to follow (branch snapshot-pushed; original local commits are
 not in the pushed history and plan-before-scoring order can't be
 verified from the pushed history). Script:
 [h41_overlap_chorus.py](../../experiments/h41_overlap_chorus.py).
