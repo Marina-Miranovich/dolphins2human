@@ -1050,4 +1050,4 @@ deterministic apart from runtime.
 Next test: same frozen zigzag exposure on exhaustively detected
 continuous audio with localized callers, ≥80% power at +0.03,
 any-label placebo preregistered. No discovery changed; no progress
-change. Pushed commits: TBD (snapshot-push disclosure placeholder).
+change. Pushed commits: plan `a470710`, script+result `0b55aa9`, record entry to follow (snapshot-push disclosure placeholder).
