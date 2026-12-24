@@ -1303,3 +1303,29 @@ counterexamples, and an independent plain-loop recount. Expected:
 B is usually the previous partner, but the baseline's candidate
 recency/activity already predicts that; the explicit partner feature
 adds nothing held-out and a ≥+0.05-bit gain is refuted on these labels.
+
+## H43 (T02): rhythm regularity and next-whistle timing
+
+Plan: [h43-rhythm-regularity-plan.md](h43-rhythm-regularity-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#rhythm-regularity-h43-2026-12-24).
+Needs numpy/pandas, only `labels.csv` (revision `1026daf811`, SHA-256
+verified). Exposure: CV = |I_recent-I_prev|/(I_recent+I_prev) of the two
+same-type inter-onset intervals ending at A (both ≤60 s); regular =
+CV ≤ train lower tercile (0.2440), irregular = CV > upper tercile
+(0.5896). Outcome: different type onset 0.5–2.0 s after offset, within
+session × A-type strata, no-CV ridge baseline train only.
+
+```sh
+python3 -I experiments/h43_rhythm_regularity.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 992 (330 regular, 359 middle, 303 irregular, 57
+outcomes); primary strata 546 (288/258, 26 outcomes, 52 sessions).
+Adjusted RD +0.0281, session CI [−0.0123,+0.0705], day CI
+[−0.0086,+0.0688], permutation p=0.1317 two-sided / 0.0648 one-sided:
+inconclusive, near the +0.03 bar but CI covers zero. Dose monotone
+(residuals +0.0043/−0.0119/−0.0182), placebo −0.0098, pre −0.0007,
+same-type −0.0629 (cross-minus-same +0.0910), both splits positive,
+LOO ranges positive. Rivals live: any-label pre-window +0.1128 (regular
+A sits in dense stretches), duration/SNR-matched RD falls to +0.0088,
+identity gain −0.4141 bits. Recount PASS; deterministic apart from runtime.

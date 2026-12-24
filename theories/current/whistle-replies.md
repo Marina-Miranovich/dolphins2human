@@ -1469,3 +1469,45 @@ identify callers (H28); missing labels are not silence.
 Same frozen partner feature on exhaustively detected continuous audio
 with localized callers, powered ≥80% at +0.05 bits, or an independent
 population; preregister the placebo-window contrast alongside.
+
+## Rhythm regularity (H43, 2026-12-24)
+
+Plan: [h43-rhythm-regularity-plan.md](../../experiments/h43-rhythm-regularity-plan.md).
+Pushed commits: plan `d52e15b`, script+result `e172cab`, record entry to follow (branch snapshot-pushed; original local commits are
+not in the pushed history, so plan-before-scoring order can't be
+verified from it). Script:
+[h43_rhythm_regularity.py](../../experiments/h43_rhythm_regularity.py).
+
+Question: does A ending a regular same-type rhythm (CV of the two
+same-type inter-onset intervals ending at A, both ≤60 s, in train lower
+tercile ≤0.2440) predict a different type starting 0.5–2.0 s after
+offset vs irregular A (CV >0.5896), beyond session/type/activity/
+duration/SNR/repetition/mean IOI/habits?
+
+Result: inconclusive, closest positive yet alongside H32. Held-out
+eligible 992 (330 regular, 359 middle, 303 irregular, 57 outcomes, 84
+sessions/55 days); primary strata 546 (288/258, 26 outcomes, 64 strata,
+52 sessions/43 days). Pooled 22/330=6.67% vs 15/303=4.95%; raw RD
++0.0196; adjusted RD +0.0281, session CI [−0.0123,+0.0705], day CI
+[−0.0086,+0.0688], permutation p=0.1317/0.0648. Below +0.03 bar, CI
+covers zero: neither supported nor refuted. Dose monotone residuals
++0.0043/−0.0119/−0.0182; continuous slope −0.0019 per +0.1 CV; latency
+[0.5,1)+0.0243, [1,1.5)+0.0196, [1.5,2]−0.0206, (2,4]+0.0302; placebo
+−0.0098, pre −0.0007; same-type −0.0629, cross-minus-same +0.0910;
+validation +0.0325, test +0.0239; LOO session/day/type all positive;
+pair exclusions +0.0069 to +0.0286; clean-turn +0.0237; quartile
++0.0251, median split +0.0186. Robustness bundle passed.
+
+Rivals: any-label pre-window +0.1128 — regular A is embedded in dense
+labeled stretches, so annotation/co-activity remains live despite
+activity/mean-IOI adjustment; duration/SNR-matched RD +0.0088;
+identity gain −0.4141 bits/B (CI excludes 0). Mean IOI regular 5.46 s
+vs irregular 11.21 s. Counterexample strata and per-type counts are in
+script output (Neo +0.0351, Luna +0.0206 dominate). Planted +0.03
+clears bar 52.5% (SD 0.0229). Recount PASS, two runs deterministic.
+
+Strongest limitation: labeled IOIs mix true rhythm with annotator
+coverage; types on one hydrophone, missing B ≠ silence; 26 primary
+outcomes. Next: frozen CV exposure on exhaustively detected continuous
+audio with localized callers, ≥80% power at +0.03, any-label pre-window
+and matched contrasts preregistered. No discovery/progress change.
