@@ -1003,7 +1003,7 @@ same-type repetition contrast pre-registered alongside cross-type onset.
 ## Rhythm regularity (H43, 2026-12-24)
 
 Plan: [h43-rhythm-regularity-plan.md](../../experiments/h43-rhythm-regularity-plan.md).
-Pushed commits: TBD (branch snapshot-pushed; original local commits are
+Pushed commits: plan `d52e15b`, script+result `e172cab`, record entry to follow (branch snapshot-pushed; original local commits are
 not in the pushed history, so plan-before-scoring order can't be
 verified from it). Script:
 [h43_rhythm_regularity.py](../../experiments/h43_rhythm_regularity.py).
