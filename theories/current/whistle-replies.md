@@ -1011,7 +1011,7 @@ falling-contour turn-yielding (the H15/H24 ending-drop family) predicts
 the opposite; contour measurement/subtype mix can mimic either.
 
 Plan: [h36-net-sweep-plan.md](../../experiments/h36-net-sweep-plan.md).
-Pushed commits: TBD (branch snapshot-pushed; original local commits are
+Pushed commits: plan `617d67e`, script+result `f437141`, record entry to follow (branch snapshot-pushed; original local commits are
 not in the pushed history and plan/evidence commits may land seconds
 apart, so plan-before-scoring order can't be verified from pushed
 history). Script:
