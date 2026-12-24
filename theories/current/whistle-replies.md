@@ -1015,7 +1015,7 @@ is a sensitivity check on the data that suggested the rule, not
 independent confirmation.
 
 Plan: [h44-cross-overlap-plan.md](../../experiments/h44-cross-overlap-plan.md).
-Pushed commits: TBD (snapshot-push disclosure placeholder). Script:
+Pushed commits: plan `8a3ac6c`, script+result `89a9bb1`, record entry to follow (snapshot-push disclosure placeholder). Script:
 [h44_cross_overlap.py](../../experiments/h44_cross_overlap.py).
 
 Held-out eligible 2,232 (91 cross-overlap, 1,811 no-overlap, 180
