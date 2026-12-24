@@ -1,0 +1,177 @@
+# H49 · Does an identified receiver respond after an identified sender whistles?
+
+Track T02 (whistle replies), 2026-12-24. **Status: preregistered design;
+test not yet runnable.** No ledgered source currently provides continuous
+audio with caller localization/identification for both sender and receiver
+(audit below), so this PR delivers the frozen protocol and a recalculated
+power analysis, and abstains from any biological claim. Signature *types*
+on one hydrophone (H6–H48) are explicitly **not** identified dolphins and
+must not be substituted.
+
+Data already looked at: H6/H10/H14/H16/H17/H21/H28/H29 plans and results,
+SOURCES.md and sources/S01–S12, theories/current/whistle-replies.md.
+No identified-receiver outcome data have been seen; no test set exists yet.
+
+## 1. Recordings and detection validation
+
+- Continuous (not clip-extracted) recordings, full sessions, sample rate
+  ≥96 kHz, with a synchronized multi-hydrophone array (≥4 hydrophones,
+  known geometry, clock sync ≤0.1 ms) **or** animal-borne acoustic tags /
+  photo-ID + localization of equivalent caller-assignment accuracy.
+  Overlapping whistles must be retained, never suppressed by
+  non-maximum suppression across callers.
+- Detector (any architecture) is developed/tuned **only** on development
+  sessions (below). Before the test sessions are touched, validate on
+  manually checked portions of development sessions: ≥2 h total,
+  stratified to include ≥30 min with overlapping whistles, ≥30 min quiet
+  (no whistles by manual scan), and the full SNR range. Two annotators,
+  blind to detector output and to each other, mark onset/offset/caller;
+  disagreements adjudicated by a third. Report inter-annotator agreement.
+- Frozen acceptance targets on the manual portions: whistle recall ≥0.90
+  overall and ≥0.80 for overlapping whistles; precision ≥0.90; onset
+  timing median absolute error ≤50 ms; caller-assignment accuracy ≥0.90
+  among detected whistles with a confident manual caller. If targets are
+  missed, the test abstains (detector not adequate), it does not proceed
+  with relaxed thresholds.
+- Missed detections are reported per stratum (overlap/quiet/SNR/caller),
+  and the primary analysis is repeated with recall-weighted sensitivity
+  bounds (worst case: all missed receiver whistles in response windows
+  vs all outside) to show whether conclusions could flip.
+
+## 2. Eligible sender call, receiver, response
+
+- **Sender call (eligible):** a whistle localized to identified dolphin S
+  with assignment posterior ≥0.90, onset/offset marked, not flagged
+  merged-contour or copy (below), with ≥10 s of continuous recording
+  before onset and ≥10 s after offset in the same session, and no other
+  eligible sender call by S in the prior 10 s (one event per sender bout
+  onset; later calls are secondary/sensitivity only).
+- **Receiver:** one identified dolphin R ≠ S, known present in the
+  recording area for the whole [−10 s, +10 s] window (tag, photo-ID, or
+  localization track), chosen by a frozen rule before outcomes are seen:
+  the nearest identified non-sender at sender onset; ties broken by
+  lowest animal ID. If no receiver is verifiably present, the event is
+  ineligible (counted, not silently dropped). One receiver per event;
+  all-pairs analysis is a labelled sensitivity.
+- **Response window:** receiver whistle **onset in (offset+0.5 s,
+  offset+2.0 s]**. Justification: H16 found the cross-type timing peak at
+  0.5–1.0 s post-offset on labels; 0.5 s lower bound excludes most
+  simultaneous/overlap continuation and merged-contour artefacts; 2.0 s
+  upper bound matches H24–H48 windows, keeping results comparable.
+  Latency bins [0,0.5), [0.5,1), [1,1.5), [1.5,2], (2,4], (4,8] are
+  reported, but only the frozen window decides the verdict.
+- **Response:** ≥1 whistle localized to R (posterior ≥0.90) with onset in
+  the window, not flagged merged/copy/uncertain. Binary per event.
+- **Flags (excluded from primary, counted and reported, sensitivity
+  includes them):** uncertain identity (posterior <0.90 for S or R
+  whistle), merged contour (two callers' contours inseparable in
+  time–frequency), possible copy (R whistle matching S's signature type
+  contour within frozen similarity threshold — copies are analysed
+  separately, never counted as confirmed replies), overlapping sender
+  call by a third dolphin in the window, recording dropout/clipping.
+- Ambiguous/missing events are tabulated by reason at every stage
+  (detected → localized → eligible → analysed); missing is never treated
+  as silence or non-response.
+
+## 3. Directional prediction and meaningful effect
+
+Prediction (directional, frozen): the receiver's response probability in
+the window after an eligible sender call is **higher** than the same
+receiver's baseline probability in matched control windows (below), by a
+meaningful **risk difference ≥ +0.05** (e.g. 0.08 → 0.13). +0.05 is
+chosen larger than the +0.03 label-level bar of H24–H48 because
+identified-receiver events will be scarcer and a smaller lift would not
+distinguish directed response from residual shared-activity confounding
+at feasible sample sizes (power analysis, §6).
+
+Baseline model (fitted on development sessions only, frozen): receiver's
+own whistle rate in session, time since receiver's last whistle, receiver
+bout state, total group whistle rate in prior 60 s, session phase,
+sender–receiver distance band, and context/activity code if available.
+Primary estimand: adjusted risk difference (response minus control),
+clustered by session and sender–receiver pair.
+
+Verdict rules (frozen): **supported** if adjusted RD ≥ +0.05, 95% CI
+(session+pair cluster bootstrap) excludes 0, direction-reversal and
+time-shift controls are near zero (|RD| < 0.02), and detection targets
+were met. **Failed** if RD ≤ 0 with CI upper bound < +0.05 under the same
+conditions. Otherwise **inconclusive**. Any threshold change after seeing
+test outcomes relabels the work exploratory.
+
+## 4. Controls preserving rates and bout structure
+
+1. **Matched control windows:** for each event, control windows for the
+   same receiver in the same session, ≥60 s from any eligible sender
+   call, matched on session phase (±10 min) and prior-60 s group rate
+   (nearest neighbour, frozen caliper); response scored identically.
+2. **Direction reversal:** swap sender/receiver roles and rerun the
+   identical pipeline (R's calls as sender, S as receiver); also score
+   the pre-window (onset−2.0 s, onset−0.5 s] as a time-reversed placebo.
+3. **Circular time-shift:** shift the receiver's whole whistle train
+   within the session by a random offset in ±[30, 300] s (wrap-around),
+   preserving receiver rate, bout structure and inter-onset intervals;
+   999 shifts, frozen seed; sender events fixed. Observed RD must exceed
+   the 97.5th percentile of shift RDs for support.
+4. **Placebo windows:** (5, 10] s post-offset scored identically;
+   elevation there comparable to the primary window counts against a
+   reply interpretation (shared activity).
+5. **Pair/session heterogeneity:** leave-one-pair-out and
+   leave-one-session-out RD ranges reported; no single pair/session may
+   be solely responsible for a supported verdict (sign must hold).
+
+## 5. Holdout discipline
+
+Entire sessions (whole recordings/days) are split before any tuning:
+development sessions for detector training, manual validation, baseline
+fitting and threshold setting; test sessions sealed until protocol,
+detector, code and thresholds are frozen and this plan is committed.
+Test sessions are scored **once**. Session is the minimum split unit;
+if sessions share a day/conditions, split by day. Animals may appear in
+both splits only if pair-level clustering is modelled; a fully
+animal-disjoint split is preferred and reported if achieved.
+Report: effect + CI, counts at whistle/event/pair/session/animal level,
+missed detections (§1), ambiguous/missing by reason (§2), control
+results, and counterexamples (pairs/sessions with negative RD).
+
+## 6. Power analysis (recalculated for this design)
+
+`experiments/h49_power_analysis.py` simulates this exact design — binary
+response, baseline rate, +RD effect, random intercepts for session and
+sender–receiver pair (latent ICC), events clustered within sessions —
+and tests with session-cluster-robust standard errors. It does **not**
+carry over H21/H24–H48 sample-size targets, which concerned label-level
+contrasts with different units and clustering. Grid: baseline
+0.05/0.08/0.12, effect 0.03/0.05/0.08, ICC 0.02/0.05/0.10,
+events/session 20/40; required eligible sender events and sessions for
+80% and 90% power are printed. The headline design point is baseline
+0.08, effect +0.05, ICC 0.05, 20 events/session. Recruitment stops only
+at the preregistered eligible-event count from this table; interim
+outcome peeking is prohibited (attrition counts only).
+
+## Feasibility audit of ledgered sources (2026-12-24)
+
+| Source | Continuous audio | Caller ID / localization | Manual overlap+quiet annotation | Access | Verdict for H49 |
+|---|---|---|---|---|---|
+| S01 OpenWhistle | Mono segments (pretraining); labeled clips | Signature types, one hydrophone; Dana/Shy not emitters | Labels not exhaustive; 0.4 s dead-time | Open, CC BY 4.0 | **No** — no identified sender/receiver |
+| S02 DCLDE 2011 | Wild annotated wavs | Species only, no individual ID | Contours, no caller | Open, research/education | No |
+| S03 Dryad bounding-box | Aquarium + ocean audio | No caller ID stated | Bounding boxes | Open (terms to confirm) | No |
+| S04 Sarasota | Sessions since 1984 | Known individuals (signature ID) | Rich, by stewards | **By request only** | Candidate if stewards grant access + localization/presence data |
+| S05 Fremantle | Single-whistle clips | No ID | Spreadsheet measures | Open CC BY 4.0 | No |
+| S06 Dolph2Vec | Same pod as S01 | Types | — | Method only | No |
+| S07 DolphinGemma | WDP recordings not public | — | — | Weights only | No |
+| S08 Watkins | Short clips | No ID | — | Web clips | No |
+| S09 silbido | Software | — | Annotation tool | Reference | Tool, not data |
+| S10/S11 | — | — | — | Open | Method only |
+| S12 Oltremare | One hydrophone, 1 observation | Group activity codes, no caller | Labels | Open CC BY 4.0 | No |
+
+**Conclusion:** the test is not runnable today without (a) Sarasota
+steward permission plus evidence that receiver presence/localization can
+be established per event, or (b) a new/existing multi-hydrophone or
+tagged-animal dataset with identified callers released under usable
+terms. Exact next access step: request S04 access from the Sarasota
+Dolphin Research Program stating this protocol, asking specifically
+whether per-event receiver presence and caller assignment (beyond
+signature type) are available; in parallel, ask S01 stewards whether
+multi-hydrophone raw recordings with animal positions exist behind the
+mono release. No playback, animal contact, or new field recording is
+proposed or authorized.
