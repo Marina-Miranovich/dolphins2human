@@ -1014,7 +1014,7 @@ labeling) predicts any-label and neighbour-SNR elevation instead. Unsigned
 extent is distinct from H24's ending drop and from a signed net sweep.
 
 Plan: [h35-fm-extent-plan.md](../../experiments/h35-fm-extent-plan.md).
-Pushed commits: TBD. The branch was snapshot-pushed, so the original local commits are not in the pushed history and plan-before-scoring order can't be verified from the pushed history.
+Pushed commits: plan `efbdf1c`, script+result `5218f68`, record entry to follow. The branch was snapshot-pushed, so the original local commits are not in the pushed history and plan-before-scoring order can't be verified from the pushed history.
 Script: [h35_fm_extent.py](../../experiments/h35_fm_extent.py) (S01
 `labels.csv` + `f0.csv`, revision `1026daf811`). Train sessions fit tercile
 cuts and a no-extent baseline (duration/SNR/activity included);
