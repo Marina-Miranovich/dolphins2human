@@ -999,3 +999,54 @@ Run the same frozen prior-gap exposure on exhaustively detected
 continuous audio with localized callers, where a 60 s gap is verified
 quiet rather than missing labels, powered ≥80% at +0.03, with the
 same-type repetition contrast pre-registered alongside cross-type onset.
+
+## Cross-type overlap (H44, 2026-12-24, exploratory)
+
+**Verdict: inconclusive (exploratory, abstention triggered).** A
+signature whistle overlapped by a different-type labeled whistle (no
+same-type overlap) is followed by a different type more often in point
+estimate — adjusted RD **+0.0565** — but session 95% CI
+[-0.0379,+0.1600], day CI [-0.0361,+0.1729], permutation p = 0.1979
+two-sided, and primary strata (652 opportunities, 72 exposed, 55
+outcomes, 29 sessions) fall below the preregistered 30-session/
+100-exposed minima. **Exploratory disclosure:** H44 was motivated by
+H41's specificity contrast (+0.0565) on this same held-out set, so this
+is a sensitivity check on the data that suggested the rule, not
+independent confirmation.
+
+Plan: [h44-cross-overlap-plan.md](../../experiments/h44-cross-overlap-plan.md).
+Pushed commits: TBD (snapshot-push disclosure placeholder). Script:
+[h44_cross_overlap.py](../../experiments/h44_cross_overlap.py).
+
+Held-out eligible 2,232 (91 cross-overlap, 1,811 no-overlap, 180
+outcomes; 116 sessions/64 days). Pooled 23/91 = 25.27% vs
+139/1,811 = 7.68%; raw RD +0.1121. Validation +0.0559, test +0.0572;
+leave-one-session [+0.0291,+0.0792], but leave-one-type reaches
+-0.0542 without Luna — a few Luna strata drive much of the estimate.
+
+Controls favour exchange-in-progress over a reply cue: dose residuals
+rise (-0.0009/+0.0906/+0.1859) and latency peaks at [0.5,1.0) s
+(+0.0677) with placebo -0.0637 and pre-window -0.2555, but same-type
+outcome rises more (+0.0833; cross-minus-same -0.0268), B is the
+overlapping partner continuing in 15/23 exposed outcomes (third type
+8/23), clean-turn collapses to +0.0041, B-pool shifts (+0.0521/+0.0475
+raw) retain about half the raw RD, and any-label placebo is -0.1022.
+Pair exclusions +0.0703..+0.0941; density/phase/subtype/matched
++0.0571/+0.0561/+0.0651/+0.0873; identity gain +0.0265 bits/B, CI
+covers 0. Same-type-overlap arm replicates H41's direction (-0.0339
+here vs -0.0481 in H41's primary, different comparison set).
+Independent plain-loop recount (all earlier boxes) PASS; two runs
+deterministic apart from runtime.
+
+**Strongest limitation.** Exploratory reuse of the suggesting data,
+plus only 91 exposed held-out whistles: the overlapping partner is
+already a second caller, so "another type next" mostly measures an
+exchange continuing. Labels are types on one hydrophone; missing B is
+not silence.
+
+### Next test (H44 follow-up)
+
+Same frozen cross-type-overlap exposure on unseen sessions/population
+or exhaustively detected continuous audio with localized callers,
+powered >=80% at +0.03, with B=partner vs third-type split and
+clean-turn contrast pre-registered. Only that can confirm H44.

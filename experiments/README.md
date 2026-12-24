@@ -1021,3 +1021,36 @@ The estimate is negative with dose running against initiation, but the
 interval just covers the preregistered +0.03 meaningful-effect bar, so a
 ≥+3-point contact-call initiation lift is neither supported nor quite
 refuted on these labels.
+
+## H44 (T02, exploratory): cross-type overlap and next-type timing
+
+Tests whether a signature whistle overlapped by a different-type labeled
+whistle (no same-type overlap) predicts another different type starting
+0.5-2.0 s after offset ([plan](h44-cross-overlap-plan.md),
+[result](../theories/current/whistle-replies.md#cross-type-overlap-h44-2026-12-24-exploratory)).
+**Exploratory**: motivated by H41's specificity contrast (+0.0565) on the
+same held-out labels; not independent confirmation. Reads only
+`labels.csv`; needs numpy/pandas.
+
+```sh
+python3 -I experiments/h44_cross_overlap.py "$D/S01/classification-unbalanced"
+```
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 5,171; held-out 2,232 (91 cross-overlap, 1,811 no-overlap, 180 outcomes) |
+| Primary strata | 652 opportunities (72 exposed, 580 comparison, 55 outcomes), 56 strata, 29 sessions, 24 days — abstention triggered |
+| Primary raw RD | +0.1121 |
+| Primary adjusted RD | **+0.0565**, session 95% CI [-0.0379,+0.1600], day CI [-0.0361,+0.1729], permutation p = 0.1979 two-sided |
+| Validation / test adjusted RD | +0.0559 / +0.0572 |
+| Placebo (5,10] s / any-label placebo | -0.0637 / -0.1022 |
+| Same-type adjusted RD | +0.0833; cross-minus-same -0.0268 |
+| B identity split | partner 15/23 exposed outcomes, third type 8/23 |
+| Clean-turn | +0.0041 |
+| Independent recount | PASS (eligible 2,232; overlap 91; outcomes 180; raw RD +0.112068) |
+| Verdict | `plan verdict: inconclusive` |
+
+The point estimate is large but the interval is wide, abstention
+triggered (29 sessions, 72 exposed), same-type onsets rise more than
+cross-type, and clean-turn collapses the estimate: exchange-in-progress
+on the data that suggested the hypothesis, not confirmation.
