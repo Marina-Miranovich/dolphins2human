@@ -1012,7 +1012,7 @@ combining cues selected for that inflates apparent lift. Sensitivity
 check only, not confirmation.
 
 Plan: [h45-long-regular-plan.md](../../experiments/h45-long-regular-plan.md).
-Pushed commits: TBD (snapshot-push placeholder; original local commits
+Pushed commits: plan `d35929f`, script+result `3d9e939`, record entry to follow (snapshot-push placeholder; original local commits
 not in pushed history, plan-before-scoring order can't be verified
 from it). Script:
 [h45_long_regular.py](../../experiments/h45_long_regular.py)
