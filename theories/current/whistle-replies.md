@@ -999,3 +999,80 @@ Run the same frozen prior-gap exposure on exhaustively detected
 continuous audio with localized callers, where a 60 s gap is verified
 quiet rather than missing labels, powered ≥80% at +0.03, with the
 same-type repetition contrast pre-registered alongside cross-type onset.
+
+## Session phase (H40, 2026-12-24)
+
+**Question.** Does a signature whistle A in the first third of its
+recording session (onset ≥180 s so prior-activity history is observed)
+predict a different signature type B starting 0.5–2.0 s after A ends more
+often than a last-third A, beyond session, A type, local
+activity/repetition, A duration, and A SNR? Early-session social
+engagement predicts a positive lift; denser or more completely annotated
+early activity predicts placebo/same-type elevations instead.
+
+Plan: [h40-session-phase-plan.md](../../experiments/h40-session-phase-plan.md).
+Pushed commits: TBD (snapshot-push placeholder; original local commits
+will not be in the pushed history and plan-before-scoring order can't be
+verified from it). Script:
+[h40_session_phase.py](../../experiments/h40_session_phase.py)
+(S01 `labels.csv` only, revision `1026daf811`). Train sessions fit a
+no-progress baseline (type/duration/SNR/activity/history included);
+validation+test were scored once.
+
+**Verdict: inconclusive by the preregistered rules — abstention
+triggered.** Held-out eligible 1,867 (1,067 early, 405 middle, 395 late,
+138 outcomes; 111 sessions/63 days), but primary session × A-type strata
+hold only 318 opportunities (176 early, 142 late, 17 outcomes; 35 strata,
+27 sessions, 20 days), below the 30-session/20-outcome minima. Pooled
+rates are 85/1,067 = 7.97% early vs 31/395 = 7.85% late; raw
+within-stratum RD **+0.0135**, adjusted RD **+0.0107**
+(session-bootstrap 95% CI [−0.0546,+0.0626]; day CI [−0.0656,+0.0629];
+permutation p = 0.7720 two-sided, 0.3798 one-sided). Equal-session
+(−0.0279) and equal-day (−0.0309) RDs are negative, and validation
+(+0.0447) and test (−0.0517) disagree in sign.
+
+Controls run against an early-engagement reading: dose residual means
+are −0.0107 (first), −0.0124 (middle), −0.0020 (last) — last third on
+top — and the continuous slope is +0.0036 per +1/3 progress (wrong sign).
+Latency is negative at [0.5,1) s (−0.0112) with the elevation at
+[1.5,2] s (+0.0152), (4,8] s (+0.0877), and placebo (5,10] s (+0.0694);
+pre-window is +0.0305. Same-type onsets rise much more after early A
+(+0.0581), so cross-minus-same is **−0.0475**. B-pool shifts (+30 s
++0.0142, +60 s +0.0252 raw) bracket/exceed the real raw RD. Pair
+exclusions give +0.0105/+0.0142/+0.0138, but excluding Nana/Yosefa as A
+or B flips to −0.0179; no-overlap +0.0143, clean-turn −0.0107.
+Exploratory first-vs-last quartile (−0.0222) and half (−0.0137) are
+negative. Leave-one-session (−0.0182 to +0.0227), leave-one-day
+(−0.0182 to +0.0233), and leave-one-type (−0.0077 to +0.0289) ranges
+straddle zero; per-type estimates are sparse and heterogeneous (Dana
+−0.3618 on 3 strata, Yosefa +0.1444 on 7, Luna +0.0107 on 12).
+
+Bias probes keep the activity/annotation rival live: any-label placebo
++0.0534 (any-label pre-window −0.0290), no-activity baseline +0.0161 vs
+activity-adjusted +0.0107, density +0.0105, session-median +0.0105,
+subtype +0.0032, duration/SNR-quadratic +0.0099, duration/SNR-matched
+−0.0025, activity-matched +0.0141. Early A are longer (0.824 vs 0.789 s)
+and higher-SNR (13.28 vs 12.25 dB); first-B SNR is similar (14.20 vs
+14.39 dB) while placebo-window B SNR is lower after early A (13.57 vs
+15.07 dB). Prior other-type counts are lower early (1.29 vs 1.50) and
+whole-session labeled density is identical (0.74/min both arms). B
+identity gain is +0.0785 bits/B opportunity (95% CI [−0.0764,+0.2585],
+top-1 7/17 baseline vs 8/17 with phase) on only 17 B opportunities.
+Planted calibration: a true +0.03 clears the +0.03 estimate bar in 48%
+of worlds (SD ≈0.045). Independent plain-loop recount passed (all
+earlier boxes scanned for overlap); two runs identical apart from
+runtime.
+
+**Strongest limitation.** Power and strata sparsity: labeled types are
+phase-clustered within sessions, so only 35 session × type strata contain
+both early and late A and only 17 primary outcomes remain; the interval
+fits almost any plausible effect. Labels are types on one hydrophone,
+missing B is not silence, and session phase mixes animal behaviour with
+annotation coverage over the recording.
+
+### Next test (H40 follow-up)
+
+Run the same frozen first-third vs last-third exposure on exhaustively
+detected continuous audio with localized callers, powered ≥80% at +0.03
+with at least 30 primary sessions, pre-registering cross-minus-same and
+the placebo contrast alongside cross-type onset.
