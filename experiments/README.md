@@ -1021,3 +1021,39 @@ The estimate is negative with dose running against initiation, but the
 interval just covers the preregistered +0.03 meaningful-effect bar, so a
 ≥+3-point contact-call initiation lift is neither supported nor quite
 refuted on these labels.
+
+## H45 (T02): long+regular combo and next-whistle timing (exploratory)
+
+Plan: [h45-long-regular-plan.md](h45-long-regular-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#longregular-combo-h45-2026-12-24).
+**Exploratory:** motivated by H32 duration and H43 rhythm regularity
+near-support on these same splits; combining cues chosen for looking
+favourable inflates lift, so this is a sensitivity check, not
+confirmation. Needs numpy and pandas, only `labels.csv` (revision
+`1026daf811`, SHA-256 verified by script).
+
+```sh
+python3 -I experiments/h45_long_regular.py "$D/S01/classification-unbalanced"
+```
+
+About 230 s, deterministic (seed `20261224`). LR = long for type (H32
+within-type train tercile) and regular rhythm (H43 CV lower tercile)
+vs SI = short+irregular, within session × A-type strata,
+no-duration/no-CV baseline train only; single-cue cells LI/SR and
+interaction LR−LI−SR+SI preregistered. Expected:
+
+| Check | Expected |
+| --- | --- |
+| Eligible | train 2,540; held-out 992 (LR 121, single-cue 193, SI 94, 57 outcomes) |
+| Primary strata | 130 opportunities (73/57, 3 outcomes), 22 strata, 20 sessions — abstention triggered |
+| Adjusted RD | **+0.0191**, session CI [−0.0250,+0.0557], p = 0.5908 two-sided |
+| Cells pooled | LR 10/121, LI 6/97, SR 2/96, SI 1/94 |
+| Interaction | −0.0076, session CI [−0.0938,+0.0731] (sub-additive) |
+| Any-label placebo / pre | +0.0506 / +0.1328 |
+| Same-type | +0.0623; cross-minus-same −0.0432 |
+| Recount | PASS |
+| Verdict | `plan verdict: inconclusive` |
+
+Pooled rates look striking but primary strata hold only 3 outcomes and
+the interaction is negative: no super-additive combo signal, and the
+test is underpowered/exploratory.

@@ -999,3 +999,63 @@ Run the same frozen prior-gap exposure on exhaustively detected
 continuous audio with localized callers, where a 60 s gap is verified
 quiet rather than missing labels, powered ≥80% at +0.03, with the
 same-type repetition contrast pre-registered alongside cross-type onset.
+
+## Long+regular combo (H45, 2026-12-24) — exploratory
+
+**Question.** Does A both long for its type (H32 train upper tercile)
+and ending a regular rhythm (H43 CV lower tercile) predict different
+type B 0.5–2.0 s after offset vs short+irregular A, beyond
+session/type/activity/SNR/habits, and beyond additive single cues?
+**Exploratory disclosure:** H32 (+0.0259) and H43 (+0.0281) were
+inconclusive near-support on these same validation/test splits;
+combining cues selected for that inflates apparent lift. Sensitivity
+check only, not confirmation.
+
+Plan: [h45-long-regular-plan.md](../../experiments/h45-long-regular-plan.md).
+Pushed commits: TBD (snapshot-push placeholder; original local commits
+not in pushed history, plan-before-scoring order can't be verified
+from it). Script:
+[h45_long_regular.py](../../experiments/h45_long_regular.py)
+(S01 `labels.csv` only, revision `1026daf811`).
+
+**Verdict: inconclusive by preregistered abstention.** Held-out
+eligible 992 (LR 121, single-cue 193, SI 94, 57 outcomes; 84
+sessions/55 days); primary strata only 130 opportunities (73 LR, 57
+SI, **3 outcomes**; 22 strata, 20 sessions) — below minima. Pooled
+10/121 = 8.26% vs 1/94 = 1.06%, but raw within-stratum RD +0.0150,
+adjusted RD **+0.0191** (session CI [−0.0250,+0.0557], day CI
+[−0.0254,+0.0558], permutation p = 0.5908 two-sided). The pooled gap
+mostly lives outside shared session×type strata (Luna +0.0436, Neo
+−0.0313; Dana LR outcomes have no SI counterpart).
+
+**No super-additivity.** Cells pooled LR 10/121, LI 6/97, SR 2/96,
+SI 1/94; residual means +0.0147/−0.0097/−0.0367/−0.0488 (dose by cue
+count monotone). Stratum-demeaned interaction LR−LI−SR+SI =
+**−0.0076** (session CI [−0.0938,+0.0731]); additive expectation
++0.0466 vs observed LR coefficient +0.0389. Single-cue contrasts:
+LI vs SI +0.0160, SR vs SI +0.0052, LR vs LI +0.0240, LR vs SR
++0.0180.
+
+Controls lean against a reply reading: latency peaks (2,4] s
+(+0.0708) not short lag; same-type +0.0623, cross-minus-same −0.0432;
+any-label placebo +0.0506 and any-label pre-window **+0.1328** (LR
+sits in dense stretches); B-pool shifts +0.0212/+0.0232 raw exceed
+real raw +0.0150; clean-turn +0.0046; subtype +0.0092;
+duration/SNR-matched strata empty (cells disjoint in duration by
+construction); identity gain −0.4740 bits on 3 B opportunities.
+Validation +0.0366, test +0.0063; LOO session/day stay positive,
+leave-Luna-out −0.0244. Pair exclusions +0.0051 to +0.0279.
+Continuous slopes: duration +0.0105/+0.5 s, CV −0.0018/+0.1.
+Planted +0.03 clears bar 53% (SD ≈0.043). Recount PASS; two runs
+deterministic apart from runtime.
+
+**Strongest limitation.** Selection on the same data plus power:
+3 primary outcomes. Labels are types on one hydrophone; missing B is
+not silence; long/regular mix merged contours and annotator coverage.
+
+### Next test (H45 follow-up)
+
+Frozen LR-vs-SI exposure and interaction on exhaustively detected
+continuous audio with localized callers or an independent population
+where neither cue was selected, ≥80% power at +0.03, any-label
+pre-window preregistered.
