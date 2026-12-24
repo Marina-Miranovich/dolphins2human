@@ -1003,7 +1003,7 @@ same-type repetition contrast pre-registered alongside cross-type onset.
 ## Exchange chain (H46, 2026-12-24)
 
 Plan: [h46-exchange-chain-plan.md](../../experiments/h46-exchange-chain-plan.md).
-Pushed commits: TBD (snapshot-push placeholder; original local commits
+Pushed commits: plan `ba37de0`, script+result `4795f1b`, record entry to follow (snapshot-push placeholder; original local commits
 are not in the pushed history, so plan-before-scoring order can't be
 verified from it). Script:
 [h46_exchange_chain.py](../../experiments/h46_exchange_chain.py).
