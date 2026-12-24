@@ -49,4 +49,14 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-23 | [#28](https://github.com/kirylsol/dolphins2human/pull/28) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-23 | [#29](https://github.com/kirylsol/dolphins2human/pull/29) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-23 | [#30](https://github.com/kirylsol/dolphins2human/pull/30) | @Marina-Miranovich | T02 | No discovery changed. |
-| 2026-12-24 | [#41](https://github.com/kirylsol/dolphins2human/pull/41) | @Marina-Miranovich | T02 | No discovery changed. |
+| 2026-12-23 | [#31](https://github.com/kirylsol/dolphins2human/pull/31) | @Marina-Miranovich | T02 | No discovery changed. |
+| 2026-12-23 | [#32](https://github.com/kirylsol/dolphins2human/pull/32) | @Marina-Miranovich | T02 | No discovery changed. |
+| 2026-12-23 | [#34](https://github.com/kirylsol/dolphins2human/pull/34) | @Marina-Miranovich | T02 | No discovery changed. |
+| 2026-12-23 | [#35](https://github.com/kirylsol/dolphins2human/pull/35) | @Marina-Miranovich | T02 | No discovery changed. |
+| 2026-12-24 | [#36](https://github.com/kirylsol/dolphins2human/pull/36) | @Marina-Miranovich | T02 | No discovery changed. |
+| 2026-12-24 | [#37](https://github.com/kirylsol/dolphins2human/pull/37) | @Marina-Miranovich | T02 | No discovery changed. |
+| 2026-12-24 | [#39](https://github.com/kirylsol/dolphins2human/pull/39) | @Marina-Miranovich | T02 | No discovery changed. |
+| 2026-12-24 | [#40](https://github.com/kirylsol/dolphins2human/pull/40) | @Marina-Miranovich | T02 | No discovery changed. |
+| 2026-12-24 | [#42](https://github.com/kirylsol/dolphins2human/pull/42) | @Marina-Miranovich | T02 | No discovery changed. |
+| 2026-12-24 | [#43](https://github.com/kirylsol/dolphins2human/pull/43) | @Marina-Miranovich | T02 | No discovery changed. |
+| 2026-12-24 | [#45](https://github.com/kirylsol/dolphins2human/pull/45) | @Marina-Miranovich | T02 | No discovery changed. |
