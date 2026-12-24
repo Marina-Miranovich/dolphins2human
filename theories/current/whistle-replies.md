@@ -1011,7 +1011,7 @@ engagement predicts a positive lift; denser or more completely annotated
 early activity predicts placebo/same-type elevations instead.
 
 Plan: [h40-session-phase-plan.md](../../experiments/h40-session-phase-plan.md).
-Pushed commits: TBD (snapshot-push placeholder; original local commits
+Pushed commits: plan `82a5020`, script+result `7523465`, record entry to follow (snapshot-push placeholder; original local commits
 will not be in the pushed history and plan-before-scoring order can't be
 verified from it). Script:
 [h40_session_phase.py](../../experiments/h40_session_phase.py)
