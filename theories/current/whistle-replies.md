@@ -1003,7 +1003,7 @@ same-type repetition contrast pre-registered alongside cross-type onset.
 ## Session rarity (H48, 2026-12-24)
 
 Plan: [h48-session-rarity-plan.md](../../experiments/h48-session-rarity-plan.md).
-Pushed commits: TBD (branch snapshot-pushed; original local commits are
+Pushed commits: plan `ba7ec34`, script+result `49698fa`, record entry to follow (branch snapshot-pushed; original local commits are
 not in the pushed history, so plan-before-scoring order can't be
 verified from it). Script:
 [h48_session_rarity.py](../../experiments/h48_session_rarity.py).
