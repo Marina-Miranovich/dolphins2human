@@ -999,3 +999,17 @@ Run the same frozen prior-gap exposure on exhaustively detected
 continuous audio with localized callers, where a 60 s gap is verified
 quiet rather than missing labels, powered ≥80% at +0.03, with the
 same-type repetition contrast pre-registered alongside cross-type onset.
+
+## Non-signature priming (H39, 2026-12-24)
+
+**Question.** Does a signature whistle A preceded by at least one non-signature whistle (NSW_1/2/3) onset in the prior 5 s predict a different signature type B starting 0.5–2.0 s after A ends more often than an A with no NSW onset in the prior 60 s, beyond session/type/activity/duration/SNR/habits? Distinct from H11 (when/where NSW happen) and H13 (NSW_1 bouts after SW_Dana).
+
+**Verdict: inconclusive — preregistered abstention triggered (underpowered).** Held-out eligible 2,024 (48 primed, 168 recency-only, 1,808 no-NSW-60 s, 155 outcomes, 115 sessions/64 days); primary strata 400 opportunities (42 exposed, 358 comparison, 19 outcomes, 32 strata, 24 sessions, 19 days), below the 30-session/100-exposed/20-outcome minima. Pooled 4/48 = 8.33% vs 142/1,808 = 7.85%; raw RD −0.0012; adjusted RD **−0.0076**, session CI **[−0.0612,+0.0477]**, day CI [−0.0650,+0.0505], permutation p=0.8542 two-sided. A ≥+3-point priming lift is neither supported nor refuted.
+
+Plan: [h39-nsw-priming-plan.md](../../experiments/h39-nsw-priming-plan.md). Pushed commits: TBD (branch snapshot-pushed; original local commits are not in the pushed history and plan-before-scoring order can't be verified from the pushed history). Script: [h39_nsw_priming.py](../../experiments/h39_nsw_priming.py), labels.csv only (S01 revision 1026daf811, SHA-256 verified), recount PASS, two runs deterministic apart from runtime.
+
+Controls lean against priming: dose residuals none60 −0.0044, recency-only −0.0414, 1-in-5 s −0.0160, ≥2-in-5 s −0.0201; primed vs recency-only −0.0468; continuous log-time-since-NSW slope +0.0035 (wrong sign); latency peak at (4,8] s (+0.0636), not short lag; placebo (5,10] +0.0155; pre-window +0.1078 — primed A sits in already-active stretches; same-type −0.1781 (cross-minus-same +0.1705, composition: primed A rarely repeats); any-label placebo −0.1343; B-pool shifts −0.0349/+0.0644 bracket raw; pair exclusions −0.0064 to +0.0050; no-overlap −0.0044; clean-turn −0.0143; validation −0.0212 vs test +0.0083; NSW_1-only −0.0051; prior-2 s +0.0066, prior-10 s −0.0006; activity-matched −0.0526; density/phase/subtype/quad −0.0118 to −0.0059; identity gain −0.0474 bits/B; planted +0.03 clears the bar 53% (SD ≈0.057).
+
+**Strongest limitation:** power — only 48 held-out primed A (42 in primary strata, 4 pooled outcomes); NSW labels mix unknown callers, possible copies/double-labels, and annotator coverage (H11); types on one hydrophone, missing B/NSW labels are not silence.
+
+**Next decisive test:** same frozen prior-5 s NSW exposure on exhaustively detected continuous audio with localized callers, powered ≥80% at +0.03, any-label placebo preregistered. No discovery changed; timing alone passes no REPLY check.
