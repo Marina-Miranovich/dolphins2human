@@ -56,6 +56,7 @@ The original researchers collected and released these data. The predictions, sel
 | 2026-12-23 | @Marina-Miranovich · [#34](https://github.com/kirylsol/dolphins2human/pull/34) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification unbalanced revision 1026daf811, labels.csv only (SHA-256 55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa) from the local export outside the repository; train sessions fit the no-same-type-gap baseline, validation+test sessions were scored once; H37 read no audio and redistributed no files |
 | 2026-12-23 | @Marina-Miranovich · [#35](https://github.com/kirylsol/dolphins2human/pull/35) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv only (SHA-256 verified by script), read outside the repo; no audio read, no files redistributed |
 | 2026-12-24 | @Marina-Miranovich · [#36](https://github.com/kirylsol/dolphins2human/pull/36) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification unbalanced revision 1026daf811, labels.csv only (SHA-256 verified in script) from local export outside repo; train fits baseline, validation+test scored once; no audio read, no files redistributed |
+| 2026-12-24 | @Marina-Miranovich · [#37](https://github.com/kirylsol/dolphins2human/pull/37) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv only (SHA-256 verified by script), read outside the repo; train fits no-progress baseline, validation+test scored once; no audio read, no files redistributed |
 
 ## Credits
 

@@ -1217,3 +1217,48 @@ python3 -I experiments/h39_nsw_priming.py "$D/S01/classification-unbalanced"
 ```
 
 Held-out eligible 2,024 (48 primed, 168 recency-only, 1,808 no-NSW-60 s, 155 outcomes); primary strata 400 opportunities (42 exposed, 358 comparison, 19 outcomes, 24 sessions) — abstention triggered. Adjusted RD −0.0076, session CI [−0.0612,+0.0477], permutation p=0.8542 two-sided. Dose/recency reversed, pre-window +0.1078, placebo +0.0155, same-type −0.1781, activity-matched −0.0526. Recount PASS; two runs deterministic apart from runtime. Verdict: **inconclusive** (underpowered). Ends `plan verdict: inconclusive`.
+
+## H40 (T02): session phase and next-whistle timing
+
+Plan: [h40-session-phase-plan.md](h40-session-phase-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#session-phase-h40-2026-12-24).
+Needs numpy and pandas, and only `labels.csv` from the OpenWhistle
+classification (unbalanced) export above (revision `1026daf811`;
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`,
+verified by the script). No audio is read and no source files are
+redistributed.
+
+```sh
+python3 -I experiments/h40_session_phase.py "$D/S01/classification-unbalanced"
+```
+
+About 150–180 s on one core, deterministic (seed `20261224`; two runs
+identical apart from `runtime_s`). Compares signature whistles in the
+first third of a session (onset ≥180 s so prior-activity history is
+observed) against last-third ones, within session × A-type strata, for a
+different type starting 0.5–2.0 s after offset. A no-progress ridge
+logistic baseline (type, duration, SNR, local activity/repetition/history)
+is fitted on train sessions only; validation + test are scored once.
+Prints attrition, primary contrast, dose by thirds, continuous progress
+slope, latency, placebo/pre-window/same-type controls, B-pool shifts,
+pair and clean-turn sensitivities, activity/density/subtype/
+duration-SNR-matching probes, identity log-loss, planted calibration,
+counterexamples, and an independent plain-loop recount. Expected:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 4,240; held-out 1,867 (1,067 early, 405 middle, 395 late, 138 outcomes) |
+| Primary strata | 318 opportunities (176 early, 142 late, 17 outcomes), 35 strata, 27 sessions, 20 days |
+| Primary raw RD | +0.0135 |
+| Primary adjusted RD | **+0.0107**, session 95% CI [−0.0546,+0.0626], day CI [−0.0656,+0.0629], permutation p = 0.7720 two-sided / 0.3798 one-sided |
+| Validation / test adjusted RD | +0.0447 / −0.0517 |
+| Placebo (5,10] s / any-label placebo | +0.0694 / +0.0534 |
+| Same-type adjusted RD | +0.0581; cross-minus-same −0.0475 |
+| Identity gain | +0.0785 bits/B opportunity, 95% CI [−0.0764,+0.2585] (17 B opportunities) |
+| Independent recount | PASS (eligible 1,867; early 1,067; middle 405; late 395; outcomes 138; raw RD +0.013478) |
+| Verdict | `plan verdict: inconclusive` |
+
+The preregistered abstention rule triggered (27 primary sessions, 17
+primary outcomes): within session × type, few strata contain both early
+and late A. Placebo and same-type elevations exceed the primary, so an
+early-session lift is neither supported nor refuted.
