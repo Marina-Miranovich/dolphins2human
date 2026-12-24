@@ -5,7 +5,7 @@ needs: A reply forecast that beats each dolphin's own whistle rate and a within-
 ---
 # T02 · Whistle replies
 
-**Stage:** [REPLY](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. Tested on OpenWhistle test sessions (H6, 2026-12-21: supported by the plan's rule, resting on two pairs; [Result 2026-12-21](#result-2026-12-21)), directly read and time-shifted (H10, 2026-12-22: Neo then Dana exchange, Nana then Yosefa inconclusive; [Round three](#round-three-timing-and-direct-reading-h10-2026-12-22)), searched in continuous audio (H14, 2026-12-22: inconclusive—Neo marks Dana nearby in 2019–2020 without preferred order, and Dana is absent in 2021–2024; [H14](#continuous-audio-h14-2026-12-22)), tested with an omnibus multi-scale timing + marks + shadow-bout control across all seven signature types (H16, 2026-12-22: supported on held-out timing beyond tight twins and pair/overlap ablations, marks alone null under tight twins; [Round four](#round-four-omnibus-multi-scale-timing-marks-and-shadow-bout-control-h16-2026-12-22)), and tested for an H15 ending-drop turn-yielding cue (H24, 2026-12-22: failed for a ≥+0.03 cross-type onset lift; [Ending-drop cue](#ending-drop-cue-h24-2026-12-22)), and tested for repetition insistence (H26, 2026-12-22: inconclusive for a ≥+0.03 cross-type onset lift after a repeated signature; [Repetition insistence](#repetition-insistence-h26-2026-12-22)), and tested for SNR audibility (H31, 2026-12-23: inconclusive for a ≥+0.03 cross-type onset lift after a high-SNR signature, with annotation-bias probes live; [SNR audibility](#snr-audibility-h31-2026-12-23)), and tested for duration effort (H32, 2026-12-23: adjusted RD +0.0259 below the +0.03 bar, inconclusive, with any-label placebo and same-type rises keeping dense-stretch annotation live; [Duration effort](#duration-effort-h32-2026-12-23)), and tested for bout initiation (H33, 2026-12-23: adjusted RD −0.0116, inconclusive, interval just covering +0.03; [Bout initiation](#bout-initiation-h33-2026-12-23)).
+**Stage:** [REPLY](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. Tested on OpenWhistle test sessions (H6, 2026-12-21: supported by the plan's rule, resting on two pairs; [Result 2026-12-21](#result-2026-12-21)), directly read and time-shifted (H10, 2026-12-22: Neo then Dana exchange, Nana then Yosefa inconclusive; [Round three](#round-three-timing-and-direct-reading-h10-2026-12-22)), searched in continuous audio (H14, 2026-12-22: inconclusive—Neo marks Dana nearby in 2019–2020 without preferred order, and Dana is absent in 2021–2024; [H14](#continuous-audio-h14-2026-12-22)), tested with an omnibus multi-scale timing + marks + shadow-bout control across all seven signature types (H16, 2026-12-22: supported on held-out timing beyond tight twins and pair/overlap ablations, marks alone null under tight twins; [Round four](#round-four-omnibus-multi-scale-timing-marks-and-shadow-bout-control-h16-2026-12-22)), and tested for an H15 ending-drop turn-yielding cue (H24, 2026-12-22: failed for a ≥+0.03 cross-type onset lift; [Ending-drop cue](#ending-drop-cue-h24-2026-12-22)), and tested for repetition insistence (H26, 2026-12-22: inconclusive for a ≥+0.03 cross-type onset lift after a repeated signature; [Repetition insistence](#repetition-insistence-h26-2026-12-22)), and tested for SNR audibility (H31, 2026-12-23: inconclusive for a ≥+0.03 cross-type onset lift after a high-SNR signature, with annotation-bias probes live; [SNR audibility](#snr-audibility-h31-2026-12-23)), and tested for duration effort (H32, 2026-12-23: adjusted RD +0.0259 below the +0.03 bar, inconclusive, with any-label placebo and same-type rises keeping dense-stretch annotation live; [Duration effort](#duration-effort-h32-2026-12-23)), tested for bout initiation (H33, 2026-12-23: adjusted RD −0.0116, inconclusive, interval just covering +0.03; [Bout initiation](#bout-initiation-h33-2026-12-23)), and tested for chorus diversity (H38, 2026-12-23: adjusted RD −0.0312, inconclusive by abstention, leaning against; [Chorus diversity](#chorus-diversity-h38-2026-12-23)).
 
 ## Whistle order and caller identity (H28, 2026-12-23)
 
@@ -999,3 +999,91 @@ Run the same frozen prior-gap exposure on exhaustively detected
 continuous audio with localized callers, where a 60 s gap is verified
 quiet rather than missing labels, powered ≥80% at +0.03, with the
 same-type repetition contrast pre-registered alongside cross-type onset.
+
+## Chorus diversity (H38, 2026-12-23)
+
+**Question.** Does a signature whistle A preceded in the prior 120 s by
+at least three distinct other signature types predict a different
+signature type B starting 0.5–2.0 s after A ends more often than an A
+preceded by at most one distinct other type, beyond session/type, total
+local activity count, duration/SNR and longer-run history? Chorus/social
+facilitation predicts a positive lift; total local activity (the key
+rival — three distinct types requires at least three other onsets) and
+annotation density predict the same raw sign with no diversity effect.
+
+Plan: [h38-chorus-diversity-plan.md](../../experiments/h38-chorus-diversity-plan.md).
+The original prior-10 s window was amended to 120 s before outcome
+scoring because the 10 s exposure almost never occurs (3 held-out
+exposed; counts only inspected, disclosed in the plan). The branch is to
+be snapshot-pushed (pushed commits: TBD); the original local
+commits will not be in the pushed history and plan/evidence commits may
+land seconds apart, so plan-before-scoring order can't be verified from
+the pushed history. Script:
+[h38_chorus_diversity.py](../../experiments/h38_chorus_diversity.py)
+(S01 `labels.csv` only, revision `1026daf811`). Train sessions fit a
+baseline adjusting for total/same-type/non-signature prior-120 s counts
+(duration/SNR included; diversity itself excluded); validation+test were
+scored once.
+
+**Verdict: inconclusive by the preregistered rules (abstention),
+leaning against chorus diversity.** Held-out eligible 1,958 (121 diverse
+D≥3, 282 D=2, 1,555 sparse D≤1, 150 outcomes; 112 sessions/63 days);
+primary session × A-type strata only 346 opportunities (101 exposed, 245
+comparison, 26 outcomes; 34 strata, 15 sessions, 15 days), so the
+<30-session abstention rule triggered. Pooled rates 11/121 = 9.09% after
+diverse-chorus vs 113/1,555 = 7.27% after sparse-chorus; raw
+within-stratum RD **−0.0016**, adjusted RD **−0.0312**
+(session-bootstrap 95% CI [−0.1082,+0.0313]; day CI [−0.1091,+0.0302];
+permutation p = 0.4225 two-sided, 0.7866 one-sided). The interval just
+covers the +0.03 meaningful-effect bar, so a ≥+3-point diversity lift is
+neither supported nor quite refuted, but the point estimate, dose and
+controls all lean against it.
+
+Dose runs the wrong way for facilitation: mean residuals by diversity
+band are −0.0181 (D=0), +0.0095 (D=1), −0.0096 (D=2), −0.0219 (D≥3),
+while mean total prior-120 s count rises 3.61 → 8.07 → 9.38 → 14.13;
+the continuous slope is −0.0144 per additional distinct type, D=2 vs
+D≤1 is −0.0291 and D≥3 vs D=1 is −0.0664. Latency shows no short-lag
+peak ([0.5,1) −0.0011, [1,1.5) −0.0192, [1.5,2] −0.0131; (2,4] +0.0068,
+(4,8] +0.0545 and placebo (5,10] **+0.0783** are later-window
+elevations), and the pre-window is **+0.1557** — diverse-chorus A simply
+sits inside dense stretches. Same-type onsets fall after diverse A
+(−0.0827), so cross-minus-same is +0.0516, but with a negative primary
+that is composition, not facilitation. Validation (−0.0311) and test
+(−0.0312) agree; leave-one-session (−0.0573 to −0.0138), leave-one-day
+(same) and leave-one-type (−0.0438 without Shy to −0.0192 without Dana)
+ranges stay negative. Pair exclusions (−0.0202 Nana–Yosefa, −0.0175
+Neo–Dana, −0.0086 both, −0.0541 Nana/Yosefa as A or B), no-overlap
+(−0.0268) and clean-turn (−0.0449) stay negative. Exploratory D≥4
+(−0.0450) and D≥2 (−0.0370) agree. B-pool shifts (+30 s +0.0663, +60 s
++0.0519 raw) sit far above the real raw RD −0.0016.
+
+Rival probes: dropping the activity counts moves the estimate only to
+−0.0067 (activity adjustment makes it more negative, not less), and
+activity-matched strata give −0.0449, so total activity does not explain
+a hidden positive diversity effect. Density (−0.0261), session-phase
+(−0.0286), subtype (−0.0337), duration/SNR-quadratic (−0.0314) and
+duration/SNR-matched (−0.0584) sensitivities stay negative; any-label
+placebo is −0.0894 adjusted. Diverse A are longer (0.861 vs 0.811 s) and
+louder (14.08 vs 12.54 dB); first B after them is higher-SNR (17.24 vs
+13.78 dB, n=11) and 10/11 first B types were already in the prior chorus
+(vs 45/113 after sparse A) — composition of who is present, not a timing
+lift. B identity gain is −0.0672 bits/B opportunity (95% CI
+[−0.1985,+0.0754]; top-1 4/26 vs 7/26). Per-type estimates are sparse
+and heterogeneous (Shy +1.0151 on 1 stratum, Dana −0.3531, Neo −0.1456,
+Nikita +0.0475). Planted calibration: a true +0.03 clears the +0.03
+estimate bar in 53% of worlds (SD ≈0.040). Independent plain-loop
+recount passed; two runs identical apart from runtime.
+
+**Strongest limitation.** Only 15 primary sessions and 26 primary-strata
+outcomes: diverse-chorus A is rare in labeled data (the 10 s version
+essentially never occurs), labels are types on one hydrophone, not
+verified callers/listeners, missing B labels are not silence, and a
+120 s labeled chorus mixes social presence with annotation coverage.
+
+### Next test (H38 follow-up)
+
+Run the same frozen D≥3 vs D≤1 prior-120 s exposure, with total-count
+adjustment, on exhaustively detected continuous audio with localized
+callers, where chorus composition is measured rather than label-sampled,
+powered ≥80% at +0.03 with ≥30 primary sessions pre-registered.

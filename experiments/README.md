@@ -1021,3 +1021,47 @@ The estimate is negative with dose running against initiation, but the
 interval just covers the preregistered +0.03 meaningful-effect bar, so a
 ≥+3-point contact-call initiation lift is neither supported nor quite
 refuted on these labels.
+
+## H38 (T02): chorus diversity and next-whistle timing
+
+Plan: [h38-chorus-diversity-plan.md](h38-chorus-diversity-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#chorus-diversity-h38-2026-12-23).
+Needs numpy and pandas, and only `labels.csv` from the OpenWhistle
+classification (unbalanced) export above (revision `1026daf811`;
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`,
+verified by the script). No audio is read and no source files are
+redistributed. The original prior-10 s chorus window was amended to
+120 s before outcome scoring (10 s exposure: 3 held-out exposed; see
+plan amendment).
+
+```sh
+python3 -I experiments/h38_chorus_diversity.py "$D/S01/classification-unbalanced"
+```
+
+About 100 s on one core, deterministic (seed `20261223`; two runs
+identical apart from `runtime_s`). Compares signature whistles preceded
+in the prior 120 s by ≥3 distinct other signature types against those
+preceded by ≤1, within session × A-type strata, for a different type
+starting 0.5–2.0 s after offset. A ridge logistic baseline adjusting for
+total/same-type/non-signature prior-120 s activity counts (the key
+rival), duration and SNR is fitted on train sessions only;
+validation + test are scored once. Prints attrition, primary contrast,
+diversity dose bands, latency, placebo/pre-window/same-type controls,
+B-pool shifts, pair and clean-turn sensitivities, no-activity and
+activity-matching/density/session-phase/subtype/duration-SNR-matching
+probes, identity log-loss, planted calibration, counterexamples, and an
+independent plain-loop recount. Expected:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 4,417; held-out 1,958 (121 diverse D≥3, 282 D=2, 1,555 sparse D≤1, 150 outcomes) |
+| Primary strata | 346 opportunities (101 exposed, 245 comparison, 26 outcomes), 34 strata, 15 sessions, 15 days — abstention triggered (<30 sessions) |
+| Primary raw RD | −0.0016 |
+| Primary adjusted RD | **−0.0312**, session 95% CI [−0.1082,+0.0313], day CI [−0.1091,+0.0302], permutation p = 0.4225 two-sided / 0.7866 one-sided |
+| Validation / test adjusted RD | −0.0311 / −0.0312 |
+| Placebo (5,10] s / pre-window | +0.0783 / +0.1557 |
+| Same-type adjusted RD | −0.0827; cross-minus-same +0.0516 |
+| No-activity / activity-matched RD | −0.0067 / −0.0449 |
+| Identity gain | −0.0672 bits/B opportunity, 95% CI [−0.1985,+0.0754] |
+| Independent recount | PASS (eligible 1,958; diverse 121; D=2 282; sparse 1,555; outcomes 150; raw RD −0.001629) |
+| Verdict | `plan verdict: inconclusive` |
