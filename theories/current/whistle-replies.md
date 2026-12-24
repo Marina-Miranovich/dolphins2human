@@ -1013,7 +1013,7 @@ P(B = P) = 0.565. Adding the frozen recency-weighted partner feature
 log-loss by **−0.0051 bits/opportunity** (session 95% CI
 [−0.0194,+0.0078], day CI [−0.0185,+0.0066]; validation −0.0022, test
 −0.0080; 48 sessions, 37 days), refuting the pre-registered ≥+0.05-bit
-meaningful gain on these labels. Pushed commits: TBD (snapshot-pushed;
+meaningful gain on these labels. Pushed commits: plan `c5bceeb`, script+result `eb2e84e`, record entry to follow (snapshot-pushed;
 original local commits are not in the pushed history and
 plan-before-scoring order can't be verified from it). Plan:
 [experiments/h42-partner-recency-plan.md](../../experiments/h42-partner-recency-plan.md).
