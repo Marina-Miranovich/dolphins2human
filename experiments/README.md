@@ -1391,3 +1391,33 @@ the +0.03 bar but CI covers zero. Dose residuals
 exposure is itself a recent cross-type onset); validation +0.1011,
 test +0.0129; Luna strata +0.1974 vs Neo −0.1472, leave-Luna-out
 −0.0351. Recount PASS; deterministic apart from runtime.
+
+## H48 (T02): session rarity and next-whistle timing
+
+Plan: [h48-session-rarity-plan.md](h48-session-rarity-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#session-rarity-h48-2026-12-24).
+Needs numpy/pandas, only `labels.csv` (revision `1026daf811`, SHA-256
+verified). Exposure: share = prior same-type / prior all signature
+onsets in session before A (prior count ≥20); rare-so-far = share ≤
+train lower tercile (0.2553), common-so-far = share > upper tercile
+(0.6528). Outcome: different type onset 0.5–2.0 s after offset, within
+session strata (amended pre-scoring from session × A-type, which was
+empty), no-share ridge baseline train only.
+
+```sh
+python3 -I experiments/h48_session_rarity.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 738 (275 rare, 104 middle, 359 common, 57 outcomes,
+42 sessions/33 days); primary strata 547 (193/354, 46 outcomes, 20
+sessions/17 days) — abstention triggered (<30 sessions). Pooled
+36/275=13.09% vs 16/359=4.46%; raw RD +0.1043; adjusted RD +0.0409,
+session CI [−0.0222,+0.1208], day CI [−0.0202,+0.1202], permutation
+p=0.1056 two-sided / 0.0527 one-sided: inconclusive by abstention,
+estimate above +0.03 bar but CI covers zero and equal-session RD is
+−0.0129. Dose residuals +0.0140/−0.0276/−0.0105; first-occurrence
+37 held-out, 7 outcomes; placebo +0.0111 but pre-window +0.0392 ≈
+primary and latency grows to (4,8] +0.0637 — rare-so-far A sits in
+already-active, multi-type stretches. Same-type −0.0283,
+cross-minus-same +0.0692; both splits positive (+0.0386/+0.0432);
+identity gain −0.0133 bits. Recount PASS; deterministic apart from runtime.

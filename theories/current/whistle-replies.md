@@ -1616,3 +1616,56 @@ one hydrophone, missing B ≠ silence. Next: frozen since-cross
 exposure on exhaustively detected continuous audio with localized
 callers, ≥80% power at +0.03, Luna/Neo heterogeneity and any-label
 pre-window preregistered. No discovery/progress change.
+
+## Session rarity (H48, 2026-12-24)
+
+Plan: [h48-session-rarity-plan.md](../../experiments/h48-session-rarity-plan.md).
+Pushed commits: plan `ba7ec34`, script+result `49698fa`, record entry to follow (branch snapshot-pushed; original local commits are
+not in the pushed history, so plan-before-scoring order can't be
+verified from it). Script:
+[h48_session_rarity.py](../../experiments/h48_session_rarity.py).
+Amendment disclosed in plan: primary strata session × A-type were
+empty (cumulative share rarely crosses both terciles within one
+session-type; first run crashed before any outcome contrast), amended
+to session strata with A type in baseline before scoring.
+
+Question: does A whose type is rare so far in session (share of prior
+labeled signature onsets ≤ train lower tercile 0.2553, prior count
+≥20) predict a different type starting 0.5–2.0 s after offset vs
+common-so-far A (share >0.6528), beyond session/type/activity/
+duration/SNR/habits? Distinct from H33 bout initiation, H37 same-type
+re-entry and H38 chorus diversity: cumulative composition, not gap
+or diversity.
+
+Result: inconclusive by preregistered abstention, estimate positive.
+Held-out eligible 738 (275 rare, 104 middle, 359 common, 57 outcomes,
+42 sessions/33 days); primary strata 547 (193/354, 46 outcomes, 20
+strata/sessions, 17 days; below 30-session minimum). Pooled
+36/275=13.09% vs 16/359=4.46%; raw RD +0.1043; adjusted RD +0.0409,
+session CI [−0.0222,+0.1208], day CI [−0.0202,+0.1202], permutation
+p=0.1056/0.0527. Estimate clears +0.03 bar but CI covers zero and
+equal-session RD −0.0129 / equal-day −0.0236: a few sessions drive
+the weighted estimate (LOO session +0.0128 to +0.0564). Dose
+residuals +0.0140/−0.0276/−0.0105, middle vs common −0.0443;
+first-occurrence (share=0) 37 held-out, 7 outcomes; continuous slope
+−0.0036 per +0.1 share within session × type; validation +0.0386,
+test +0.0432; pair exclusions +0.0396 to +0.0548; clean-turn +0.0427;
+matched +0.0602; density/phase/subtype/quad +0.0389 to +0.0420.
+
+Rivals live: pre-window +0.0392 ≈ primary and latency rises through
+(2,4] +0.0322 to (4,8] +0.0637 rather than peaking at short lag —
+rare-so-far A is embedded in already-active multi-type stretches
+(any-label placebo −0.0452 and pre −0.0233 go the other way, since
+common A repeats itself: same-type −0.0283, cross-minus-same
++0.0692). Placebo (5,10] +0.0111. Identity gain −0.0133 bits/B.
+Planted +0.03 clears bar 50.5% (SD 0.0290). Recount PASS (all earlier
+boxes scanned), two runs deterministic apart from runtime.
+Counterexample strata in script output.
+
+Strongest limitation: power/strata — only 20 primary sessions, and
+session-so-far share mixes true presence with annotator coverage;
+labels are types on one hydrophone, missing B is not silence.
+
+Next test: frozen share exposure on exhaustively detected continuous
+audio with localized callers, ≥80% power at +0.03, ≥30 primary
+sessions, pre-window contrast pre-registered.
