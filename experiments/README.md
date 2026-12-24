@@ -1021,3 +1021,32 @@ The estimate is negative with dose running against initiation, but the
 interval just covers the preregistered +0.03 meaningful-effect bar, so a
 ≥+3-point contact-call initiation lift is neither supported nor quite
 refuted on these labels.
+
+## H41 (T02): same-type overlap chorus and next-type timing
+
+Tests whether a signature whistle overlapped by another labeled whistle
+of the same type predicts a different type starting 0.5-2.0 s after
+offset ([plan](h41-overlap-chorus-plan.md), [result](../theories/current/whistle-replies.md#same-type-overlap-chorus-h41-2026-12-24)).
+Reads only `labels.csv` from the OpenWhistle export; needs numpy/pandas.
+
+```sh
+python3 -I experiments/h41_overlap_chorus.py "$D/S01/classification-unbalanced"
+```
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 5,171; held-out 2,232 (330 overlap, 1,902 no-overlap, 180 outcomes) |
+| Primary strata | 1,001 opportunities (316 exposed, 685 comparison, 64 outcomes), 72 strata, 51 sessions, 39 days |
+| Primary raw RD | −0.0332 |
+| Primary adjusted RD | **−0.0481**, session 95% CI [−0.0946,−0.0022], day CI [−0.0903,−0.0026], permutation p = 0.0058 two-sided |
+| Validation / test adjusted RD | −0.0232 / −0.0657 |
+| Placebo (5,10] s / any-label placebo | −0.0402 / +0.0092 |
+| Same-type adjusted RD | +0.1427; cross-minus-same −0.1908 |
+| Cross-type-overlap-only vs none | +0.0565 (91 exposed) |
+| Identity gain | −0.1772 bits/B opportunity, 95% CI [−0.3524,−0.0223] |
+| Independent recount | PASS (eligible 2,232; overlap 330; outcomes 180; raw RD −0.033178) |
+| Verdict | `plan verdict: failed` |
+
+Same-type overlap predicts *fewer* different-type onsets and many more
+same-type onsets: chorus/bout continuation or double-labeling, not
+cross-type solicitation. A ≥+3-point lift is refuted on these labels.

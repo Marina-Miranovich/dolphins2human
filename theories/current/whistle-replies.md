@@ -999,3 +999,55 @@ Run the same frozen prior-gap exposure on exhaustively detected
 continuous audio with localized callers, where a 60 s gap is verified
 quiet rather than missing labels, powered ≥80% at +0.03, with the
 same-type repetition contrast pre-registered alongside cross-type onset.
+
+## Same-type overlap chorus (H41, 2026-12-24)
+
+**Verdict: failed.** A signature whistle overlapped by another labeled
+whistle of the same type is followed by a different type *less* often,
+not more: adjusted RD **−0.0481**, session 95% CI [−0.0946,−0.0022],
+day CI [−0.0903,−0.0026], permutation p = 0.0058 two-sided. A ≥+3-point
+same-type-chorus solicitation lift is refuted on these labels.
+
+Plan: [h41-overlap-chorus-plan.md](../../experiments/h41-overlap-chorus-plan.md).
+Pushed commits: TBD (branch snapshot-pushed; original local commits are
+not in the pushed history and plan-before-scoring order can't be
+verified from the pushed history). Script:
+[h41_overlap_chorus.py](../../experiments/h41_overlap_chorus.py).
+Distinct from H4/H4o overlap avoidance (onset placement) and H26
+repetition count: exposure is simultaneous same-type box overlap.
+
+Held-out eligible 2,232 (330 overlap, 1,902 no-overlap, 180 outcomes;
+116 sessions/64 days); primary session×type strata 1,001 opportunities
+(316/685, 64 outcomes, 72 strata, 51 sessions, 39 days), so no
+abstention. Pooled 18/330 = 5.45% vs 162/1,902 = 8.52%; raw RD
+−0.0332. Validation −0.0232, test −0.0657; leave-one-session/day/type
+ranges all negative.
+
+Controls point to same-type continuation/double-labeling, not
+solicitation: dose residuals fall with overlap count (+0.0039 /
+−0.0210 / −0.0809 for 0/1/≥2; count≥2 had 0/55 outcomes), continuous
+slope −0.0545 per unit overlap fraction, latency negative at every bin,
+placebo (5,10] s −0.0402, pre-window +0.0439, same-type outcome
++0.1427 (cross-minus-same −0.1908), any-label placebo +0.0092,
+B-pool shifts +0.0301/+0.0041 vs real raw −0.0332, pair exclusions
+−0.0493..−0.0276, clean-turn −0.0361, density/phase/subtype/matched
+−0.0480/−0.0481/−0.0523/−0.0231, identity gain −0.1772 bits/B.
+Specificity contrast cuts the other way: cross-type-overlap-only A
+(91 exposed) vs no overlap gave +0.0565 — overlapping *another* type
+marks exchanges, overlapping one's *own* type marks a same-type bout.
+Exposed A are longer (0.99 vs 0.81 s) and higher-SNR (14.91 vs
+12.62 dB), consistent with merged/double-labeled contours. Independent
+plain-loop recount (all earlier boxes) PASS; two runs deterministic
+apart from runtime.
+
+**Strongest limitation.** Box overlap is not sound overlap (H10): a
+same-type overlapping pair may be one contour double-labeled, two
+animals, or merged annotation; labels are types on one hydrophone,
+missing B is not silence.
+
+### Next test (H41 follow-up)
+
+Same frozen same-type-overlap exposure on exhaustively detected
+continuous audio with localized callers, where overlapping same-type
+whistles are verified as two sources, powered ≥80% at +0.03, with the
+cross-type-overlap specificity contrast pre-registered.
