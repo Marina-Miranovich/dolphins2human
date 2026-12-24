@@ -1021,3 +1021,30 @@ The estimate is negative with dose running against initiation, but the
 interval just covers the preregistered +0.03 meaningful-effect bar, so a
 ≥+3-point contact-call initiation lift is neither supported nor quite
 refuted on these labels.
+
+## H49 identified-receiver response design + power analysis (2026-12-24)
+
+Preregistered protocol for testing whether an *identified* receiver
+dolphin responds vocally after an *identified* sender whistles:
+continuous multi-hydrophone/tag recordings, detector validated on
+manually checked overlap+quiet portions (recall/precision/caller
+targets frozen), eligible sender call and nearest-present receiver
+defined in advance, response = receiver onset in (offset+0.5,
+offset+2.0] s, uncertain/merged/copy events flagged not counted,
+directional prediction RD ≥ +0.05 beyond receiver baseline + shared
+activity, controls = matched windows, direction reversal, circular
+within-session time-shift (999), placebo (5,10] s; whole sessions held
+out and scored once. Feasibility audit of S01–S12: no ledgered source
+provides identified sender+receiver localization (S01 is types on one
+hydrophone; S04 Sarasota is by-request). Verdict: design ready, test
+not yet runnable; no biological claim. Plan:
+`h49-identified-receiver-plan.md`.
+
+`h49_power_analysis.py` simulates this design (paired response/control
+windows, session+pair random intercepts, cluster-robust SE) — recalculated,
+not carried over from label-level targets. Headline (baseline 0.08,
+effect +0.05, ICC 0.05, 20 eligible events/session): 80% power at
+35 sessions / 700 eligible sender events; 90% at 40 sessions / 800.
+Analytic unclustered check 586 events, simulated ICC≈0 power 0.794
+(PASS). Two runs deterministic apart from runtime (~40 s). Ends
+`plan verdict: inconclusive (design ready, test not yet runnable)`.

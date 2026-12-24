@@ -999,3 +999,38 @@ Run the same frozen prior-gap exposure on exhaustively detected
 continuous audio with localized callers, where a 60 s gap is verified
 quiet rather than missing labels, powered ≥80% at +0.03, with the
 same-type repetition contrast pre-registered alongside cross-type onset.
+
+### Identified-receiver response design (H49, 2026-12-24)
+
+H6–H48 test timing among signature *types* on one hydrophone; none
+identifies a sender or a receiver animal. H49 preregisters the test
+that could: continuous recordings capturing overlaps, detector
+validated on manually checked overlap and quiet portions
+(recall ≥0.90 overall, ≥0.80 overlapping; precision ≥0.90; caller
+accuracy ≥0.90), whistles localized to identified callers, one
+eligible sender call and the nearest verifiably-present receiver
+defined before test data are examined, response = receiver onset in
+(offset+0.5, offset+2.0] s, uncertain-identity/merged-contour/copy
+events flagged and excluded from the primary count. Directional
+prediction: adjusted response RD ≥ +0.05 beyond the receiver's own
+rate/bout state and shared group activity. Controls preserve rates
+and bout structure: matched control windows, direction reversal,
+999 circular within-session time-shifts of the receiver train, and a
+(5,10] s placebo. Whole sessions are held out of development and
+scored once; missed detections and ambiguous/missing events are
+reported by reason. Power was recalculated by simulation for this
+clustered design (session+pair random intercepts): at baseline 0.08,
+effect +0.05, ICC 0.05, 20 eligible events/session, 80% power needs
+35 sessions / 700 eligible sender events (90%: 40 / 800).
+
+Feasibility audit (S01–S12): no ledgered source currently permits the
+test. S01 OpenWhistle is mono, types not animals (Dana/Shy are not
+emitters); S02/S03/S05/S08/S12 lack individual ID; S06/S07 bring no
+open identified recordings; S04 Sarasota has known individuals but is
+by-request and per-event receiver presence/localization is unverified.
+Verdict: **inconclusive — design ready, test not yet runnable**; no
+biological result is claimed and no REPLY check passes. Next step:
+request S04 access with this protocol, asking specifically about
+receiver presence/caller assignment per event, and ask S01 stewards
+whether multi-hydrophone recordings with animal positions exist.
+Pushed commits: TBD (snapshot-push disclosure placeholder).
