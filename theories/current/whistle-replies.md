@@ -999,3 +999,89 @@ Run the same frozen prior-gap exposure on exhaustively detected
 continuous audio with localized callers, where a 60 s gap is verified
 quiet rather than missing labels, powered ≥80% at +0.03, with the
 same-type repetition contrast pre-registered alongside cross-type onset.
+
+## Net sweep direction (H36, 2026-12-23)
+
+**Question.** Does a signature whistle A that ends net higher than it
+started — strongly upsweeping relative to its own type — predict a
+different signature type B starting 0.5–2.0 s after A ends more often
+than a relatively downsweeping A, beyond session/type/activity/duration/
+SNR/habits? Rising-contour solicitation predicts a positive lift;
+falling-contour turn-yielding (the H15/H24 ending-drop family) predicts
+the opposite; contour measurement/subtype mix can mimic either.
+
+Plan: [h36-net-sweep-plan.md](../../experiments/h36-net-sweep-plan.md).
+Pushed commits: TBD (branch snapshot-pushed; original local commits are
+not in the pushed history and plan/evidence commits may land seconds
+apart, so plan-before-scoring order can't be verified from pushed
+history). Script:
+[h36_net_sweep.py](../../experiments/h36_net_sweep.py)
+(S01 `labels.csv` + `f0.csv`, revision `1026daf811`). Net sweep is the
+last-quarter minus first-quarter median pitch of the H15-cleaned 20 ms
+contour; terciles frozen within type on train (Shy overall fallback).
+Train sessions fit a no-net-sweep baseline (duration/SNR/activity
+included); validation+test were scored once.
+
+**Verdict: inconclusive by the preregistered rules, estimate at zero.**
+Held-out eligible 1,820 (627 upsweeping, 589 middle, 604 downsweeping,
+145 outcomes; 113 sessions/64 days); primary session × A-type strata 982
+opportunities (498 exposed, 484 comparison, 74 outcomes; 134 strata, 73
+sessions, 52 days). Pooled rates 52/627 = 8.29% after upsweeping vs
+54/604 = 8.94% after downsweeping; raw within-stratum RD **−0.0041**,
+adjusted RD **+0.0007** (session-bootstrap 95% CI [−0.0269,+0.0276];
+day CI [−0.0260,+0.0264]; permutation p = 0.9661 two-sided, 0.4767
+one-sided). The interval excludes the +0.03 meaningful-effect bar, but
+the frozen failed rule also requires RD ≤ 0, so this is inconclusive,
+not failed — while ruling out a ≥+3-point lift at the stated precision.
+
+Dose is non-monotone: mean residuals −0.0027 (downsweeping), −0.0213
+(middle), −0.0047 (upsweeping); middle vs downsweeping adjusted RD
+−0.0071; continuous slope −0.0026 per +3 semitones. Latency shows no
+short-lag peak ([0.5,1) +0.0021, [1,1.5) −0.0069, [1.5,2] +0.0005;
+(2,4] −0.0048, (4,8] −0.0165, placebo (5,10] −0.0130, pre-window
+−0.0188). Same-type onsets rise after upsweeping A (+0.0289), so
+cross-minus-same is **−0.0283**: an upsweeping A tends to repeat its own
+type rather than draw another type in 0.5–2.0 s. Validation (−0.0054)
+and test (+0.0086) disagree in sign; leave-one-session (−0.0054 to
++0.0043), leave-one-day (−0.0054 to +0.0063), and leave-one-type
+(−0.0128 without Luna to +0.0121 without Nikita) ranges straddle zero.
+Pair exclusions: Nana–Yosefa −0.0006, Neo–Dana +0.0155, both +0.0145,
+Nana/Yosefa as A or B −0.0144; no-overlap −0.0022, clean-turn +0.0018.
+Exploratory definitions agree near zero (overall terciles −0.0092,
+median split −0.0069, quartile +0.0083, first/last-100 ms +0.0063,
+`f0_conf ≥ 0.5` −0.0006; [0.5,4] s window −0.0120). B-pool shifts
+(+30 s −0.0078, +60 s +0.0232 raw) bracket the real raw RD.
+
+Bias probes stay near zero: any-label placebo −0.0463 and any-label
+pre-window −0.0345 (upsweeping A sit in quieter labeled stretches, not
+denser ones), density (−0.0000), session-phase (+0.0006), subtype
+(−0.0008), duration/SNR-quadratic (+0.0008), and duration/SNR-matched
+(−0.0068) sensitivities; ending-drop-adjusted (+0.0147), FM-extent-
+adjusted (+0.0075), and start-pitch-adjusted (+0.0045) baselines move
+the estimate up but nowhere near +0.03. Net sweep is strongly entangled
+with the H24 cue: ending-drop share is 0.203 after upsweeping A vs 0.882
+after downsweeping A, and FM extent averages 9.49 vs 11.28 st.
+Upsweeping A are slightly longer (0.875 vs 0.847 s) and quieter (12.56
+vs 14.01 dB); first B after them is longer (0.90 vs 0.82 s) and
+lower-SNR (13.30 vs 15.98 dB), with the same SNR gap in the placebo
+window. B identity gain is −0.1202 bits/B opportunity (95% CI
+[−0.1950,−0.0329]; top-1 38/74 vs 39/74): knowing sweep arm makes
+which-B prediction worse. Per-type estimates are heterogeneous and
+sparse (Yosefa +0.1734, Dana −0.1777, Nana −0.1090, Nikita −0.1031 on
+few strata; Luna +0.0154 and Neo +0.0093 on the most strata; Shy has no
+primary strata). Planted calibration: a true +0.03 clears the +0.03
+estimate bar in 52% of worlds (SD ≈0.018). Independent plain-loop
+recount passed; two runs identical apart from runtime.
+
+**Strongest limitation.** Net sweep from `f0.csv` mixes true contour
+shape, subtype, truncated/merged boxes, and tracker error (H21 audit),
+and is near-collinear with the ending-drop cue; labels are types on one
+hydrophone, not verified callers/listeners, and a missing B label is not
+silence.
+
+### Next test (H36 follow-up)
+
+Run the same frozen net-sweep tercile exposure on exhaustively detected
+continuous audio with localized callers and independently traced
+contours, powered ≥80% at +0.03, with the same-type repetition contrast
+and ending-drop adjustment pre-registered alongside cross-type onset.

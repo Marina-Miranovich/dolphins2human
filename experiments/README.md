@@ -1021,3 +1021,53 @@ The estimate is negative with dose running against initiation, but the
 interval just covers the preregistered +0.03 meaningful-effect bar, so a
 ≥+3-point contact-call initiation lift is neither supported nor quite
 refuted on these labels.
+
+## H36 (T02): net sweep direction and next-whistle timing
+
+Plan: [h36-net-sweep-plan.md](h36-net-sweep-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#net-sweep-direction-h36-2026-12-23).
+Needs numpy and pandas, and `labels.csv` + `f0.csv` from the OpenWhistle
+classification (unbalanced) export above (revision `1026daf811`;
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`,
+`f0.csv` SHA-256 `0b4cf15fe25432582b505ef7a6386d3f6d9af58f02cf4a48f48bc64ca643b3cb`,
+both verified by the script). No audio is read and no source files are
+redistributed.
+
+```sh
+python3 -I experiments/h36_net_sweep.py "$D/S01/classification-unbalanced"
+```
+
+About 340 s on one core, deterministic (seed `20261223`; two runs
+identical apart from `runtime_s`). Net sweep is the last-quarter minus
+first-quarter median pitch (semitones) of the H15-causally-cleaned 20 ms
+contour. Compares strongly upsweeping signature whistles (above their
+type's train upper tercile; Shy uses overall fallback cuts) against
+downsweeping ones (at/below lower tercile), within session × A-type
+strata, for a different type starting 0.5–2.0 s after offset. A
+no-net-sweep ridge logistic baseline (duration/SNR/activity included) is
+fitted on train sessions only; validation + test are scored once. Prints
+attrition, primary contrast, tercile dose, latency, placebo/pre-window/
+same-type controls, B-pool shifts, pair and clean-turn sensitivities,
+density/session-phase/subtype/duration-SNR-matching and
+ending-drop/FM-extent/start-pitch-adjusted probes, identity log-loss,
+planted calibration, counterexamples, and an independent plain-loop
+recount (own contour cleaning and terciles). Expected:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 4,286; held-out 1,820 (627 upsweeping, 589 middle, 604 downsweeping, 145 outcomes) |
+| Primary strata | 982 opportunities (498 exposed, 484 comparison, 74 outcomes), 134 strata, 73 sessions, 52 days |
+| Primary raw RD | −0.0041 |
+| Primary adjusted RD | **+0.0007**, session 95% CI [−0.0269,+0.0276], day CI [−0.0260,+0.0264], permutation p = 0.9661 two-sided / 0.4767 one-sided |
+| Validation / test adjusted RD | −0.0054 / +0.0086 |
+| Placebo (5,10] s / any-label placebo | −0.0130 / −0.0463 |
+| Same-type adjusted RD | +0.0289; cross-minus-same −0.0283 |
+| Ending-drop / FM-extent / start-pitch adjusted | +0.0147 / +0.0075 / +0.0045 |
+| Identity gain | −0.1202 bits/B opportunity, 95% CI [−0.1950,−0.0329] |
+| Independent recount | PASS (eligible 1,820; upsweeping 627; middle 589; downsweeping 604; outcomes 145; raw RD −0.004118) |
+| Verdict | `plan verdict: inconclusive` |
+
+The estimate is essentially zero and the interval excludes the
+preregistered +0.03 meaningful-effect bar, but the frozen failed rule
+also requires RD ≤ 0, so the verdict is inconclusive rather than failed:
+no ≥+3-point net-upsweep solicitation lift is visible on these labels.
