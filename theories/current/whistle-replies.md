@@ -999,3 +999,55 @@ Run the same frozen prior-gap exposure on exhaustively detected
 continuous audio with localized callers, where a 60 s gap is verified
 quiet rather than missing labels, powered ≥80% at +0.03, with the
 same-type repetition contrast pre-registered alongside cross-type onset.
+
+## Contour complexity (H47, 2026-12-24)
+
+Question: does A with many f0 direction changes (zigzag reversal
+count, 0.5-semitone hysteresis on the H15-cleaned 20 ms contour,
+`f0_conf ≥ 0.2`, train within-type upper tercile) predict a different
+type B starting 0.5–2.0 s after offset, beyond session/type/activity/
+duration/SNR/FM extent/habits? Distinct from H35 unsigned extent,
+H36 signed net sweep, H24 ending drop: reversals regardless of range
+or net direction. Plan: `experiments/h47-contour-complexity-plan.md`;
+script `experiments/h47_contour_complexity.py`; S01 classification
+unbalanced revision `1026daf811`, CC BY 4.0.
+
+Result: **failed**. Held-out eligible 1,786 (355 complex, 55 middle,
+1,376 simple, 142 outcomes; 113 sessions/64 days); primary strata
+1,301 (327/974, 91 outcomes; 129 strata, 72 sessions, 46 days).
+Pooled 36/355 = 10.14% vs 98/1,376 = 7.12%, raw RD +0.0136, but
+adjusted RD **−0.0119**, session CI [−0.0416,+0.0249], day CI
+[−0.0406,+0.0244], permutation p=0.4907 two-sided. Preregistered
+failure rule fired: a ≥+3-point complexity lift is refuted on these
+labels. No abstention.
+
+Trying to break it: dose non-monotone (residuals simple −0.0103,
+middle −0.0418, complex −0.0088; middle vs simple −0.0606);
+continuous slope −0.0014 per +3 reversals; latency rises at (2,4]/
+(4,8] s (+0.0235/+0.0288), not short lag; placebo +0.0179, pre
++0.0047, any-label placebo +0.0282; same-type +0.0170,
+cross-minus-same −0.0289; validation +0.0327 vs test −0.0540;
+pair exclusions −0.0242..+0.0016; clean-turn −0.0176; conf ≥0.3
+−0.0295; hysteresis 0.25/1.0 st −0.0093/−0.0167; subtype −0.0082;
+duration/SNR/FM-matched −0.0004; identity gain −0.0727 bits/B.
+Equal-session/day RDs positive (+0.0134/+0.0353) — weighting
+sensitivity noted, primary estimator preregistered.
+
+Counterexamples: Luna strata drive the negative (per-type −0.0274,
+n=715) while Neo/Dana are positive (+0.0295/+0.0319); most negative
+stratum Exp_13_Dec_2019_1245pm Luna diff −0.0803.
+
+Limits: reversal count mixes rendition complexity with tracker
+jitter/harmonics/merged contours (H21); discrete counts make
+terciles uneven and Luna/Neo/Nikita fell back to overall cuts (1,1),
+so "complex" is ≥2 reversals vs ≤1 for most types; labels are types
+on one hydrophone, missing B is not silence. Independent recount
+PASS after it caught a float-quantile cut bug (Yosefa upper cut
+0.9999999999999432 vs exact 1.0, 18 clips mis-armed); cuts rounded,
+primary moved −0.0157 → −0.0119, verdict unchanged. Two runs
+deterministic apart from runtime.
+
+Next test: same frozen zigzag exposure on exhaustively detected
+continuous audio with localized callers, ≥80% power at +0.03,
+any-label placebo preregistered. No discovery changed; no progress
+change. Pushed commits: TBD (snapshot-push disclosure placeholder).

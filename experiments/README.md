@@ -1021,3 +1021,41 @@ The estimate is negative with dose running against initiation, but the
 interval just covers the preregistered +0.03 meaningful-effect bar, so a
 ≥+3-point contact-call initiation lift is neither supported nor quite
 refuted on these labels.
+
+## H47 (T02): contour complexity and next-whistle timing
+
+Plan: `experiments/h47-contour-complexity-plan.md`. Script:
+`experiments/h47_contour_complexity.py`. Run:
+
+```sh
+python3 -I experiments/h47_contour_complexity.py "$D/S01/classification-unbalanced"
+```
+
+Compares signature A with many f0 direction changes (zigzag count,
+0.5-semitone hysteresis, H15-cleaned 20 ms contour, `f0_conf ≥ 0.2`;
+train within-type upper tercile) against few (lower tercile), within
+session × A-type strata, for a different type starting 0.5–2.0 s after
+offset. No-complexity ridge baseline (duration/SNR/FM extent/activity)
+fitted on train; validation+test scored once. Prints dose, latency,
+placebo/pre/same-type, shifts, pair/clean-turn, hysteresis/confidence
+sensitivities, density/subtype/matched probes, identity, calibration,
+counterexamples, independent recount (all earlier boxes scanned).
+
+| Check | Expected |
+| --- | --- |
+| Eligible held-out | 1,786 (355 complex, 55 middle, 1,376 simple, 142 outcomes), 113 sessions/64 days |
+| Primary strata | 1,301 (327/974, 91 outcomes), 129 strata, 72 sessions, 46 days |
+| Pooled | 36/355 = 10.14% vs 98/1,376 = 7.12%; raw RD +0.0136 |
+| Adjusted RD | **−0.0119**, session CI [−0.0416,+0.0249], day CI [−0.0406,+0.0244], p=0.4907 two-sided |
+| Validation / test | +0.0327 / −0.0540 |
+| Placebo / any-label placebo | +0.0179 / +0.0282 |
+| Same-type | +0.0170; cross-minus-same −0.0289 |
+| Identity gain | −0.0727 bits/B |
+| Recount | PASS |
+| Verdict | `plan verdict: failed` |
+
+A ≥+3-point complexity lift is refuted on these labels (RD ≤0, CI
+upper <+0.03). Discrete counts make terciles uneven (middle n=55);
+Luna/Neo/Nikita used overall fallback cuts (1,1). Recount caught a
+float-quantile cut bug (Yosefa hi cut 0.9999999999999432); cuts are
+rounded and the fix is disclosed in the theory section.
