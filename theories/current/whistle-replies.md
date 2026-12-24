@@ -5,7 +5,7 @@ needs: A reply forecast that beats each dolphin's own whistle rate and a within-
 ---
 # T02 · Whistle replies
 
-**Stage:** [REPLY](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. Tested on OpenWhistle test sessions (H6, 2026-12-21: supported by the plan's rule, resting on two pairs; [Result 2026-12-21](#result-2026-12-21)), directly read and time-shifted (H10, 2026-12-22: Neo then Dana exchange, Nana then Yosefa inconclusive; [Round three](#round-three-timing-and-direct-reading-h10-2026-12-22)), searched in continuous audio (H14, 2026-12-22: inconclusive—Neo marks Dana nearby in 2019–2020 without preferred order, and Dana is absent in 2021–2024; [H14](#continuous-audio-h14-2026-12-22)), tested with an omnibus multi-scale timing + marks + shadow-bout control across all seven signature types (H16, 2026-12-22: supported on held-out timing beyond tight twins and pair/overlap ablations, marks alone null under tight twins; [Round four](#round-four-omnibus-multi-scale-timing-marks-and-shadow-bout-control-h16-2026-12-22)), and tested for an H15 ending-drop turn-yielding cue (H24, 2026-12-22: failed for a ≥+0.03 cross-type onset lift; [Ending-drop cue](#ending-drop-cue-h24-2026-12-22)), and tested for repetition insistence (H26, 2026-12-22: inconclusive for a ≥+0.03 cross-type onset lift after a repeated signature; [Repetition insistence](#repetition-insistence-h26-2026-12-22)), and tested for SNR audibility (H31, 2026-12-23: inconclusive for a ≥+0.03 cross-type onset lift after a high-SNR signature, with annotation-bias probes live; [SNR audibility](#snr-audibility-h31-2026-12-23)), and tested for duration effort (H32, 2026-12-23: adjusted RD +0.0259 below the +0.03 bar, inconclusive, with any-label placebo and same-type rises keeping dense-stretch annotation live; [Duration effort](#duration-effort-h32-2026-12-23)), and tested for bout initiation (H33, 2026-12-23: adjusted RD −0.0116, inconclusive, interval just covering +0.03; [Bout initiation](#bout-initiation-h33-2026-12-23)).
+**Stage:** [REPLY](../../README.md#what-can-one-dolphin-tell-another). **Status:** open. Tested on OpenWhistle test sessions (H6, 2026-12-21: supported by the plan's rule, resting on two pairs; [Result 2026-12-21](#result-2026-12-21)), directly read and time-shifted (H10, 2026-12-22: Neo then Dana exchange, Nana then Yosefa inconclusive; [Round three](#round-three-timing-and-direct-reading-h10-2026-12-22)), searched in continuous audio (H14, 2026-12-22: inconclusive—Neo marks Dana nearby in 2019–2020 without preferred order, and Dana is absent in 2021–2024; [H14](#continuous-audio-h14-2026-12-22)), tested with an omnibus multi-scale timing + marks + shadow-bout control across all seven signature types (H16, 2026-12-22: supported on held-out timing beyond tight twins and pair/overlap ablations, marks alone null under tight twins; [Round four](#round-four-omnibus-multi-scale-timing-marks-and-shadow-bout-control-h16-2026-12-22)), and tested for an H15 ending-drop turn-yielding cue (H24, 2026-12-22: failed for a ≥+0.03 cross-type onset lift; [Ending-drop cue](#ending-drop-cue-h24-2026-12-22)), and tested for repetition insistence (H26, 2026-12-22: inconclusive for a ≥+0.03 cross-type onset lift after a repeated signature; [Repetition insistence](#repetition-insistence-h26-2026-12-22)), and tested for SNR audibility (H31, 2026-12-23: inconclusive for a ≥+0.03 cross-type onset lift after a high-SNR signature, with annotation-bias probes live; [SNR audibility](#snr-audibility-h31-2026-12-23)), and tested for duration effort (H32, 2026-12-23: adjusted RD +0.0259 below the +0.03 bar, inconclusive, with any-label placebo and same-type rises keeping dense-stretch annotation live; [Duration effort](#duration-effort-h32-2026-12-23)), and tested for bout initiation (H33, 2026-12-23: adjusted RD −0.0116, inconclusive, interval just covering +0.03; [Bout initiation](#bout-initiation-h33-2026-12-23)), and tested for FM extent (H35, 2026-12-23: adjusted RD +0.0068, inconclusive, any-label placebo larger than the primary; [FM extent](#fm-extent-h35-2026-12-23)), and tested for chorus diversity (H38, 2026-12-23: adjusted RD −0.0312, inconclusive by abstention, leaning against; [Chorus diversity](#chorus-diversity-h38-2026-12-23)).
 
 ## Whistle order and caller identity (H28, 2026-12-23)
 
@@ -1000,6 +1000,676 @@ continuous audio with localized callers, where a 60 s gap is verified
 quiet rather than missing labels, powered ≥80% at +0.03, with the
 same-type repetition contrast pre-registered alongside cross-type onset.
 
+## Pitch height (H34, 2026-12-23)
+
+**Question.** Does a signature whistle A whose median f0 (frames with
+`f0_conf >= 0.2`, at least 5 frames) is in its type's train upper tercile
+predict a different signature type B starting 0.5–2.0 s after A ends more
+often than A in the lower tercile, beyond session/type/local
+activity/duration/SNR/repetition? Pitch-height salience predicts a
+positive lift; subtype/identity marking and tracker/annotation
+measurement are the strongest rivals.
+
+Plan: [h34-pitch-height-plan.md](../../experiments/h34-pitch-height-plan.md).
+Pushed commits: plan `0aa30e2`, script+result `65db3ff`, record entry to follow. Snapshot-pushed: the branch is snapshot-pushed, so plan-before-scoring
+order can't be verified from the snapshot-pushed history. Script:
+[h34_pitch_height.py](../../experiments/h34_pitch_height.py)
+(S01 `labels.csv` + `f0.csv`, revision `1026daf811`). Train sessions fit
+the tercile cuts (Shy used the overall fallback) and a no-pitch baseline
+(duration/SNR included); validation+test were scored once.
+
+**Verdict: failed by the preregistered rules for a meaningful
+pitch-height effect.** Held-out eligible 1,958 (613 high, 611 middle,
+734 low, 155 outcomes; 115 sessions/64 days); primary session × A-type
+strata 1,039 opportunities (472 exposed, 567 comparison, 69 outcomes;
+140 strata, 79 sessions, 51 days). Pooled rates 45/613 = 7.34% after
+high vs 62/734 = 8.45% after low; raw within-stratum RD **−0.0017**,
+adjusted RD **−0.0051** (session-bootstrap 95% CI [−0.0367,+0.0258];
+day CI [−0.0369,+0.0300]; permutation p = 0.7636 two-sided, 0.6158
+one-sided). The estimate is at/below zero and the session interval's
+upper bound sits below the +0.03 meaningful-effect bar, so a ≥+3-point
+pitch-height lift is refuted on these labels; smaller effects are not.
+
+Controls run against salience: dose residuals fall with pitch (low
++0.0003, middle −0.0059, high −0.0144) and the continuous slope is
+−0.0045 per semitone. Latency is near zero at short lags ([0.5,1)
+−0.0032, [1,1.5) −0.0023, [1.5,2] +0.0073; (2,4] −0.0045, (4,8]
+−0.0184), placebo (5,10] −0.0137, pre-window −0.0382. Same-type onsets
+rise after high A (+0.0390), so cross-minus-same is **−0.0441**: a
+higher rendition tends to be followed by its own type, not another.
+Validation (−0.0197) and test (+0.0095) disagree in sign;
+leave-one-session (−0.0107 to +0.0013), leave-one-day (−0.0112 to
++0.0025), and leave-one-type (−0.0292 without Neo to +0.0051 without
+Yosefa) ranges stay near zero. Pair exclusions give −0.0021
+(Nana–Yosefa), −0.0031 (Neo–Dana), −0.0002 (both), −0.0010 (Nana/Yosefa
+as A or B); no-overlap +0.0066, clean-turn −0.0061. Exploratory variants
+agree (overall terciles −0.0572, median split −0.0007, quartiles
+−0.0023, `f0_conf` 0.1/0.3 −0.0145/−0.0072, mean f0 −0.0159,
+`f0_ok`-only −0.0051). B-pool shifts (+30 s +0.0074, +60 s +0.0081 raw)
+sit above the real raw RD.
+
+Bias probes do not rescue salience: any-label placebo adjusted RD is
++0.0062 with any-label pre-window −0.0573, density (−0.0054),
+session-median-pitch/SNR (−0.0046), and subtype-adjusted (−0.0023)
+baselines leave the estimate negative. First B after high A is
+higher-pitched (11,932 vs 11,326 Hz; placebo window 11,816 vs
+11,034 Hz), so pitch clusters in time regardless of the reply window —
+consistent with session/subtype pitch drift, not a reply cue. B
+identity gain is +0.1040 bits/B opportunity (95% CI [−0.0205,+0.2401];
+top-1 35/69 vs 38/69), interval covering zero. Per-type estimates are
+heterogeneous and sparse (Dana −0.3618 on 8 strata, Nana +0.1215,
+Yosefa −0.1443, Neo +0.0422, Luna −0.0070 on the most strata). Planted
+calibration: a true +0.03 clears the +0.03 estimate bar in 56% of
+worlds (SD ≈0.020). Independent plain-loop recount passed (overlap
+scan checks all earlier boxes); two runs identical apart from runtime.
+
+**Strongest limitation.** Median f0 from `f0.csv` mixes rendition pitch
+with subtype mix and tracker octave/harmonic error (H21); labels are
+types on one hydrophone, not verified callers/listeners, and a missing
+B label is not silence. The day-bootstrap interval just reaches +0.03,
+so the refutation rests on the preregistered session interval.
+
+### Next test (H34 follow-up)
+
+Run the same frozen median-f0 tercile exposure on exhaustively detected
+continuous audio with localized callers and independently tracked
+contours, powered ≥80% at +0.03, with the same-type repetition contrast
+pre-registered alongside cross-type onset.
+
+## FM extent (H35, 2026-12-23)
+
+**Question.** Does a signature whistle A with a wide frequency-modulation
+extent — robust f0 range (95th−5th percentile of the H15-cleaned 20 ms
+contour, semitones, `f0_conf ≥ 0.2`) in its type's train upper tercile —
+predict a different signature type B starting 0.5–2.0 s after A ends more
+often than a narrow-extent A at or below the lower tercile cut, beyond
+session/type/duration/SNR/local activity? An exaggerated, effortful
+rendition as solicitation predicts a positive lift; tracker/annotation
+artefact (f0 jumps, harmonics, a second whistle in A's box, dense-stretch
+labeling) predicts any-label and neighbour-SNR elevation instead. Unsigned
+extent is distinct from H24's ending drop and from a signed net sweep.
+
+Plan: [h35-fm-extent-plan.md](../../experiments/h35-fm-extent-plan.md).
+Pushed commits: plan `efbdf1c`, script+result `5218f68`, record entry to follow. The branch was snapshot-pushed, so the original local commits are not in the pushed history and plan-before-scoring order can't be verified from the pushed history.
+Script: [h35_fm_extent.py](../../experiments/h35_fm_extent.py) (S01
+`labels.csv` + `f0.csv`, revision `1026daf811`). Train sessions fit tercile
+cuts and a no-extent baseline (duration/SNR/activity included);
+validation+test were scored once. No type needed the overall-cut fallback.
+
+**Verdict: inconclusive by the preregistered rules.** Held-out eligible
+1,786 (557 wide, 551 middle, 678 narrow, 142 outcomes; 113 sessions/64
+days); primary session × A-type strata 887 opportunities (436 exposed,
+451 comparison, 55 outcomes; 115 strata, 73 sessions, 52 days). Pooled
+rates 56/557 = 10.05% after wide vs 45/678 = 6.64% after narrow; raw
+within-stratum RD **+0.0194**, adjusted RD **+0.0068** (session-bootstrap
+95% CI [−0.0278,+0.0408]; day CI [−0.0238,+0.0389]; permutation
+p = 0.6948 two-sided, 0.3466 one-sided). The interval covers both zero and
+the +0.03 meaningful-effect bar, so a ≥+3-point solicitation lift is
+neither supported nor refuted. Equal-session RD is −0.0214 and equal-day
+−0.0085: the positive weighted estimate rests on larger strata.
+
+Dose is weak: mean residuals −0.0147 (narrow), −0.0155 (middle), +0.0001
+(wide); middle-vs-narrow adjusted RD +0.0220 exceeds wide-vs-narrow, and
+the continuous slope is only +0.0039 per +3 st. Latency has no clean
+short-lag peak ([0.5,1) +0.0107, [1,1.5) −0.0133, [1.5,2] +0.0177,
+(2,4] +0.0105); placebo (5,10] +0.0068 equals the primary and pre-window
+is +0.0056. Same-type onsets fall after wide A (−0.0330), so
+cross-minus-same is +0.0398 — the one control favouring a cross-type
+reading. Validation (+0.0150) and test (−0.0002) disagree; leave-one-
+session (+0.0010 to +0.0132), day (+0.0009 to +0.0122), and type
+(+0.0009 without Dana to +0.0121 without Luna) ranges stay positive but
+small. Pair exclusions: Nana–Yosefa +0.0033, Neo–Dana −0.0056, both
+−0.0096; no-overlap +0.0140, clean-turn −0.0087. B-pool +30 s shift raw
+RD (+0.0331) exceeds the real raw RD; +60 s is −0.0205.
+
+Bias probes keep the artefact rival live: any-label placebo adjusted RD
+is **+0.0463**, nearly seven times the primary, any-label pre-window
++0.0217, and first-B SNR is higher after wide A (15.03 vs 12.06 dB;
+placebo window 16.18 vs 12.03 dB) — wide measured extent travels with
+clearer, denser labeled stretches. Density (+0.0068), session-median
+(+0.0059), subtype (+0.0067), and duration²/SNR² (+0.0062) baselines
+barely move the estimate, but duration/SNR-tercile matched strata flip it
+to −0.0010. Stricter f0 variants stay small-positive (conf ≥0.3 +0.0094,
+conf ≥0.1 +0.0126, 90th−10th +0.0052; `f0_ok`-only identical to primary
+because every eligible A is `f0_ok`), while raw max−min extent (−0.0048),
+overall terciles (−0.0215), and top-vs-bottom quartile (−0.0091) go
+negative. B identity gain is −0.0756 bits/B opportunity (95% CI
+[−0.2011,+0.0749]; top-1 28/55 baseline vs 26/55 exposed). Per-type
+estimates are sparse and heterogeneous (Dana +0.1834 on 8 strata, Luna
++0.0009 on 38, Yosefa −0.0684, Shy −0.9419 on 1 stratum). Planted
+calibration: a true +0.03 clears the +0.03 estimate bar in 48% of worlds
+(SD ≈0.023). Independent plain-loop recount (own f0 extent, all earlier
+boxes) passed; two runs identical apart from runtime.
+
+**Strongest limitation.** Measured extent on one hydrophone mixes true
+rendition width with tracker error (H21 audit), harmonics, merged
+contours, and annotator selection; labels are types, not verified
+callers/listeners, and a missing B label is not silence. Only 55
+primary-strata outcomes leave the interval covering +0.03.
+
+### Next test (H35 follow-up)
+
+Run the same frozen extent-tercile exposure on exhaustively detected
+continuous audio with localized callers and independently traced contours,
+where detection completeness and contour quality do not depend on clip
+clarity, powered ≥80% at +0.03, with the any-label placebo contrast
+pre-registered alongside cross-type onset.
+
+## Same-type re-entry (H37, 2026-12-23)
+
+**Question.** Does a signature whistle A whose previous same-type
+labeled onset was ≥60 s earlier — while another signature type was
+labeled within the prior 60 s, so the session was active and A is a
+re-entry rather than a bout opening — predict a different signature
+type B starting 0.5–2.0 s after A ends more often than an A whose
+previous same-type onset was 10–60 s earlier (also with another type
+labeled in the prior 60 s), beyond session/type/duration/SNR/recent
+other-type activity/longer-run activity? A returning-caller account
+predicts a positive lift; a peripheral/drifting caller predicts the
+opposite; annotation coverage of the same type can mimic re-entry.
+Distinct from H26 (same-type count in prior 10 s) and H33 (no labeled
+signature onset of any type in prior 60 s).
+
+Plan: [h37-same-type-reentry-plan.md](../../experiments/h37-same-type-reentry-plan.md).
+Pushed commits: plan `7f98551`, script+result `e557ae0`, record entry to follow. The
+branch was snapshot-pushed, so the original local commits are not in
+the pushed history and the plan and evidence commits landed seconds
+apart; plan-before-scoring order therefore can't be verified from the
+pushed history. Script:
+[h37_same_type_reentry.py](../../experiments/h37_same_type_reentry.py)
+(S01 `labels.csv` only, revision `1026daf811`). Train sessions fit a
+no-same-type-gap baseline (duration/SNR and recent other-type activity
+included); validation+test were scored once.
+
+**Verdict: inconclusive by the preregistered rules — the abstention
+rule triggered.** Held-out eligible 788 (149 re-entry, 164 recent-same,
+475 with same-type gap <10 s, 69 outcomes; 82 sessions/52 days);
+primary session × A-type strata only 148 opportunities (58 exposed,
+90 comparison, 16 outcomes; 40 strata, 27 sessions, 24 days), below
+the preregistered minima (30 sessions, 100 exposed, 20 outcomes).
+Pooled rates 17/149 = 11.41% after re-entry vs 19/164 = 11.59% after
+recent-same; raw within-stratum RD **+0.0016**, adjusted RD
+**−0.0105** (session-bootstrap 95% CI [−0.0931,+0.0723]; day CI
+[−0.0939,+0.0721]; permutation p = 0.8350 two-sided, 0.5766
+one-sided). The interval covers both zero and +0.03 with room to
+spare, so a ≥+3-point re-entry lift is neither supported nor refuted;
+the design is underpowered on these labels (planted calibration: a
+true +0.03 clears the +0.03 estimate bar in only 42% of worlds,
+SD ≈0.058).
+
+Controls give no rescue and mostly lean against: dose residual means
+by same-type-gap band are −0.0097 (<2 s), −0.0291 ([2,10) s), +0.0115
+([10,60) s), −0.0289 (≥60 s), and the continuous slope is −0.0066 per
+doubling of same-type gap. Latency has no short-lag peak ([0.5,1)
+−0.0005, [1,1.5) −0.0419, [1.5,2] +0.0198; placebo (5,10] +0.0379 and
+any-label placebo +0.0302 exceed the primary). Same-type onsets rise
+after re-entry A (+0.0274), so cross-minus-same is **−0.0379**.
+Validation (+0.0195) and test (−0.0449) disagree in sign;
+leave-one-session (−0.0319 to +0.0085) and leave-one-type (−0.0261
+without Yosefa to +0.0019 without Luna) ranges cross zero. Pair
+exclusions: −0.0175 (Nana–Yosefa), +0.0017 (Neo–Dana), −0.0035
+(both), −0.0581 excluding Nana/Yosefa as A or B; no-overlap −0.0309,
+clean-turn +0.0052. Exploratory thresholds are more negative (30 s:
+−0.0494; 120 s: −0.0645), and dropping the active-session requirement
+gives −0.0091, close to H33's bout-initiation estimate. B-pool shifts
+(+30 s −0.0765, +60 s −0.0983 raw) sit below the real raw RD.
+Density (−0.0107), session-phase (−0.0115), subtype (−0.0144),
+duration/SNR-quadratic (−0.0106), and duration/SNR-matched (−0.0782,
+29 strata opportunities) sensitivities stay negative. Re-entry A are
+slightly shorter (0.793 vs 0.836 s) and quieter (11.72 vs 13.85 dB);
+first B after them is shorter (0.81 vs 0.99 s) and lower-SNR (12.81 vs
+16.27 dB). B identity gain is −0.0828 bits/B opportunity (95% CI
+[−0.2785,+0.1320]; top-1 9/16 base, 12/16 exposed-aware). Independent
+plain-loop recount passed; two runs identical apart from runtime.
+
+**Strongest limitation.** Power: the active-session requirement that
+separates re-entry from bout initiation, plus session × type strata,
+leaves 16 primary outcomes, so almost any plausible effect fits the
+interval. Beyond that, a labeled same-type absence mixes true absence,
+distance, and annotator non-coverage; labels are types on one
+hydrophone, not verified callers/listeners, and a missing B label is
+not silence.
+
+### Next test (H37 follow-up)
+
+Run the same frozen same-type-gap exposure on exhaustively detected
+continuous audio with localized callers, where a same-type absence is
+verified rather than missing labels, powered ≥80% at +0.03 — or pool
+independent populations/sessions until primary strata clear the
+abstention minima with margin.
+
+## Chorus diversity (H38, 2026-12-23)
+
+**Question.** Does a signature whistle A preceded in the prior 120 s by
+at least three distinct other signature types predict a different
+signature type B starting 0.5–2.0 s after A ends more often than an A
+preceded by at most one distinct other type, beyond session/type, total
+local activity count, duration/SNR and longer-run history? Chorus/social
+facilitation predicts a positive lift; total local activity (the key
+rival — three distinct types requires at least three other onsets) and
+annotation density predict the same raw sign with no diversity effect.
+
+Plan: [h38-chorus-diversity-plan.md](../../experiments/h38-chorus-diversity-plan.md).
+The original prior-10 s window was amended to 120 s before outcome
+scoring because the 10 s exposure almost never occurs (3 held-out
+exposed; counts only inspected, disclosed in the plan). The branch is to
+be snapshot-pushed (pushed commits: plan `92ecbc0`, script+result `f762f33`, record entry to follow); the original local
+commits will not be in the pushed history and plan/evidence commits may
+land seconds apart, so plan-before-scoring order can't be verified from
+the pushed history. Script:
+[h38_chorus_diversity.py](../../experiments/h38_chorus_diversity.py)
+(S01 `labels.csv` only, revision `1026daf811`). Train sessions fit a
+baseline adjusting for total/same-type/non-signature prior-120 s counts
+(duration/SNR included; diversity itself excluded); validation+test were
+scored once.
+
+**Verdict: inconclusive by the preregistered rules (abstention),
+leaning against chorus diversity.** Held-out eligible 1,958 (121 diverse
+D≥3, 282 D=2, 1,555 sparse D≤1, 150 outcomes; 112 sessions/63 days);
+primary session × A-type strata only 346 opportunities (101 exposed, 245
+comparison, 26 outcomes; 34 strata, 15 sessions, 15 days), so the
+<30-session abstention rule triggered. Pooled rates 11/121 = 9.09% after
+diverse-chorus vs 113/1,555 = 7.27% after sparse-chorus; raw
+within-stratum RD **−0.0016**, adjusted RD **−0.0312**
+(session-bootstrap 95% CI [−0.1082,+0.0313]; day CI [−0.1091,+0.0302];
+permutation p = 0.4225 two-sided, 0.7866 one-sided). The interval just
+covers the +0.03 meaningful-effect bar, so a ≥+3-point diversity lift is
+neither supported nor quite refuted, but the point estimate, dose and
+controls all lean against it.
+
+Dose runs the wrong way for facilitation: mean residuals by diversity
+band are −0.0181 (D=0), +0.0095 (D=1), −0.0096 (D=2), −0.0219 (D≥3),
+while mean total prior-120 s count rises 3.61 → 8.07 → 9.38 → 14.13;
+the continuous slope is −0.0144 per additional distinct type, D=2 vs
+D≤1 is −0.0291 and D≥3 vs D=1 is −0.0664. Latency shows no short-lag
+peak ([0.5,1) −0.0011, [1,1.5) −0.0192, [1.5,2] −0.0131; (2,4] +0.0068,
+(4,8] +0.0545 and placebo (5,10] **+0.0783** are later-window
+elevations), and the pre-window is **+0.1557** — diverse-chorus A simply
+sits inside dense stretches. Same-type onsets fall after diverse A
+(−0.0827), so cross-minus-same is +0.0516, but with a negative primary
+that is composition, not facilitation. Validation (−0.0311) and test
+(−0.0312) agree; leave-one-session (−0.0573 to −0.0138), leave-one-day
+(same) and leave-one-type (−0.0438 without Shy to −0.0192 without Dana)
+ranges stay negative. Pair exclusions (−0.0202 Nana–Yosefa, −0.0175
+Neo–Dana, −0.0086 both, −0.0541 Nana/Yosefa as A or B), no-overlap
+(−0.0268) and clean-turn (−0.0449) stay negative. Exploratory D≥4
+(−0.0450) and D≥2 (−0.0370) agree. B-pool shifts (+30 s +0.0663, +60 s
++0.0519 raw) sit far above the real raw RD −0.0016.
+
+Rival probes: dropping the activity counts moves the estimate only to
+−0.0067 (activity adjustment makes it more negative, not less), and
+activity-matched strata give −0.0449, so total activity does not explain
+a hidden positive diversity effect. Density (−0.0261), session-phase
+(−0.0286), subtype (−0.0337), duration/SNR-quadratic (−0.0314) and
+duration/SNR-matched (−0.0584) sensitivities stay negative; any-label
+placebo is −0.0894 adjusted. Diverse A are longer (0.861 vs 0.811 s) and
+louder (14.08 vs 12.54 dB); first B after them is higher-SNR (17.24 vs
+13.78 dB, n=11) and 10/11 first B types were already in the prior chorus
+(vs 45/113 after sparse A) — composition of who is present, not a timing
+lift. B identity gain is −0.0672 bits/B opportunity (95% CI
+[−0.1985,+0.0754]; top-1 4/26 vs 7/26). Per-type estimates are sparse
+and heterogeneous (Shy +1.0151 on 1 stratum, Dana −0.3531, Neo −0.1456,
+Nikita +0.0475). Planted calibration: a true +0.03 clears the +0.03
+estimate bar in 53% of worlds (SD ≈0.040). Independent plain-loop
+recount passed; two runs identical apart from runtime.
+
+**Strongest limitation.** Only 15 primary sessions and 26 primary-strata
+outcomes: diverse-chorus A is rare in labeled data (the 10 s version
+essentially never occurs), labels are types on one hydrophone, not
+verified callers/listeners, missing B labels are not silence, and a
+120 s labeled chorus mixes social presence with annotation coverage.
+
+### Next test (H38 follow-up)
+
+Run the same frozen D≥3 vs D≤1 prior-120 s exposure, with total-count
+adjustment, on exhaustively detected continuous audio with localized
+callers, where chorus composition is measured rather than label-sampled,
+powered ≥80% at +0.03 with ≥30 primary sessions pre-registered.
+
+## Non-signature priming (H39, 2026-12-24)
+
+**Question.** Does a signature whistle A preceded by at least one non-signature whistle (NSW_1/2/3) onset in the prior 5 s predict a different signature type B starting 0.5–2.0 s after A ends more often than an A with no NSW onset in the prior 60 s, beyond session/type/activity/duration/SNR/habits? Distinct from H11 (when/where NSW happen) and H13 (NSW_1 bouts after SW_Dana).
+
+**Verdict: inconclusive — preregistered abstention triggered (underpowered).** Held-out eligible 2,024 (48 primed, 168 recency-only, 1,808 no-NSW-60 s, 155 outcomes, 115 sessions/64 days); primary strata 400 opportunities (42 exposed, 358 comparison, 19 outcomes, 32 strata, 24 sessions, 19 days), below the 30-session/100-exposed/20-outcome minima. Pooled 4/48 = 8.33% vs 142/1,808 = 7.85%; raw RD −0.0012; adjusted RD **−0.0076**, session CI **[−0.0612,+0.0477]**, day CI [−0.0650,+0.0505], permutation p=0.8542 two-sided. A ≥+3-point priming lift is neither supported nor refuted.
+
+Plan: [h39-nsw-priming-plan.md](../../experiments/h39-nsw-priming-plan.md). Pushed commits: plan `a664296`, script+result `d47df8e`, record entry to follow (branch snapshot-pushed; original local commits are not in the pushed history and plan-before-scoring order can't be verified from the pushed history). Script: [h39_nsw_priming.py](../../experiments/h39_nsw_priming.py), labels.csv only (S01 revision 1026daf811, SHA-256 verified), recount PASS, two runs deterministic apart from runtime.
+
+Controls lean against priming: dose residuals none60 −0.0044, recency-only −0.0414, 1-in-5 s −0.0160, ≥2-in-5 s −0.0201; primed vs recency-only −0.0468; continuous log-time-since-NSW slope +0.0035 (wrong sign); latency peak at (4,8] s (+0.0636), not short lag; placebo (5,10] +0.0155; pre-window +0.1078 — primed A sits in already-active stretches; same-type −0.1781 (cross-minus-same +0.1705, composition: primed A rarely repeats); any-label placebo −0.1343; B-pool shifts −0.0349/+0.0644 bracket raw; pair exclusions −0.0064 to +0.0050; no-overlap −0.0044; clean-turn −0.0143; validation −0.0212 vs test +0.0083; NSW_1-only −0.0051; prior-2 s +0.0066, prior-10 s −0.0006; activity-matched −0.0526; density/phase/subtype/quad −0.0118 to −0.0059; identity gain −0.0474 bits/B; planted +0.03 clears the bar 53% (SD ≈0.057).
+
+**Strongest limitation:** power — only 48 held-out primed A (42 in primary strata, 4 pooled outcomes); NSW labels mix unknown callers, possible copies/double-labels, and annotator coverage (H11); types on one hydrophone, missing B/NSW labels are not silence.
+
+**Next decisive test:** same frozen prior-5 s NSW exposure on exhaustively detected continuous audio with localized callers, powered ≥80% at +0.03, any-label placebo preregistered. No discovery changed; timing alone passes no REPLY check.
+
+## Session phase (H40, 2026-12-24)
+
+**Question.** Does a signature whistle A in the first third of its
+recording session (onset ≥180 s so prior-activity history is observed)
+predict a different signature type B starting 0.5–2.0 s after A ends more
+often than a last-third A, beyond session, A type, local
+activity/repetition, A duration, and A SNR? Early-session social
+engagement predicts a positive lift; denser or more completely annotated
+early activity predicts placebo/same-type elevations instead.
+
+Plan: [h40-session-phase-plan.md](../../experiments/h40-session-phase-plan.md).
+Pushed commits: plan `82a5020`, script+result `7523465`, record entry to follow (snapshot-push placeholder; original local commits
+will not be in the pushed history and plan-before-scoring order can't be
+verified from it). Script:
+[h40_session_phase.py](../../experiments/h40_session_phase.py)
+(S01 `labels.csv` only, revision `1026daf811`). Train sessions fit a
+no-progress baseline (type/duration/SNR/activity/history included);
+validation+test were scored once.
+
+**Verdict: inconclusive by the preregistered rules — abstention
+triggered.** Held-out eligible 1,867 (1,067 early, 405 middle, 395 late,
+138 outcomes; 111 sessions/63 days), but primary session × A-type strata
+hold only 318 opportunities (176 early, 142 late, 17 outcomes; 35 strata,
+27 sessions, 20 days), below the 30-session/20-outcome minima. Pooled
+rates are 85/1,067 = 7.97% early vs 31/395 = 7.85% late; raw
+within-stratum RD **+0.0135**, adjusted RD **+0.0107**
+(session-bootstrap 95% CI [−0.0546,+0.0626]; day CI [−0.0656,+0.0629];
+permutation p = 0.7720 two-sided, 0.3798 one-sided). Equal-session
+(−0.0279) and equal-day (−0.0309) RDs are negative, and validation
+(+0.0447) and test (−0.0517) disagree in sign.
+
+Controls run against an early-engagement reading: dose residual means
+are −0.0107 (first), −0.0124 (middle), −0.0020 (last) — last third on
+top — and the continuous slope is +0.0036 per +1/3 progress (wrong sign).
+Latency is negative at [0.5,1) s (−0.0112) with the elevation at
+[1.5,2] s (+0.0152), (4,8] s (+0.0877), and placebo (5,10] s (+0.0694);
+pre-window is +0.0305. Same-type onsets rise much more after early A
+(+0.0581), so cross-minus-same is **−0.0475**. B-pool shifts (+30 s
++0.0142, +60 s +0.0252 raw) bracket/exceed the real raw RD. Pair
+exclusions give +0.0105/+0.0142/+0.0138, but excluding Nana/Yosefa as A
+or B flips to −0.0179; no-overlap +0.0143, clean-turn −0.0107.
+Exploratory first-vs-last quartile (−0.0222) and half (−0.0137) are
+negative. Leave-one-session (−0.0182 to +0.0227), leave-one-day
+(−0.0182 to +0.0233), and leave-one-type (−0.0077 to +0.0289) ranges
+straddle zero; per-type estimates are sparse and heterogeneous (Dana
+−0.3618 on 3 strata, Yosefa +0.1444 on 7, Luna +0.0107 on 12).
+
+Bias probes keep the activity/annotation rival live: any-label placebo
++0.0534 (any-label pre-window −0.0290), no-activity baseline +0.0161 vs
+activity-adjusted +0.0107, density +0.0105, session-median +0.0105,
+subtype +0.0032, duration/SNR-quadratic +0.0099, duration/SNR-matched
+−0.0025, activity-matched +0.0141. Early A are longer (0.824 vs 0.789 s)
+and higher-SNR (13.28 vs 12.25 dB); first-B SNR is similar (14.20 vs
+14.39 dB) while placebo-window B SNR is lower after early A (13.57 vs
+15.07 dB). Prior other-type counts are lower early (1.29 vs 1.50) and
+whole-session labeled density is identical (0.74/min both arms). B
+identity gain is +0.0785 bits/B opportunity (95% CI [−0.0764,+0.2585],
+top-1 7/17 baseline vs 8/17 with phase) on only 17 B opportunities.
+Planted calibration: a true +0.03 clears the +0.03 estimate bar in 48%
+of worlds (SD ≈0.045). Independent plain-loop recount passed (all
+earlier boxes scanned for overlap); two runs identical apart from
+runtime.
+
+**Strongest limitation.** Power and strata sparsity: labeled types are
+phase-clustered within sessions, so only 35 session × type strata contain
+both early and late A and only 17 primary outcomes remain; the interval
+fits almost any plausible effect. Labels are types on one hydrophone,
+missing B is not silence, and session phase mixes animal behaviour with
+annotation coverage over the recording.
+
+### Next test (H40 follow-up)
+
+Run the same frozen first-third vs last-third exposure on exhaustively
+detected continuous audio with localized callers, powered ≥80% at +0.03
+with at least 30 primary sessions, pre-registering cross-minus-same and
+the placebo contrast alongside cross-type onset.
+
+## Partner recency and next-type identity (H42, 2026-12-24)
+
+**Verdict: failed for a meaningful partner-return gain.** Conditional on
+a partner P (most recent other signature type before A, age ≤ 60 s) and
+a different-type B starting 0.5–2.0 s after A offset, B was P in
+64/109 held-out opportunities (58.7%). But a train-fit baseline with
+A→candidate transition habits, session-so-far candidate shares and each
+candidate's own recent activity/recency already assigned mean
+P(B = P) = 0.565. Adding the frozen recency-weighted partner feature
+1[candidate = P]·exp(−partner age/10 s) changed held-out identity
+log-loss by **−0.0051 bits/opportunity** (session 95% CI
+[−0.0194,+0.0078], day CI [−0.0185,+0.0066]; validation −0.0022, test
+−0.0080; 48 sessions, 37 days), refuting the pre-registered ≥+0.05-bit
+meaningful gain on these labels. Pushed commits: plan `c5bceeb`, script+result `eb2e84e`, record entry to follow (snapshot-pushed;
+original local commits are not in the pushed history and
+plan-before-scoring order can't be verified from it). Plan:
+[experiments/h42-partner-recency-plan.md](../../experiments/h42-partner-recency-plan.md).
+Script: [experiments/h42_partner_recency.py](../../experiments/h42_partner_recency.py).
+Data: S01 OpenWhistle classification-unbalanced revision `1026daf811`,
+`labels.csv` only, SHA-256 verified in script; train 330 eligible
+opportunities (89 sessions) fit both models, validation + test scored
+once.
+
+Controls do not rescue a partner effect: shuffled-partner gains have
+median −0.0137 with 97.5th percentile +0.0030 (observed at the 85.1st
+percentile, so the true partner beats most shuffles but by far less
+than the meaningful bar); the (5,10] s placebo window gains +0.0039
+with B = P in 62.6%, i.e. partner return is a minutes-scale activity
+pattern, not specific to the reply window; τ = 2 s / 30 s / plain
+indicator gains are −0.0012/−0.0055/−0.0046; excluding Nana/Yosefa,
+Neo/Dana, or both pairs gives −0.0064/−0.0079/−0.0098; clean turns
++0.0027; partner-age bands all ≈ −0.005. Top-1 accuracy falls from
+0.624 (baseline) to 0.606 (partner model); Brier worsens slightly
+(0.5293 → 0.5311); calibration of the partner model is reasonable
+(max-prob ≥0.6: mean confidence 0.797, accuracy 0.758, n=62).
+Leave-one-session-out gain range [−0.0078,−0.0016]. Independent
+plain-loop recount passed; two runs identical apart from runtime.
+Counterexamples (largest losses) are printed by the script, e.g.
+Nana after Luna answered by Nikita, Luna after Yosefa answered by Neo.
+
+**Strongest limitation.** Only 109 held-out opportunities, and the
+partner feature is near-collinear with candidate recency by
+construction — this refutes an *incremental* partner-identity signal
+beyond activity/recency on labeled types from one hydrophone, not
+partner-directed replies by identified animals. Dana/Shy labels cannot
+identify callers (H28); missing labels are not silence.
+
+### Next test (H42 follow-up)
+
+Same frozen partner feature on exhaustively detected continuous audio
+with localized callers, powered ≥80% at +0.05 bits, or an independent
+population; preregister the placebo-window contrast alongside.
+
+## Rhythm regularity (H43, 2026-12-24)
+
+Plan: [h43-rhythm-regularity-plan.md](../../experiments/h43-rhythm-regularity-plan.md).
+Pushed commits: plan `d52e15b`, script+result `e172cab`, record entry to follow (branch snapshot-pushed; original local commits are
+not in the pushed history, so plan-before-scoring order can't be
+verified from it). Script:
+[h43_rhythm_regularity.py](../../experiments/h43_rhythm_regularity.py).
+
+Question: does A ending a regular same-type rhythm (CV of the two
+same-type inter-onset intervals ending at A, both ≤60 s, in train lower
+tercile ≤0.2440) predict a different type starting 0.5–2.0 s after
+offset vs irregular A (CV >0.5896), beyond session/type/activity/
+duration/SNR/repetition/mean IOI/habits?
+
+Result: inconclusive, closest positive yet alongside H32. Held-out
+eligible 992 (330 regular, 359 middle, 303 irregular, 57 outcomes, 84
+sessions/55 days); primary strata 546 (288/258, 26 outcomes, 64 strata,
+52 sessions/43 days). Pooled 22/330=6.67% vs 15/303=4.95%; raw RD
++0.0196; adjusted RD +0.0281, session CI [−0.0123,+0.0705], day CI
+[−0.0086,+0.0688], permutation p=0.1317/0.0648. Below +0.03 bar, CI
+covers zero: neither supported nor refuted. Dose monotone residuals
++0.0043/−0.0119/−0.0182; continuous slope −0.0019 per +0.1 CV; latency
+[0.5,1)+0.0243, [1,1.5)+0.0196, [1.5,2]−0.0206, (2,4]+0.0302; placebo
+−0.0098, pre −0.0007; same-type −0.0629, cross-minus-same +0.0910;
+validation +0.0325, test +0.0239; LOO session/day/type all positive;
+pair exclusions +0.0069 to +0.0286; clean-turn +0.0237; quartile
++0.0251, median split +0.0186. Robustness bundle passed.
+
+Rivals: any-label pre-window +0.1128 — regular A is embedded in dense
+labeled stretches, so annotation/co-activity remains live despite
+activity/mean-IOI adjustment; duration/SNR-matched RD +0.0088;
+identity gain −0.4141 bits/B (CI excludes 0). Mean IOI regular 5.46 s
+vs irregular 11.21 s. Counterexample strata and per-type counts are in
+script output (Neo +0.0351, Luna +0.0206 dominate). Planted +0.03
+clears bar 52.5% (SD 0.0229). Recount PASS, two runs deterministic.
+
+Strongest limitation: labeled IOIs mix true rhythm with annotator
+coverage; types on one hydrophone, missing B ≠ silence; 26 primary
+outcomes. Next: frozen CV exposure on exhaustively detected continuous
+audio with localized callers, ≥80% power at +0.03, any-label pre-window
+and matched contrasts preregistered. No discovery/progress change.
+
+## Long+regular combo (H45, 2026-12-24) — exploratory
+
+**Question.** Does A both long for its type (H32 train upper tercile)
+and ending a regular rhythm (H43 CV lower tercile) predict different
+type B 0.5–2.0 s after offset vs short+irregular A, beyond
+session/type/activity/SNR/habits, and beyond additive single cues?
+**Exploratory disclosure:** H32 (+0.0259) and H43 (+0.0281) were
+inconclusive near-support on these same validation/test splits;
+combining cues selected for that inflates apparent lift. Sensitivity
+check only, not confirmation.
+
+Plan: [h45-long-regular-plan.md](../../experiments/h45-long-regular-plan.md).
+Pushed commits: plan `d35929f`, script+result `3d9e939`, record entry to follow (snapshot-push placeholder; original local commits
+not in pushed history, plan-before-scoring order can't be verified
+from it). Script:
+[h45_long_regular.py](../../experiments/h45_long_regular.py)
+(S01 `labels.csv` only, revision `1026daf811`).
+
+**Verdict: inconclusive by preregistered abstention.** Held-out
+eligible 992 (LR 121, single-cue 193, SI 94, 57 outcomes; 84
+sessions/55 days); primary strata only 130 opportunities (73 LR, 57
+SI, **3 outcomes**; 22 strata, 20 sessions) — below minima. Pooled
+10/121 = 8.26% vs 1/94 = 1.06%, but raw within-stratum RD +0.0150,
+adjusted RD **+0.0191** (session CI [−0.0250,+0.0557], day CI
+[−0.0254,+0.0558], permutation p = 0.5908 two-sided). The pooled gap
+mostly lives outside shared session×type strata (Luna +0.0436, Neo
+−0.0313; Dana LR outcomes have no SI counterpart).
+
+**No super-additivity.** Cells pooled LR 10/121, LI 6/97, SR 2/96,
+SI 1/94; residual means +0.0147/−0.0097/−0.0367/−0.0488 (dose by cue
+count monotone). Stratum-demeaned interaction LR−LI−SR+SI =
+**−0.0076** (session CI [−0.0938,+0.0731]); additive expectation
++0.0466 vs observed LR coefficient +0.0389. Single-cue contrasts:
+LI vs SI +0.0160, SR vs SI +0.0052, LR vs LI +0.0240, LR vs SR
++0.0180.
+
+Controls lean against a reply reading: latency peaks (2,4] s
+(+0.0708) not short lag; same-type +0.0623, cross-minus-same −0.0432;
+any-label placebo +0.0506 and any-label pre-window **+0.1328** (LR
+sits in dense stretches); B-pool shifts +0.0212/+0.0232 raw exceed
+real raw +0.0150; clean-turn +0.0046; subtype +0.0092;
+duration/SNR-matched strata empty (cells disjoint in duration by
+construction); identity gain −0.4740 bits on 3 B opportunities.
+Validation +0.0366, test +0.0063; LOO session/day stay positive,
+leave-Luna-out −0.0244. Pair exclusions +0.0051 to +0.0279.
+Continuous slopes: duration +0.0105/+0.5 s, CV −0.0018/+0.1.
+Planted +0.03 clears bar 53% (SD ≈0.043). Recount PASS; two runs
+deterministic apart from runtime.
+
+**Strongest limitation.** Selection on the same data plus power:
+3 primary outcomes. Labels are types on one hydrophone; missing B is
+not silence; long/regular mix merged contours and annotator coverage.
+
+### Next test (H45 follow-up)
+
+Frozen LR-vs-SI exposure and interaction on exhaustively detected
+continuous audio with localized callers or an independent population
+where neither cue was selected, ≥80% power at +0.03, any-label
+pre-window preregistered.
+
+## Exchange chain (H46, 2026-12-24)
+
+Plan: [h46-exchange-chain-plan.md](../../experiments/h46-exchange-chain-plan.md).
+Pushed commits: plan `ba37de0`, script+result `4795f1b`, record entry to follow (snapshot-push placeholder; original local commits
+are not in the pushed history, so plan-before-scoring order can't be
+verified from it). Script:
+[h46_exchange_chain.py](../../experiments/h46_exchange_chain.py).
+
+Question: does A preceded by a different-type onset within the prior
+2 s (exchange underway) predict another different type starting
+0.5–2.0 s after offset vs A with no cross-type onset in the prior
+10 s, beyond session/type/activity/duration/SNR/habits? Distinct from
+H16 (timing peak), H17 (unanswered, time reversal), H28 (order and
+identity).
+
+Result: inconclusive. Held-out eligible 2,024 (142 exchange, 267
+middle, 1,615 quiet-cross, 155 outcomes, 115 sessions/64 days);
+primary strata 817 (111/706, 65 outcomes, 76 strata, 49 sessions/39
+days). Pooled 29/142 = 20.42% vs 97/1,615 = 6.01%; raw RD +0.0742;
+adjusted RD +0.0595, session CI [−0.0157,+0.1338], day CI
+[−0.0179,+0.1415], permutation p=0.1063/0.0565. Estimate exceeds the
++0.03 bar but the interval covers zero, so chain continuation is
+neither supported nor refuted. Dose residuals
++0.0753/+0.0184/−0.0308/−0.0184 across since-cross bands; latency
+[0.5,1) +0.0451 decaying to [1.5,2] +0.0164 but (4,8] +0.0521;
+placebo +0.0289; same-type −0.0637, cross-minus-same +0.1232;
+any-label placebo −0.0206; B-pool shifts +0.0011/−0.0147 vs raw
++0.0742; pair exclusions +0.0646 to +0.1023; clean-turn +0.0674;
+identity gain +0.0484 bits/B, CI covers 0.
+
+Rivals: pre-window +0.1524 and any-label pre +0.2473 — exposed A is
+by construction inside a dense labeled stretch, so co-activity /
+annotation density remains the strongest rival despite activity
+adjustment; validation +0.1011 vs test +0.0129; the effect rests on
+Luna strata (+0.1974) against Neo (−0.1472), leave-Luna-out −0.0351.
+Counterexample strata are in script output. Planted +0.03 clears the
+bar 44% (SD 0.036). Recount PASS, two runs deterministic.
+
+Strongest limitation: exposure selects dense labeled stretches, so
+chain continuation and annotation co-activity are entangled; types on
+one hydrophone, missing B ≠ silence. Next: frozen since-cross
+exposure on exhaustively detected continuous audio with localized
+callers, ≥80% power at +0.03, Luna/Neo heterogeneity and any-label
+pre-window preregistered. No discovery/progress change.
+
+## Session rarity (H48, 2026-12-24)
+
+Plan: [h48-session-rarity-plan.md](../../experiments/h48-session-rarity-plan.md).
+Pushed commits: plan `ba7ec34`, script+result `49698fa`, record entry to follow (branch snapshot-pushed; original local commits are
+not in the pushed history, so plan-before-scoring order can't be
+verified from it). Script:
+[h48_session_rarity.py](../../experiments/h48_session_rarity.py).
+Amendment disclosed in plan: primary strata session × A-type were
+empty (cumulative share rarely crosses both terciles within one
+session-type; first run crashed before any outcome contrast), amended
+to session strata with A type in baseline before scoring.
+
+Question: does A whose type is rare so far in session (share of prior
+labeled signature onsets ≤ train lower tercile 0.2553, prior count
+≥20) predict a different type starting 0.5–2.0 s after offset vs
+common-so-far A (share >0.6528), beyond session/type/activity/
+duration/SNR/habits? Distinct from H33 bout initiation, H37 same-type
+re-entry and H38 chorus diversity: cumulative composition, not gap
+or diversity.
+
+Result: inconclusive by preregistered abstention, estimate positive.
+Held-out eligible 738 (275 rare, 104 middle, 359 common, 57 outcomes,
+42 sessions/33 days); primary strata 547 (193/354, 46 outcomes, 20
+strata/sessions, 17 days; below 30-session minimum). Pooled
+36/275=13.09% vs 16/359=4.46%; raw RD +0.1043; adjusted RD +0.0409,
+session CI [−0.0222,+0.1208], day CI [−0.0202,+0.1202], permutation
+p=0.1056/0.0527. Estimate clears +0.03 bar but CI covers zero and
+equal-session RD −0.0129 / equal-day −0.0236: a few sessions drive
+the weighted estimate (LOO session +0.0128 to +0.0564). Dose
+residuals +0.0140/−0.0276/−0.0105, middle vs common −0.0443;
+first-occurrence (share=0) 37 held-out, 7 outcomes; continuous slope
+−0.0036 per +0.1 share within session × type; validation +0.0386,
+test +0.0432; pair exclusions +0.0396 to +0.0548; clean-turn +0.0427;
+matched +0.0602; density/phase/subtype/quad +0.0389 to +0.0420.
+
+Rivals live: pre-window +0.0392 ≈ primary and latency rises through
+(2,4] +0.0322 to (4,8] +0.0637 rather than peaking at short lag —
+rare-so-far A is embedded in already-active multi-type stretches
+(any-label placebo −0.0452 and pre −0.0233 go the other way, since
+common A repeats itself: same-type −0.0283, cross-minus-same
++0.0692). Placebo (5,10] +0.0111. Identity gain −0.0133 bits/B.
+Planted +0.03 clears bar 50.5% (SD 0.0290). Recount PASS (all earlier
+boxes scanned), two runs deterministic apart from runtime.
+Counterexample strata in script output.
+
+Strongest limitation: power/strata — only 20 primary sessions, and
+session-so-far share mixes true presence with annotator coverage;
+labels are types on one hydrophone, missing B is not silence.
+
+Next test: frozen share exposure on exhaustively detected continuous
+audio with localized callers, ≥80% power at +0.03, ≥30 primary
+sessions, pre-window contrast pre-registered.
+
 ## Same-type overlap chorus (H41, 2026-12-24)
 
 **Verdict: failed.** A signature whistle overlapped by another labeled
@@ -1009,7 +1679,7 @@ day CI [−0.0903,−0.0026], permutation p = 0.0058 two-sided. A ≥+3-point
 same-type-chorus solicitation lift is refuted on these labels.
 
 Plan: [h41-overlap-chorus-plan.md](../../experiments/h41-overlap-chorus-plan.md).
-Pushed commits: plan `5492585`, script+result `c548729`, record entry to follow (branch snapshot-pushed; original local commits are
+Pushed commits: TBD (branch snapshot-pushed; original local commits are
 not in the pushed history and plan-before-scoring order can't be
 verified from the pushed history). Script:
 [h41_overlap_chorus.py](../../experiments/h41_overlap_chorus.py).

@@ -1022,6 +1022,406 @@ interval just covers the preregistered +0.03 meaningful-effect bar, so a
 ≥+3-point contact-call initiation lift is neither supported nor quite
 refuted on these labels.
 
+## H34 (T02): pitch height and next-whistle timing
+
+Plan: [h34-pitch-height-plan.md](h34-pitch-height-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#pitch-height-h34-2026-12-23).
+Needs numpy and pandas, and `labels.csv` + `f0.csv` from the OpenWhistle
+classification (unbalanced) export above (revision `1026daf811`;
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`,
+`f0.csv` SHA-256 `0b4cf15fe25432582b505ef7a6386d3f6d9af58f02cf4a48f48bc64ca643b3cb`,
+both verified by the script). No audio is read and no source files are
+redistributed.
+
+```sh
+python3 -I experiments/h34_pitch_height.py "$D/S01/classification-unbalanced"
+```
+
+About 5 min on one core, deterministic (seed `20261223`; two runs
+identical apart from `runtime_s`). Compares signature whistles whose
+median f0 (frames with `f0_conf >= 0.2`, at least 5 frames) is in their
+type's train upper tercile against the lower tercile, within
+session × A-type strata, for a different type starting 0.5–2.0 s after
+offset. A no-pitch ridge logistic baseline (duration/SNR included) is
+fitted on train sessions only; validation + test are scored once.
+Prints attrition, primary contrast, dose, latency, placebo/pre-window/
+same-type controls, B-pool shifts, pair and clean-turn sensitivities,
+density/session-median/subtype probes, identity log-loss, planted
+calibration, counterexamples, and an independent plain-loop recount
+(overlap scan checks all earlier boxes). Expected:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 4,566; held-out 1,958 (613 high, 611 middle, 734 low, 155 outcomes) |
+| Primary strata | 1,039 opportunities (472 exposed, 567 comparison, 69 outcomes), 140 strata, 79 sessions, 51 days |
+| Primary raw RD | −0.0017 |
+| Primary adjusted RD | **−0.0051**, session 95% CI [−0.0367,+0.0258], day CI [−0.0369,+0.0300], permutation p = 0.7636 two-sided / 0.6158 one-sided |
+| Validation / test adjusted RD | −0.0197 / +0.0095 |
+| Placebo (5,10] s / any-label placebo | −0.0137 / +0.0062 |
+| Same-type adjusted RD | +0.0390; cross-minus-same −0.0441 |
+| Subtype-adjusted RD | −0.0023 |
+| Identity gain | +0.1040 bits/B opportunity, 95% CI [−0.0205,+0.2401] |
+| Independent recount | PASS (eligible 1,958; high 613; middle 611; low 734; outcomes 155; raw RD −0.001696) |
+| Verdict | `plan verdict: failed` |
+
+The estimate is at/below zero with dose running against pitch height
+and the session interval below the preregistered +0.03
+meaningful-effect bar, so a ≥+3-point pitch-height lift is refuted on
+these labels; same-type onsets rise after high renditions instead.
+
+## H35 (T02): FM extent and next-whistle timing
+
+Plan: [h35-fm-extent-plan.md](h35-fm-extent-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#fm-extent-h35-2026-12-23).
+Needs numpy and pandas, and `labels.csv` + `f0.csv` from the OpenWhistle
+classification (unbalanced) export above (revision `1026daf811`;
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`,
+`f0.csv` SHA-256 `0b4cf15fe25432582b505ef7a6386d3f6d9af58f02cf4a48f48bc64ca643b3cb`,
+both verified by the script). No audio is read and no source files are
+redistributed.
+
+```sh
+python3 -I experiments/h35_fm_extent.py "$D/S01/classification-unbalanced"
+```
+
+A few minutes on one core, deterministic (seed `20261223`; two runs
+identical apart from `runtime_s`). Compares wide-extent signature whistles
+(robust f0 range, 95th−5th percentile of the H15-cleaned 20 ms contour at
+`f0_conf ≥ 0.2`, above the type's train upper tercile) against narrow ones
+(at/below the lower tercile), within session × A-type strata, for a
+different type starting 0.5–2.0 s after offset. A no-extent ridge logistic
+baseline (duration/SNR/activity included) is fitted on train sessions
+only; validation + test are scored once. Prints attrition, tercile cuts,
+primary contrast, dose, latency/placebo/pre-window/same-type controls,
+B-pool shifts, pair/clean-turn sensitivities, f0-variant sensitivities,
+annotation-bias and matching probes, identity log-loss, planted
+calibration, counterexamples, and an independent plain-loop recount.
+Expected:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 4,183; held-out 1,786 (557 wide, 551 middle, 678 narrow, 142 outcomes) |
+| Primary strata | 887 opportunities (436 exposed, 451 comparison, 55 outcomes), 115 strata, 73 sessions, 52 days |
+| Primary raw RD | +0.0194 |
+| Primary adjusted RD | **+0.0068**, session 95% CI [−0.0278,+0.0408], day CI [−0.0238,+0.0389], permutation p = 0.6948 two-sided / 0.3466 one-sided |
+| Validation / test adjusted RD | +0.0150 / −0.0002 |
+| Placebo (5,10] s / any-label placebo | +0.0068 / +0.0463 |
+| Same-type adjusted RD | −0.0330; cross-minus-same +0.0398 |
+| Identity gain | −0.0756 bits/B opportunity, 95% CI [−0.2011,+0.0749] |
+| Independent recount | PASS (eligible 1,786; wide 557; middle 551; narrow 678; outcomes 142; raw RD +0.019444) |
+| Verdict | `plan verdict: inconclusive` |
+
+The point estimate is small-positive but the interval covers zero and the
+preregistered +0.03 meaningful-effect bar, and the any-label placebo is
+larger than the primary, so a ≥+3-point wide-sweep solicitation lift is
+neither supported nor refuted on these labels.
+
+## H37 (T02): same-type re-entry and next-whistle timing
+
+Plan: [h37-same-type-reentry-plan.md](h37-same-type-reentry-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#same-type-re-entry-h37-2026-12-23).
+Needs numpy and pandas, and only `labels.csv` from the OpenWhistle
+classification (unbalanced) export above (revision `1026daf811`;
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`,
+verified by the script). No audio is read and no source files are
+redistributed.
+
+```sh
+python3 -I experiments/h37_same_type_reentry.py "$D/S01/classification-unbalanced"
+```
+
+About 100 s on one core, deterministic (seed `20261223`; two runs
+identical apart from `runtime_s`). Compares re-entry signature whistles
+(previous same-type labeled onset ≥60 s earlier, another type labeled in
+the prior 60 s) against recent-same ones (previous same-type onset
+10–60 s earlier, another type labeled in the prior 60 s), within
+session × A-type strata, for a different type starting 0.5–2.0 s after
+offset. A no-same-type-gap ridge logistic baseline (duration/SNR and
+recent other-type activity included) is fitted on train sessions only;
+validation + test are scored once. Prints attrition, primary contrast,
+same-type-gap dose bands, latency, placebo/pre-window/same-type
+controls, B-pool shifts, pair and clean-turn sensitivities,
+density/session-phase/subtype/duration-SNR-matching probes, identity
+log-loss, planted calibration, counterexamples, and an independent
+plain-loop recount. Expected:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 2,059; held-out 788 (149 re-entry, 164 recent-same, 475 gap<10 s, 69 outcomes) |
+| Primary strata | 148 opportunities (58 exposed, 90 comparison, 16 outcomes), 40 strata, 27 sessions, 24 days |
+| Primary raw RD | +0.0016 |
+| Primary adjusted RD | **−0.0105**, session 95% CI [−0.0931,+0.0723], day CI [−0.0939,+0.0721], permutation p = 0.8350 two-sided / 0.5766 one-sided |
+| Abstention | triggered (27 strata sessions <30, 58 exposed <100, 16 outcomes <20) |
+| Validation / test adjusted RD | +0.0195 / −0.0449 |
+| Placebo (5,10] s / any-label placebo | +0.0379 / +0.0302 |
+| Same-type adjusted RD | +0.0274; cross-minus-same −0.0379 |
+| Identity gain | −0.0828 bits/B opportunity, 95% CI [−0.2785,+0.1320] |
+| Independent recount | PASS (eligible 788; re-entry 149; recent-same 164; gap<10 s 475; outcomes 69; raw RD +0.001620) |
+| Verdict | `plan verdict: inconclusive` |
+
+The preregistered abstention rule triggers: requiring a prior same-type
+onset plus another type in the prior 60 s leaves only 148 primary-strata
+opportunities and 16 outcomes, so the interval is far too wide to
+support or refute a ≥+3-point re-entry lift on these labels.
+
+## H38 (T02): chorus diversity and next-whistle timing
+
+Plan: [h38-chorus-diversity-plan.md](h38-chorus-diversity-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#chorus-diversity-h38-2026-12-23).
+Needs numpy and pandas, and only `labels.csv` from the OpenWhistle
+classification (unbalanced) export above (revision `1026daf811`;
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`,
+verified by the script). No audio is read and no source files are
+redistributed. The original prior-10 s chorus window was amended to
+120 s before outcome scoring (10 s exposure: 3 held-out exposed; see
+plan amendment).
+
+```sh
+python3 -I experiments/h38_chorus_diversity.py "$D/S01/classification-unbalanced"
+```
+
+About 100 s on one core, deterministic (seed `20261223`; two runs
+identical apart from `runtime_s`). Compares signature whistles preceded
+in the prior 120 s by ≥3 distinct other signature types against those
+preceded by ≤1, within session × A-type strata, for a different type
+starting 0.5–2.0 s after offset. A ridge logistic baseline adjusting for
+total/same-type/non-signature prior-120 s activity counts (the key
+rival), duration and SNR is fitted on train sessions only;
+validation + test are scored once. Prints attrition, primary contrast,
+diversity dose bands, latency, placebo/pre-window/same-type controls,
+B-pool shifts, pair and clean-turn sensitivities, no-activity and
+activity-matching/density/session-phase/subtype/duration-SNR-matching
+probes, identity log-loss, planted calibration, counterexamples, and an
+independent plain-loop recount. Expected:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 4,417; held-out 1,958 (121 diverse D≥3, 282 D=2, 1,555 sparse D≤1, 150 outcomes) |
+| Primary strata | 346 opportunities (101 exposed, 245 comparison, 26 outcomes), 34 strata, 15 sessions, 15 days — abstention triggered (<30 sessions) |
+| Primary raw RD | −0.0016 |
+| Primary adjusted RD | **−0.0312**, session 95% CI [−0.1082,+0.0313], day CI [−0.1091,+0.0302], permutation p = 0.4225 two-sided / 0.7866 one-sided |
+| Validation / test adjusted RD | −0.0311 / −0.0312 |
+| Placebo (5,10] s / pre-window | +0.0783 / +0.1557 |
+| Same-type adjusted RD | −0.0827; cross-minus-same +0.0516 |
+| No-activity / activity-matched RD | −0.0067 / −0.0449 |
+| Identity gain | −0.0672 bits/B opportunity, 95% CI [−0.1985,+0.0754] |
+| Independent recount | PASS (eligible 1,958; diverse 121; D=2 282; sparse 1,555; outcomes 150; raw RD −0.001629) |
+| Verdict | `plan verdict: inconclusive` |
+
+## H39 (T02): non-signature priming and next-whistle timing
+
+Plan: [h39-nsw-priming-plan.md](h39-nsw-priming-plan.md). Tests whether a signature whistle A preceded by ≥1 non-signature (NSW_1/2/3) onset in the prior 5 s predicts a different signature type starting 0.5–2.0 s after A offset more often than A with no NSW onset in the prior 60 s, within session × A-type strata, beyond a train-fit activity/duration/SNR/history baseline ([S01](../SOURCES.md#s01), labels.csv only).
+
+```sh
+python3 -I experiments/h39_nsw_priming.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 2,024 (48 primed, 168 recency-only, 1,808 no-NSW-60 s, 155 outcomes); primary strata 400 opportunities (42 exposed, 358 comparison, 19 outcomes, 24 sessions) — abstention triggered. Adjusted RD −0.0076, session CI [−0.0612,+0.0477], permutation p=0.8542 two-sided. Dose/recency reversed, pre-window +0.1078, placebo +0.0155, same-type −0.1781, activity-matched −0.0526. Recount PASS; two runs deterministic apart from runtime. Verdict: **inconclusive** (underpowered). Ends `plan verdict: inconclusive`.
+
+## H40 (T02): session phase and next-whistle timing
+
+Plan: [h40-session-phase-plan.md](h40-session-phase-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#session-phase-h40-2026-12-24).
+Needs numpy and pandas, and only `labels.csv` from the OpenWhistle
+classification (unbalanced) export above (revision `1026daf811`;
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`,
+verified by the script). No audio is read and no source files are
+redistributed.
+
+```sh
+python3 -I experiments/h40_session_phase.py "$D/S01/classification-unbalanced"
+```
+
+About 150–180 s on one core, deterministic (seed `20261224`; two runs
+identical apart from `runtime_s`). Compares signature whistles in the
+first third of a session (onset ≥180 s so prior-activity history is
+observed) against last-third ones, within session × A-type strata, for a
+different type starting 0.5–2.0 s after offset. A no-progress ridge
+logistic baseline (type, duration, SNR, local activity/repetition/history)
+is fitted on train sessions only; validation + test are scored once.
+Prints attrition, primary contrast, dose by thirds, continuous progress
+slope, latency, placebo/pre-window/same-type controls, B-pool shifts,
+pair and clean-turn sensitivities, activity/density/subtype/
+duration-SNR-matching probes, identity log-loss, planted calibration,
+counterexamples, and an independent plain-loop recount. Expected:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 4,240; held-out 1,867 (1,067 early, 405 middle, 395 late, 138 outcomes) |
+| Primary strata | 318 opportunities (176 early, 142 late, 17 outcomes), 35 strata, 27 sessions, 20 days |
+| Primary raw RD | +0.0135 |
+| Primary adjusted RD | **+0.0107**, session 95% CI [−0.0546,+0.0626], day CI [−0.0656,+0.0629], permutation p = 0.7720 two-sided / 0.3798 one-sided |
+| Validation / test adjusted RD | +0.0447 / −0.0517 |
+| Placebo (5,10] s / any-label placebo | +0.0694 / +0.0534 |
+| Same-type adjusted RD | +0.0581; cross-minus-same −0.0475 |
+| Identity gain | +0.0785 bits/B opportunity, 95% CI [−0.0764,+0.2585] (17 B opportunities) |
+| Independent recount | PASS (eligible 1,867; early 1,067; middle 405; late 395; outcomes 138; raw RD +0.013478) |
+| Verdict | `plan verdict: inconclusive` |
+
+The preregistered abstention rule triggered (27 primary sessions, 17
+primary outcomes): within session × type, few strata contain both early
+and late A. Placebo and same-type elevations exceed the primary, so an
+early-session lift is neither supported nor refuted.
+
+## H42 (T02): partner recency and next-type identity
+
+Plan: [h42-partner-recency-plan.md](h42-partner-recency-plan.md). Data:
+S01 OpenWhistle classification (unbalanced) export above (revision
+`1026daf811`; `labels.csv` SHA-256 verified by the script). No audio is
+read and no source files are redistributed.
+
+```sh
+python3 -I experiments/h42_partner_recency.py "$D/S01/classification-unbalanced"
+```
+
+About 140 s on one core, deterministic (seed `20261224`; two runs
+identical apart from `runtime_s`). Conditional on a partner P (most
+recent other signature type before A, age ≤ 60 s) and a different-type B
+starting 0.5–2.0 s after A offset, forecasts B's identity among six
+candidates. Baseline (train-fit conditional softmax: candidate intercept,
+A→candidate transition log-rate, session-so-far share, candidate
+activity/recency) vs the same plus a recency-weighted partner feature
+1[candidate = P]·exp(−partner age/10 s). Validation + test scored once.
+Prints attrition, primary bits gain with session/day bootstrap,
+shuffled-partner and placebo-window controls, τ sensitivities, pair
+exclusions, clean-turn and partner-age subsets, top-1/Brier/calibration,
+counterexamples, and an independent plain-loop recount. Expected:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 330 (89 sessions); held-out 109 (48 sessions, 37 days; validation 55, test 54) |
+| Held-out B = partner | 64/109 = 0.587; baseline mean predicted P(B = partner) 0.565 |
+| Primary gain | **−0.0051 bits/opp**, session 95% CI [−0.0194,+0.0078], day CI [−0.0185,+0.0066] |
+| Validation / test gain | −0.0022 / −0.0080 |
+| Shuffled partner | median −0.0137, 97.5th +0.0030; observed at 85.1st percentile |
+| Placebo (5,10] s | n=131, gain +0.0039; B = partner 0.626 |
+| Pair exclusions | Nana/Yosefa −0.0064; Neo/Dana −0.0079; both −0.0098 |
+| Top-1 accuracy | baseline 0.624 vs partner model 0.606 |
+| Independent recount | PASS (held-out 109; B = partner 64; sessions 48) |
+| Verdict | `plan verdict: failed` |
+
+B is usually the previous partner, but the baseline's candidate
+recency/activity already predicts that; the explicit partner feature
+adds nothing held-out and a ≥+0.05-bit gain is refuted on these labels.
+
+## H43 (T02): rhythm regularity and next-whistle timing
+
+Plan: [h43-rhythm-regularity-plan.md](h43-rhythm-regularity-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#rhythm-regularity-h43-2026-12-24).
+Needs numpy/pandas, only `labels.csv` (revision `1026daf811`, SHA-256
+verified). Exposure: CV = |I_recent-I_prev|/(I_recent+I_prev) of the two
+same-type inter-onset intervals ending at A (both ≤60 s); regular =
+CV ≤ train lower tercile (0.2440), irregular = CV > upper tercile
+(0.5896). Outcome: different type onset 0.5–2.0 s after offset, within
+session × A-type strata, no-CV ridge baseline train only.
+
+```sh
+python3 -I experiments/h43_rhythm_regularity.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 992 (330 regular, 359 middle, 303 irregular, 57
+outcomes); primary strata 546 (288/258, 26 outcomes, 52 sessions).
+Adjusted RD +0.0281, session CI [−0.0123,+0.0705], day CI
+[−0.0086,+0.0688], permutation p=0.1317 two-sided / 0.0648 one-sided:
+inconclusive, near the +0.03 bar but CI covers zero. Dose monotone
+(residuals +0.0043/−0.0119/−0.0182), placebo −0.0098, pre −0.0007,
+same-type −0.0629 (cross-minus-same +0.0910), both splits positive,
+LOO ranges positive. Rivals live: any-label pre-window +0.1128 (regular
+A sits in dense stretches), duration/SNR-matched RD falls to +0.0088,
+identity gain −0.4141 bits. Recount PASS; deterministic apart from runtime.
+
+## H45 (T02): long+regular combo and next-whistle timing (exploratory)
+
+Plan: [h45-long-regular-plan.md](h45-long-regular-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#longregular-combo-h45-2026-12-24).
+**Exploratory:** motivated by H32 duration and H43 rhythm regularity
+near-support on these same splits; combining cues chosen for looking
+favourable inflates lift, so this is a sensitivity check, not
+confirmation. Needs numpy and pandas, only `labels.csv` (revision
+`1026daf811`, SHA-256 verified by script).
+
+```sh
+python3 -I experiments/h45_long_regular.py "$D/S01/classification-unbalanced"
+```
+
+About 230 s, deterministic (seed `20261224`). LR = long for type (H32
+within-type train tercile) and regular rhythm (H43 CV lower tercile)
+vs SI = short+irregular, within session × A-type strata,
+no-duration/no-CV baseline train only; single-cue cells LI/SR and
+interaction LR−LI−SR+SI preregistered. Expected:
+
+| Check | Expected |
+| --- | --- |
+| Eligible | train 2,540; held-out 992 (LR 121, single-cue 193, SI 94, 57 outcomes) |
+| Primary strata | 130 opportunities (73/57, 3 outcomes), 22 strata, 20 sessions — abstention triggered |
+| Adjusted RD | **+0.0191**, session CI [−0.0250,+0.0557], p = 0.5908 two-sided |
+| Cells pooled | LR 10/121, LI 6/97, SR 2/96, SI 1/94 |
+| Interaction | −0.0076, session CI [−0.0938,+0.0731] (sub-additive) |
+| Any-label placebo / pre | +0.0506 / +0.1328 |
+| Same-type | +0.0623; cross-minus-same −0.0432 |
+| Recount | PASS |
+| Verdict | `plan verdict: inconclusive` |
+
+Pooled rates look striking but primary strata hold only 3 outcomes and
+the interaction is negative: no super-additive combo signal, and the
+test is underpowered/exploratory.
+
+## H46 (T02): exchange chain and next-whistle timing
+
+Plan: [h46-exchange-chain-plan.md](h46-exchange-chain-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#exchange-chain-h46-2026-12-24).
+Needs numpy/pandas, only `labels.csv` (revision `1026daf811`, SHA-256
+verified). Exposure: different-type labeled onset within prior 2 s of
+A's onset (exchange underway) vs no different-type onset in prior 10 s.
+Outcome: different type onset 0.5–2.0 s after offset, within
+session × A-type strata, no-since-cross ridge baseline train only.
+
+```sh
+python3 -I experiments/h46_exchange_chain.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 2,024 (142 exchange, 267 middle, 1,615 quiet-cross,
+155 outcomes); primary strata 817 (111/706, 65 outcomes, 49 sessions).
+Pooled 29/142 = 20.42% vs 97/1,615 = 6.01%; adjusted RD +0.0595,
+session CI [−0.0157,+0.1338], day CI [−0.0179,+0.1415], permutation
+p=0.1063 two-sided / 0.0565 one-sided: inconclusive — estimate above
+the +0.03 bar but CI covers zero. Dose residuals
++0.0753/+0.0184/−0.0308/−0.0184; same-type −0.0637 (cross-minus-same
++0.1232); placebo +0.0289; pre-window +0.1524 (partly mechanical:
+exposure is itself a recent cross-type onset); validation +0.1011,
+test +0.0129; Luna strata +0.1974 vs Neo −0.1472, leave-Luna-out
+−0.0351. Recount PASS; deterministic apart from runtime.
+
+## H48 (T02): session rarity and next-whistle timing
+
+Plan: [h48-session-rarity-plan.md](h48-session-rarity-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#session-rarity-h48-2026-12-24).
+Needs numpy/pandas, only `labels.csv` (revision `1026daf811`, SHA-256
+verified). Exposure: share = prior same-type / prior all signature
+onsets in session before A (prior count ≥20); rare-so-far = share ≤
+train lower tercile (0.2553), common-so-far = share > upper tercile
+(0.6528). Outcome: different type onset 0.5–2.0 s after offset, within
+session strata (amended pre-scoring from session × A-type, which was
+empty), no-share ridge baseline train only.
+
+```sh
+python3 -I experiments/h48_session_rarity.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 738 (275 rare, 104 middle, 359 common, 57 outcomes,
+42 sessions/33 days); primary strata 547 (193/354, 46 outcomes, 20
+sessions/17 days) — abstention triggered (<30 sessions). Pooled
+36/275=13.09% vs 16/359=4.46%; raw RD +0.1043; adjusted RD +0.0409,
+session CI [−0.0222,+0.1208], day CI [−0.0202,+0.1202], permutation
+p=0.1056 two-sided / 0.0527 one-sided: inconclusive by abstention,
+estimate above +0.03 bar but CI covers zero and equal-session RD is
+−0.0129. Dose residuals +0.0140/−0.0276/−0.0105; first-occurrence
+37 held-out, 7 outcomes; placebo +0.0111 but pre-window +0.0392 ≈
+primary and latency grows to (4,8] +0.0637 — rare-so-far A sits in
+already-active, multi-type stretches. Same-type −0.0283,
+cross-minus-same +0.0692; both splits positive (+0.0386/+0.0432);
+identity gain −0.0133 bits. Recount PASS; deterministic apart from runtime.
+
 ## H41 (T02): same-type overlap chorus and next-type timing
 
 Tests whether a signature whistle overlapped by another labeled whistle
