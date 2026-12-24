@@ -1115,3 +1115,51 @@ The point estimate is small-positive but the interval covers zero and the
 preregistered +0.03 meaningful-effect bar, and the any-label placebo is
 larger than the primary, so a ≥+3-point wide-sweep solicitation lift is
 neither supported nor refuted on these labels.
+
+## H37 (T02): same-type re-entry and next-whistle timing
+
+Plan: [h37-same-type-reentry-plan.md](h37-same-type-reentry-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#same-type-re-entry-h37-2026-12-23).
+Needs numpy and pandas, and only `labels.csv` from the OpenWhistle
+classification (unbalanced) export above (revision `1026daf811`;
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`,
+verified by the script). No audio is read and no source files are
+redistributed.
+
+```sh
+python3 -I experiments/h37_same_type_reentry.py "$D/S01/classification-unbalanced"
+```
+
+About 100 s on one core, deterministic (seed `20261223`; two runs
+identical apart from `runtime_s`). Compares re-entry signature whistles
+(previous same-type labeled onset ≥60 s earlier, another type labeled in
+the prior 60 s) against recent-same ones (previous same-type onset
+10–60 s earlier, another type labeled in the prior 60 s), within
+session × A-type strata, for a different type starting 0.5–2.0 s after
+offset. A no-same-type-gap ridge logistic baseline (duration/SNR and
+recent other-type activity included) is fitted on train sessions only;
+validation + test are scored once. Prints attrition, primary contrast,
+same-type-gap dose bands, latency, placebo/pre-window/same-type
+controls, B-pool shifts, pair and clean-turn sensitivities,
+density/session-phase/subtype/duration-SNR-matching probes, identity
+log-loss, planted calibration, counterexamples, and an independent
+plain-loop recount. Expected:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 2,059; held-out 788 (149 re-entry, 164 recent-same, 475 gap<10 s, 69 outcomes) |
+| Primary strata | 148 opportunities (58 exposed, 90 comparison, 16 outcomes), 40 strata, 27 sessions, 24 days |
+| Primary raw RD | +0.0016 |
+| Primary adjusted RD | **−0.0105**, session 95% CI [−0.0931,+0.0723], day CI [−0.0939,+0.0721], permutation p = 0.8350 two-sided / 0.5766 one-sided |
+| Abstention | triggered (27 strata sessions <30, 58 exposed <100, 16 outcomes <20) |
+| Validation / test adjusted RD | +0.0195 / −0.0449 |
+| Placebo (5,10] s / any-label placebo | +0.0379 / +0.0302 |
+| Same-type adjusted RD | +0.0274; cross-minus-same −0.0379 |
+| Identity gain | −0.0828 bits/B opportunity, 95% CI [−0.2785,+0.1320] |
+| Independent recount | PASS (eligible 788; re-entry 149; recent-same 164; gap<10 s 475; outcomes 69; raw RD +0.001620) |
+| Verdict | `plan verdict: inconclusive` |
+
+The preregistered abstention rule triggers: requiring a prior same-type
+onset plus another type in the prior 60 s leaves only 148 primary-strata
+opportunities and 16 outcomes, so the interval is far too wide to
+support or refute a ≥+3-point re-entry lift on these labels.

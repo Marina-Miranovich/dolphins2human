@@ -1154,3 +1154,86 @@ continuous audio with localized callers and independently traced contours,
 where detection completeness and contour quality do not depend on clip
 clarity, powered ≥80% at +0.03, with the any-label placebo contrast
 pre-registered alongside cross-type onset.
+
+## Same-type re-entry (H37, 2026-12-23)
+
+**Question.** Does a signature whistle A whose previous same-type
+labeled onset was ≥60 s earlier — while another signature type was
+labeled within the prior 60 s, so the session was active and A is a
+re-entry rather than a bout opening — predict a different signature
+type B starting 0.5–2.0 s after A ends more often than an A whose
+previous same-type onset was 10–60 s earlier (also with another type
+labeled in the prior 60 s), beyond session/type/duration/SNR/recent
+other-type activity/longer-run activity? A returning-caller account
+predicts a positive lift; a peripheral/drifting caller predicts the
+opposite; annotation coverage of the same type can mimic re-entry.
+Distinct from H26 (same-type count in prior 10 s) and H33 (no labeled
+signature onset of any type in prior 60 s).
+
+Plan: [h37-same-type-reentry-plan.md](../../experiments/h37-same-type-reentry-plan.md).
+Pushed commits: plan `7f98551`, script+result `e557ae0`, record entry to follow. The
+branch was snapshot-pushed, so the original local commits are not in
+the pushed history and the plan and evidence commits landed seconds
+apart; plan-before-scoring order therefore can't be verified from the
+pushed history. Script:
+[h37_same_type_reentry.py](../../experiments/h37_same_type_reentry.py)
+(S01 `labels.csv` only, revision `1026daf811`). Train sessions fit a
+no-same-type-gap baseline (duration/SNR and recent other-type activity
+included); validation+test were scored once.
+
+**Verdict: inconclusive by the preregistered rules — the abstention
+rule triggered.** Held-out eligible 788 (149 re-entry, 164 recent-same,
+475 with same-type gap <10 s, 69 outcomes; 82 sessions/52 days);
+primary session × A-type strata only 148 opportunities (58 exposed,
+90 comparison, 16 outcomes; 40 strata, 27 sessions, 24 days), below
+the preregistered minima (30 sessions, 100 exposed, 20 outcomes).
+Pooled rates 17/149 = 11.41% after re-entry vs 19/164 = 11.59% after
+recent-same; raw within-stratum RD **+0.0016**, adjusted RD
+**−0.0105** (session-bootstrap 95% CI [−0.0931,+0.0723]; day CI
+[−0.0939,+0.0721]; permutation p = 0.8350 two-sided, 0.5766
+one-sided). The interval covers both zero and +0.03 with room to
+spare, so a ≥+3-point re-entry lift is neither supported nor refuted;
+the design is underpowered on these labels (planted calibration: a
+true +0.03 clears the +0.03 estimate bar in only 42% of worlds,
+SD ≈0.058).
+
+Controls give no rescue and mostly lean against: dose residual means
+by same-type-gap band are −0.0097 (<2 s), −0.0291 ([2,10) s), +0.0115
+([10,60) s), −0.0289 (≥60 s), and the continuous slope is −0.0066 per
+doubling of same-type gap. Latency has no short-lag peak ([0.5,1)
+−0.0005, [1,1.5) −0.0419, [1.5,2] +0.0198; placebo (5,10] +0.0379 and
+any-label placebo +0.0302 exceed the primary). Same-type onsets rise
+after re-entry A (+0.0274), so cross-minus-same is **−0.0379**.
+Validation (+0.0195) and test (−0.0449) disagree in sign;
+leave-one-session (−0.0319 to +0.0085) and leave-one-type (−0.0261
+without Yosefa to +0.0019 without Luna) ranges cross zero. Pair
+exclusions: −0.0175 (Nana–Yosefa), +0.0017 (Neo–Dana), −0.0035
+(both), −0.0581 excluding Nana/Yosefa as A or B; no-overlap −0.0309,
+clean-turn +0.0052. Exploratory thresholds are more negative (30 s:
+−0.0494; 120 s: −0.0645), and dropping the active-session requirement
+gives −0.0091, close to H33's bout-initiation estimate. B-pool shifts
+(+30 s −0.0765, +60 s −0.0983 raw) sit below the real raw RD.
+Density (−0.0107), session-phase (−0.0115), subtype (−0.0144),
+duration/SNR-quadratic (−0.0106), and duration/SNR-matched (−0.0782,
+29 strata opportunities) sensitivities stay negative. Re-entry A are
+slightly shorter (0.793 vs 0.836 s) and quieter (11.72 vs 13.85 dB);
+first B after them is shorter (0.81 vs 0.99 s) and lower-SNR (12.81 vs
+16.27 dB). B identity gain is −0.0828 bits/B opportunity (95% CI
+[−0.2785,+0.1320]; top-1 9/16 base, 12/16 exposed-aware). Independent
+plain-loop recount passed; two runs identical apart from runtime.
+
+**Strongest limitation.** Power: the active-session requirement that
+separates re-entry from bout initiation, plus session × type strata,
+leaves 16 primary outcomes, so almost any plausible effect fits the
+interval. Beyond that, a labeled same-type absence mixes true absence,
+distance, and annotator non-coverage; labels are types on one
+hydrophone, not verified callers/listeners, and a missing B label is
+not silence.
+
+### Next test (H37 follow-up)
+
+Run the same frozen same-type-gap exposure on exhaustively detected
+continuous audio with localized callers, where a same-type absence is
+verified rather than missing labels, powered ≥80% at +0.03 — or pool
+independent populations/sessions until primary strata clear the
+abstention minima with margin.
