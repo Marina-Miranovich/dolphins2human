@@ -1021,3 +1021,44 @@ The estimate is negative with dose running against initiation, but the
 interval just covers the preregistered +0.03 meaningful-effect bar, so a
 ≥+3-point contact-call initiation lift is neither supported nor quite
 refuted on these labels.
+
+## H42 (T02): partner recency and next-type identity
+
+Plan: [h42-partner-recency-plan.md](h42-partner-recency-plan.md). Data:
+S01 OpenWhistle classification (unbalanced) export above (revision
+`1026daf811`; `labels.csv` SHA-256 verified by the script). No audio is
+read and no source files are redistributed.
+
+```sh
+python3 -I experiments/h42_partner_recency.py "$D/S01/classification-unbalanced"
+```
+
+About 140 s on one core, deterministic (seed `20261224`; two runs
+identical apart from `runtime_s`). Conditional on a partner P (most
+recent other signature type before A, age ≤ 60 s) and a different-type B
+starting 0.5–2.0 s after A offset, forecasts B's identity among six
+candidates. Baseline (train-fit conditional softmax: candidate intercept,
+A→candidate transition log-rate, session-so-far share, candidate
+activity/recency) vs the same plus a recency-weighted partner feature
+1[candidate = P]·exp(−partner age/10 s). Validation + test scored once.
+Prints attrition, primary bits gain with session/day bootstrap,
+shuffled-partner and placebo-window controls, τ sensitivities, pair
+exclusions, clean-turn and partner-age subsets, top-1/Brier/calibration,
+counterexamples, and an independent plain-loop recount. Expected:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 330 (89 sessions); held-out 109 (48 sessions, 37 days; validation 55, test 54) |
+| Held-out B = partner | 64/109 = 0.587; baseline mean predicted P(B = partner) 0.565 |
+| Primary gain | **−0.0051 bits/opp**, session 95% CI [−0.0194,+0.0078], day CI [−0.0185,+0.0066] |
+| Validation / test gain | −0.0022 / −0.0080 |
+| Shuffled partner | median −0.0137, 97.5th +0.0030; observed at 85.1st percentile |
+| Placebo (5,10] s | n=131, gain +0.0039; B = partner 0.626 |
+| Pair exclusions | Nana/Yosefa −0.0064; Neo/Dana −0.0079; both −0.0098 |
+| Top-1 accuracy | baseline 0.624 vs partner model 0.606 |
+| Independent recount | PASS (held-out 109; B = partner 64; sessions 48) |
+| Verdict | `plan verdict: failed` |
+
+B is usually the previous partner, but the baseline's candidate
+recency/activity already predicts that; the explicit partner feature
+adds nothing held-out and a ≥+0.05-bit gain is refuted on these labels.

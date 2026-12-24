@@ -999,3 +999,56 @@ Run the same frozen prior-gap exposure on exhaustively detected
 continuous audio with localized callers, where a 60 s gap is verified
 quiet rather than missing labels, powered ≥80% at +0.03, with the
 same-type repetition contrast pre-registered alongside cross-type onset.
+
+## Partner recency and next-type identity (H42, 2026-12-24)
+
+**Verdict: failed for a meaningful partner-return gain.** Conditional on
+a partner P (most recent other signature type before A, age ≤ 60 s) and
+a different-type B starting 0.5–2.0 s after A offset, B was P in
+64/109 held-out opportunities (58.7%). But a train-fit baseline with
+A→candidate transition habits, session-so-far candidate shares and each
+candidate's own recent activity/recency already assigned mean
+P(B = P) = 0.565. Adding the frozen recency-weighted partner feature
+1[candidate = P]·exp(−partner age/10 s) changed held-out identity
+log-loss by **−0.0051 bits/opportunity** (session 95% CI
+[−0.0194,+0.0078], day CI [−0.0185,+0.0066]; validation −0.0022, test
+−0.0080; 48 sessions, 37 days), refuting the pre-registered ≥+0.05-bit
+meaningful gain on these labels. Pushed commits: TBD (snapshot-pushed;
+original local commits are not in the pushed history and
+plan-before-scoring order can't be verified from it). Plan:
+[experiments/h42-partner-recency-plan.md](../../experiments/h42-partner-recency-plan.md).
+Script: [experiments/h42_partner_recency.py](../../experiments/h42_partner_recency.py).
+Data: S01 OpenWhistle classification-unbalanced revision `1026daf811`,
+`labels.csv` only, SHA-256 verified in script; train 330 eligible
+opportunities (89 sessions) fit both models, validation + test scored
+once.
+
+Controls do not rescue a partner effect: shuffled-partner gains have
+median −0.0137 with 97.5th percentile +0.0030 (observed at the 85.1st
+percentile, so the true partner beats most shuffles but by far less
+than the meaningful bar); the (5,10] s placebo window gains +0.0039
+with B = P in 62.6%, i.e. partner return is a minutes-scale activity
+pattern, not specific to the reply window; τ = 2 s / 30 s / plain
+indicator gains are −0.0012/−0.0055/−0.0046; excluding Nana/Yosefa,
+Neo/Dana, or both pairs gives −0.0064/−0.0079/−0.0098; clean turns
++0.0027; partner-age bands all ≈ −0.005. Top-1 accuracy falls from
+0.624 (baseline) to 0.606 (partner model); Brier worsens slightly
+(0.5293 → 0.5311); calibration of the partner model is reasonable
+(max-prob ≥0.6: mean confidence 0.797, accuracy 0.758, n=62).
+Leave-one-session-out gain range [−0.0078,−0.0016]. Independent
+plain-loop recount passed; two runs identical apart from runtime.
+Counterexamples (largest losses) are printed by the script, e.g.
+Nana after Luna answered by Nikita, Luna after Yosefa answered by Neo.
+
+**Strongest limitation.** Only 109 held-out opportunities, and the
+partner feature is near-collinear with candidate recency by
+construction — this refutes an *incremental* partner-identity signal
+beyond activity/recency on labeled types from one hydrophone, not
+partner-directed replies by identified animals. Dana/Shy labels cannot
+identify callers (H28); missing labels are not silence.
+
+### Next test (H42 follow-up)
+
+Same frozen partner feature on exhaustively detected continuous audio
+with localized callers, powered ≥80% at +0.05 bits, or an independent
+population; preregister the placebo-window contrast alongside.
