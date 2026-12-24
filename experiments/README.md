@@ -1021,3 +1021,50 @@ The estimate is negative with dose running against initiation, but the
 interval just covers the preregistered +0.03 meaningful-effect bar, so a
 ≥+3-point contact-call initiation lift is neither supported nor quite
 refuted on these labels.
+
+## H34 (T02): pitch height and next-whistle timing
+
+Plan: [h34-pitch-height-plan.md](h34-pitch-height-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#pitch-height-h34-2026-12-23).
+Needs numpy and pandas, and `labels.csv` + `f0.csv` from the OpenWhistle
+classification (unbalanced) export above (revision `1026daf811`;
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`,
+`f0.csv` SHA-256 `0b4cf15fe25432582b505ef7a6386d3f6d9af58f02cf4a48f48bc64ca643b3cb`,
+both verified by the script). No audio is read and no source files are
+redistributed.
+
+```sh
+python3 -I experiments/h34_pitch_height.py "$D/S01/classification-unbalanced"
+```
+
+About 5 min on one core, deterministic (seed `20261223`; two runs
+identical apart from `runtime_s`). Compares signature whistles whose
+median f0 (frames with `f0_conf >= 0.2`, at least 5 frames) is in their
+type's train upper tercile against the lower tercile, within
+session × A-type strata, for a different type starting 0.5–2.0 s after
+offset. A no-pitch ridge logistic baseline (duration/SNR included) is
+fitted on train sessions only; validation + test are scored once.
+Prints attrition, primary contrast, dose, latency, placebo/pre-window/
+same-type controls, B-pool shifts, pair and clean-turn sensitivities,
+density/session-median/subtype probes, identity log-loss, planted
+calibration, counterexamples, and an independent plain-loop recount
+(overlap scan checks all earlier boxes). Expected:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 4,566; held-out 1,958 (613 high, 611 middle, 734 low, 155 outcomes) |
+| Primary strata | 1,039 opportunities (472 exposed, 567 comparison, 69 outcomes), 140 strata, 79 sessions, 51 days |
+| Primary raw RD | −0.0017 |
+| Primary adjusted RD | **−0.0051**, session 95% CI [−0.0367,+0.0258], day CI [−0.0369,+0.0300], permutation p = 0.7636 two-sided / 0.6158 one-sided |
+| Validation / test adjusted RD | −0.0197 / +0.0095 |
+| Placebo (5,10] s / any-label placebo | −0.0137 / +0.0062 |
+| Same-type adjusted RD | +0.0390; cross-minus-same −0.0441 |
+| Subtype-adjusted RD | −0.0023 |
+| Identity gain | +0.1040 bits/B opportunity, 95% CI [−0.0205,+0.2401] |
+| Independent recount | PASS (eligible 1,958; high 613; middle 611; low 734; outcomes 155; raw RD −0.001696) |
+| Verdict | `plan verdict: failed` |
+
+The estimate is at/below zero with dose running against pitch height
+and the session interval below the preregistered +0.03
+meaningful-effect bar, so a ≥+3-point pitch-height lift is refuted on
+these labels; same-type onsets rise after high renditions instead.
