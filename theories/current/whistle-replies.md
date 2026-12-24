@@ -1011,7 +1011,7 @@ positive lift; subtype/identity marking and tracker/annotation
 measurement are the strongest rivals.
 
 Plan: [h34-pitch-height-plan.md](../../experiments/h34-pitch-height-plan.md).
-Pushed commits: TBD. Snapshot-pushed: the branch is snapshot-pushed, so plan-before-scoring
+Pushed commits: plan `0aa30e2`, script+result `65db3ff`, record entry to follow. Snapshot-pushed: the branch is snapshot-pushed, so plan-before-scoring
 order can't be verified from the snapshot-pushed history. Script:
 [h34_pitch_height.py](../../experiments/h34_pitch_height.py)
 (S01 `labels.csv` + `f0.csv`, revision `1026daf811`). Train sessions fit
