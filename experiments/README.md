@@ -1811,3 +1811,12 @@ collapse toward chance as expected. Missing-voice indicator is 1 only
 when no spectral voice features could be computed (56/7,624 whistles,
 10 in March), 0 otherwise; other voice features median-imputed as
 planned. Deterministic apart from runtime.
+
+## H57 (T02): dyadic shared state vs stranger-session twin
+
+`h57_dyad_shared_state.py` — partner Y = most active other type prior
+600 s; exposure X-Y alternations prior 600 s (>=4 vs <=1, train terciles);
+outcome Y onset 0.5-2.0 s after A offset. Held-out eligible 1,012;
+primary strata 196 (127/69, 14 outcomes, 12 sessions), abstention
+triggered. Adjusted RD +0.0182, session CI [-0.0990,+0.1167], p=0.6791;
+stranger twin (relative position, as planned) median -0.0147, real-minus-stranger +0.0329 on the frozen seed but seed-dependent: +0.0329/-0.0120/+0.0294/+0.0278/+0.0449 across 5 seeds (range [-0.0120,+0.0449]), so no claim that it beats the twin; pre-window +0.0270 exceeds primary, dose non-monotone, splits disagree, leave-one-day-out [-0.0230,+0.0700]. Verdict: inconclusive by abstention. Recount PASS, deterministic.

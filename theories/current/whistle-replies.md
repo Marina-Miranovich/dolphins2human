@@ -2089,6 +2089,30 @@ contrast as primary rival.
 
 Pushed commits: plan `e0065e4`, script+result `061a894`, record entry in this PR (snapshot-pushed).
 
+## Dyadic shared state (H57, 2026-12-26)
+
+Whales-transfer design: X-Y alternations in prior 600 s (Y = most active
+other type) predicting Y onset 0.5-2.0 s after A offset, against a
+stranger-session twin (same pair, alternations from a different
+same-month session at the same relative position, 20 draws per
+seed; the first submission used the same absolute onset instead of
+the planned relative position, corrected here). Held-out eligible 1,012 (213 high >=4
+alternations, 312 mid, 487 low <=1, 46 outcomes, 90 sessions); primary
+session x X strata only 196 (127/69, 14 outcomes, 12 sessions), so
+preregistered abstention triggered. Adjusted RD +0.0182, session CI
+[-0.0990,+0.1167], permutation p=0.6791. Stranger median -0.0147
+(real-minus-stranger +0.0329 on the frozen seed), but that gap is
+seed-dependent: +0.0329/-0.0120/+0.0294/+0.0278/+0.0449 across
+5 seeds, so it does not reliably beat the twin. Pre-window +0.0270
+exceeds primary, dose non-monotone (residuals
++0.0016/-0.0211/+0.0181), validation -0.1099 vs test +0.0953,
+clean-turn -0.0171, leave-one-day-out [-0.0230,+0.0700]. Verdict: inconclusive by
+abstention; dyad co-activity is mostly a session property on these
+labels and annotation density remains live (H54). Pushed commits: plan `9daf882`, script+result `e972d47`, record entry in this PR (snapshot-pushed; original local commits not in pushed history).
+
+Next: same frozen design on exhaustively detected continuous audio
+with localized callers and >=30 primary sessions.
+
 ## Duration transfer to wild any-onset (H58, 2026-12-26)
 
 Question: does H32's frozen duration exposure predict near-term
