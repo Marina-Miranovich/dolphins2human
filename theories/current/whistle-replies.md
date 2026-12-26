@@ -1673,7 +1673,7 @@ sessions, pre-window contrast pre-registered.
 ## Session density (H54, 2026-12-25)
 
 Plan: [h54-session-density-plan.md](../../experiments/h54-session-density-plan.md).
-Pushed commits: TBD (snapshot-push disclosure placeholder; original
+Pushed commits: plan `4f90e02`, script+result `13e1348`, record entry to follow (snapshot-push disclosure placeholder; original
 local commits will not be in the pushed history, so
 plan-before-scoring order can't be verified from it). Script:
 [h54_session_density.py](../../experiments/h54_session_density.py)
