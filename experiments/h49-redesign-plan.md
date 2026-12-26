@@ -50,3 +50,11 @@ uncertainty and opportunity counts. An acute shared shock producing
 the same observed distribution should defeat any causal interpretation.
 Check key counts independently against a slow implementation on a
 fixed subset. Use fixed seeds, no search over cutoffs or splits.
+
+## Exploratory diagnostic after the first simulation
+
+The two-way score sum deliberately counts independent noise twice.
+After seeing the simulation, isolate the probability of reaching five
+points with the estimate alone, dropping *all* other gates. This gives
+an upper bound on passing any method with the same estimator and bar in
+these same worlds. Retain the calibrated decision and report both.
