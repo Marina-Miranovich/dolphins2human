@@ -501,14 +501,17 @@ def assign_tercile_arms(elig: pd.DataFrame, value_col: str = "net_sweep",
     types with <90 eligible train rows or non-increasing cuts fall back
     to overall train cuts. Returns (cuts dict, fallback types)."""
     train = elig[elig["split"] == "train"]
-    overall_cuts = tuple(train[value_col].quantile(list(quantile_pair)).to_numpy(float))
+    # round cuts to 9 decimals: float quantile interpolation can put a
+    # training whistle exactly on a cut, making arm assignment version-
+    # dependent (maintainer review PR #33, as in h52_initial_slope.py)
+    overall_cuts = tuple(round(float(x), 9) for x in train[value_col].quantile(list(quantile_pair)).to_numpy(float))
     cuts, fallback = {}, []
     for a_type in SIG_TYPES:
         sub = train[train["a_type"] == a_type][value_col]
         if overall:
             cuts[a_type] = overall_cuts
             continue
-        c = tuple(sub.quantile(list(quantile_pair)).to_numpy(float)) if len(sub) else (math.nan, math.nan)
+        c = tuple(round(float(x), 9) for x in sub.quantile(list(quantile_pair)).to_numpy(float)) if len(sub) else (math.nan, math.nan)
         if len(sub) < 90 or not (c[0] < c[1]):
             cuts[a_type] = overall_cuts
             fallback.append(a_type)
@@ -621,11 +624,11 @@ def plain_recount(labels_path: Path, f0_path: Path) -> dict:
         return vals[lo_i] + (vals[hi_i] - vals[lo_i]) * (pos - lo_i)
 
     train_vals = [v for sp, _, _, v, _ in elig_rows if sp == "train"]
-    overall = (quantile(train_vals, 1/3), quantile(train_vals, 2/3))
+    overall = (round(quantile(train_vals, 1/3), 9), round(quantile(train_vals, 2/3), 9))
     cuts = {}
     for a_type in SIG_TYPES:
         vals = [v for sp, _, t, v, _ in elig_rows if sp == "train" and t == a_type]
-        c = (quantile(vals, 1/3), quantile(vals, 2/3)) if vals else (math.nan, math.nan)
+        c = (round(quantile(vals, 1/3), 9), round(quantile(vals, 2/3), 9)) if vals else (math.nan, math.nan)
         cuts[a_type] = overall if len(vals) < 90 or not c[0] < c[1] else c
 
     n_elig = n_exp = n_comp = n_mid = n_out = 0
@@ -1005,7 +1008,7 @@ def main() -> int:
     # duration/SNR matching: session x type x train tercile bins
     tmp = held_primary.copy()
     for col, bincol in [("duration", "dur_bin"), ("snr_db", "snr_bin")]:
-        cuts_q = train[col].quantile([1/3, 2/3]).to_numpy(float)
+        cuts_q = np.round(train[col].quantile([1/3, 2/3]).to_numpy(float), 9)
         tmp[bincol] = np.digitize(tmp[col].to_numpy(float), cuts_q)
     res_match = contrast(tmp, group_cols=("session", "a_type", "dur_bin", "snr_bin"))
     print(f"duration/SNR-matched strata: n {res_match['n']} "
