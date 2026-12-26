@@ -1880,3 +1880,27 @@ Expect 24 of 48 onsets during a stimulus, 16 in any delayed window,
 11 in the latest stimulus's delayed window and 2 within 400 ms of onset.
 The output includes session omissions, missed row numbers, the uniform
 expectation and 10,000 rotations preserving within-block spacing.
+
+## Shark Bay avoidance distance
+
+[Plan](shark-bay-avoidance-plan.md) · [Post hoc baseline](shark-bay-mae-sensitivity.md) ·
+[Results](../theories/current/shark-bay-avoidance.md) · [Bouchard et al., S14](../SOURCES.md#s14)
+
+From the clone root, keep Dataset S1 and the Python environment outside
+the repository. Tested with Python 3.13. The script checks the digest
+before reading the workbook and uses no original R code.
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.2.6 openpyxl==3.1.5
+curl -fsSL https://pmc-oa-opendata.s3.amazonaws.com/PMC13273335.1/pnas.2531602123.sd01.xlsx -o "$D/S14.xlsx"
+"$D/env/bin/python" -I experiments/shark_bay_avoidance.py "$D/S14.xlsx"
+"$D/env/bin/python" -I -m unittest discover -s tests -p 'test_shark_bay_avoidance.py'
+```
+
+Expect 34 trials, 17 female folds, a passed independent recount, primary
+errors 30.9195 and 25.4819 m, 211/999 shuffles matching or beating the
+history model and an inconclusive verdict. The script prints every
+female's errors and the gain after deleting her trials, followed by the
+planned sensitivity checks and the separate post hoc median comparison.

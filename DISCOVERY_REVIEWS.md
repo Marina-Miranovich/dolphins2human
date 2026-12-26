@@ -75,3 +75,4 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-26 | [#55](https://github.com/kirylsol/dolphins2human/pull/55) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-26 | [#56](https://github.com/kirylsol/dolphins2human/pull/56) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-26 | [#57](https://github.com/kirylsol/dolphins2human/pull/57) | @Marina-Miranovich | T02 | No discovery changed. |
+| 2026-12-26 | [#61](https://github.com/kirylsol/dolphins2human/pull/61) | @kirylsol | T-61 | No discovery changed. Exploratory playback reanalysis with known male identity and potentially retrospective state labels. |
