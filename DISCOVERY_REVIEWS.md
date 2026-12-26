@@ -77,3 +77,4 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-26 | [#57](https://github.com/kirylsol/dolphins2human/pull/57) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-26 | [#61](https://github.com/kirylsol/dolphins2human/pull/61) | @kirylsol | T-61 | No discovery changed. Exploratory playback reanalysis with known male identity and potentially retrospective state labels. |
 | 2026-12-26 | [#62](https://github.com/kirylsol/dolphins2human/pull/62) | @kirylsol | T-62 | No discovery changed. This exploratory failure applies to a specific forecast on one animal and day. |
+| 2026-12-26 | [#63](https://github.com/kirylsol/dolphins2human/pull/63) | @kirylsol | T-63 | No discovery changed. Mixed exploratory result on one female and one day. |

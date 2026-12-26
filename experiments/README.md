@@ -1928,3 +1928,28 @@ Expect 103 forward and 24 reverse forecasts, equal-weight movement MAE
 good or better. The two-second prediction failed. The program also prints
 a one-bin gap sensitivity and a same-time comparison. Add `--details`
 for absolute errors by target bin in each test encounter.
+
+## Two-second turns
+
+[T-63 results](../theories/current/two-second-turns.md) ·
+[Plan](two-second-turns-plan.md) · [Casoli et al., case 1 v3](../SOURCES.md#s15)
+
+Use Python 3.13. Keep the input and environment outside the checkout.
+The script verifies the workbook digest, schema, interval spacing and
+sound coverage. The [dictionary](https://ndownloader.figshare.com/files/34197606)
+documents the columns and units. No manual labels are needed.
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/venv"
+P="$D/venv/bin/python"
+"$P" -m pip install numpy==2.2.6 openpyxl==3.1.5
+curl -fsSL https://ndownloader.figshare.com/files/26488034 -o "$D/case1.xlsx"
+"$P" -I experiments/two_second_turns.py "$D/case1.xlsx" --details
+"$P" -I -m unittest discover -s tests -p test_two_second_turns.py
+```
+
+Expect 7/24 and 36/103 turns. Equal-encounter Brier scores for motion
+and full models are 0.22239241 and 0.23400698 (+5.22% error), with
+117/1,560 alignments as good or better. Verdict **inconclusive**.
+Omit `--details` to suppress the list of individual classification errors.

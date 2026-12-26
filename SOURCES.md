@@ -79,6 +79,7 @@ The original researchers collected and released these data. The predictions, sel
 | 2026-12-26 | @Marina-Miranovich · [#57](https://github.com/kirylsol/dolphins2human/pull/57) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels.csv, f0.csv and wav clips read outside repository (revision 1026daf811, SHA-256 verified); no audio or data redistributed. H47 design verbatim, H21 correction definitions frozen. |
 | 2026-12-26 | @kirylsol · [#61](https://github.com/kirylsol/dolphins2human/pull/61) | T-61 | [S14](SOURCES.md#s14) · Bouchard et al. (2026), Dataset S1A playback labels, state, earlier social measures, recorded avoidance and checks against S1B definitions. No video, source code or data rows redistributed. |
 | 2026-12-26 | @kirylsol · [#62](https://github.com/kirylsol/dolphins2human/pull/62) | T-62 | [S15](SOURCES.md#s15) · Casoli et al. case 1 v3 workbook and dictionary. Aligned processed male-group sound and female motion within each encounter. No source rows redistributed. |
+| 2026-12-26 | @kirylsol · [#63](https://github.com/kirylsol/dolphins2human/pull/63) | T-63 | [S15](SOURCES.md#s15) · Casoli et al. case 1 v3 workbook and dictionary. Paired male-group sound and female motion with next-interval pointing angle change within encounters. No source rows redistributed. |
 
 ## Credits
 
