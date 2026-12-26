@@ -11,7 +11,7 @@ source_use: OpenWhistle classification unbalanced revision 1026daf811 labels.csv
 discovery_change: No discovery changed.
 next: Frozen prior-gap exposure on exhaustively detected continuous audio with localized callers (H49 protocol), gaps verified quiet, powered >=80% at +0.03
 ---
-Pushed commits: plan `42c8c04`, script+result `d422d5f`, record entry this commit (snapshot-pushed; original local commits not in pushed history, plan-before-scoring order can't be verified from it).
+Pushed commits: plan `0fd9358`, script+result `42c8c04`, record entry this commit (snapshot-pushed; original local commits not in pushed history, plan-before-scoring order can't be verified from it).
 RD <= 0 with CI upper below +0.03 refutes a >=+3-point moderate-gap
 lift on these labels; annotation-density rival noted. Recount PASS;
 two runs deterministic apart from runtime. Details in theory H50
