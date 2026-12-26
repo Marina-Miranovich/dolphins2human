@@ -64,3 +64,4 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-25 | [#50](https://github.com/kirylsol/dolphins2human/pull/50) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-25 | [#52](https://github.com/kirylsol/dolphins2human/pull/52) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-26 | [#56](https://github.com/kirylsol/dolphins2human/pull/56) | @Marina-Miranovich | T02 | No discovery changed. |
+| 2026-12-26 | pending | @kirylsol | NEW-shark-bay-avoidance | No discovery changed. Exploratory playback reanalysis with known male identity and potentially retrospective state labels. |

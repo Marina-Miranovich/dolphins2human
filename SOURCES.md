@@ -66,6 +66,7 @@ The original researchers collected and released these data. The predictions, sel
 | 2026-12-25 | @Marina-Miranovich · [#50](https://github.com/kirylsol/dolphins2human/pull/50) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv+f0.csv (SHA-256 verified by script), read outside the repo; train fits tercile cuts and no-slope baseline, validation+test scored once; no audio read, no files redistributed |
 | 2026-12-25 | @Marina-Miranovich · [#52](https://github.com/kirylsol/dolphins2human/pull/52) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels.csv only (revision 1026daf811, SHA-256 verified in script), read outside the repository; no audio or data redistributed. Train split froze density terciles and baseline; validation+test scored once. |
 | 2026-12-26 | @Marina-Miranovich · [#56](https://github.com/kirylsol/dolphins2human/pull/56) | T02 | [S01](SOURCES.md#s01), [S02](SOURCES.md#s02) · S01 OpenWhistle classification-unbalanced labels.csv only (revision 1026daf811, SHA-256 verified) to freeze overall duration tercile cuts on H32-eligible train; S02 DCLDE 2011 bottlenose .ann contours (2011 annotations, manifest-2011.csv sha256 0cc292fa..., 17/17 verified) downloaded outside repo via fetch_dclde.py, development for pipeline counts only, evaluation scored once; no files redistributed. |
+| 2026-12-26 | @kirylsol · pending | NEW-shark-bay-avoidance | [S14](SOURCES.md#s14) · Bouchard et al. (2026), Dataset S1A playback labels, state, earlier social measures, recorded avoidance and checks against S1B definitions. No video, source code or data rows redistributed. |
 
 ## Credits
 
@@ -243,3 +244,28 @@ caller or an individual animal's behavior.
 
 * [Activity workbook](https://www.seanoe.org/data/00979/109081/data/122870.xlsx), SHA-256 `a04d4f7a4f21d45d488ff7d43e186486049188ad4248b2e0f41e439b42297bfc`
 * [Vocalization labels](https://www.seanoe.org/data/00979/109081/data/122902.zip), SHA-256 `f0bea2470f6974ac716487c1bfed0af38ba03ae94aad56d39e074fdeb876b215`
+
+<a id="s14"></a>
+### S14 · Female dolphins use individual vocal labels to track coercive males, Dataset S1
+
+- **Researchers or stewards:** Alice Bouchard, Simon J. Allen, Pernille M. Sørensen, Michael Krützen, Svenja M. Marfurt, Richard C. Connor and Stephanie L. King
+- **Year:** 2026
+- **Link:** https://doi.org/10.1073/pnas.2531602123
+- **Version or checksum:** PMC13273335.1, pnas.2531602123.sd01.xlsx (15,978 bytes), SHA-256 f07dc49dfb7c04489a179dac1522dfd1a874d2a843ee25fa1a8baf45b9aab39c
+- **Terms:** Article CC BY-NC-ND 4.0. No separate license identified in the workbook. Consult the source before reuse. No workbook, video or annotated rows redistributed.
+- **Access:** Public Dataset S1 in the PNAS supporting information and NCBI open archive. Videos require a separate request to the researchers.
+- **Cite as:** Bouchard A et al. (2026). Female dolphins use individual vocal labels to track coercive males. PNAS 123, e2531602123. https://doi.org/10.1073/pnas.2531602123
+- **Record:** [S14-shark-bay.md](sources/S14-shark-bay.md)
+
+[Article, methods and supporting information](https://pmc.ncbi.nlm.nih.gov/articles/PMC13273335/) ·
+[Workbook from NCBI](https://pmc-oa-opendata.s3.amazonaws.com/PMC13273335.1/pnas.2531602123.sd01.xlsx) ·
+[Article terms](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+
+Bouchard and colleagues ran playback trials with wild Indo-Pacific
+bottlenose dolphins in Shark Bay, Western Australia, in March–August
+2024. The researchers acknowledge the Traditional Owners of Gathaagudu,
+Malgana Country. Dataset S1A supplies trial measures and S1B defines the
+columns. The researchers estimated movement from video using a dolphin
+body length as a scale. They report using a second observer blind to the
+stimulus for the analysis. This archive supplies neither the stimulus
+audio nor an independently measured hearing threshold for each female.

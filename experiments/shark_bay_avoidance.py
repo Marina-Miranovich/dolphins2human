@@ -131,16 +131,33 @@ def shuffle(d, splits, observed, n=999):
     return count, (count + 1) / (n + 1)
 
 
+def median_losses(y, splits):
+    """Post hoc MAE check using the female-weighted lower training median."""
+    errors = []
+    for train, test, w in splits:
+        order = np.argsort(y[train])
+        cut = np.searchsorted(np.cumsum(w[order]), w.sum() / 2 - 1e-10)
+        median = y[train][order[cut]]
+        errors.append(np.abs(y[test] - median).mean())
+    return np.array(errors)
+
+
 def main(path):
     d = load(path)
     zero = d[TARGET] == 0
     ids = sorted(set(d[FEMALE]))
     print("trials, females, males, dates, dyads:", len(zero), len(ids), len(set(d[MALE])),
           len(set(d["Date"])), len(set(zip(d[FEMALE], d[MALE]))))
-    print("zero avoidance, of which zero duration, approach only, both movements:",
+    print("zero avoidance, zero response duration among zeros, approach only, mixed overall:",
           sum(zero), sum(zero & (d["Resp_dur"] == 0)),
           sum(zero & (d["Dist_approach"] > 0)), sum(~zero & (d["Dist_approach"] > 0)))
     splits = list(folds(d))
+    for key in (FEMALE, MALE, "Date", "Pb_ID"):
+        sizes = [len(set(d[key][tr])) for tr, _, _ in splits]
+        print(f"{key} per primary training fold: {min(sizes)} to {max(sizes)}")
+    print("folds training after earliest test date:",
+          sum(np.any(d["Date"][tr] > d["Date"][te].min()) for tr, te, _ in splits))
+    print("trial counts per female:", dict(sorted(Counter(Counter(d[FEMALE]).values()).items())))
     a, b = compare(d, splits)
     np.testing.assert_allclose([a, b], recount(d), atol=1e-8, rtol=0)
     print("independent recount passed")
@@ -171,6 +188,11 @@ def main(path):
         left, right = compare(d, scheme, baseline, extra)
         checks[label] = (left - right).mean()
         print(f"{label}: {left.mean():.4f} -> {right.mean():.4f}, gain {checks[label]:.4f}")
+    for label, scheme in (("primary", splits), ("male-excluded", list(folds(d, purge_males=True)))):
+        median = median_losses(d[TARGET], scheme)
+        _, history = compare(d, scheme)
+        print(f"post hoc {label} median {median.mean():.4f} -> {history.mean():.4f}, "
+              f"gain {(median - history).mean():.4f}, improved {sum(history < median)}/{len(ids)}")
     count, p = shuffle(d, splits, b.mean())
     print(f"within-female shuffles as good or better {count}/999, tail {p:.3f}")
     if (gain.mean() >= 1 and lo > 0 and p <= 0.05 and min(deleted) > 0
