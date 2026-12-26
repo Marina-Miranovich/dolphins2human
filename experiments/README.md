@@ -1421,3 +1421,37 @@ primary and latency grows to (4,8] +0.0637 — rare-so-far A sits in
 already-active, multi-type stretches. Same-type −0.0283,
 cross-minus-same +0.0692; both splits positive (+0.0386/+0.0432);
 identity gain −0.0133 bits. Recount PASS; deterministic apart from runtime.
+
+## H54 (T02): labeled session density and next-whistle timing
+
+Plan: [h54-session-density-plan.md](h54-session-density-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#session-density-h54-2026-12-25).
+Needs numpy/pandas, only `labels.csv` (revision `1026daf811`, SHA-256
+verified). Exposure: density = signature onsets in prior 600 s per
+minute (A onset ≥600 s); high-density = density > train upper tercile
+(2.4/min), low-density = density ≤ train lower tercile (0.8/min).
+Outcome: different type onset 0.5–2.0 s after offset, within session
+strata, no-density ridge baseline (A type, duration, SNR, session
+phase) fit on train only. Annotation-density probes (any-label
+placebo/pre, B-pool shifts) are central controls.
+
+```sh
+python3 -I experiments/h54_session_density.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 1,269 (211 high, 438 middle, 620 low, 91 outcomes,
+105 sessions/60 days); primary strata only 244 (159/85, 16 outcomes,
+11 sessions/11 days) — abstention triggered, because few sessions
+contain both high- and low-density stretches. Pooled 18/211=8.53% vs
+40/620=6.45%; raw RD +0.0651; adjusted RD +0.0606, session CI
+[−0.0002,+0.1283], day CI [−0.0013,+0.1272], permutation p=0.0683
+two-sided / 0.0328 one-sided: inconclusive by abstention. The
+annotation rival dominates the controls: pre-window +0.0898 and
+any-label placebo +0.0837 both exceed the primary, any-label
+pre-window is +0.3872, and the +30 s B-pool shift raw RD (+0.0834)
+exceeds the real raw RD. Dose residuals monotone
++0.0006/−0.0065/−0.0239; latency peaks [0.5,1) +0.0358, placebo
+−0.0163; same-type +0.0455, cross-minus-same +0.0151; both splits
+positive (+0.0496/+0.0645); identity gain −0.0078 bits. Recount PASS;
+deterministic apart from runtime. Expected final line:
+`plan verdict: inconclusive`.

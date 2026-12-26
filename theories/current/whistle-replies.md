@@ -1669,3 +1669,59 @@ labels are types on one hydrophone, missing B is not silence.
 Next test: frozen share exposure on exhaustively detected continuous
 audio with localized callers, ≥80% power at +0.03, ≥30 primary
 sessions, pre-window contrast pre-registered.
+
+## Session density (H54, 2026-12-25)
+
+Plan: [h54-session-density-plan.md](../../experiments/h54-session-density-plan.md).
+Pushed commits: TBD (snapshot-push disclosure placeholder; original
+local commits will not be in the pushed history, so
+plan-before-scoring order can't be verified from it). Script:
+[h54_session_density.py](../../experiments/h54_session_density.py)
+(S01 `labels.csv` only, revision `1026daf811`).
+
+Question: does A in a high labeled-density stretch (signature onsets
+in prior 600 s > train upper tercile 2.4/min, A onset ≥600 s) predict
+a different type starting 0.5–2.0 s after offset vs low-density A
+(≤0.8/min), beyond A type and session phase? Distinct from H38
+chorus diversity, H40 session phase, H46 exchange chain and H48
+session rarity: type-blind labeled rate over 10 minutes. The
+annotation-density rival is central and was given veto power in the
+robustness bundle (placebo/pre/any-label/shift must sit below the
+primary).
+
+Result: inconclusive by preregistered abstention. Held-out eligible
+1,269 (211 high, 438 middle, 620 low, 91 outcomes, 105 sessions/60
+days), but primary within-session strata hold only 244 opportunities
+(159/85, 16 outcomes, 11 sessions/11 days): density is largely a
+session-level property, so few sessions contain both arms. Pooled
+18/211=8.53% vs 40/620=6.45%; raw RD +0.0651; adjusted RD +0.0606,
+session CI [−0.0002,+0.1283], day CI [−0.0013,+0.1272], permutation
+p=0.0683/0.0328. Estimate clears the +0.03 bar and dose residuals
+are monotone (+0.0006/−0.0065/−0.0239), continuous slope +0.0104 per
++1 onset/min, latency peaks at [0.5,1) s (+0.0358) with placebo
+−0.0163, both splits positive, pair exclusions +0.0421 to +0.0586,
+clean-turn +0.0539, matched +0.0848.
+
+But the rival wins the controls, exactly as preregistered to matter:
+pre-window [-10,-5) s +0.0898 and any-label placebo (5,10] s +0.0837
+both exceed the primary +0.0606, any-label pre-window is +0.3872,
+and the +30 s B-pool shift raw RD (+0.0834) exceeds the real raw RD
+(+0.0651; −30 s shift −0.0202). High-density A is followed (and
+preceded) by more labels of every kind, at higher SNR (first B
+16.68 vs 13.94 dB; placebo B 18.00 vs 13.66 dB) — the signature of
+denser annotation / co-activity, not a reply-specific lift.
+Same-type also rises (+0.0455, cross-minus-same only +0.0151);
+identity gain −0.0078 bits/B. Planted +0.03 clears the bar 46.5%
+(SD 0.0453). Recount PASS (all earlier boxes scanned), two runs
+deterministic apart from runtime. Counterexample strata in script
+output.
+
+Strongest limitation: labeled density mixes true vocal activity with
+annotator coverage and is mostly session-level (11 primary
+sessions); types on one hydrophone, missing B is not silence. This
+quantifies the dense-stretch rival behind H32/H44/H46/H48 rather
+than supporting facilitation. Next test: same frozen exposure on
+exhaustively detected continuous audio with localized callers, where
+density is detector-measured, ≥30 primary sessions, any-label
+pre-window preregistered as the rival contrast. No
+discovery/progress change.
