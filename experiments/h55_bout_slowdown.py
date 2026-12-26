@@ -386,7 +386,8 @@ def main() -> int:
     rprim = primary_frame(held, rarm)
     rp = [held.index.get_loc(i) for i in rprim.index]
     rd_rev, _ = strata_rd(rprim, resid[rp], rarm[rp])
-    print(f"control time-reversed ratio RD {rd_rev:+.4f} (n={len(rprim)})")
+    print(f"control time-reversed ratio RD {rd_rev:+.4f} (n={len(rprim)}; "
+          "reciprocal ratio, sign-flipped primary, no independent evidence)")
     # control 4: any-type continuation outcome
     pred_any = add_baseline(train, held, full_num, outcome="outcome_any")
     resid_any = held["outcome_any"].to_numpy(float) - pred_any
