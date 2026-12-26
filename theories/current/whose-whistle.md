@@ -115,10 +115,19 @@ On March 2020 (`32` sessions, `769` whistles), H5's whistle-contour classifier (
 Non-contour voice features (harmonic energy ratios 2f0/f0 and 3f0/f0,
 -10 dB bandwidth, centroid offset, envelope shape; frozen in
 `experiments/h56-voice-fingerprint-plan.md`) classify signature type alone
-at March macro-F1 0.524 (5 types; Nana abstains <30 March whistles), but
+at March macro-F1 0.510 (5 types; Nana abstains <30 March whistles), but
 add only +0.007 over contour-only (0.788 vs 0.781, session-bootstrap CI
 [-0.032,+0.044]): inconclusive against the +0.03 bar. Within-session
 shuffling voice features drops combined below contour (gain -0.034), so
 the features carry real per-whistle signal that is largely redundant with
 contour. H20 controls rerun: masked-f0 0.215, mask-occupancy 0.667.
-Pushed commits: plan `1ff5221`, script+result `54c6a2c`, record entry to follow (snapshot-push disclosure placeholder).
+Session-label permutation of the March predictions (200 draws,
+whole-session true-label blocks permuted) collapses all three scores
+toward chance (contour mean 0.190, voice 0.189, combined 0.192;
+permuted gain mean +0.002, range [-0.018,+0.027]), as a sanity check
+should. The missing-voice indicator is 1 only when no spectral voice
+features could be computed (56/7,624 whistles, 10 in March) and 0
+otherwise, with other voice features median-imputed as planned; fixing
+this indicator (review, PR #54) moved voice-only March macro-F1 from
+0.524 to 0.510 and left the combined-versus-contour gain unchanged.
+Pushed commits: plan `1ff5221`, script+result `54c6a2c`, record entry `bc366ee` (snapshot-pushed; original local commits not in pushed history).

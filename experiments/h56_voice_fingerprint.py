@@ -3,7 +3,8 @@
 Plan: experiments/h56-voice-fingerprint-plan.md (committed before scoring).
 H5 split (fit Nov-Jan, Feb secondary, March primary), contour vs voice vs
 combined, H20 masked/mask controls rerun, within-session voice shuffle,
-SNR-stratified gain, session bootstrap.
+SNR-stratified gain, session bootstrap, session-label permutation sanity
+check of the March predictions (planned; added 2026-12-26 after review).
 
     python3 -I experiments/h56_voice_fingerprint.py "$D/S01/classification-unbalanced"
 """
@@ -32,6 +33,7 @@ h20.macro6 = macro  # CV/bootstrap use packet type set
 def voice_features(root, labels, tracks):
     """Frozen voice features per plan; NaN where undefined."""
     n = len(labels); hann = np.hanning(h20.N_FFT); out = np.full((n, 15), np.nan)
+    out[:, 8] = 1.0  # missing-voice indicator: 1 = no spectral voice features, 0 = voice present
     for idx, row in enumerate(labels.itertuples(index=False)):
         x, sr = sf.read(root / row.file, dtype="float64", always_2d=True)
         x = x.mean(axis=1)
@@ -86,7 +88,7 @@ def voice_features(root, labels, tracks):
                 v = np.array(cols[k])
                 out[idx, 2*k] = np.median(v)
                 out[idx, 2*k+1] = np.percentile(v, 75) - np.percentile(v, 25)
-        out[idx, 8] = 1.0 if any(cols[k] for k in range(4)) else 0.0
+        out[idx, 8] = 0.0 if any(cols[k] for k in range(4)) else 1.0
     return out
 
 def select_and_fit(X, ok, y, fit, folds):
@@ -135,6 +137,9 @@ def main():
     Xc, okc = contour[thr]
     print("extracting voice + H20 control features...")
     Xv = voice_features(args.root, lab, tracks)
+    miss = Xv[:, 8] == 1.0
+    print(f"voice missing indicator: {int(miss.sum())}/{len(lab)} whistles "
+          f"(fit {int(miss[fit].sum())}, february {int(miss[feb].sum())}, march {int(miss[mar].sum())})")
     okv = np.ones(len(lab), bool)
     spec, _, _ = h20.extract_spectral_features(args.root, lab, tracks)
     sets = {"contour": (Xc, okc), "voice": (Xv, okv),
@@ -173,6 +178,31 @@ def main():
     sh = float(np.mean(sh_gains))
     print(f"shuffle gain mean {sh:+.3f} range [{min(sh_gains):+.3f},{max(sh_gains):+.3f}] "
           f"kill fraction {1 - sh/gain if gain > 0 else float('nan'):.2f}")
+    # session-label permutation sanity check of March predictions (planned):
+    # permute whole March sessions' true-label blocks (preserving each
+    # session's label sequence and the overall label counts), reassign to
+    # March whistles in fixed session order, and rescore the frozen March
+    # predictions. Scores should collapse toward chance if the pipeline is
+    # not leaking session identity.
+    rng3 = np.random.default_rng(2)
+    sess_order = sorted(names)
+    blocks = [ym[index[s]] for s in sess_order]
+    concat_idx = np.concatenate([index[s] for s in sess_order])
+    perm = {k: [] for k in ("contour", "voice", "combined")}
+    perm_gain = []
+    for _ in range(200):
+        y_perm = np.empty_like(ym)
+        y_perm[concat_idx] = np.concatenate([blocks[i] for i in rng3.permutation(len(blocks))])
+        for k in perm:
+            perm[k].append(h20.macro6(y_perm, preds[k][mar]))
+        perm_gain.append(perm["combined"][-1] - perm["contour"][-1])
+    for k in ("contour", "voice", "combined"):
+        v = np.array(perm[k])
+        print(f"session-label permutation {k}: mean {v.mean():.3f} range [{v.min():.3f},{v.max():.3f}] "
+              f"(observed {h20.macro6(ym, preds[k][mar]):.3f})")
+    pg = np.array(perm_gain)
+    print(f"session-label permutation gain: mean {pg.mean():+.3f} range [{pg.min():+.3f},{pg.max():+.3f}] "
+          f"fraction >= observed gain {float(np.mean(pg >= gain)):.3f}")
     # SNR strata
     snr = lab["snr_db"].to_numpy(dtype=float)
     cuts = np.nanquantile(snr[fit], [1/3, 2/3])

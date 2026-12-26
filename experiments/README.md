@@ -1422,6 +1422,127 @@ already-active, multi-type stretches. Same-type −0.0283,
 cross-minus-same +0.0692; both splits positive (+0.0386/+0.0432);
 identity gain −0.0133 bits. Recount PASS; deterministic apart from runtime.
 
+## H51 (T02): same-type doublet and next-whistle timing
+
+Plan: [h51-same-type-doublet-plan.md](h51-same-type-doublet-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#same-type-doublet-h51-2026-12-25).
+Needs numpy/pandas, only `labels.csv` (revision `1026daf811`, SHA-256
+verified). Exposure: A second of a clean same-type doublet (exactly one
+same-type onset in prior 10 s, 0.5–2.0 s before A onset) vs isolated A
+(no same-type onset prior 10 s). Outcome: different type onset
+0.5–2.0 s after offset, within session × A-type strata, no-exposure
+ridge baseline train only.
+
+```sh
+python3 -I experiments/h51_same_type_doublet.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 2,067 (156 doublet, 837 other, 1,074 isolated, 160
+outcomes); primary strata 654 (155/499, 48 outcomes, 68 sessions).
+Pooled 12/156 = 7.69% vs 98/1,074 = 9.12%; adjusted RD −0.0109,
+session CI [−0.0492,+0.0315], permutation p=0.6366: inconclusive,
+leaning against (CI just covers +0.03). Dose residuals
+doublet +0.0095, single-older +0.0057, run −0.0193, isolated +0.0021;
+same-type −0.0701 (cross-minus-same +0.0592); any-label placebo
++0.0687; validation +0.0178, test −0.0497; identity gain −0.1959
+bits/B. Recount PASS; deterministic apart from runtime.
+
+## H52 (T02): initial slope and next-whistle timing
+
+Plan: [h52-initial-slope-plan.md](h52-initial-slope-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#initial-slope-h52-2026-12-25).
+Needs numpy/pandas, `labels.csv` + `f0.csv` (revision `1026daf811`,
+SHA-256 verified). Exposure: initial slope = (median contour st over
+bins centred in [15%,25%] of span − median over bins centred <10% of
+span) / (0.15·span in 100 ms units), H15-cleaned 20 ms contour,
+`f0_conf ≥ 0.2`; steep = above type's train upper tercile, flat =
+at/below lower tercile. Outcome: different type onset 0.5–2.0 s after
+offset, session × A-type strata, no-slope ridge baseline (incl.
+duration/SNR/FM extent) train only.
+
+```sh
+python3 -I experiments/h52_initial_slope.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 1,786 (528 steep, 601 middle, 657 flat, 142
+outcomes, 113 sessions/64 days); primary strata 904 (437/467, 56
+outcomes, 121 strata, 69 sessions/47 days). Pooled 42/528=7.95% vs
+49/657=7.46%; raw RD +0.0086; adjusted RD +0.0002, session CI
+[−0.0328,+0.0301], day CI [−0.0298,+0.0276], permutation p=0.9913
+two-sided / 0.4994 one-sided: inconclusive (estimate at zero; CI
+just covers +0.03, so the failed rule is not met). Dose residuals
+−0.0087/−0.0080/−0.0174 (steep lowest); continuous slope −0.0003 per
++1 st/100 ms; placebo −0.0260, pre −0.0132, any-label placebo
+−0.0132; same-type +0.0325, cross-minus-same −0.0323; validation
+−0.0040 vs test +0.0043; identity gain −0.0443 bits. Duration/SNR/
+FM-matched strata +0.0621 on only 204 strata opportunities — small-
+strata sensitivity, not support. Recount PASS; deterministic apart
+from runtime.
+
+## H54 (T02): labeled session density and next-whistle timing
+
+Plan: [h54-session-density-plan.md](h54-session-density-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#session-density-h54-2026-12-25).
+Needs numpy/pandas, only `labels.csv` (revision `1026daf811`, SHA-256
+verified). Exposure: density = signature onsets in prior 600 s per
+minute (A onset ≥600 s); high-density = density > train upper tercile
+(2.4/min), low-density = density ≤ train lower tercile (0.8/min).
+Outcome: different type onset 0.5–2.0 s after offset, within session
+strata, no-density ridge baseline (A type, duration, SNR, session
+phase) fit on train only. Annotation-density probes (any-label
+placebo/pre, B-pool shifts) are central controls.
+
+```sh
+python3 -I experiments/h54_session_density.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 1,269 (211 high, 438 middle, 620 low, 91 outcomes,
+105 sessions/60 days); primary strata only 244 (159/85, 16 outcomes,
+11 sessions/11 days) — abstention triggered, because few sessions
+contain both high- and low-density stretches. Pooled 18/211=8.53% vs
+40/620=6.45%; raw RD +0.0651; adjusted RD +0.0606, session CI
+[−0.0002,+0.1283], day CI [−0.0013,+0.1272], permutation p=0.0683
+two-sided / 0.0328 one-sided: inconclusive by abstention. The
+annotation rival dominates the controls: pre-window +0.0898 and
+any-label placebo +0.0837 both exceed the primary, any-label
+pre-window is +0.3872, and the +30 s B-pool shift raw RD (+0.0834)
+exceeds the real raw RD. Dose residuals monotone
++0.0006/−0.0065/−0.0239; latency peaks [0.5,1) +0.0358, placebo
+−0.0163; same-type +0.0455, cross-minus-same +0.0151; both splits
+positive (+0.0496/+0.0645); identity gain −0.0078 bits. Recount PASS;
+deterministic apart from runtime. Expected final line:
+`plan verdict: inconclusive`.
+
+## H58 (T02): frozen H32 duration rule on wild any-onset (S02)
+
+Plan: [h58-duration-transfer-plan.md](h58-duration-transfer-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#duration-transfer-to-wild-any-onset-h58-2026-12-26).
+Needs numpy/pandas. S01 `labels.csv` (revision `1026daf811`, SHA-256
+verified) freezes overall duration tercile cuts on H32-eligible train
+(lo 0.7104 s, hi 0.9451 s; S02 has no types, so H32's overall form);
+S02 DCLDE 2011 .ann contours ([S02](../SOURCES.md#s02), manifest
+`0cc292fa...`, 17/17 verified, pipeline counts match the table above).
+Outcome is **any other contour onset** 0.5–2.0 s after offset — not a
+different-type reply.
+
+```sh
+python3 -I experiments/fetch_dclde.py --out "$D/S02"
+python3 -I experiments/h58_duration_transfer.py \
+  "$D/S01/classification-unbalanced" "$D/S02"
+```
+
+Evaluation (6 files): eligible 364 contours, but only **1 long**
+(palmyra 1/197, socal 0/167) and 6 middle vs 357 short — S02 contour
+spans (median 0.140 s) sit far below S01 signature-box scale, so the
+preregistered abstention (<200 long/short per site) triggered:
+**inconclusive; the frozen S01-scale cuts do not transfer**. The
+single long contour had an onset after it (within-file RD +0.1224 on
+1 file, permutation p=0.8960; pooled short rate 314/357=88.0%).
+Development frozen cuts: 9 long/755 short, RD +0.1504. Exploratory
+S02-relative terciles (not the frozen rule): RD +0.0427, no verdict.
+Recount PASS; deterministic apart from runtime. H15 ending rule
+remains the S02 positive control (+3.8 pp eval, cited).
+
 ## H56 (T01): voice fingerprint beyond contour
 
 Plan `experiments/h56-voice-fingerprint-plan.md`. H5 split (fit Nov-Jan,
@@ -1434,9 +1555,16 @@ H20 masked/mask controls rerun; within-session voice shuffle; SNR strata.
 python3 -I experiments/h56_voice_fingerprint.py "$D/S01/classification-unbalanced"
 ```
 
-March: contour 0.781, voice-only 0.524, combined 0.788; gain +0.007,
+March: contour 0.781, voice-only 0.510, combined 0.788; gain +0.007,
 session-bootstrap CI [-0.032,+0.044] — inconclusive (below +0.03 bar, CI
 covers zero and +0.03). Feb gain +0.011. Shuffle gain -0.034 (voice
 features carry real per-whistle signal, but mostly redundant with contour).
 Masked control 0.215, mask-occupancy 0.667. SNR gains low +0.017, mid
--0.022, high +0.032. Deterministic apart from runtime.
+-0.022, high +0.032. Session-label permutation of March predictions
+(200 draws, whole-session true-label blocks permuted): contour mean
+0.190, voice 0.189, combined 0.192, gain mean +0.002 (range
+[-0.018,+0.027]; 26.0% of permuted gains >= observed +0.007), so scores
+collapse toward chance as expected. Missing-voice indicator is 1 only
+when no spectral voice features could be computed (56/7,624 whistles,
+10 in March), 0 otherwise; other voice features median-imputed as
+planned. Deterministic apart from runtime.
