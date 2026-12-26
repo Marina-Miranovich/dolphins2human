@@ -1542,3 +1542,27 @@ Development frozen cuts: 9 long/755 short, RD +0.1504. Exploratory
 S02-relative terciles (not the frozen rule): RD +0.0427, no verdict.
 Recount PASS; deterministic apart from runtime. H15 ending rule
 remains the S02 positive control (+3.8 pp eval, cited).
+
+## Two-second movement
+
+[T-62](../theories/current/two-second-movement.md) · [Plan](two-second-movement-plan.md) ·
+[Results](../theories/failed/F62-two-second-movement.md) · [Casoli et al., S15](../SOURCES.md#s15)
+
+Run from the root with Python 3.13. The program checks the original
+workbook's SHA-256. The [data dictionary](../sources/S15-casoli-case-one.md)
+documents the columns. No external analysis code is needed.
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.2.6 openpyxl==3.1.5
+curl -fsSL https://ndownloader.figshare.com/files/26488034 -o "$D/case1.xlsx"
+"$D/env/bin/python" -I -W error experiments/two_second_movement.py "$D/case1.xlsx" --verify
+"$D/env/bin/python" -I -m unittest discover -s tests -p 'test_two_second_movement.py'
+```
+
+Expect 103 forward and 24 reverse forecasts, equal-weight movement MAE
+0.0695005 g versus 0.0897094 g with sound and 1,328/1,560 alignments as
+good or better. The two-second prediction failed. The program also prints
+a one-bin gap sensitivity and a same-time comparison. Add `--details`
+for absolute errors by target bin in each test encounter.

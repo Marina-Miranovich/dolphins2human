@@ -66,6 +66,7 @@ The original researchers collected and released these data. The predictions, sel
 | 2026-12-25 | @Marina-Miranovich · [#50](https://github.com/kirylsol/dolphins2human/pull/50) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv+f0.csv (SHA-256 verified by script), read outside the repo; train fits tercile cuts and no-slope baseline, validation+test scored once; no audio read, no files redistributed |
 | 2026-12-25 | @Marina-Miranovich · [#52](https://github.com/kirylsol/dolphins2human/pull/52) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels.csv only (revision 1026daf811, SHA-256 verified in script), read outside the repository; no audio or data redistributed. Train split froze density terciles and baseline; validation+test scored once. |
 | 2026-12-26 | @Marina-Miranovich · [#56](https://github.com/kirylsol/dolphins2human/pull/56) | T02 | [S01](SOURCES.md#s01), [S02](SOURCES.md#s02) · S01 OpenWhistle classification-unbalanced labels.csv only (revision 1026daf811, SHA-256 verified) to freeze overall duration tercile cuts on H32-eligible train; S02 DCLDE 2011 bottlenose .ann contours (2011 annotations, manifest-2011.csv sha256 0cc292fa..., 17/17 verified) downloaded outside repo via fetch_dclde.py, development for pipeline counts only, evaluation scored once; no files redistributed. |
+| 2026-12-26 | @kirylsol · [#62](https://github.com/kirylsol/dolphins2human/pull/62) | T-62 | [S15](SOURCES.md#s15) · Casoli et al. case 1 v3 workbook and dictionary. Aligned processed male-group sound and female motion within each encounter. No source rows redistributed. |
 
 ## Credits
 
@@ -243,3 +244,28 @@ caller or an individual animal's behavior.
 
 * [Activity workbook](https://www.seanoe.org/data/00979/109081/data/122870.xlsx), SHA-256 `a04d4f7a4f21d45d488ff7d43e186486049188ad4248b2e0f41e439b42297bfc`
 * [Vocalization labels](https://www.seanoe.org/data/00979/109081/data/122902.zip), SHA-256 `f0bea2470f6974ac716487c1bfed0af38ba03ae94aad56d39e074fdeb876b215`
+
+<a id="s15"></a>
+### S15 · Parameterizing animal sounds and motion with animal-attached tags to study acoustic communication, first case study
+
+- **Researchers or stewards:** Marco Casoli, Mark Johnson, Katherine A. McHugh, Randall S. Wells and Peter L. Tyack
+- **Year:** 2022
+- **Link:** https://doi.org/10.6084/m9.figshare.14040218.v3
+- **Version or checksum:** Figshare v3, 2022-02-27, workbook 26488034 and dictionary 34197606. SHA-256 digests below.
+- **Terms:** CC BY 4.0 per https://api.datacite.org/dois/10.6084/m9.figshare.14040218.v3 (Figshare API license fields empty when checked).
+- **Access:** Public downloads from Figshare. Keep both files outside the repository.
+- **Cite as:** Casoli M, Johnson M, McHugh KA, Wells RS, Tyack PL (2022). Parameterizing animal sounds and motion with animal-attached tags to study acoustic communication. Behavioral Ecology and Sociobiology. https://doi.org/10.1007/s00265-022-03154-0
+- **Record:** [S15-casoli-case-one.md](sources/S15-casoli-case-one.md)
+
+[Workbook](https://ndownloader.figshare.com/files/26488034) · SHA-256
+`c78be42da8eac518556420d7dab8025b3d593fad15015e7e167cf14b2f6ce4c8`
+
+[Dictionary](https://ndownloader.figshare.com/files/34197606) · SHA-256
+`2ba8de297d08abdd9fdb08d8f00e4f16ccc0b10474519215ce3de325021937f8`
+
+One tagged female common bottlenose dolphin during two interactions with
+allied males in Sarasota Bay on 11 May 2015. The workbook gives consecutive
+two-second summaries of female motion and male-group sound. The authors
+selected sounds for quality and attribution. Missing acoustic metrics
+cannot establish silence. The table has no individual male IDs, raw
+waveforms or per-call onset times. The lagged forecasts are our analysis.
