@@ -149,7 +149,7 @@ def wilson(k, n):
 def simulate(days, reps, scenario):
     # Common random numbers across scenarios, fixed batch size.
     rng = np.random.default_rng([4902, days])
-    totals = np.zeros(8)
+    totals = np.zeros(9)
     for start in range(0, reps, 50):
         size = min(50, reps-start)
         local, count, checks, cells = generate(rng, days, size, scenario)
@@ -161,6 +161,7 @@ def simulate(days, reps, scenario):
                 if manual != supported[i].tolist():
                     raise ValueError("Independent recount disagreed")
         totals += [local.sum(), count.sum(), *rd.sum(0), tests.any(1).sum(),
+                   (rd >= .05).any(1).sum(),
                    *supported.sum(0), supported.any(1).sum()]
     return totals
 
@@ -174,15 +175,15 @@ def main():
     n = args.reps
     print("Synthetic only. Matched sets conditional on detector validation.")
     print(f"Counts per {n} worlds. Mean localized and matched counts. Risk differences in pp.")
-    print("days scenario     loc    match   RD-O  RD-D sig-any pass-O pass-D pass-any   95% MC interval")
+    print("days scenario     loc    match   RD-O  RD-D sig-any bar-any pass-O pass-D pass-any   95% MC interval")
     for days in (35, 140, 280):
         for s in SCENARIOS:
             row = simulate(days, n, s)
             loc, matches, o, d = row[:4] / n
-            sig, po, pd, either = map(int, row[4:])
+            sig, bar, po, pd, either = map(int, row[4:])
             lo, hi = wilson(either, n)
             print(f"{days:4d} {s.name:11s} {loc:6.1f} {matches:6.1f} "
-                  f"{o*100:5.2f} {d*100:5.2f} {sig:7d} {po:6d} {pd:6d} {either:8d} "
+                  f"{o*100:5.2f} {d*100:5.2f} {sig:7d} {bar:7d} {po:6d} {pd:6d} {either:8d} "
                   f"{either/n:6.2%} [{lo:.2%}, {hi:.2%}]", flush=True)
 
 
