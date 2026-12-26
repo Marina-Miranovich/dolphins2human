@@ -77,7 +77,7 @@ def generate(rng, days, worlds, scenario):
 
 def critical(days, pairs):
     # Bonferroni family of two two-sided intervals.
-    return t.ppf(1 - .05 / 4 / 2, min(days, pairs) - 1)
+    return t.ppf(1 - .05 / (2 * 2), np.maximum(1, np.minimum(days, pairs) - 1))
 
 
 def decide(count, checks, cells):
@@ -86,10 +86,11 @@ def decide(count, checks, cells):
     denom = np.maximum(total, 1)
     active_days = (count.sum(2) > 0).sum(1)
     active_pairs = (count.sum(1) > 0).sum(1)
-    ok = (active_days >= 30) & (active_pairs >= 10)
-    cutoff = t.ppf(1 - .05 / 4 / 2, np.maximum(1, np.minimum(active_days, active_pairs) - 1))
+    enough = (active_days >= 30) & (active_pairs >= 10)
+    ok = enough.copy()
+    cutoff = critical(active_days, active_pairs)
     for check in checks:
-        ok &= np.abs(check.sum((1, 2))) < .02 * denom
+        ok &= 50 * np.abs(check.sum((1, 2))) < denom
     estimates, tests, support = [], [], []
     for diff, discounted in cells:
         net = diff.sum((1, 2))
@@ -104,7 +105,6 @@ def decide(count, checks, cells):
             variance += correction * (resid.sum(axis) ** 2).sum(1) / denom**2
             stable &= net > diff.sum(axis).max(1)
         significant = (variance > 0) & (rd > cutoff * np.sqrt(variance))
-        enough = (active_days >= 30) & (active_pairs >= 10)
         passed = (significant & ok & stable & (net * 20 >= total)
                   & (discounted.sum((1, 2)) > 0))
         estimates.append(rd)
