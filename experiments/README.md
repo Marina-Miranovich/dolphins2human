@@ -1421,3 +1421,36 @@ primary and latency grows to (4,8] +0.0637 — rare-so-far A sits in
 already-active, multi-type stretches. Same-type −0.0283,
 cross-minus-same +0.0692; both splits positive (+0.0386/+0.0432);
 identity gain −0.0133 bits. Recount PASS; deterministic apart from runtime.
+
+## H53 (T02): pitch stability and next-whistle timing
+
+Plan: [h53-pitch-stability-plan.md](h53-pitch-stability-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#pitch-stability-h53-2026-12-25).
+Needs numpy/pandas, `labels.csv` + `f0.csv` (revision `1026daf811`,
+SHA-256 verified). Exposure: pitch-stable A (within-whistle f0 IQR,
+75th−25th percentile of H15-cleaned 20 ms contour, at/below type's
+train lower tercile) vs pitch-variable A (above upper tercile);
+outcome different type onset 0.5–2.0 s after offset, within
+session × A-type strata, no-IQR ridge baseline train only including
+FM extent (95th−5th), duration, SNR and activity. Distinct from H35
+robust range and H47 direction reversals.
+
+```sh
+python3 -I experiments/h53_pitch_stability.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 1,786 (663 stable, 560 middle, 563 variable, 142
+outcomes; 113 sessions/64 days); primary strata 886 (438/448, 62
+outcomes, 111 strata, 65 sessions/48 days). Pooled 46/663 = 6.94% vs
+53/563 = 9.41%; raw RD −0.0085; adjusted RD +0.0221, session CI
+[−0.0024,+0.0462], day CI [−0.0027,+0.0470], permutation p=0.2073
+two-sided / 0.1021 one-sided: inconclusive — estimate below the +0.03
+bar, CI covers zero, and the positive adjusted sign rests on the
+FM-extent baseline (without extent +0.0057; extent/duration/SNR-matched
+−0.0351; raw and pooled go the other way). Dose residuals
++0.0008/−0.0180/−0.0181; continuous slope −0.0034 per +1 st IQR;
+latency peaks at [1.0,1.5)s +0.0139, not short lag; placebo +0.0072,
+pre-window −0.0162, any-label placebo −0.0187; same-type +0.0735
+(cross-minus-same −0.0515); validation +0.0213, test +0.0228;
+clean-turn +0.0322; identity gain −0.0919 bits/B. Recount PASS;
+deterministic apart from runtime (~6 min).

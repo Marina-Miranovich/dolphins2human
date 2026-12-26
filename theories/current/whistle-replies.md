@@ -1669,3 +1669,90 @@ labels are types on one hydrophone, missing B is not silence.
 Next test: frozen share exposure on exhaustively detected continuous
 audio with localized callers, ≥80% power at +0.03, ≥30 primary
 sessions, pre-window contrast pre-registered.
+
+## Pitch stability (H53, 2026-12-25)
+
+**Question.** Does a pitch-stable signature whistle A — within-whistle
+f0 IQR (75th−25th percentile of the H15-cleaned 20 ms contour,
+semitones, `f0_conf ≥ 0.2`) at or below its type's train lower tercile
+cut — predict a different signature type B starting 0.5–2.0 s after A
+ends more often than a pitch-variable A above the upper cut, beyond
+session/type/FM extent/duration/SNR/local activity? A stable, settled
+rendition as a clear signal predicts a positive lift; tracker/annotation
+artefact (flat clearly-tracked clips vs tracker jumps, harmonics,
+merged contours in dense stretches) predicts same-type and any-label
+elevation and collapse under matching. IQR is the central spread,
+distinct from H35's 95th−5th robust range (+0.0068, inconclusive) and
+H47's direction-reversal count (failed); FM extent itself is in the
+baseline, so any lift is beyond sweep width.
+
+Plan: [h53-pitch-stability-plan.md](../../experiments/h53-pitch-stability-plan.md).
+Pushed commits: TBD (snapshot-push disclosure placeholder).
+Script: [h53_pitch_stability.py](../../experiments/h53_pitch_stability.py)
+(S01 `labels.csv` + `f0.csv`, revision `1026daf811`). Train sessions fit
+tercile cuts and a no-IQR baseline (FM extent/duration/SNR/activity
+included); validation+test were scored once. No type needed the
+overall-cut fallback.
+
+**Verdict: inconclusive by the preregistered rules.** Held-out eligible
+1,786 (663 stable, 560 middle, 563 variable, 142 outcomes; 113
+sessions/64 days); primary session × A-type strata 886 opportunities
+(438 exposed, 448 comparison, 62 outcomes; 111 strata, 65 sessions, 48
+days). Pooled rates 46/663 = 6.94% after stable vs 53/563 = 9.41%
+after variable; raw within-stratum RD **−0.0085**, adjusted RD
+**+0.0221** (session-bootstrap 95% CI [−0.0024,+0.0462]; day CI
+[−0.0027,+0.0470]; permutation p = 0.2073 two-sided, 0.1021 one-sided).
+The estimate is below the +0.03 bar and the interval covers zero, so a
+≥+3-point stable-signal lift is neither supported nor refuted.
+Equal-session RD is +0.0043 and equal-day −0.0072.
+
+The adjusted sign itself is fragile: it appears only after baseline
+adjustment (raw −0.0085, pooled rates reversed), shrinks to +0.0057
+with a baseline without FM extent, and flips to −0.0351 under
+FM-extent/duration/SNR-tercile matched strata (162 strata
+opportunities). Dose residuals are +0.0008 (stable), −0.0180 (middle),
+−0.0181 (variable) — middle and variable are indistinguishable, not a
+graded stability effect; middle-vs-variable adjusted RD +0.0049.
+Continuous slope is −0.0034 per +1 st IQR, the predicted direction but
+small. Latency peaks at [1.0,1.5)s (+0.0139) rather than the short lag
+([0.5,1) −0.0015; [1.5,2] +0.0063; (2,4] −0.0027); placebo (5,10]
++0.0072, pre-window −0.0162, any-label placebo −0.0187 and any-label
+pre −0.0263 — no annotation-density elevation after stable A, the one
+bias probe that favours a real reading. But same-type onsets rise much
+more after stable A (+0.0735), so cross-minus-same is −0.0515: stable A
+mostly predicts more of the same type, consistent with a settled bout
+continuing rather than a cross-type reply cue. Validation (+0.0213) and
+test (+0.0228) agree; leave-one-session (+0.0182 to +0.0256), day
+(+0.0176 to +0.0257), and type (+0.0145 without Neo to +0.0312 without
+Luna) ranges stay positive. Pair exclusions +0.0132 to +0.0194
+(Nana/Yosefa as A or B +0.0024); no-overlap +0.0194, clean-turn
++0.0322. B-pool +60 s shift raw RD (+0.0318) exceeds the real raw RD;
++30 s is −0.0127. Density (+0.0223), session-median (+0.0250), subtype
+(+0.0194), and duration²/SNR² (+0.0222) baselines barely move the
+estimate; stricter f0 variants stay small-positive (conf ≥0.3 +0.0264,
+conf ≥0.1 +0.0214; `f0_ok`-only identical to primary), as do raw-range
+(+0.0287), 90th−10th (+0.0196), overall terciles (+0.0369), and
+quartile split (+0.0376) exploratory exposures. B identity gain is
+−0.0919 bits/B opportunity (95% CI [−0.2084,+0.0114]; top-1 38/62
+baseline vs 28/62 exposed). Per-type estimates are sparse and
+heterogeneous (Nana +0.2132 on 5 strata, Dana +0.0830, Neo +0.0408,
+Luna +0.0132 on 38, Nikita −0.0297, Yosefa −0.0785, Shy +0.9409 on 1
+stratum). Planted calibration: a true +0.03 clears the +0.03 estimate
+bar in 56% of worlds (SD ≈0.021). Independent plain-loop recount (own
+f0 IQR, all earlier boxes) passed; two runs identical apart from
+runtime.
+
+**Strongest limitation.** The positive adjusted estimate is
+model-dependent — raw, pooled, equal-day, no-extent-baseline, and
+matched-strata contrasts are near zero or negative — and measured IQR
+on one hydrophone mixes true pitch stability with tracker behaviour,
+merged contours, and annotator selection (H21 audit); labels are types,
+not verified callers/listeners, and a missing B label is not silence.
+
+### Next test (H53 follow-up)
+
+Run the same frozen IQR-tercile exposure on exhaustively detected
+continuous audio with localized callers and independently traced
+contours, powered ≥80% at +0.03, with the FM-extent-matched contrast
+and same-type outcome pre-registered alongside cross-type onset, since
+those two controls are what the current estimate does not survive.
