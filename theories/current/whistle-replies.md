@@ -1673,7 +1673,7 @@ sessions, pre-window contrast pre-registered.
 ## Preceding moderate gap (H50, 2026-12-25)
 
 Plan: [h50-preceding-gap-plan.md](../../experiments/h50-preceding-gap-plan.md).
-Pushed commits: TBD (snapshot-push disclosure placeholder; original
+Pushed commits: plan `0fd9358`, script+result `42c8c04`, record entry to follow (snapshot-push disclosure placeholder; original
 local commits are not in the pushed history, so plan-before-scoring
 order can't be verified from it). Script:
 [h50_preceding_gap.py](../../experiments/h50_preceding_gap.py).
