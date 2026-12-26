@@ -2389,3 +2389,67 @@ B is not silence.
 Next test: H52/H53 tracker-corrected reruns are now worthwhile
 (same audit, f0-exposure verdicts), and any future complexity claim
 needs exhaustively detected continuous audio with localized callers.
+
+## Archival window coverage
+
+**Exploratory audit, 2026-12-26.** A delayed window can miss overlapping
+calls and assign an onset to an earlier stimulus. This matters for the
+[H49 design](https://github.com/kirylsol/dolphins2human/pull/46), which
+asks whether an identified receiver whistles in (0.5, 2] seconds after
+a sender finishes. We isolate that time rule here. We do not apply H49's
+bout, receiver or control criteria.
+
+[Terada et al. (S13)](../../sources/S13-terada-playback.md) played a
+separated dolphin's signature whistle to four others. Their initial test
+selected only trial 1. The Q1-1 table gives 73 whistles in 44.83 minutes
+during playback periods versus 19 in 27 minutes after, then 6 versus 1
+and 0 versus 2 in trials 2 and 3. Trial 2 totals seven in this table,
+while the paper's discussion reports eight. The reason is unresolved.
+These are descriptive counts using the published exposure columns.
+We did not refit the authors' model.
+
+Q1-2 uses a shorter window, from the start of each five-stimulus block
+through five seconds after its end. Trial 1 has 270 stimuli in 54 blocks
+across three sessions, with 48 whistle onsets in 23 blocks. We reproduced
+the published overlap count by asking whether each onset occurred during
+a stimulus. We also checked every delayed window, even when another
+stimulus had started. Each column counts distinct whistle onsets.
+
+| Session | Onsets | During stimulus | In any delayed window | Delayed from most recent stimulus |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 4 | 1 | 2 | 2 |
+| 2 | 11 | 6 | 2 | 1 |
+| 3 | 33 | 17 | 12 | 8 |
+| Total | 48 | 24 | 16 | 11 |
+
+Five onsets fit both definitions. Each occurred during a stimulus and
+inside the previous stimulus's delayed window. Another 19 occurred only
+during a stimulus, 11 only in a delayed window and 13 in neither.
+Just two began within 400 ms of a stimulus starting. This last count
+does not model the OpenWhistle annotation pipeline. Omitting one session
+at a time leaves 14/44, 14/37 or 4/15 in any delayed window.
+
+For uniformly distributed onsets within each block's observation window,
+the expected counts are 17.11 during and 16.28 delayed. These are the
+sums of the fractions of window time covered, weighted by observed
+block counts. Rotating the onsets together within each block 10,000
+times gives central 95% ranges of 11–23 and 11–22. These are reference
+ranges under shifted timing, not population confidence intervals.
+A direct scan across all 270 stimuli and a check against the published
+offset differences agree with the block calculation.
+
+The most active session contributed 33/48 onsets. The trial was selected
+for elevated activity and used a roughly 1.6 s stimulus. With this little
+duration variation we cannot separate onset locking from offset locking.
+The tables cannot tell which animal emitted an onset, which stimulus it
+answered or whether it would have whistled anyway. These fractions
+measure window coverage only. No progress check changed.
+
+**Next test.** Freeze separate overlapping and delayed outcomes before
+scoring independent sessions with varying whistle lengths and localized
+callers. Compare both against the same receiver's recent activity and
+time-shifted trains, track ambiguous assignments, and adjust jointly
+for the two windows. Keep reciprocal exchanges as a separate analysis.
+
+[Plan](../../experiments/archival-window-coverage-plan.md) ·
+[Reproduction commands](../../experiments/README.md#t02--coverage-of-delayed-windows-in-archived-playback-data)
