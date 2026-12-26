@@ -2,7 +2,7 @@
 date: 2026-12-26
 id: T02
 owner: @kirylsol
-pr: pending
+pr: 59
 question: How many archived trial 1 whistle onsets fall 0.5 to 2 s after a playback ends, allowing for a later stimulus?
 result: Of 48 onsets, 24 occurred during a stimulus and 16 fell in any delayed window (uniform expectations 17.11 and 16.28). Five met both definitions. Only 11 were delayed from the latest stimulus. One selected trial, no per-onset receiver IDs.
 verdict: reproduction
