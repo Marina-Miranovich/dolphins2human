@@ -1,5 +1,5 @@
 ---
-id: NEW-shark-bay-avoidance
+id: T-61
 title: Does social history improve prediction of avoidance distance in response to male signature whistles?
 needs: Independent archived playback trials with reproductive state determined before onset, new listeners and male stimuli, and an explicit observation end or censoring flag.
 ---

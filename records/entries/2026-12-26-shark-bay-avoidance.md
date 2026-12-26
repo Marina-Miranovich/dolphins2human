@@ -1,8 +1,8 @@
 ---
 date: 2026-12-26
-id: NEW-shark-bay-avoidance
+id: T-61
 owner: @kirylsol
-pr: pending
+pr: 61
 question: Given a male signature playback and female state, does prior social history improve avoidance-distance prediction for a new female?
 result: Across 34 trials, 17 females and 18 days, withholding females and their dates reduced female-weighted MAE from 30.92 m (state mean) to 25.48 m with history. Within-female history shuffles matched or beat this 211/999 times (p = 0.212). The post hoc state median scored 26.31 m.
 verdict: inconclusive
