@@ -463,8 +463,11 @@ def assign_arms(elig: pd.DataFrame, col: str = "iqr",
     train = elig[elig["split"] == "train"]
     qs = {"within_type_tercile": (1/3, 2/3), "overall_tercile": (1/3, 2/3),
           "median": (0.5, 0.5), "quartile": (0.25, 0.75)}[mode]
-    overall = (float(train[col].quantile(qs[0])),
-               float(train[col].quantile(qs[1])))
+    # round cuts to 9 decimals: float quantile interpolation can put a
+    # training whistle exactly on a cut, making arm assignment version-
+    # dependent (maintainer review PR #51, as in h52_initial_slope.py)
+    overall = (round(float(train[col].quantile(qs[0])), 9),
+               round(float(train[col].quantile(qs[1])), 9))
     cuts, fallback = {}, []
     for t in SIG_TYPES:
         sub = train[train["a_type"] == t][col]
@@ -473,7 +476,7 @@ def assign_arms(elig: pd.DataFrame, col: str = "iqr",
             if mode != "overall_tercile":
                 fallback.append(t)
             continue
-        lo, hi = float(sub.quantile(qs[0])), float(sub.quantile(qs[1]))
+        lo, hi = round(float(sub.quantile(qs[0])), 9), round(float(sub.quantile(qs[1])), 9)
         if mode != "median" and not lo < hi:
             cuts[t] = overall
             fallback.append(t)
@@ -987,9 +990,9 @@ def main() -> int:
     print(f"primary + baseline without FM extent (exploratory): adjusted RD {fmt(res_noext['adj'])} "
           f"(raw {fmt(res_noext['raw'])})")
     # extent/duration/SNR-tercile matching: session x type x extent x dur x snr terciles
-    ext_cuts = train["extent"].quantile([1/3, 2/3]).to_numpy(float)
-    dur_cuts = train["duration"].quantile([1/3, 2/3]).to_numpy(float)
-    snr_cuts = train["snr_db"].quantile([1/3, 2/3]).to_numpy(float)
+    ext_cuts = np.round(train["extent"].quantile([1/3, 2/3]).to_numpy(float), 9)
+    dur_cuts = np.round(train["duration"].quantile([1/3, 2/3]).to_numpy(float), 9)
+    snr_cuts = np.round(train["snr_db"].quantile([1/3, 2/3]).to_numpy(float), 9)
     tmp = held_primary.copy()
     tmp["session"] = (tmp["session"] + "|e" + np.digitize(tmp["extent"], ext_cuts).astype(str)
                       + "|d" + np.digitize(tmp["duration"], dur_cuts).astype(str)
