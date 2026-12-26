@@ -1421,3 +1421,28 @@ primary and latency grows to (4,8] +0.0637 — rare-so-far A sits in
 already-active, multi-type stretches. Same-type −0.0283,
 cross-minus-same +0.0692; both splits positive (+0.0386/+0.0432);
 identity gain −0.0133 bits. Recount PASS; deterministic apart from runtime.
+
+## H51 (T02): same-type doublet and next-whistle timing
+
+Plan: [h51-same-type-doublet-plan.md](h51-same-type-doublet-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#same-type-doublet-h51-2026-12-25).
+Needs numpy/pandas, only `labels.csv` (revision `1026daf811`, SHA-256
+verified). Exposure: A second of a clean same-type doublet (exactly one
+same-type onset in prior 10 s, 0.5–2.0 s before A onset) vs isolated A
+(no same-type onset prior 10 s). Outcome: different type onset
+0.5–2.0 s after offset, within session × A-type strata, no-exposure
+ridge baseline train only.
+
+```sh
+python3 -I experiments/h51_same_type_doublet.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 2,067 (156 doublet, 837 other, 1,074 isolated, 160
+outcomes); primary strata 654 (155/499, 48 outcomes, 68 sessions).
+Pooled 12/156 = 7.69% vs 98/1,074 = 9.12%; adjusted RD −0.0109,
+session CI [−0.0492,+0.0315], permutation p=0.6366: inconclusive,
+leaning against (CI just covers +0.03). Dose residuals
+doublet +0.0095, single-older +0.0057, run −0.0193, isolated +0.0021;
+same-type −0.0701 (cross-minus-same +0.0592); any-label placebo
++0.0687; validation +0.0178, test −0.0497; identity gain −0.1959
+bits/B. Recount PASS; deterministic apart from runtime.

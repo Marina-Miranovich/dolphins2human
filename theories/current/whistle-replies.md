@@ -1669,3 +1669,49 @@ labels are types on one hydrophone, missing B is not silence.
 Next test: frozen share exposure on exhaustively detected continuous
 audio with localized callers, ≥80% power at +0.03, ≥30 primary
 sessions, pre-window contrast pre-registered.
+
+## Same-type doublet (H51, 2026-12-25)
+
+Plan: [h51-same-type-doublet-plan.md](../../experiments/h51-same-type-doublet-plan.md).
+Pushed commits: plan `753dc43`, script+result `1440ee0`, record entry to follow (snapshot-push disclosure placeholder).
+Script: [h51_same_type_doublet.py](../../experiments/h51_same_type_doublet.py)
+(S01 `labels.csv` only, revision `1026daf811`).
+
+Question: does A second of a clean same-type doublet (exactly one
+same-type onset in prior 10 s, 0.5–2.0 s before A onset) predict a
+different type B 0.5–2.0 s after offset vs isolated A (no same-type
+onset prior 10 s), beyond session/type/activity/duration/SNR/habits?
+Distinct from H26 (≥2 prior same-type, A at least third) and H43
+(IOI regularity).
+
+Result: inconclusive, leaning against. Held-out eligible 2,067
+(156 doublet, 306 single-older, 531 run, 1,074 isolated, 160 outcomes,
+115 sessions/64 days); primary strata 654 (155/499, 48 outcomes, 110
+strata, 68 sessions/44 days), no abstention. Pooled 12/156=7.69% vs
+98/1,074=9.12%; raw RD −0.0129; adjusted RD **−0.0109**, session CI
+[−0.0492,+0.0315], day CI [−0.0471,+0.0281], permutation p=0.6366
+two-sided / 0.6767 one-sided. Estimate negative, CI just covers the
++0.03 bar, so a ≥+3-point doublet lift is neither supported nor
+quite refuted.
+
+Controls lean against: latency [0.5,1)+0.0082, [1,1.5)+0.0016,
+[1.5,2]−0.0227, (2,4]−0.0187; placebo −0.0017, pre +0.0045;
+any-label placebo **+0.0687** (doublet A sits where labels continue);
+same-type −0.0701, cross-minus-same +0.0592 (doublet ends same-type
+continuation without cross-type gain); dose residuals doublet
++0.0095, single-older +0.0057, run −0.0193, isolated +0.0021;
+single-older vs isolated +0.0118, run vs isolated +0.0034;
+continuous slope −0.0011 per prior same-type onset; gap 0.5–1.0 s
+−0.0458, 1.0–2.0 s −0.0022; exploratory 0.5–3.0 s window +0.0141.
+Validation +0.0178 vs test −0.0497; LOO session/day/type all
+negative; pair exclusions −0.0140 to −0.0253; clean-turn −0.0088;
+duration/SNR-matched −0.0442; B-pool shifts −0.0003/+0.0225 raw vs
+real −0.0129; identity gain −0.1959 bits/B (CI excludes 0). Planted
++0.03 clears bar 48.0% (SD 0.0257). Recount PASS (all earlier boxes
+scanned), two runs deterministic apart from runtime.
+
+Strongest limitation: only 156 doublet A / 12 pooled exposed outcomes,
+and selective annotation can manufacture or erase both doublet and B;
+types on one hydrophone, missing B ≠ silence. Next: frozen doublet
+exposure on exhaustively detected continuous audio with localized
+callers, ≥80% power at +0.03. No discovery/progress change.

@@ -62,6 +62,7 @@ The original researchers collected and released these data. The predictions, sel
 | 2026-12-24 | @Marina-Miranovich · [#42](https://github.com/kirylsol/dolphins2human/pull/42) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv only (SHA-256 verified), outside repo; exploratory combo of H32/H43 cues chosen on same splits; no audio, no redistribution |
 | 2026-12-24 | @Marina-Miranovich · [#43](https://github.com/kirylsol/dolphins2human/pull/43) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv only (SHA-256 verified), outside repo; no audio, no redistribution |
 | 2026-12-24 | @Marina-Miranovich · [#45](https://github.com/kirylsol/dolphins2human/pull/45) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv only (SHA-256 verified by script), read outside the repo; train fits no-share baseline and tercile cuts, validation+test scored once; no audio read, no files redistributed |
+| 2026-12-25 | @Marina-Miranovich · [#49](https://github.com/kirylsol/dolphins2human/pull/49) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification-unbalanced labels.csv only, revision 1026daf811, SHA-256 verified in script; no audio read or redistributed |
 
 ## Credits
 
