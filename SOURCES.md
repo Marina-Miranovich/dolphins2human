@@ -65,6 +65,7 @@ The original researchers collected and released these data. The predictions, sel
 | 2026-12-25 | @Marina-Miranovich · [#49](https://github.com/kirylsol/dolphins2human/pull/49) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification-unbalanced labels.csv only, revision 1026daf811, SHA-256 verified in script; no audio read or redistributed |
 | 2026-12-25 | @Marina-Miranovich · [#50](https://github.com/kirylsol/dolphins2human/pull/50) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv+f0.csv (SHA-256 verified by script), read outside the repo; train fits tercile cuts and no-slope baseline, validation+test scored once; no audio read, no files redistributed |
 | 2026-12-25 | @Marina-Miranovich · [#52](https://github.com/kirylsol/dolphins2human/pull/52) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels.csv only (revision 1026daf811, SHA-256 verified in script), read outside the repository; no audio or data redistributed. Train split froze density terciles and baseline; validation+test scored once. |
+| 2026-12-26 | @kirylsol · pending | T02 | [S13](SOURCES.md#s13) · Terada et al. (2026), Figshare v1 Q1-1 trial counts and exposure times, Q1-2 stimulus and whistle times for overlap reproduction and exploratory coverage audit. No source rows redistributed. |
 | 2026-12-26 | @Marina-Miranovich · [#56](https://github.com/kirylsol/dolphins2human/pull/56) | T02 | [S01](SOURCES.md#s01), [S02](SOURCES.md#s02) · S01 OpenWhistle classification-unbalanced labels.csv only (revision 1026daf811, SHA-256 verified) to freeze overall duration tercile cuts on H32-eligible train; S02 DCLDE 2011 bottlenose .ann contours (2011 annotations, manifest-2011.csv sha256 0cc292fa..., 17/17 verified) downloaded outside repo via fetch_dclde.py, development for pipeline counts only, evaluation scored once; no files redistributed. |
 
 ## Credits
@@ -243,3 +244,21 @@ caller or an individual animal's behavior.
 
 * [Activity workbook](https://www.seanoe.org/data/00979/109081/data/122870.xlsx), SHA-256 `a04d4f7a4f21d45d488ff7d43e186486049188ad4248b2e0f41e439b42297bfc`
 * [Vocalization labels](https://www.seanoe.org/data/00979/109081/data/122902.zip), SHA-256 `f0bea2470f6974ac716487c1bfed0af38ba03ae94aad56d39e074fdeb876b215`
+
+<a id="s13"></a>
+### S13 · Terada_et_al_AnimBehav_2026_data
+
+- **Researchers or stewards:** Tomoyoshi Terada, Alban Lemasson, Yuka Mishima, Tadamichi Morisaka, Hotaru Yuge and Hiroki Koda
+- **Year:** 2026
+- **Link:** https://doi.org/10.6084/m9.figshare.32112508.v1
+- **Version or checksum:** Figshare v1, files 64054879, 64054882 and 64054885. SHA-256 digests in experiments/archival_window_coverage.py
+- **Terms:** CC BY 4.0 per DataCite (https://api.datacite.org/dois/10.6084/m9.figshare.32112508.v1). The Figshare API license fields were empty when checked.
+- **Access:** Public CSV downloads from Figshare. Only Q1-1.csv, Q1-2_playbackdata.csv and Q1-2_whistledata.csv used.
+- **Cite as:** Terada et al. (2026). Testing mechanisms underlying vocal overlap during vocal exchange of signature whistles in common bottlenose dolphins. Animal Behaviour 239, 123680. https://doi.org/10.1016/j.anbehav.2026.123680
+- **Record:** [S13-terada-playback.md](sources/S13-terada-playback.md)
+
+[Study and open paper](https://ir.library.osaka-u.ac.jp/repo/ouka/all/107260/).
+Q1-1 summarizes three trials in a managed setting. Q1-2 provides event
+times only for the trial passing the authors' initial response criterion.
+Its whistle rows contain no individual receiver IDs. The trial numbers
+1, 2, 3 correspond to the stimulus labels t5, t1, t2 respectively.

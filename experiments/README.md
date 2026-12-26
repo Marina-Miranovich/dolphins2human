@@ -1542,3 +1542,23 @@ Development frozen cuts: 9 long/755 short, RD +0.1504. Exploratory
 S02-relative terciles (not the frozen rule): RD +0.0427, no verdict.
 Recount PASS; deterministic apart from runtime. H15 ending rule
 remains the S02 positive control (+3.8 pp eval, cited).
+
+## T02 · Coverage of delayed windows in archived playback data
+
+[Exploratory plan](archival-window-coverage-plan.md) · [S13, Terada et al.](../sources/S13-terada-playback.md) · [Results](../theories/current/whistle-replies.md#archival-window-coverage)
+
+From the repository root, use Python 3.11+ and the three public Q1
+tables. The script checks SHA-256 before reading each file.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://ndownloader.figshare.com/files/64054879 -o "$D/Q1-1.csv"
+curl -fLsS https://ndownloader.figshare.com/files/64054882 -o "$D/Q1-2_playbackdata.csv"
+curl -fLsS https://ndownloader.figshare.com/files/64054885 -o "$D/Q1-2_whistledata.csv"
+python3 -I experiments/archival_window_coverage.py "$D"
+```
+
+Expect 24 of 48 onsets during a stimulus, 16 in any delayed window,
+11 in the latest stimulus's delayed window and 2 within 400 ms of onset.
+The output includes session omissions, missed row numbers, the uniform
+expectation and 10,000 rotations preserving within-block spacing.
