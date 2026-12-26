@@ -1687,7 +1687,7 @@ H47's direction-reversal count (failed); FM extent itself is in the
 baseline, so any lift is beyond sweep width.
 
 Plan: [h53-pitch-stability-plan.md](../../experiments/h53-pitch-stability-plan.md).
-Pushed commits: TBD (snapshot-push disclosure placeholder).
+Pushed commits: plan `4a592d6`, script+result `0eb6e38`, record entry to follow (snapshot-push disclosure placeholder).
 Script: [h53_pitch_stability.py](../../experiments/h53_pitch_stability.py)
 (S01 `labels.csv` + `f0.csv`, revision `1026daf811`). Train sessions fit
 tercile cuts and a no-IQR baseline (FM extent/duration/SNR/activity
