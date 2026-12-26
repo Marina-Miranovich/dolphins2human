@@ -78,11 +78,13 @@ No identified-receiver outcome data have been seen; no test set exists yet.
 Prediction (directional, frozen): the receiver's response probability in
 the window after an eligible sender call is **higher** than the same
 receiver's baseline probability in matched control windows (below), by a
-meaningful **risk difference ≥ +0.05** (e.g. 0.08 → 0.13). +0.05 is
-chosen larger than the +0.03 label-level bar of H24–H48 because
-identified-receiver events will be scarcer and a smaller lift would not
-distinguish directed response from residual shared-activity confounding
-at feasible sample sizes (power analysis, §6).
+true **risk difference +0.05** (e.g. 0.08 → 0.13), with a supported bar
+of estimate **≥ +0.03** (the H24–H48 label-level meaningful bar) plus CI
+excluding 0. The bar is deliberately below the assumed true effect:
+powering for estimate ≥ +0.05 at a true +0.05 succeeds only ~55% of the
+time at any size, so the earlier draft's 80% figure was power for
+significance alone, not for its own success rule (maintainer review,
+2026-12-26). Power in §6 is for the joint success rule.
 
 Baseline model (fitted on development sessions only, frozen): receiver's
 own whistle rate in session, time since receiver's last whistle, receiver
@@ -91,11 +93,15 @@ sender–receiver distance band, and context/activity code if available.
 Primary estimand: adjusted risk difference (response minus control),
 clustered by session and sender–receiver pair.
 
-Verdict rules (frozen): **supported** if adjusted RD ≥ +0.05, 95% CI
-(session+pair cluster bootstrap) excludes 0, direction-reversal and
-time-shift controls are near zero (|RD| < 0.02), and detection targets
-were met. **Failed** if RD ≤ 0 with CI upper bound < +0.05 under the same
-conditions. Otherwise **inconclusive**. Any threshold change after seeing
+Verdict rules (frozen): **supported** if adjusted RD ≥ +0.03, 95% CI
+(session+pair cluster bootstrap) excludes 0, time-shift and placebo
+controls pass (§4), and detection targets were met. Role-swap is
+reported, not gated: a genuine two-way exchange makes both directions
+positive, and a near-zero gate would fail it; under no effect the old
+|RD| < 0.02 gate also false-misses ~18% at headline size (simulated).
+**Failed** if RD ≤ 0 with CI upper bound < +0.03 under the same
+conditions. Otherwise **inconclusive**. This PR's own verdict is
+**proposal**: design ready, test not yet runnable. Any threshold change after seeing
 test outcomes relabels the work exploratory.
 
 ## 4. Controls preserving rates and bout structure
@@ -104,9 +110,12 @@ test outcomes relabels the work exploratory.
    same receiver in the same session, ≥60 s from any eligible sender
    call, matched on session phase (±10 min) and prior-60 s group rate
    (nearest neighbour, frozen caliper); response scored identically.
-2. **Direction reversal:** swap sender/receiver roles and rerun the
-   identical pipeline (R's calls as sender, S as receiver); also score
-   the pre-window (onset−2.0 s, onset−0.5 s] as a time-reversed placebo.
+2. **Direction reversal (reported, not gated):** swap sender/receiver
+   roles and rerun the identical pipeline; report the swapped RD and
+   the asymmetry (primary − swapped). Both directions positive is
+   evidence of two-way exchange, not a failure. The gated time control
+   is the pre-window (onset−2.0 s, onset−0.5 s], which must be near
+   zero / below the primary window.
 3. **Circular time-shift:** shift the receiver's whole whistle train
    within the session by a random offset in ±[30, 300] s (wrap-around),
    preserving receiver rate, bout structure and inter-onset intervals;
@@ -135,16 +144,22 @@ results, and counterexamples (pairs/sessions with negative RD).
 
 ## 6. Power analysis (recalculated for this design)
 
-`experiments/h49_power_analysis.py` simulates this exact design — binary
-response, baseline rate, +RD effect, random intercepts for session and
-sender–receiver pair (latent ICC), events clustered within sessions —
-and tests with session-cluster-robust standard errors. It does **not**
-carry over H21/H24–H48 sample-size targets, which concerned label-level
-contrasts with different units and clustering. Grid: baseline
-0.05/0.08/0.12, effect 0.03/0.05/0.08, ICC 0.02/0.05/0.10,
-events/session 20/40; required eligible sender events and sessions for
-80% and 90% power are printed. The headline design point is baseline
-0.08, effect +0.05, ICC 0.05, 20 events/session. Recruitment stops only
+`experiments/h49_power_analysis.py` simulates a **reduced form** of this
+design — binary paired response/control windows, baseline rate, +RD
+effect, random intercepts for session and sender–receiver pair (latent
+ICC), session-cluster-robust SE. It omits the adjustment model,
+control-window matching and the control checks, and session/pair
+intercepts largely cancel in paired response-minus-control differences,
+so clustering barely moves the required size; treat sizes as lower
+bounds pending pilot data. Power is for the joint success rule
+(estimate ≥ +0.03 AND CI excludes 0). Grid: baseline 0.05/0.08/0.12,
+true effect 0.03/0.05/0.08 (0.03 rows are inestimable: success ≤ ~50%
+when true effect equals the bar), ICC 0.02/0.05/0.10, events/session
+20/40. Headline (baseline 0.08, true effect +0.05, ICC 0.05,
+20 events/session): **80% success-rule power at 35 sessions / 700
+eligible sender events; 90% at 45 sessions / 900 events** (1000-rep
+recheck at 35: 0.878). Role-swap null false-miss of the old gate at
+35 sessions: 0.178. Recruitment stops only
 at the preregistered eligible-event count from this table; interim
 outcome peeking is prohibited (attrition counts only).
 

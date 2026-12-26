@@ -7,10 +7,13 @@ binary receiver response in the (0.5, 2.0] s window and a matched control
 window for the same receiver/session. Events cluster within sessions and
 sender-receiver pairs via latent random intercepts (ICC on the logistic
 scale). The analysis simulated here is the preregistered one in reduced
-form: risk difference with session-cluster-robust (CRVE) standard error,
-two-sided alpha 0.05, plus the estimate must reach the meaningful bar
-only for the 'supported' verdict (power reported for significance; the
-bar-clearing rate at the headline point is printed separately).
+form: risk difference with session-cluster-robust (CRVE) standard error.
+Power is for the plan's own success rule: estimate >= +0.03 meaningful
+bar AND 95% CI excludes 0 (directional), at a true effect of +0.05.
+This is a reduced-form simulation: it omits the adjustment model,
+control-window matching and the control checks, and session/pair
+intercepts largely cancel in paired response-minus-control differences,
+so clustering barely moves the required size.
 
 Usage: python3 -I experiments/h49_power_analysis.py
 Deterministic (fixed seeds). No external data.
@@ -21,6 +24,7 @@ import numpy as np
 
 ALPHA_Z = 1.959964
 PAIRS_PER_SESSION = 6  # distinct sender-receiver pairs contributing events
+BAR = 0.03  # meaningful-effect bar in the supported verdict
 
 
 def latent_sd(icc):
@@ -58,14 +62,16 @@ def simulate_power(n_sessions, events_per_session, baseline, effect, icc,
         sess_mean = d.mean(axis=1)
         var = sess_mean.var(ddof=1) / n_sessions
         se = np.sqrt(var)
-        if se > 0 and rd / se > ALPHA_Z:  # directional prediction
-            hits += 1
-        if rd >= effect:
+        if se > 0 and rd / se > ALPHA_Z and rd >= BAR:
+            hits += 1  # plan success rule: bar + CI excludes 0
+        if rd >= BAR:
             bar_hits += 1
     return hits / reps, bar_hits / reps
 
 
 def required(baseline, effect, icc, eps, target, reps=400):
+    if effect <= BAR:
+        return None, None, 0.0  # success prob <= ~50% when true effect = bar
     for n_sess in range(5, 401, 5):
         power, _ = simulate_power(n_sess, eps, baseline, effect, icc,
                                   reps, seed=4900 + n_sess)
@@ -96,7 +102,9 @@ def main():
     t0 = time.time()
     print("H49 power analysis (simulation, clustered session+pair)")
     print("design: paired response/control windows, RD, cluster-robust SE,")
-    print("one-sided rejection at two-sided alpha 0.05 (directional).")
+    print("success rule: estimate >= +0.03 bar AND 95% CI excludes 0.")
+    print("reduced form: no adjustment model, matching, or control checks;")
+    print("paired differences cancel most session/pair clustering.")
     analytic_check()
     print()
     print(f"{'base':>5} {'eff':>5} {'ICC':>5} {'ev/sess':>7} "
@@ -120,14 +128,22 @@ def main():
     print(f"headline (baseline 0.08, effect +0.05, ICC 0.05, "
           f"20 events/session): 80% power at {s80} sessions / {e80} "
           f"eligible sender events; 90% at {s90} sessions / {e90} events.")
-    print(f"headline recheck (1000 reps): power={power:.3f}, "
-          f"P(estimate >= +0.05 bar)={bar:.3f}")
+    print(f"headline recheck (1000 reps): success-rule power={power:.3f}, "
+          f"P(estimate >= +0.03 bar)={bar:.3f}")
+    # role-swapped control under no effect: how often |RD| >= 0.02 would
+    # have failed the old near-zero gate (now reported, not gated)
+    rng = np.random.default_rng(4242); miss = 0; reps = 2000
+    for _ in range(reps):
+        d = (rng.random((s80, 20)) < 0.08).astype(float) - (rng.random((s80, 20)) < 0.08)
+        if abs(d.mean()) >= 0.02: miss += 1
+    print(f"role-swap null check at {s80} sessions: P(|RD|>=0.02)={miss/reps:.3f} "
+          f"(old near-zero gate false-miss rate; now report-only)")
     print("note: eligible events are after localization/presence/flag "
           "attrition; raw sender whistles needed will be larger. "
           "Recalculate with pilot ICC/baseline from development sessions "
           "before sealing the test set.")
     print(f"runtime_s={time.time()-t0:.1f}")
-    print("plan verdict: inconclusive (design ready, test not yet runnable)")
+    print("plan verdict: proposal (design ready, test not yet runnable)")
 
 
 if __name__ == "__main__":
