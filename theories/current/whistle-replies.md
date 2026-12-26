@@ -2338,3 +2338,54 @@ continuous audio with localized callers and independently traced
 contours, powered ≥80% at +0.03, with the FM-extent-matched contrast
 and same-type outcome pre-registered alongside cross-type onset, since
 those two controls are what the current estimate does not survive.
+
+## Tracker-corrected H47 (H59, 2026-12-26)
+
+Question: does H47's failed verdict (contour complexity adjusted
+RD −0.0119, CI [−0.0416,+0.0249]) survive H21 tracker correction?
+Design verbatim H47; only f0 preprocessing changes (spike removal,
+octave-lock correction, noise-floor drop at the corrected
+frequency, frozen H21 definitions).
+Pushed commits: plan `86823b3`, script+result `f3a692e`, record entry `d9ae55b` (snapshot-pushed; original local commits not in pushed history, plan-before-scoring order cannot be verified from it).
+This builds on H47 (PR #44), which is not merged yet, so it should
+wait for that one.
+
+Result: weakened to inconclusive, not flipped. Raw replication
+exact (eligible 1,786, primary 1,301, RD −0.0119, CI
+[−0.0416,+0.0249], recount PASS). Corrected eligible 1,783,
+primary 1,299 (332 exposed/967 comparison, 88 outcomes, 128
+strata, 74 sessions/48 days), pooled 37/356=10.39% vs
+98/1392=7.04%, raw RD +0.0201, adjusted RD −0.0027, session CI
+[−0.0363,+0.0347], day CI [−0.0340,+0.0332], permutation
+p=0.8655/0.5626. CI upper crosses the +0.03 failed boundary,
+so verdict class moves failed -> inconclusive while the estimate
+stays negative. Of 2,544 octave-corrected frames (841 2x, 1,703
+0.5x), 47 are then dropped by the noise-floor step, which measures
+peak strength at the corrected frequency. Arm flips 69/1783
+held-out (3.87%, above the 2% insensitivity floor); 3 raw-only
+eligible, 0 corrected-only.
+Shuffled-track control RD +0.0084, CI [−0.0280,+0.0431] — correction
+does not manufacture support. Dose residuals −0.0130/+0.0094/−0.0030
+(middle highest, n=35); latency no short-lag peak, (4,8] +0.0219;
+placebo +0.0078, pre +0.0056, any-label placebo −0.0015/pre −0.0355;
+same-type +0.0232, cross-minus-same −0.0260; validation +0.0486 vs
+test −0.0485; pair exclusions −0.0185 to +0.0069; clean-turn −0.0135;
+matched −0.0053; identity gain −0.0878 bits. Planted +0.03 clears
+bar 45.5%.
+
+Disclosure: Luna, Neo, Nikita and Yosefa use the overall-cut
+fallback because their own tercile cuts do not increase (both
+overall cuts 1.000), so they have no middle group; for those types
+the comparison is 2 or more reversals against 1 or fewer. This
+departs from H47's plan, which allows the overall-cut fallback
+only for types with fewer than 30 training whistles.
+
+Strongest limitation: correction itself is H21's STFT rule, which
+can misfire on genuine harmonics/overlaps; corrected estimate is
+still negative with split disagreement, so no complexity cue is
+supported either way. Labels are types on one hydrophone, missing
+B is not silence.
+
+Next test: H52/H53 tracker-corrected reruns are now worthwhile
+(same audit, f0-exposure verdicts), and any future complexity claim
+needs exhaustively detected continuous audio with localized callers.

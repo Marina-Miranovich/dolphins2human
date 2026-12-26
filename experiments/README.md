@@ -1820,3 +1820,43 @@ outcome Y onset 0.5-2.0 s after A offset. Held-out eligible 1,012;
 primary strata 196 (127/69, 14 outcomes, 12 sessions), abstention
 triggered. Adjusted RD +0.0182, session CI [-0.0990,+0.1167], p=0.6791;
 stranger twin (relative position, as planned) median -0.0147, real-minus-stranger +0.0329 on the frozen seed but seed-dependent: +0.0329/-0.0120/+0.0294/+0.0278/+0.0449 across 5 seeds (range [-0.0120,+0.0449]), so no claim that it beats the twin; pre-window +0.0270 exceeds primary, dose non-monotone, splits disagree, leave-one-day-out [-0.0230,+0.0700]. Verdict: inconclusive by abstention. Recount PASS, deterministic.
+
+## H59 (T02): tracker-corrected rerun of H47 contour complexity
+
+Plan: [h59-tracker-corrected-plan.md](h59-tracker-corrected-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#tracker-corrected-h47-h59-2026-12-26).
+Needs numpy/pandas/scipy, `labels.csv` + `f0.csv` + wav clips
+(revision `1026daf811`, SHA-256 verified, audio read in memory).
+H47 design verbatim; only f0 preprocessing changes, frozen from
+H21: remove isolated spikes, octave-lock frames corrected
+(2x divided by 2, 0.5x multiplied by 2, whitened-STFT rule),
+noise-floor-lock frames dropped (peak strength measured at the
+corrected frequency), before H15 contour/complexity.
+Raw replication, arm-flip share and shuffled-track control included.
+Runtime ~18 min (STFT per clip, 4 processes).
+This builds on H47 (PR #44), which is not merged yet, so it should
+wait for that one.
+
+```sh
+python3 -I experiments/h59_tracker_corrected.py "$D/S01/classification-unbalanced"
+```
+
+Raw replication exact: eligible 1,786, primary 1,301, adjusted RD
+−0.0119, CI [−0.0416,+0.0249] (H47 failed). Corrected: eligible
+1,783, primary 1,299 (332/967, 88 outcomes, 74 sessions), pooled
+37/356=10.39% vs 98/1392=7.04%, adjusted RD −0.0027, session CI
+[−0.0363,+0.0347], p=0.8655: inconclusive. Of 2,544
+octave-corrected frames, 47 are then dropped by the noise-floor
+step. Arm flips 69/1783 (3.87%). Shuffled-track control +0.0084,
+CI [−0.0280,+0.0431], not supported. Audit: H47 failed verdict
+weakened to inconclusive (CI upper crosses +0.03), not flipped to
+supported; estimate stays negative, validation +0.0486 vs test
+−0.0485, cross-minus-same −0.0260. Raw recount PASS; deterministic
+apart from runtime.
+
+Disclosure: Luna, Neo, Nikita and Yosefa use the overall-cut
+fallback because their own tercile cuts do not increase (both
+overall cuts 1.000), so they have no middle group; for those types
+the comparison is 2 or more reversals against 1 or fewer. This
+departs from H47's plan, which allows the overall-cut fallback
+only for types with fewer than 30 training whistles.
