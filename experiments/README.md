@@ -1421,3 +1421,30 @@ primary and latency grows to (4,8] +0.0637 — rare-so-far A sits in
 already-active, multi-type stretches. Same-type −0.0283,
 cross-minus-same +0.0692; both splits positive (+0.0386/+0.0432);
 identity gain −0.0133 bits. Recount PASS; deterministic apart from runtime.
+
+## H50 (T02): preceding moderate gap and next-whistle timing
+
+Plan: [h50-preceding-gap-plan.md](h50-preceding-gap-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#preceding-moderate-gap-h50-2026-12-25).
+Needs numpy/pandas, only `labels.csv` (revision `1026daf811`, SHA-256
+verified). Exposure: moderate gap — most recent prior labeled
+signature onset (10, 60] s before A (none 2–10 s before, one 10–60 s
+before) vs dense flow — previous labeled onset < 2 s before. Outcome:
+different type onset 0.5–2.0 s after offset, within session × A-type
+strata, no-prior-gap ridge baseline train only.
+
+```sh
+python3 -I experiments/h50_preceding_gap.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 2,024 (375 moderate-gap, 611 gap [2,10] s, 591
+dense, 447 gap >60 s-or-none, 155 outcomes); primary strata 720
+(282/438, 50 outcomes, 61 sessions/45 days). Pooled 24/375 = 6.40%
+vs 54/591 = 9.14%; raw RD −0.0296; adjusted RD −0.0233, session CI
+[−0.0651, +0.0177], day CI [−0.0645, +0.0186], permutation p=0.2509
+two-sided / 0.8731 one-sided: **failed** — a ≥+3-point moderate-gap
+lift is refuted on these labels. Dose residuals fall monotonically
+with prior gap (+0.0086 / −0.0106 / −0.0236 / −0.0308); placebo
+−0.0290; same-type +0.0043 (cross-minus-same −0.0276); validation
+−0.0009, test −0.0480; identity gain −0.0309 bits. Recount PASS;
+deterministic apart from runtime.

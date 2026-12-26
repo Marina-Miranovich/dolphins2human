@@ -1669,3 +1669,58 @@ labels are types on one hydrophone, missing B is not silence.
 Next test: frozen share exposure on exhaustively detected continuous
 audio with localized callers, ≥80% power at +0.03, ≥30 primary
 sessions, pre-window contrast pre-registered.
+
+## Preceding moderate gap (H50, 2026-12-25)
+
+Plan: [h50-preceding-gap-plan.md](../../experiments/h50-preceding-gap-plan.md).
+Pushed commits: TBD (snapshot-push disclosure placeholder; original
+local commits are not in the pushed history, so plan-before-scoring
+order can't be verified from it). Script:
+[h50_preceding_gap.py](../../experiments/h50_preceding_gap.py).
+
+Question: does A after a moderate labeled gap — no labeled signature
+onset 2–10 s before A, but one 10–60 s before (most recent prior
+onset (10, 60] s earlier, any type) — predict a different type
+starting 0.5–2.0 s after offset more than A in dense flow (previous
+labeled onset < 2 s before), beyond session/type/duration/SNR/
+longer-run activity? Distinct from H33 bout initiation (no onset in
+prior 60 s vs 10–60 s) and H46 exchange chain (cross-type onset
+within prior 2 s vs none in prior 10 s): H50 is the direct
+moderate-gap-vs-dense contrast, and H33's dose already leaned
+against it.
+
+Result: **failed** by the preregistered rules. Held-out eligible
+2,024 (375 moderate-gap, 611 gap [2,10] s, 591 dense, 447 gap
+>60 s-or-none, 155 outcomes, 115 sessions/64 days); primary strata
+720 (282/438, 50 outcomes, 105 strata, 61 sessions/45 days), no
+abstention. Pooled 24/375 = 6.40% vs 54/591 = 9.14%; raw RD
+−0.0296; adjusted RD **−0.0233**, session CI [−0.0651, +0.0177], day
+CI [−0.0645, +0.0186], permutation p=0.2509 two-sided / 0.8731
+one-sided. RD ≤ 0 with CI upper below the +0.03 bar refutes a
+≥+3-point re-engagement lift on these labels; dense flow, not a
+pause, precedes cross-type onsets.
+
+Controls agree: dose residuals fall monotonically with prior gap
+(+0.0086 dense / −0.0106 [2,10] / −0.0236 (10,60] / −0.0308
+>60-or-none), continuous slope −0.0062 per doubling; latency
+negative in every bin, placebo (5,10] −0.0290, pre-window −0.0905
+(partly mechanical: dense A has a recent onset by construction);
+same-type +0.0043, cross-minus-same −0.0276; any-label placebo
+−0.1133; B-pool shifts +0.0182/+0.0031 sit above the real raw RD;
+pair exclusions −0.0213 to −0.0257; clean-turn −0.0190, no-overlap
+−0.0291, matched −0.0464; validation −0.0009, test −0.0480;
+leave-one-session/day/type ranges all negative; prior-type splits
+−0.0167 (same) / −0.0392 (cross); identity gain −0.0309 bits/B, CI
+covers 0. Exploratory gap windows all negative ((2,10] −0.0092,
+(10,30] −0.0158, (5,60] −0.0309). Counterexample strata in script
+output. Planted +0.03 clears the bar 54.5% (SD 0.0243). Recount
+PASS (all earlier boxes scanned), two runs deterministic apart from
+runtime.
+
+Strongest limitation: a labeled gap mixes true quiet with annotator
+non-coverage, and dense flow selects well-labeled stretches, so the
+negative estimate may partly measure annotation density rather than
+behaviour; types on one hydrophone, missing B ≠ silence. Next:
+frozen prior-gap exposure on exhaustively detected continuous audio
+with localized callers (H49 protocol), where gaps are verified
+quiet, powered ≥80% at +0.03. No discovery/progress change.
