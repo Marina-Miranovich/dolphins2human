@@ -1421,3 +1421,35 @@ primary and latency grows to (4,8] +0.0637 — rare-so-far A sits in
 already-active, multi-type stretches. Same-type −0.0283,
 cross-minus-same +0.0692; both splits positive (+0.0386/+0.0432);
 identity gain −0.0133 bits. Recount PASS; deterministic apart from runtime.
+
+## H52 (T02): initial slope and next-whistle timing
+
+Plan: [h52-initial-slope-plan.md](h52-initial-slope-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#initial-slope-h52-2026-12-25).
+Needs numpy/pandas, `labels.csv` + `f0.csv` (revision `1026daf811`,
+SHA-256 verified). Exposure: initial slope = (median contour st over
+bins centred in [15%,25%] of span − median over bins centred <10% of
+span) / (0.15·span in 100 ms units), H15-cleaned 20 ms contour,
+`f0_conf ≥ 0.2`; steep = above type's train upper tercile, flat =
+at/below lower tercile. Outcome: different type onset 0.5–2.0 s after
+offset, session × A-type strata, no-slope ridge baseline (incl.
+duration/SNR/FM extent) train only.
+
+```sh
+python3 -I experiments/h52_initial_slope.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 1,786 (528 steep, 601 middle, 657 flat, 142
+outcomes, 113 sessions/64 days); primary strata 904 (437/467, 56
+outcomes, 121 strata, 69 sessions/47 days). Pooled 42/528=7.95% vs
+49/657=7.46%; raw RD +0.0086; adjusted RD +0.0002, session CI
+[−0.0328,+0.0301], day CI [−0.0298,+0.0276], permutation p=0.9913
+two-sided / 0.4994 one-sided: inconclusive (estimate at zero; CI
+just covers +0.03, so the failed rule is not met). Dose residuals
+−0.0087/−0.0080/−0.0174 (steep lowest); continuous slope −0.0003 per
++1 st/100 ms; placebo −0.0260, pre −0.0132, any-label placebo
+−0.0132; same-type +0.0325, cross-minus-same −0.0323; validation
+−0.0040 vs test +0.0043; identity gain −0.0443 bits. Duration/SNR/
+FM-matched strata +0.0621 on only 204 strata opportunities — small-
+strata sensitivity, not support. Recount PASS; deterministic apart
+from runtime.

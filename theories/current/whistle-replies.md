@@ -1669,3 +1669,48 @@ labels are types on one hydrophone, missing B is not silence.
 Next test: frozen share exposure on exhaustively detected continuous
 audio with localized callers, ≥80% power at +0.03, ≥30 primary
 sessions, pre-window contrast pre-registered.
+
+## Initial slope (H52, 2026-12-25)
+
+Question: does a steep initial upsweep (rise from first tenth to
+first quarter of the contour, within-type train upper tercile,
+st/100 ms) predict a different type B 0.5–2.0 s after offset more
+than a flat/falling onset (lower tercile), beyond session, type,
+activity, duration, SNR and FM extent? Distinct from H36 whole-
+contour net sweep, H35 FM extent, H34 pitch height, H24 ending drop,
+H47 direction-change count. Plan:
+`experiments/h52-initial-slope-plan.md`; script:
+`experiments/h52_initial_slope.py`; S01 classification unbalanced
+revision `1026daf811`, labels+f0 SHA-256 verified, no audio read.
+
+Held-out eligible 1,786 (528 steep, 601 middle, 657 flat, 142
+outcomes, 113 sessions/64 days); primary strata 904 (437/467, 56
+outcomes, 121 strata, 69 sessions/47 days), no abstention. Pooled
+42/528=7.95% vs 49/657=7.46%; raw RD +0.0086; adjusted RD +0.0002,
+session CI [−0.0328,+0.0301], day CI [−0.0298,+0.0276], permutation
+p=0.9913 two-sided. Verdict: inconclusive by frozen rules — estimate
+at zero, but session CI just covers the +0.03 bar so the failed rule
+(RD ≤0 and CI upper <+0.03) is not met.
+
+Controls lean against: dose residuals flat/middle/steep
+−0.0087/−0.0080/−0.0174 (steep lowest); continuous slope −0.0003 per
++1 st/100 ms; no latency peak; placebo −0.0260, pre −0.0132,
+any-label placebo −0.0132, any-label pre −0.0010; same-type +0.0325,
+cross-minus-same −0.0323; clean-turn −0.0030, no-overlap −0.0059;
+pair exclusions −0.0031..+0.0039; validation −0.0040 vs test
++0.0043; conf/window/quartile variants −0.0117..+0.0018; identity
+gain −0.0443 bits/B. One favourable sensitivity: duration/SNR/FM-
+tercile matched strata +0.0621, but on only 204 strata opportunities
+vs 904 primary — treat as small-strata noise unless replicated.
+Planted +0.03 clears bar 49.5% (SD 0.0206). Recount PASS (all
+earlier boxes scanned), two runs deterministic apart from runtime.
+Counterexample strata in script output. Pushed commits: TBD
+(snapshot-push disclosure placeholder).
+
+Strongest limitation: first-quarter slope mixes rendition onset with
+f0 lock-on/harmonic error and truncated box onsets (H21 tracker
+audit); labels are types on one hydrophone, missing B is not silence.
+
+Next test: frozen initial-slope exposure on exhaustively detected
+continuous audio with localized callers, powered ≥80% at +0.03;
+matched-strata sensitivity preregistered if pursued.
