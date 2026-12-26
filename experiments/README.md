@@ -1785,3 +1785,29 @@ ending control passed (+0.0855 below the primary +0.0972), though
 it is close, so session/annotation ending is not well separated.
 Validation +0.1355, test +0.0528; LOO all positive; equal-session
 +0.0730. Recount PASS; deterministic apart from runtime.
+
+## H56 (T01): voice fingerprint beyond contour
+
+Plan `experiments/h56-voice-fingerprint-plan.md`. H5 split (fit Nov-Jan,
+Feb secondary, March primary); contour vs non-contour voice features
+(harmonic ratios, bandwidth, centroid offset, envelope) vs combined;
+5-type macro-F1 (Nana 26 March whistles <30 abstains, Shy excluded as H5);
+H20 masked/mask controls rerun; within-session voice shuffle; SNR strata.
+
+```sh
+python3 -I experiments/h56_voice_fingerprint.py "$D/S01/classification-unbalanced"
+```
+
+March: contour 0.781, voice-only 0.510, combined 0.788; gain +0.007,
+session-bootstrap CI [-0.032,+0.044] — inconclusive (below +0.03 bar, CI
+covers zero and +0.03). Feb gain +0.011. Shuffle gain -0.034 (voice
+features carry real per-whistle signal, but mostly redundant with contour).
+Masked control 0.215, mask-occupancy 0.667. SNR gains low +0.017, mid
+-0.022, high +0.032. Session-label permutation of March predictions
+(200 draws, whole-session true-label blocks permuted): contour mean
+0.190, voice 0.189, combined 0.192, gain mean +0.002 (range
+[-0.018,+0.027]; 26.0% of permuted gains >= observed +0.007), so scores
+collapse toward chance as expected. Missing-voice indicator is 1 only
+when no spectral voice features could be computed (56/7,624 whistles,
+10 in March), 0 otherwise; other voice features median-imputed as
+planned. Deterministic apart from runtime.
