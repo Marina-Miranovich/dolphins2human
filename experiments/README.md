@@ -1752,3 +1752,36 @@ pre-window −0.0162, any-label placebo −0.0187; same-type +0.0735
 (cross-minus-same −0.0515); validation +0.0213, test +0.0228;
 clean-turn +0.0322; identity gain −0.0899 bits/B. Recount PASS;
 deterministic apart from runtime (~6 min).
+
+## H55 (T02): bout slowdown and bout ending
+
+Plan: [h55-bout-slowdown-plan.md](h55-bout-slowdown-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#bout-slowdown-h55-2026-12-26).
+Needs numpy/pandas, only `labels.csv` (revision `1026daf811`, SHA-256
+verified). Bout = same-type run, intervals ≤60 s; A at least 4th onset,
+≥120 s recording after offset. Exposure: slowdown ratio = last
+interval / median earlier bout intervals; exposed > train upper
+tercile (1.6752), comparison ≤ lower tercile (0.7061). Outcome: ≤2
+further same-type onsets in (offset, offset+120 s], within
+session × type strata, no-slowdown ridge baseline (train).
+
+```sh
+python3 -I experiments/h55_bout_slowdown.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 831 (265 exposed, 245 middle, 321 comparison, 282
+outcomes, 71 sessions/49 days); primary strata 535 (244/291, 169
+outcomes, 60 strata, 51 sessions/41 days), no abstention. Pooled
+112/265=42.26% vs 104/321=32.40%; adjusted RD +0.0972, session CI
+[+0.0098,+0.1842], day CI [+0.0080,+0.1882], permutation p=0.0116:
+inconclusive by preregistered rules despite the estimate — dose
+residuals +0.0364/+0.0071/+0.1169 are non-monotone (middle lowest)
+and the placebo other-type slowdown RD is +0.3356, albeit on only
+15 primary-strata opportunities (placebo finite 208/831 held-out).
+Elapsed-length-only baseline RD +0.1047 (counting rival beaten),
+time-reversed −0.0972 (the reciprocal ratio, so just the primary
+sign-flipped; it adds no independent evidence). The any-type
+ending control passed (+0.0855 below the primary +0.0972), though
+it is close, so session/annotation ending is not well separated.
+Validation +0.1355, test +0.0528; LOO all positive; equal-session
++0.0730. Recount PASS; deterministic apart from runtime.
