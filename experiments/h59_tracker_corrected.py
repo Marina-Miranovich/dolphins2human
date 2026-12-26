@@ -357,14 +357,21 @@ def corrected_frames(wav,tt,hz,shuffle=False,rng=None,white=None):
     harm=(hz/2>=F_LO)&np.isfinite(shalf)&(shalf>=6.0)&np.where(np.isfinite(sf0),shalf>=sf0+3.0,True)
     sub=(2*hz<=F_HI)&(hz>=F_LO)&np.isfinite(sdbl)&(sdbl>=6.0)&np.isfinite(sf0)&(sdbl>=sf0+3.0)
     hz=np.where(harm,hz/2,hz); hz=np.where(sub&~harm,hz*2,hz)
+    # Noise-floor step runs after octave correction, so measure peak
+    # strength at the corrected frequency, not the original sf0.
+    sf_corr=peak_at(fb,sw,hz,tidx)
     besthi=sw[fb>5500][:,tidx].max(axis=0)
-    lowsnr=(~np.isfinite(sf0))|(sf0<6.0)
-    lowband=(hz<=5000)&(besthi>=8.0)&np.where(np.isfinite(sf0),besthi>=sf0+3.0,True)
+    lowsnr=(~np.isfinite(sf_corr))|(sf_corr<6.0)
+    lowband=(hz<=5000)&(besthi>=8.0)&np.where(np.isfinite(sf_corr),besthi>=sf_corr+3.0,True)
     noise=lowsnr|lowband; keep&=~noise
+    octave=harm|(sub&~harm)
+    stats={"frames":len(hz),"spike":int(sp.sum()),"harm2x":int(harm.sum()),
+           "sub05x":int((sub&~harm).sum()),"octave":int(octave.sum()),
+           "noise":int(noise.sum()),"noise_octave":int((noise&octave).sum())}
     if not shuffle:
         CORR_STATS["clips"]+=1; CORR_STATS["frames"]+=len(hz); CORR_STATS["spike"]+=int(sp.sum())
         CORR_STATS["harm2x"]+=int(harm.sum()); CORR_STATS["sub05x"]+=int(sub.sum()); CORR_STATS["noise"]+=int(noise.sum())
-    return tt[keep],hz[keep]
+    return tt[keep],hz[keep],stats
 
 def extent_map(f0: pd.DataFrame, conf_th: float, export_dir=None, file_map=None, mode="raw") -> dict:
     """(split,index) -> dict of extent variants, or absent if abstaining."""
@@ -381,7 +388,7 @@ def extent_map(f0: pd.DataFrame, conf_th: float, export_dir=None, file_map=None,
         if mode in ("corrected","shuffled"):
             wav=Path(export_dir)/file_map[(str(split),int(index))]
             rng=np.random.default_rng(SEED+int(index)) if mode=="shuffled" else None
-            t_use,h_use=corrected_frames(wav,t_use,h_use,shuffle=(mode=="shuffled"),rng=rng)
+            t_use,h_use,_stats=corrected_frames(wav,t_use,h_use,shuffle=(mode=="shuffled"),rng=rng)
             if len(t_use)<5: continue
         st = causal_clean_20ms(t_use, h_use)
         if st is None:
@@ -762,7 +769,8 @@ def _clip_feats(task):
     white=whitened(Path(wav))
     for mode in ("corrected","shuffled"):
         rng=np.random.default_rng(SEED+index) if mode=="shuffled" else None
-        t2,h2=corrected_frames(Path(wav),tt,hz,shuffle=(mode=="shuffled"),rng=rng,white=white)
+        t2,h2,stats=corrected_frames(Path(wav),tt,hz,shuffle=(mode=="shuffled"),rng=rng,white=white)
+        if mode=="corrected": out["corr_stats"]=stats
         if len(t2)>=5:
             st2=causal_clean_20ms(t2,h2)
             if st2 is not None:
@@ -785,9 +793,14 @@ def all_maps(f0, keys, export_dir, file_map):
     with Pool(4) as pool:
         results=pool.map(_clip_feats,tasks,chunksize=16)
     maps={"raw":{},"corrected":{},"shuffled":{}}
+    tot={}
     for key,out in results:
+        for k,v in out.get("corr_stats",{}).items(): tot[k]=tot.get(k,0)+v
         for mode in maps:
             if mode in out: maps[mode][key]=out[mode]
+    print(f"correction frames {tot.get('frames',0)} spike {tot.get('spike',0)} "
+          f"octave-corrected {tot.get('octave',0)} (2x {tot.get('harm2x',0)}, 0.5x {tot.get('sub05x',0)}) "
+          f"noise-dropped {tot.get('noise',0)} of which octave-corrected {tot.get('noise_octave',0)}")
     return maps
 
 
