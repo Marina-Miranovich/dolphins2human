@@ -157,21 +157,29 @@ def main():
         if g.arm.nunique()==2: keep.append(g)
     pstrat=pd.concat(keep) if keep else prim.iloc[0:0]
     ci_s=boot(pstrat,"session"); ci_d=boot(pstrat,"day"); pval=perm(pstrat)
-    # stranger twin
-    rng=np.random.default_rng(SEED+2); by_month={}
+    # stranger twin: same relative position in a different session (plan),
+    # 20 draws per seed, 5 seeds to report seed variation
+    by_month={}
     for s,(on,ty,rec) in sessions.items(): by_month.setdefault(month(s),[]).append(s)
-    stranger=[]
-    for draw in range(20):
-        arms=[]
-        for _,r in held.iterrows():
-            cand=[s for s in by_month[r.month] if s!=r.session and sessions[s][2]>=r.onset]
-            if not cand: arms.append(-1); continue
-            s=cand[rng.integers(len(cand))]; on,ty,rec=sessions[s]
-            prior=(on>=r.onset-600)&(on<r.onset); seq=ty[prior&np.isin(ty,[r.X,r.Y])]
-            alt=int(np.sum(seq[1:]!=seq[:-1])) if len(seq)>1 else 0
-            arms.append(1 if alt>=hi else 0 if alt<=lo else -1)
-        d=held.copy(); d["arm"]=arms; v,_=rd(primary(d)); stranger.append(v)
-    stranger=np.array(stranger); s_med=float(np.median(stranger))
+    def stranger_median(seed):
+        rng=np.random.default_rng(seed); draws=[]
+        for draw in range(20):
+            arms=[]
+            for _,r in held.iterrows():
+                cand=[s for s in by_month[r.month] if s!=r.session]
+                if not cand: arms.append(-1); continue
+                s=cand[rng.integers(len(cand))]; on,ty,rec=sessions[s]
+                pos=r.progress*rec
+                prior=(on>=pos-600)&(on<pos); seq=ty[prior&np.isin(ty,[r.X,r.Y])]
+                alt=int(np.sum(seq[1:]!=seq[:-1])) if len(seq)>1 else 0
+                arms.append(1 if alt>=hi else 0 if alt<=lo else -1)
+            d=held.copy(); d["arm"]=arms; v,_=rd(primary(d)); draws.append(v)
+        return float(np.median(draws)),np.array(draws)
+    seed_meds=[]; stranger=None
+    for k in range(5):
+        med,draws=stranger_median(SEED+2+k); seed_meds.append(med)
+        if k==0: stranger=draws
+    s_med=seed_meds[0]
     probes={k:rd(pstrat,k)[0] for k in ["y_pre","y_any","y_same","y_z","y_placebo"]}
     dose={}
     for name,m in [("low",held.alt<=lo),("mid",(held.alt>lo)&(held.alt<hi)),("high",held.alt>=hi)]:
@@ -181,6 +189,7 @@ def main():
     for sp in ["validation","test"]:
         d=primary(held[held.split==sp]); splits[sp]=rd(d)[0]
     loo_s=[rd(pstrat[pstrat.session!=s])[0] for s in pstrat.session.unique()]
+    loo_d=[rd(pstrat[pstrat.day!=d])[0] for d in pstrat.day.unique()]
     loo_t=[rd(pstrat[(pstrat.X!=t)&(pstrat.Y!=t)])[0] for t in SIG]
     pairs=pstrat.groupby(["X","Y"]).size().sort_values(ascending=False)
     pair_ex=[rd(pstrat[~((pstrat.X==x)&(pstrat.Y==y))])[0] for x,y in pairs.head(3).index]
@@ -200,12 +209,13 @@ def main():
     print(f"primary strata {len(pstrat)} ({(pstrat.arm==1).sum()}/{(pstrat.arm==0).sum()}, {pstrat.y.sum()} outcomes, {pstrat.session.nunique()} sessions/{pstrat.day.nunique()} days) abstain={abstain}")
     print(f"pooled high {held[held.arm==1].y.sum()}/{(held.arm==1).sum()}={held[held.arm==1].y.mean():.4f} low {held[held.arm==0].y.sum()}/{(held.arm==0).sum()}={held[held.arm==0].y.mean():.4f}")
     print(f"adjusted RD {est:+.4f} session CI [{ci_s[0]:+.4f},{ci_s[1]:+.4f}] day CI [{ci_d[0]:+.4f},{ci_d[1]:+.4f}] permutation p={pval:.4f}")
-    print(f"stranger twin median RD {s_med:+.4f} draws [{stranger.min():+.4f},{stranger.max():+.4f}] real-minus-stranger {est-s_med:+.4f}")
+    print(f"stranger twin (relative position) median RD {s_med:+.4f} draws [{stranger.min():+.4f},{stranger.max():+.4f}] real-minus-stranger {est-s_med:+.4f}")
+    print("stranger seed variation real-minus-stranger "+" ".join(f"{est-m:+.4f}" for m in seed_meds)+f" (5 seeds x 20 draws, range [{est-max(seed_meds):+.4f},{est-min(seed_meds):+.4f}])")
     print("probes "+" ".join(f"{k} {v:+.4f}" for k,v in probes.items())+f" probes_below_primary={probes_ok}")
     print("dose "+" ".join(f"{k} n={v[0]} y={v[1]} resid={v[2]:+.4f}" for k,v in dose.items())+f" monotone={dose_mono}")
     print("latency "+" ".join(f"{k} {v:+.4f}" for k,v in lat.items()))
     print(f"splits validation {splits['validation']:+.4f} test {splits['test']:+.4f} clean-turn {clean:+.4f}")
-    print(f"LOO session [{min(loo_s):+.4f},{max(loo_s):+.4f}] LOO type [{min(loo_t):+.4f},{max(loo_t):+.4f}] top-pair exclusions "+" ".join(f"{v:+.4f}" for v in pair_ex))
+    print(f"LOO session [{min(loo_s):+.4f},{max(loo_s):+.4f}] LOO day [{min(loo_d):+.4f},{max(loo_d):+.4f}] LOO type [{min(loo_t):+.4f},{max(loo_t):+.4f}] top-pair exclusions "+" ".join(f"{v:+.4f}" for v in pair_ex))
     print(f"recount PASS ({nrec} primary rows) runtime {time.time()-t0:.1f}s")
     print(f"plan verdict: {verdict}")
 if __name__=="__main__": main()
