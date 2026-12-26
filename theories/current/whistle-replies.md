@@ -1704,7 +1704,7 @@ tercile matched strata +0.0621, but on only 204 strata opportunities
 vs 904 primary — treat as small-strata noise unless replicated.
 Planted +0.03 clears bar 49.5% (SD 0.0206). Recount PASS (all
 earlier boxes scanned), two runs deterministic apart from runtime.
-Counterexample strata in script output. Pushed commits: TBD
+Counterexample strata in script output. Pushed commits: plan `c4c29fd`, script+result `ae50495`, record entry to follow
 (snapshot-push disclosure placeholder).
 
 Strongest limitation: first-quarter slope mixes rendition onset with
