@@ -1617,6 +1617,64 @@ exposure on exhaustively detected continuous audio with localized
 callers, ≥80% power at +0.03, Luna/Neo heterogeneity and any-label
 pre-window preregistered. No discovery/progress change.
 
+## Contour complexity (H47, 2026-12-24)
+
+Question: does A with many f0 direction changes (zigzag reversal
+count, 0.5-semitone hysteresis on the H15-cleaned 20 ms contour,
+`f0_conf ≥ 0.2`, train within-type upper tercile) predict a different
+type B starting 0.5–2.0 s after offset, beyond session/type/activity/
+duration/SNR/FM extent/habits? Distinct from H35 unsigned extent,
+H36 signed net sweep, H24 ending drop: reversals regardless of range
+or net direction. Plan: `experiments/h47-contour-complexity-plan.md`;
+script `experiments/h47_contour_complexity.py`; S01 classification
+unbalanced revision `1026daf811`, CC BY 4.0.
+
+Result: **failed**. Held-out eligible 1,786 (355 complex, 55 middle,
+1,376 simple, 142 outcomes; 113 sessions/64 days); primary strata
+1,301 (327/974, 91 outcomes; 129 strata, 72 sessions, 46 days).
+Pooled 36/355 = 10.14% vs 98/1,376 = 7.12%, raw RD +0.0136, but
+adjusted RD **−0.0119**, session CI [−0.0416,+0.0249], day CI
+[−0.0406,+0.0244], permutation p=0.4907 two-sided. Failure rule fired under a departed fallback (below): a ≥+3-point
+complexity lift is refuted on these labels as scored, but this is
+not the preregistered test as written. No abstention.
+
+Trying to break it: dose non-monotone (residuals simple −0.0103,
+middle −0.0418, complex −0.0088; middle vs simple −0.0606);
+continuous slope −0.0014 per +3 reversals; latency rises at (2,4]/
+(4,8] s (+0.0235/+0.0288), not short lag; placebo +0.0179, pre
++0.0047, any-label placebo +0.0282; same-type +0.0170,
+cross-minus-same −0.0289; validation +0.0327 vs test −0.0540;
+pair exclusions −0.0242..+0.0016; clean-turn −0.0176; conf ≥0.3
+−0.0295; hysteresis 0.25/1.0 st −0.0093/−0.0167; subtype −0.0082;
+duration/SNR/FM-matched −0.0004; identity gain −0.0727 bits/B.
+Equal-session/day RDs positive (+0.0134/+0.0353) — weighting
+sensitivity noted, primary estimator preregistered.
+
+Counterexamples: Luna strata drive the negative (per-type −0.0274,
+n=715) while Neo/Dana are positive (+0.0295/+0.0319); most negative
+stratum Exp_13_Dec_2019_1245pm Luna diff −0.0803.
+
+Limits: reversal count mixes rendition complexity with tracker
+jitter/harmonics/merged contours (H21); discrete counts make
+terciles uneven and Luna/Neo/Nikita fell back to overall cuts (1,1),
+so "complex" is ≥2 reversals vs ≤1 for most types. Departure from
+plan, disclosed after review: the plan allows the overall-cut
+fallback only below 30 eligible training whistles, but the script
+also used it when a type's own tercile cuts did not increase
+(Luna, Neo, Nikita), leaving those types no middle group; the
+verdict above is failed under that departed fallback, not under
+the plan as written; labels are types
+on one hydrophone, missing B is not silence. Independent recount
+PASS after it caught a float-quantile cut bug (Yosefa upper cut
+0.9999999999999432 vs exact 1.0, 18 clips mis-armed); cuts rounded,
+primary moved −0.0157 → −0.0119, verdict unchanged. Two runs
+deterministic apart from runtime.
+
+Next test: same frozen zigzag exposure on exhaustively detected
+continuous audio with localized callers, ≥80% power at +0.03,
+any-label placebo preregistered. No discovery changed; no progress
+change. Pushed commits: plan `a470710`, script+result `0b55aa9`, record entry in PR #44 (snapshot-pushed; original local commits not in pushed history, plan-before-scoring order can't be verified from it).
+
 ## Session rarity (H48, 2026-12-24)
 
 Plan: [h48-session-rarity-plan.md](../../experiments/h48-session-rarity-plan.md).
@@ -1670,54 +1728,194 @@ Next test: frozen share exposure on exhaustively detected continuous
 audio with localized callers, ≥80% power at +0.03, ≥30 primary
 sessions, pre-window contrast pre-registered.
 
-## Contour complexity (H47, 2026-12-24)
+## Same-type doublet (H51, 2026-12-25)
 
-Question: does A with many f0 direction changes (zigzag reversal
-count, 0.5-semitone hysteresis on the H15-cleaned 20 ms contour,
-`f0_conf ≥ 0.2`, train within-type upper tercile) predict a different
-type B starting 0.5–2.0 s after offset, beyond session/type/activity/
-duration/SNR/FM extent/habits? Distinct from H35 unsigned extent,
-H36 signed net sweep, H24 ending drop: reversals regardless of range
-or net direction. Plan: `experiments/h47-contour-complexity-plan.md`;
-script `experiments/h47_contour_complexity.py`; S01 classification
-unbalanced revision `1026daf811`, CC BY 4.0.
+Plan: [h51-same-type-doublet-plan.md](../../experiments/h51-same-type-doublet-plan.md).
+Pushed commits: plan `753dc43`, script+result `1440ee0`, record entry to follow (snapshot-push disclosure placeholder).
+Script: [h51_same_type_doublet.py](../../experiments/h51_same_type_doublet.py)
+(S01 `labels.csv` only, revision `1026daf811`).
 
-Result: **failed**. Held-out eligible 1,786 (355 complex, 55 middle,
-1,376 simple, 142 outcomes; 113 sessions/64 days); primary strata
-1,301 (327/974, 91 outcomes; 129 strata, 72 sessions, 46 days).
-Pooled 36/355 = 10.14% vs 98/1,376 = 7.12%, raw RD +0.0136, but
-adjusted RD **−0.0119**, session CI [−0.0416,+0.0249], day CI
-[−0.0406,+0.0244], permutation p=0.4907 two-sided. Preregistered
-failure rule fired: a ≥+3-point complexity lift is refuted on these
-labels. No abstention.
+Question: does A second of a clean same-type doublet (exactly one
+same-type onset in prior 10 s, 0.5–2.0 s before A onset) predict a
+different type B 0.5–2.0 s after offset vs isolated A (no same-type
+onset prior 10 s), beyond session/type/activity/duration/SNR/habits?
+Distinct from H26 (≥2 prior same-type, A at least third) and H43
+(IOI regularity).
 
-Trying to break it: dose non-monotone (residuals simple −0.0103,
-middle −0.0418, complex −0.0088; middle vs simple −0.0606);
-continuous slope −0.0014 per +3 reversals; latency rises at (2,4]/
-(4,8] s (+0.0235/+0.0288), not short lag; placebo +0.0179, pre
-+0.0047, any-label placebo +0.0282; same-type +0.0170,
-cross-minus-same −0.0289; validation +0.0327 vs test −0.0540;
-pair exclusions −0.0242..+0.0016; clean-turn −0.0176; conf ≥0.3
-−0.0295; hysteresis 0.25/1.0 st −0.0093/−0.0167; subtype −0.0082;
-duration/SNR/FM-matched −0.0004; identity gain −0.0727 bits/B.
-Equal-session/day RDs positive (+0.0134/+0.0353) — weighting
-sensitivity noted, primary estimator preregistered.
+Result: inconclusive, leaning against. Held-out eligible 2,067
+(156 doublet, 306 single-older, 531 run, 1,074 isolated, 160 outcomes,
+115 sessions/64 days); primary strata 654 (155/499, 48 outcomes, 110
+strata, 68 sessions/44 days), no abstention. Pooled 12/156=7.69% vs
+98/1,074=9.12%; raw RD −0.0129; adjusted RD **−0.0109**, session CI
+[−0.0492,+0.0315], day CI [−0.0471,+0.0281], permutation p=0.6366
+two-sided / 0.6767 one-sided. Estimate negative, CI just covers the
++0.03 bar, so a ≥+3-point doublet lift is neither supported nor
+quite refuted.
 
-Counterexamples: Luna strata drive the negative (per-type −0.0274,
-n=715) while Neo/Dana are positive (+0.0295/+0.0319); most negative
-stratum Exp_13_Dec_2019_1245pm Luna diff −0.0803.
+Controls lean against: latency [0.5,1)+0.0082, [1,1.5)+0.0016,
+[1.5,2]−0.0227, (2,4]−0.0187; placebo −0.0017, pre +0.0045;
+any-label placebo **+0.0687** (doublet A sits where labels continue);
+same-type −0.0701, cross-minus-same +0.0592 (doublet ends same-type
+continuation without cross-type gain); dose residuals doublet
++0.0095, single-older +0.0057, run −0.0193, isolated +0.0021;
+single-older vs isolated +0.0118, run vs isolated +0.0034;
+continuous slope −0.0011 per prior same-type onset; gap 0.5–1.0 s
+−0.0458, 1.0–2.0 s −0.0022; exploratory 0.5–3.0 s window +0.0141.
+Validation +0.0178 vs test −0.0497; LOO session/day/type all
+negative; pair exclusions −0.0140 to −0.0253; clean-turn −0.0088;
+duration/SNR-matched −0.0442; B-pool shifts −0.0003/+0.0225 raw vs
+real −0.0129; identity gain −0.1959 bits/B (CI excludes 0). Planted
++0.03 clears bar 48.0% (SD 0.0257). Recount PASS (all earlier boxes
+scanned), two runs deterministic apart from runtime.
 
-Limits: reversal count mixes rendition complexity with tracker
-jitter/harmonics/merged contours (H21); discrete counts make
-terciles uneven and Luna/Neo/Nikita fell back to overall cuts (1,1),
-so "complex" is ≥2 reversals vs ≤1 for most types; labels are types
-on one hydrophone, missing B is not silence. Independent recount
-PASS after it caught a float-quantile cut bug (Yosefa upper cut
-0.9999999999999432 vs exact 1.0, 18 clips mis-armed); cuts rounded,
-primary moved −0.0157 → −0.0119, verdict unchanged. Two runs
-deterministic apart from runtime.
+Strongest limitation: only 156 doublet A / 12 pooled exposed outcomes,
+and selective annotation can manufacture or erase both doublet and B;
+types on one hydrophone, missing B ≠ silence. Next: frozen doublet
+exposure on exhaustively detected continuous audio with localized
+callers, ≥80% power at +0.03. No discovery/progress change.
 
-Next test: same frozen zigzag exposure on exhaustively detected
-continuous audio with localized callers, ≥80% power at +0.03,
-any-label placebo preregistered. No discovery changed; no progress
-change. Pushed commits: TBD (snapshot-push disclosure placeholder).
+## Initial slope (H52, 2026-12-25)
+
+Question: does a steep initial upsweep (rise from first tenth to
+first quarter of the contour, within-type train upper tercile,
+st/100 ms) predict a different type B 0.5–2.0 s after offset more
+than a flat/falling onset (lower tercile), beyond session, type,
+activity, duration, SNR and FM extent? Distinct from H36 whole-
+contour net sweep, H35 FM extent, H34 pitch height, H24 ending drop,
+H47 direction-change count. Plan:
+`experiments/h52-initial-slope-plan.md`; script:
+`experiments/h52_initial_slope.py`; S01 classification unbalanced
+revision `1026daf811`, labels+f0 SHA-256 verified, no audio read.
+
+Held-out eligible 1,786 (528 steep, 601 middle, 657 flat, 142
+outcomes, 113 sessions/64 days); primary strata 904 (437/467, 56
+outcomes, 121 strata, 69 sessions/47 days), no abstention. Pooled
+42/528=7.95% vs 49/657=7.46%; raw RD +0.0086; adjusted RD +0.0002,
+session CI [−0.0328,+0.0301], day CI [−0.0298,+0.0276], permutation
+p=0.9913 two-sided. Verdict: inconclusive by frozen rules — estimate
+at zero, but session CI just covers the +0.03 bar so the failed rule
+(RD ≤0 and CI upper <+0.03) is not met.
+
+Controls lean against: dose residuals flat/middle/steep
+−0.0087/−0.0080/−0.0174 (steep lowest); continuous slope −0.0003 per
++1 st/100 ms; no latency peak; placebo −0.0260, pre −0.0132,
+any-label placebo −0.0132, any-label pre −0.0010; same-type +0.0325,
+cross-minus-same −0.0323; clean-turn −0.0030, no-overlap −0.0059;
+pair exclusions −0.0031..+0.0039; validation −0.0040 vs test
++0.0043; conf/window/quartile variants −0.0117..+0.0018; identity
+gain −0.0443 bits/B. One favourable sensitivity: duration/SNR/FM-
+tercile matched strata +0.0621, but on only 204 strata opportunities
+vs 904 primary — treat as small-strata noise unless replicated.
+Planted +0.03 clears bar 49.5% (SD 0.0206). Recount PASS (all
+earlier boxes scanned), two runs deterministic apart from runtime.
+Counterexample strata in script output. Pushed commits: plan `c4c29fd`, script+result `ae50495`, record entry to follow
+(snapshot-push disclosure placeholder).
+
+Strongest limitation: first-quarter slope mixes rendition onset with
+f0 lock-on/harmonic error and truncated box onsets (H21 tracker
+audit); labels are types on one hydrophone, missing B is not silence.
+
+Next test: frozen initial-slope exposure on exhaustively detected
+continuous audio with localized callers, powered ≥80% at +0.03;
+matched-strata sensitivity preregistered if pursued.
+
+## Session density (H54, 2026-12-25)
+
+Plan: [h54-session-density-plan.md](../../experiments/h54-session-density-plan.md).
+Pushed commits: plan `4f90e02`, script+result `13e1348`, record entry to follow (snapshot-push disclosure placeholder; original
+local commits will not be in the pushed history, so
+plan-before-scoring order can't be verified from it). Script:
+[h54_session_density.py](../../experiments/h54_session_density.py)
+(S01 `labels.csv` only, revision `1026daf811`).
+
+Question: does A in a high labeled-density stretch (signature onsets
+in prior 600 s > train upper tercile 2.4/min, A onset ≥600 s) predict
+a different type starting 0.5–2.0 s after offset vs low-density A
+(≤0.8/min), beyond A type and session phase? Distinct from H38
+chorus diversity, H40 session phase, H46 exchange chain and H48
+session rarity: type-blind labeled rate over 10 minutes. The
+annotation-density rival is central and was given veto power in the
+robustness bundle (placebo/pre/any-label/shift must sit below the
+primary).
+
+Result: inconclusive by preregistered abstention. Held-out eligible
+1,269 (211 high, 438 middle, 620 low, 91 outcomes, 105 sessions/60
+days), but primary within-session strata hold only 244 opportunities
+(159/85, 16 outcomes, 11 sessions/11 days): density is largely a
+session-level property, so few sessions contain both arms. Pooled
+18/211=8.53% vs 40/620=6.45%; raw RD +0.0651; adjusted RD +0.0606,
+session CI [−0.0002,+0.1283], day CI [−0.0013,+0.1272], permutation
+p=0.0683/0.0328. Estimate clears the +0.03 bar and dose residuals
+are monotone (+0.0006/−0.0065/−0.0239), continuous slope +0.0104 per
++1 onset/min, latency peaks at [0.5,1) s (+0.0358) with placebo
+−0.0163, both splits positive, pair exclusions +0.0421 to +0.0586,
+clean-turn +0.0539, matched +0.0848.
+
+But the rival wins the controls, exactly as preregistered to matter:
+pre-window [-10,-5) s +0.0898 and any-label placebo (5,10] s +0.0837
+both exceed the primary +0.0606, any-label pre-window is +0.3872,
+and the +30 s B-pool shift raw RD (+0.0834) exceeds the real raw RD
+(+0.0651; −30 s shift −0.0202). High-density A is followed (and
+preceded) by more labels of every kind, at higher SNR (first B
+16.68 vs 13.94 dB; placebo B 18.00 vs 13.66 dB) — the signature of
+denser annotation / co-activity, not a reply-specific lift.
+Same-type also rises (+0.0455, cross-minus-same only +0.0151);
+identity gain −0.0078 bits/B. Planted +0.03 clears the bar 46.5%
+(SD 0.0453). Recount PASS (all earlier boxes scanned), two runs
+deterministic apart from runtime. Counterexample strata in script
+output.
+
+Strongest limitation: labeled density mixes true vocal activity with
+annotator coverage and is mostly session-level (11 primary
+sessions); types on one hydrophone, missing B is not silence. This
+quantifies the dense-stretch rival behind H32/H44/H46/H48 rather
+than supporting facilitation. Next test: same frozen exposure on
+exhaustively detected continuous audio with localized callers, where
+density is detector-measured, ≥30 primary sessions, any-label
+pre-window preregistered as the rival contrast. No
+discovery/progress change.
+
+## Duration transfer to wild any-onset (H58, 2026-12-26)
+
+Question: does H32's frozen duration exposure predict near-term
+whistling in wild bottlenose contours (S02 DCLDE 2011 evaluation,
+Palmyra + SoCal), with the outcome honestly relabeled **any other
+contour onset** 0.5–2.0 s after offset (S02 has no type labels, so
+this cannot test replies)? Cuts frozen on H32-eligible S01 train
+overall terciles (lo 0.7104 s, hi 0.9451 s; within-type form
+impossible without types). Plan committed before S02 download;
+development files used only for pipeline counts (matched README:
+1542/1666/2170/1805; manifest `0cc292fa...`, 17/17 .ann verified).
+
+Result: inconclusive by preregistered abstention — the frozen
+S01-scale cuts do not transfer. Evaluation eligible 364 contours
+(6 files) but only 1 long (palmyra 1, socal 0) and 6 middle vs
+357 short; eligible duration median 0.140 s, p90 0.422 s, vs the
+0.9451 s long cut. The one long contour was followed by an onset
+(within-file RD +0.1224 resting on that single contour in 1 file,
+permutation p=0.8960 two-sided; pooled short 314/357=88.0% — any
+onset within 2 s is the norm in these dense annotations, leaving
+little headroom). Site RDs: palmyra +0.1224 (1 long), socal
+undefined (0 long). Controls are uninterpretable at n=1 exposed
+(pre/placebo 0.0000, shuffled-duration null SD 0.3367).
+Development with frozen cuts: 9 long/755 short, RD +0.1504.
+Exploratory S02-relative terciles (cuts ~0.09–0.26 s, not the
+frozen rule): RD +0.0427, no verdict and no uncertainty claim.
+Recount PASS, two runs deterministic apart from runtime and a
+disclosed leave-one-file-out label fix. Positive control cited:
+H15 ending rule transferred to S02 eval at +3.8 pp, so S02
+contours do carry some signal — duration at S01 box scale is
+simply the wrong ruler for traced wild contours (fragments/
+harmonics, overlap exclusion removed most contours: 364 eligible
+of 3,975 evaluation contours).
+
+Strongest limitation: scale/annotation mismatch is the finding,
+not a nuisance — S01 signature boxes and S02 traced contours are
+different units; contours are not verified callers, types, or
+whole whistles, and missing onsets are not silence.
+
+Next test: a duration rule designed on S02 development contours
+(relative scale, harmonic/fragment merging as in H4) frozen before
+scoring evaluation any-onset, or H32's exposure on exhaustively
+detected continuous audio with localized callers (H49 protocol).
+Pushed commits: plan `b670978`, script+result `b2a6162`, record entry to follow (snapshot-push disclosure placeholder).

@@ -14,7 +14,7 @@ next: Same frozen zigzag direction-change exposure on exhaustively detected cont
 Plan: experiments/h47-contour-complexity-plan.md. Complexity = zigzag
 reversal count, 0.5-semitone hysteresis, H15-cleaned 20 ms contour,
 f0_conf>=0.2; FM extent in baseline. Discrete counts: middle tercile
-n=55 held-out; Luna/Neo/Nikita overall fallback cuts (1,1). Recount
+n=55 held-out; Luna/Neo/Nikita overall fallback cuts (1,1). Departure from plan, disclosed after review: the plan allows the overall-cut fallback only for types with fewer than 30 eligible training whistles, but the script also used it when a type's own tercile cuts did not increase (Luna, Neo, Nikita), leaving those types no middle group (complex >=2 reversals vs simple <=1). The verdict is therefore failed under the departed fallback, not under the plan as written. Recount
 caught float-quantile cut bug (Yosefa hi 0.9999999999999432, 18 clips
 mis-armed); cuts rounded, RD -0.0157 -> -0.0119, verdict unchanged,
 recount then PASS; two runs deterministic apart from runtime.
