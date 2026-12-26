@@ -1512,3 +1512,33 @@ exceeds the real raw RD. Dose residuals monotone
 positive (+0.0496/+0.0645); identity gain −0.0078 bits. Recount PASS;
 deterministic apart from runtime. Expected final line:
 `plan verdict: inconclusive`.
+
+## H58 (T02): frozen H32 duration rule on wild any-onset (S02)
+
+Plan: [h58-duration-transfer-plan.md](h58-duration-transfer-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#duration-transfer-to-wild-any-onset-h58-2026-12-26).
+Needs numpy/pandas. S01 `labels.csv` (revision `1026daf811`, SHA-256
+verified) freezes overall duration tercile cuts on H32-eligible train
+(lo 0.7104 s, hi 0.9451 s; S02 has no types, so H32's overall form);
+S02 DCLDE 2011 .ann contours ([S02](../SOURCES.md#s02), manifest
+`0cc292fa...`, 17/17 verified, pipeline counts match the table above).
+Outcome is **any other contour onset** 0.5–2.0 s after offset — not a
+different-type reply.
+
+```sh
+python3 -I experiments/fetch_dclde.py --out "$D/S02"
+python3 -I experiments/h58_duration_transfer.py \
+  "$D/S01/classification-unbalanced" "$D/S02"
+```
+
+Evaluation (6 files): eligible 364 contours, but only **1 long**
+(palmyra 1/197, socal 0/167) and 6 middle vs 357 short — S02 contour
+spans (median 0.140 s) sit far below S01 signature-box scale, so the
+preregistered abstention (<200 long/short per site) triggered:
+**inconclusive; the frozen S01-scale cuts do not transfer**. The
+single long contour had an onset after it (within-file RD +0.1224 on
+1 file, permutation p=0.8960; pooled short rate 314/357=88.0%).
+Development frozen cuts: 9 long/755 short, RD +0.1504. Exploratory
+S02-relative terciles (not the frozen rule): RD +0.0427, no verdict.
+Recount PASS; deterministic apart from runtime. H15 ending rule
+remains the S02 positive control (+3.8 pp eval, cited).

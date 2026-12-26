@@ -1816,3 +1816,48 @@ exhaustively detected continuous audio with localized callers, where
 density is detector-measured, ≥30 primary sessions, any-label
 pre-window preregistered as the rival contrast. No
 discovery/progress change.
+
+## Duration transfer to wild any-onset (H58, 2026-12-26)
+
+Question: does H32's frozen duration exposure predict near-term
+whistling in wild bottlenose contours (S02 DCLDE 2011 evaluation,
+Palmyra + SoCal), with the outcome honestly relabeled **any other
+contour onset** 0.5–2.0 s after offset (S02 has no type labels, so
+this cannot test replies)? Cuts frozen on H32-eligible S01 train
+overall terciles (lo 0.7104 s, hi 0.9451 s; within-type form
+impossible without types). Plan committed before S02 download;
+development files used only for pipeline counts (matched README:
+1542/1666/2170/1805; manifest `0cc292fa...`, 17/17 .ann verified).
+
+Result: inconclusive by preregistered abstention — the frozen
+S01-scale cuts do not transfer. Evaluation eligible 364 contours
+(6 files) but only 1 long (palmyra 1, socal 0) and 6 middle vs
+357 short; eligible duration median 0.140 s, p90 0.422 s, vs the
+0.9451 s long cut. The one long contour was followed by an onset
+(within-file RD +0.1224 resting on that single contour in 1 file,
+permutation p=0.8960 two-sided; pooled short 314/357=88.0% — any
+onset within 2 s is the norm in these dense annotations, leaving
+little headroom). Site RDs: palmyra +0.1224 (1 long), socal
+undefined (0 long). Controls are uninterpretable at n=1 exposed
+(pre/placebo 0.0000, shuffled-duration null SD 0.3367).
+Development with frozen cuts: 9 long/755 short, RD +0.1504.
+Exploratory S02-relative terciles (cuts ~0.09–0.26 s, not the
+frozen rule): RD +0.0427, no verdict and no uncertainty claim.
+Recount PASS, two runs deterministic apart from runtime and a
+disclosed leave-one-file-out label fix. Positive control cited:
+H15 ending rule transferred to S02 eval at +3.8 pp, so S02
+contours do carry some signal — duration at S01 box scale is
+simply the wrong ruler for traced wild contours (fragments/
+harmonics, overlap exclusion removed most contours: 364 eligible
+of 3,975 evaluation contours).
+
+Strongest limitation: scale/annotation mismatch is the finding,
+not a nuisance — S01 signature boxes and S02 traced contours are
+different units; contours are not verified callers, types, or
+whole whistles, and missing onsets are not silence.
+
+Next test: a duration rule designed on S02 development contours
+(relative scale, harmonic/fragment merging as in H4) frozen before
+scoring evaluation any-onset, or H32's exposure on exhaustively
+detected continuous audio with localized callers (H49 protocol).
+Pushed commits: plan `b670978`, script+result `b2a6162`, record entry to follow (snapshot-push disclosure placeholder).
