@@ -9,3 +9,4 @@ A well-supported negative result is a real contribution: put it here with an ID 
 | [F01](F01-contour-parts.md) | T04 | Turning-point parts are not reused more, or ordered more predictably, than in matched smooth random contours (DCLDE 2011 bottlenose) |
 | [F06](F06-bout-repetition-openwhistle.md) | NEW · Bout repetition | Within one signature type, a rendition is not closer in pitch-free shape to the next rendition 0.1 to 10 s later than to renditions 60 to 300 s later (OpenWhistle test split, part B; part A on all whistles was supported) |
 | [F28](F28-whistle-order.md) | T02 | Adding direction to recent activity and unordered pair preferences failed the +0.05 bits threshold on 111 next-label predictions. |
+| [F62](F62-two-second-movement.md) | T-62 | Adding male-group sound features to motion did not lower next-bin activity error in either of two encounters of a single female. |
