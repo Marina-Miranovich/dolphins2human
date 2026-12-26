@@ -1673,7 +1673,7 @@ sessions, pre-window contrast pre-registered.
 ## Same-type doublet (H51, 2026-12-25)
 
 Plan: [h51-same-type-doublet-plan.md](../../experiments/h51-same-type-doublet-plan.md).
-Pushed commits: TBD (snapshot-push disclosure placeholder).
+Pushed commits: plan `753dc43`, script+result `1440ee0`, record entry to follow (snapshot-push disclosure placeholder).
 Script: [h51_same_type_doublet.py](../../experiments/h51_same_type_doublet.py)
 (S01 `labels.csv` only, revision `1026daf811`).
 
