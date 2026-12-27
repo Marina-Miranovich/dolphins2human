@@ -449,3 +449,39 @@ The `T5_nogate` ablation highlights the exact architecture synergy: without the 
 ### Strongest limitation & Stage 1 (`HEAR`) implication
 
 Combined with merged `H12` (wild whistle-presence detection: `0.844` F1 / `0.982` PR-AUC / `0.905` contour recall), `H25` (`T5`) now completes **end-to-end lagoon-to-wild whistle detection and pitch-contour tracing transfer** across two independent Pacific ocean sites (`Palmyra 0.503`, `SoCal 0.484`, `93.8%` precision, `55.2 Hz` accuracy, `0.00 FA/min` whistle-free), supporting promotion of Stage 1 (`HEAR`) to **`3 / 4` (`transferred`)** upon maintainer review (`assets/progress.json` left unchanged in this PR). Strongest remaining limitation: `S02` DCLDE 2011 includes only 2 whistle-free recordings (`135.95 s`) and still leaves ~50% of ultra-faint or heavily overlapped wild contours untraced; next test for `HEAR 4/4` (`settled`) is scoring frozen `T5` unchanged on a third independent wild collection (`S03` Dryad open-ocean sites / `S02` 2025 annotations) with extended multi-hour whistle-free ocean stretches.
+
+## H64: S03 Dryad audit — login-gated, detector-only value (2026-12-26)
+
+Plan: [h64-s03-audit-plan.md](../../experiments/h64-s03-audit-plan.md).
+Script: [h64_s03_audit.py](../../experiments/h64_s03_audit.py).
+Pushed commits: TBD (snapshot-push disclosure placeholder).
+
+S03 (doi:10.5061/dryad.z34tmpgq6, Sugarman et al. JASA 2025) was
+ledgered as "open download, not yet checked". Checked 2026-12-26:
+Dryad has required login to download since 2026-12-11 (bot-cost
+measure; browsing stays open, API needs registration), so no sample
+could be fetched without an account and none was. License is CC0 1.0
+under Dryad policy for all datasets; the record page itself was not
+directly inspected. Ledger size: 4 files, 8.25 GB total, individual
+sizes not public without login.
+
+Content from the paper: bottlenose whistles from Oceanogràfic
+Valencia (13 dolphins), IMMS Gulfport (3), DCLDE 2011 Palmyra and
+SWFSC towed arrays, Raven bounding boxes (begin/end, low/high Hz,
+harmonics included) in Whistle/Overlap/Noise classes. Table I
+recomputed: 7,363 Whistle + 1,189 Overlap boxes, 7,050 synthetic
+Noise negatives. No signature-type, caller, receiver or behaviour
+labels; overlaps were annotated so networks learn to ignore them;
+aquarium audio was sampled from whistle periods, so annotation is
+not exhaustive and absence is not silence.
+
+Verdict: infeasible now without a logged-in download by a human
+account holder. After download it is detector training/validation
+data across four acoustic environments (its designed use, and a
+cross-site check for H12/H18/H19-style tracers), with an any-onset
+timing upper bound of 7,363 isolated boxes if file timestamps
+survive. It cannot support type/caller reply tests and does not
+remove the annotation-density rival. Next step: a person with a
+Dryad/ORCID login downloads the 8.25 GB outside the repo, then
+`h64_s03_audit.py "$D/S03"` inventories it before any use.
+No discovery changed; progress bar unchanged.
