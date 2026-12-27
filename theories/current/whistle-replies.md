@@ -2392,7 +2392,7 @@ needs exhaustively detected continuous audio with localized callers.
 
 ## Detector-labeling feasibility (H60, 2026-12-26)
 
-Plan: experiments/h60-detector-labeling-plan.md. Pushed commits: TBD
+Plan: experiments/h60-detector-labeling-plan.md. Pushed commits: plan `a199be9`, script+result `0e6e402`, record entry to follow
 (snapshot-push disclosure placeholder).
 
 S01 pretraining corpus is downloadable (79.0 GB, CC BY 4.0, revision
