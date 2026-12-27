@@ -71,6 +71,7 @@ The original researchers collected and released these data. The predictions, sel
 | 2026-12-25 | @Marina-Miranovich · [#50](https://github.com/kirylsol/dolphins2human/pull/50) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv+f0.csv (SHA-256 verified by script), read outside the repo; train fits tercile cuts and no-slope baseline, validation+test scored once; no audio read, no files redistributed |
 | 2026-12-25 | @Marina-Miranovich · [#51](https://github.com/kirylsol/dolphins2human/pull/51) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification unbalanced revision 1026daf811, labels.csv (SHA-256 55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa) and f0.csv (SHA-256 0b4cf15fe25432582b505ef7a6386d3f6d9af58f02cf4a48f48bc64ca643b3cb) from the local export outside the repository; train sessions fit IQR tercile cuts and the no-IQR baseline (FM extent included), validation+test sessions were scored once; H53 read no audio and redistributed no files |
 | 2026-12-25 | @Marina-Miranovich · [#52](https://github.com/kirylsol/dolphins2human/pull/52) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels.csv only (revision 1026daf811, SHA-256 verified in script), read outside the repository; no audio or data redistributed. Train split froze density terciles and baseline; validation+test scored once. |
+| 2026-12-26 | @kirylsol · [#71](https://github.com/kirylsol/dolphins2human/pull/71) | T-71 | [S17](SOURCES.md#s17), [S18](SOURCES.md#s18), [S19](SOURCES.md#s19), [S20](SOURCES.md#s20) · Sørensen methods and trial-level video and tag summaries, King et al. group and guard tables, and playback archive coverage. No source rows or recordings redistributed. |
 | 2026-12-26 | @kirylsol · [#59](https://github.com/kirylsol/dolphins2human/pull/59) | T02 | [S13](SOURCES.md#s13) · Terada et al. (2026), Figshare v1 Q1-1 trial counts and exposure times, Q1-2 stimulus and whistle times for overlap reproduction and exploratory coverage audit. No source rows redistributed. |
 | 2026-12-26 | @Marina-Miranovich · [#53](https://github.com/kirylsol/dolphins2human/pull/53) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels.csv only (revision 1026daf811, SHA-256 verified in script), read outside the repository; no audio or data redistributed. Train split froze tercile cuts and baseline; validation+test scored once. |
 | 2026-12-26 | @Marina-Miranovich · [#54](https://github.com/kirylsol/dolphins2human/pull/54) | T01 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels/f0/wav, revision 1026daf811, checksums verified, outside repo, no redistribution. |
@@ -325,3 +326,137 @@ two-second summaries of female motion and male-group sound. The authors
 selected sounds for quality and attribution. Missing acoustic metrics
 cannot establish silence. The table has no individual male IDs, raw
 waveforms or per-call onset times. The lagged forecasts are our analysis.
+
+<a id="s17"></a>
+### S17 · Social Complexity and Communication in Bottlenose Dolphins, Chapter 5 and Table 5.8.1
+
+- **Researchers or stewards:** Pernille Meyer Sørensen, University of Bristol
+- **Year:** 2023
+- **Link:** https://research-information.bris.ac.uk/en/studentTheses/social-complexity-and-communication-in-bottlenose-dolphins/
+- **Version or checksum:** Final redacted PhD thesis, awarded 3 October 2023, portal file 383014073. Appendix 5.8.1, printed page 154, PDF page 172.
+- **Terms:** CC BY-NC-ND 4.0 per PDF cover. Third-party content may carry separate rights. No PDF, images or table rows redistributed.
+- **Access:** Download the public thesis from the University of Bristol Research Portal. Keep the PDF outside this checkout.
+- **Cite as:** Sørensen PM (2023). Social Complexity and Communication in Bottlenose Dolphins. PhD thesis, University of Bristol. Chapter 5, The function of acoustic synchrony in multilevel dolphin alliances.
+- **Record:** [S17-shark-bay-pops.md](sources/S17-shark-bay-pops.md)
+
+[Table 5.8.1](https://research-information.bris.ac.uk/ws/portalfiles/portal/383014073/Final_Copy_2023_10_03_Sorensen_P_M_PhD_Redacted.pdf#page=172) ·
+[License](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+
+The portal can regenerate PDF metadata. For pypdf 7.4.2, the SHA-256
+of the extracted page text after splitting on whitespace, joining with
+single spaces and encoding as UTF-8 is
+`ca0fc3ca2150f0b2f2f13f6a31d1d0ab533ae9abbb823fc229a99c4d96e089e8`.
+
+Sørensen studied wild Indo-Pacific bottlenose dolphins in Shark Bay in
+August 2021. Each playback pair used the same pops from two localized
+adult males with different timing. Drone video supplied the response
+observations. The table reports the first observer's scores for each
+focal individual or group. It gives neither trial dates nor explicit
+playback order. The paired analysis here uses aggregate results only.
+
+<a id="s18"></a>
+### S18 · Data from Anthropogenic noise impairs cooperation in bottlenose dolphins
+
+- **Researchers or stewards:** Pernille M. Sørensen, Abigail Haddock, Emily Guarino, Kelly Jaakkola, Christina McMullen, Frants H. Jensen, Peter L. Tyack and Stephanie L. King
+- **Year:** 2023
+- **Link:** https://doi.org/10.5061/dryad.g1jwstqv3
+- **Version or checksum:** Dryad v7, version ID 215865, files 2044901 and 2044902. SHA-256 digests below.
+- **Terms:** CC0 1.0 per Dryad and the Zenodo mirror. Cite the research team. No media or trial rows redistributed here.
+- **Access:** Public downloads via Zenodo record 7545977. Keep the files outside the checkout.
+- **Cite as:** Sørensen PM et al. (2023). Anthropogenic noise impairs cooperation in bottlenose dolphins. Current Biology 33, 749–754.e4. https://doi.org/10.1016/j.cub.2022.12.063
+- **Record:** [S18-tagged-cooperation.md](sources/S18-tagged-cooperation.md)
+
+[Dryad manifest](https://datadryad.org/api/v2/versions/215865/files) ·
+[Zenodo mirror](https://zenodo.org/records/7545977) ·
+[Variable definitions](https://zenodo.org/records/7545977/files/README.md?download=1) ·
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [Data_echolocation.csv](https://zenodo.org/records/7545977/files/Data_echolocation.csv?download=1)
+  · SHA-256 `90f696a914590efa3a624f443f38cf7f220a28b0aeb5fe46bda78c88d8b688cd`
+- [Data_behaviour.csv](https://zenodo.org/records/7545977/files/Data_behaviour.csv?download=1)
+  · SHA-256 `f0d53d09d06df8876065ac1230dfbacdd0d8e7fe29620692747694317d330a5b`
+
+Two male bottlenose dolphins, Reese (1) and Delta (2), performed a
+cooperative button task at the Dolphin Research Center, Grassy Key,
+Florida, in September–November 2020. The researchers synchronized
+individual DTAG-3 recorders with a downsweep and linked video through
+a camera-connected hydrophone. See also [S17](../SOURCES.md#s17),
+Chapter 2, sections 2.6.2.3–2.6.2.7.
+
+Each animal's `proportion_clicking` gives the percentage of a trial
+spent echolocating. The video code `Swim_together_binary` records
+whether both swam within one body length with matching orientation.
+Day, session, trial number and treatment link 400 animal measurements
+to 200 observed trials. These summaries lack individual click times,
+continuous tracks and release delays. The separate whistle table has
+no verified mapping to within-session trial numbers.
+
+The [success](https://zenodo.org/records/7545977/files/Video_example_S1_Very_high_noise_-_Success.mp4)
+and [failure](https://zenodo.org/records/7545977/files/Video_example_S2_Very_high_noise_-_Failure.mp4)
+videos are two selected examples at the highest noise level. We scored
+the trial tables only.
+
+<a id="s19"></a>
+### S19 · Vocal behaviour of allied male dolphins during cooperative mate guarding
+
+- **Researchers or stewards:** Stephanie L. King, Simon J. Allen, Michael Krützen and Richard C. Connor
+- **Year:** 2019
+- **Link:** https://doi.org/10.1007/s10071-019-01290-1
+- **Version or checksum:** PMC6834747.1, electronic supplementary material 2 and 3. SHA-256 digests below.
+- **Terms:** CC BY 4.0 per article. No separate terms listed for the two CSVs. No source files, rows or figures redistributed.
+- **Access:** Public article and downloads from the NCBI open archive. Keep files outside the checkout.
+- **Cite as:** King SL, Allen SJ, Krützen M, Connor RC (2019). Vocal behaviour of allied male dolphins during cooperative mate guarding. Animal Cognition 22, 991–1000. https://doi.org/10.1007/s10071-019-01290-1
+- **Record:** [S19-shark-bay-guarding.md](sources/S19-shark-bay-guarding.md)
+
+[Article](https://pmc.ncbi.nlm.nih.gov/articles/PMC6834747/) ·
+[License](https://creativecommons.org/licenses/by/4.0/) ·
+[Behavior definitions and tables](https://pmc-oa-opendata.s3.amazonaws.com/PMC6834747.1/10071_2019_1290_MOESM1_ESM.docx)
+
+- [Supplement 2, group behavior and call rates](https://pmc-oa-opendata.s3.amazonaws.com/PMC6834747.1/10071_2019_1290_MOESM2_ESM.csv)
+  SHA-256 `8392aa84e94b08a8583ae37721dabedb64becd2a355765b2d859db187a4c9d8e`
+- [Supplement 3, changes in the nearest male](https://pmc-oa-opendata.s3.amazonaws.com/PMC6834747.1/10071_2019_1290_MOESM3_ESM.csv)
+  SHA-256 `7a19b5831a1aa2adeed926dc948bd322e084f561b7314e09697577b1f434eafc`
+
+The authors followed wild Indo-Pacific bottlenose dolphins in Shark Bay,
+Western Australia. Group activity, spread and vocalizations are summarized
+in five-minute observations. All 194 records in the 2017 nearest-male
+subset match records in Supplement 2 by follow and observation number.
+The broad flag includes a male joining the current guard. The conservative
+flag requires a complete switch. Neither specifies which animal moved.
+
+[Figure 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC6834747/#Fig3)
+illustrates three selected guard changes with localized pop trains,
+animal positions and movement arrows. Caller attribution becomes ambiguous
+in the second example. [Supplement 4, example recording](https://pmc-oa-opendata.s3.amazonaws.com/PMC6834747.1/10071_2019_1290_MOESM4_ESM.wav)
+is a single 11.34-second mono clip at 48 kHz. Neither the diagrams nor
+the clip supply a caller key for the CSV rows. The tables lack exact
+times, individual trajectories and per-call identities. The lagged
+analysis assumes adjacent observation numbers within a follow are
+consecutive periods.
+
+<a id="s20"></a>
+### S20 · Cooperation-based concept formation in male bottlenose dolphins
+
+- **Researchers or stewards:** Stephanie L. King, Richard C. Connor, Michael Krützen and Simon J. Allen
+- **Year:** 2021
+- **Link:** https://doi.org/10.1038/s41467-021-22668-1
+- **Version or checksum:** PMC8062458.1 Source Data workbook and Zenodo record 4587912. SHA-256 digests for the checked files below.
+- **Terms:** Article CC BY 4.0, Zenodo archive CC0 1.0. No video or trial data redistributed.
+- **Access:** Public workbook and drone videos by playback number. The authors hold the audio separately by request.
+- **Cite as:** King SL, Connor RC, Krützen M, Allen SJ (2021). Cooperation-based concept formation in male bottlenose dolphins. Nature Communications 12, 2373. https://doi.org/10.1038/s41467-021-22668-1
+- **Record:** [S20-shark-bay-drone.md](sources/S20-shark-bay-drone.md)
+
+[Source Data](https://pmc-oa-opendata.s3.amazonaws.com/PMC8062458.1/41467_2021_22668_MOESM4_ESM.xlsx)
+· SHA-256 `f5f1451094315f0519454965832c8535d3676bf40f776fcb998fbc7641a0fb85`
+
+[Drone recordings](https://zenodo.org/records/4587912) ·
+[Usage notes](https://zenodo.org/api/records/4587912/files/READ_ME.docx/content)
+· SHA-256 `ccd5174ac859c163387f0558a34c7c24563f4d7d15e593ea86b5ead3d76ae199`
+
+The archive index lists 51 movie files for 39 of 40 playback trials,
+some split in two. PB17 has no video. The notes place playback roughly
+one minute into the combined clips. The male whose signature whistle
+was played was absent. The experimental source was a speaker 100–150 m
+from the focal male or group. The workbook includes orientation and
+approach measurements. T-71 screened the index, notes and workbook for
+coverage only. No video outcome was scored.
