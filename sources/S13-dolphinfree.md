@@ -1,3 +1,14 @@
+---
+id: S13
+title: DOLPHINFREE common dolphin recordings
+stewards: Loic Lehnhoff, Bastien Merigot, Herve Glotin and DOLPHINFREE project partners
+year: 2025
+link: https://doi.org/10.5281/zenodo.14637674
+version: Zenodo record 14637675, DOLPHINFREE_public.zip md5 ae067e5302c8bd7efb1248f5c2c55e2d
+terms: CC BY 4.0
+access: Open download from Zenodo; H61 extracted non-audio files by HTTP range, CRC-verified, no audio downloaded
+cite: Lehnhoff (2025). A dataset of acoustic recordings of wild free-ranging short-beaked common dolphins. Zenodo. doi:10.5281/zenodo.14637674
+---
 # S13 · DOLPHINFREE common dolphin recordings
 
 - **Researchers or stewards:** Loïc Lehnhoff, Bastien Mérigot, Hervé Glotin
