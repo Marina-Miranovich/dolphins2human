@@ -53,15 +53,34 @@ The original researchers collected and released these data. The predictions, sel
 | 2026-12-23 | @Marina-Miranovich · [#30](https://github.com/kirylsol/dolphins2human/pull/30) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification unbalanced revision 1026daf811, labels.csv only (SHA-256 55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa) from the local export outside the repository; train sessions fit the no-prior-gap baseline, validation+test sessions were scored once; H33 read no audio and redistributed no files |
 | 2026-12-23 | @Marina-Miranovich · [#31](https://github.com/kirylsol/dolphins2human/pull/31) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification unbalanced revision 1026daf811 labels.csv + f0.csv only (SHA-256 verified in script); median f0 over f0_conf>=0.2 frames; no audio read, no files redistributed |
 | 2026-12-23 | @Marina-Miranovich · [#32](https://github.com/kirylsol/dolphins2human/pull/32) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification unbalanced revision 1026daf811, labels.csv (SHA-256 55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa) and f0.csv (SHA-256 0b4cf15fe25432582b505ef7a6386d3f6d9af58f02cf4a48f48bc64ca643b3cb) from the local export outside the repository; train sessions fit tercile cuts and the no-extent baseline, validation+test sessions were scored once; H35 read no audio and redistributed no files |
+| 2026-12-23 | @Marina-Miranovich · [#33](https://github.com/kirylsol/dolphins2human/pull/33) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv (sha256 55fd5fe3...) and f0.csv (sha256 0b4cf15f...) from local export outside repo; train fits terciles/baseline, validation+test scored once; no audio read, no files redistributed |
 | 2026-12-23 | @Marina-Miranovich · [#34](https://github.com/kirylsol/dolphins2human/pull/34) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification unbalanced revision 1026daf811, labels.csv only (SHA-256 55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa) from the local export outside the repository; train sessions fit the no-same-type-gap baseline, validation+test sessions were scored once; H37 read no audio and redistributed no files |
 | 2026-12-23 | @Marina-Miranovich · [#35](https://github.com/kirylsol/dolphins2human/pull/35) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv only (SHA-256 verified by script), read outside the repo; no audio read, no files redistributed |
 | 2026-12-24 | @Marina-Miranovich · [#36](https://github.com/kirylsol/dolphins2human/pull/36) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification unbalanced revision 1026daf811, labels.csv only (SHA-256 verified in script) from local export outside repo; train fits baseline, validation+test scored once; no audio read, no files redistributed |
 | 2026-12-24 | @Marina-Miranovich · [#37](https://github.com/kirylsol/dolphins2human/pull/37) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv only (SHA-256 verified by script), read outside the repo; train fits no-progress baseline, validation+test scored once; no audio read, no files redistributed |
+| 2026-12-24 | @Marina-Miranovich · [#38](https://github.com/kirylsol/dolphins2human/pull/38) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv only (SHA-256 verified by script), read outside the repo; no audio read, no files redistributed |
 | 2026-12-24 | @Marina-Miranovich · [#39](https://github.com/kirylsol/dolphins2human/pull/39) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv only (SHA-256 verified by script), read outside the repo; train sessions fit both conditional-softmax models, validation+test scored once; no audio read, no files redistributed |
 | 2026-12-24 | @Marina-Miranovich · [#40](https://github.com/kirylsol/dolphins2human/pull/40) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv only (SHA-256 verified), outside repo; no audio, no redistribution |
+| 2026-12-24 | @Marina-Miranovich · [#41](https://github.com/kirylsol/dolphins2human/pull/41) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv only (SHA-256 verified by script), read outside the repo; train fits baseline, validation+test scored once; no audio read, no files redistributed. EXPLORATORY: hypothesis motivated by H41 specificity contrast +0.0565 on same held-out labels; not independent confirmation |
 | 2026-12-24 | @Marina-Miranovich · [#42](https://github.com/kirylsol/dolphins2human/pull/42) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv only (SHA-256 verified), outside repo; exploratory combo of H32/H43 cues chosen on same splits; no audio, no redistribution |
 | 2026-12-24 | @Marina-Miranovich · [#43](https://github.com/kirylsol/dolphins2human/pull/43) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv only (SHA-256 verified), outside repo; no audio, no redistribution |
+| 2026-12-24 | @Marina-Miranovich · [#44](https://github.com/kirylsol/dolphins2human/pull/44) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv+f0.csv (SHA-256 verified by script), read outside the repo; train fits tercile cuts and no-complexity baseline, validation+test scored once; no audio read, no files redistributed |
 | 2026-12-24 | @Marina-Miranovich · [#45](https://github.com/kirylsol/dolphins2human/pull/45) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv only (SHA-256 verified by script), read outside the repo; train fits no-share baseline and tercile cuts, validation+test scored once; no audio read, no files redistributed |
+| 2026-12-25 | @Marina-Miranovich · [#48](https://github.com/kirylsol/dolphins2human/pull/48) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv only (SHA-256 verified), outside repo; no audio, no redistribution |
+| 2026-12-25 | @Marina-Miranovich · [#49](https://github.com/kirylsol/dolphins2human/pull/49) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification-unbalanced labels.csv only, revision 1026daf811, SHA-256 verified in script; no audio read or redistributed |
+| 2026-12-25 | @Marina-Miranovich · [#50](https://github.com/kirylsol/dolphins2human/pull/50) | T02 | [S01](SOURCES.md#s01) · OpenWhistle classification unbalanced revision 1026daf811 labels.csv+f0.csv (SHA-256 verified by script), read outside the repo; train fits tercile cuts and no-slope baseline, validation+test scored once; no audio read, no files redistributed |
+| 2026-12-25 | @Marina-Miranovich · [#51](https://github.com/kirylsol/dolphins2human/pull/51) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification unbalanced revision 1026daf811, labels.csv (SHA-256 55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa) and f0.csv (SHA-256 0b4cf15fe25432582b505ef7a6386d3f6d9af58f02cf4a48f48bc64ca643b3cb) from the local export outside the repository; train sessions fit IQR tercile cuts and the no-IQR baseline (FM extent included), validation+test sessions were scored once; H53 read no audio and redistributed no files |
+| 2026-12-25 | @Marina-Miranovich · [#52](https://github.com/kirylsol/dolphins2human/pull/52) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels.csv only (revision 1026daf811, SHA-256 verified in script), read outside the repository; no audio or data redistributed. Train split froze density terciles and baseline; validation+test scored once. |
+| 2026-12-26 | @kirylsol · [#59](https://github.com/kirylsol/dolphins2human/pull/59) | T02 | [S13](SOURCES.md#s13) · Terada et al. (2026), Figshare v1 Q1-1 trial counts and exposure times, Q1-2 stimulus and whistle times for overlap reproduction and exploratory coverage audit. No source rows redistributed. |
+| 2026-12-26 | @Marina-Miranovich · [#53](https://github.com/kirylsol/dolphins2human/pull/53) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels.csv only (revision 1026daf811, SHA-256 verified in script), read outside the repository; no audio or data redistributed. Train split froze tercile cuts and baseline; validation+test scored once. |
+| 2026-12-26 | @Marina-Miranovich · [#54](https://github.com/kirylsol/dolphins2human/pull/54) | T01 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels/f0/wav, revision 1026daf811, checksums verified, outside repo, no redistribution. |
+| 2026-12-26 | @Marina-Miranovich · [#55](https://github.com/kirylsol/dolphins2human/pull/55) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels.csv only (revision 1026daf811, SHA-256 verified), read outside repository; no redistribution. Train froze terciles/baseline; validation+test scored once. |
+| 2026-12-26 | @Marina-Miranovich · [#56](https://github.com/kirylsol/dolphins2human/pull/56) | T02 | [S01](SOURCES.md#s01), [S02](SOURCES.md#s02) · S01 OpenWhistle classification-unbalanced labels.csv only (revision 1026daf811, SHA-256 verified) to freeze overall duration tercile cuts on H32-eligible train; S02 DCLDE 2011 bottlenose .ann contours (2011 annotations, manifest-2011.csv sha256 0cc292fa..., 17/17 verified) downloaded outside repo via fetch_dclde.py, development for pipeline counts only, evaluation scored once; no files redistributed. |
+| 2026-12-26 | @Marina-Miranovich · [#57](https://github.com/kirylsol/dolphins2human/pull/57) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels.csv, f0.csv and wav clips read outside repository (revision 1026daf811, SHA-256 verified); no audio or data redistributed. H47 design verbatim, H21 correction definitions frozen. |
+| 2026-12-26 | @Marina-Miranovich · [#67](https://github.com/kirylsol/dolphins2human/pull/67) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels.csv, f0.csv and wav clips read outside repository (revision 1026daf811, SHA-256 verified); no audio or data redistributed. H52 design verbatim, H21 correction definitions frozen as in H59. |
+| 2026-12-26 | @kirylsol · [#61](https://github.com/kirylsol/dolphins2human/pull/61) | T-61 | [S14](SOURCES.md#s14) · Bouchard et al. (2026), Dataset S1A playback labels, state, earlier social measures, recorded avoidance and checks against S1B definitions. No video, source code or data rows redistributed. |
+| 2026-12-26 | @kirylsol · [#62](https://github.com/kirylsol/dolphins2human/pull/62) | T-62 | [S15](SOURCES.md#s15) · Casoli et al. case 1 v3 workbook and dictionary. Aligned processed male-group sound and female motion within each encounter. No source rows redistributed. |
+| 2026-12-26 | @kirylsol · [#63](https://github.com/kirylsol/dolphins2human/pull/63) | T-63 | [S15](SOURCES.md#s15) · Casoli et al. case 1 v3 workbook and dictionary. Paired male-group sound and female motion with next-interval pointing angle change within encounters. No source rows redistributed. |
 
 ## Credits
 
@@ -239,3 +258,71 @@ caller or an individual animal's behavior.
 
 * [Activity workbook](https://www.seanoe.org/data/00979/109081/data/122870.xlsx), SHA-256 `a04d4f7a4f21d45d488ff7d43e186486049188ad4248b2e0f41e439b42297bfc`
 * [Vocalization labels](https://www.seanoe.org/data/00979/109081/data/122902.zip), SHA-256 `f0bea2470f6974ac716487c1bfed0af38ba03ae94aad56d39e074fdeb876b215`
+
+<a id="s13"></a>
+### S13 · Terada_et_al_AnimBehav_2026_data
+
+- **Researchers or stewards:** Tomoyoshi Terada, Alban Lemasson, Yuka Mishima, Tadamichi Morisaka, Hotaru Yuge and Hiroki Koda
+- **Year:** 2026
+- **Link:** https://doi.org/10.6084/m9.figshare.32112508.v1
+- **Version or checksum:** Figshare v1, files 64054879, 64054882 and 64054885. SHA-256 digests in experiments/archival_window_coverage.py
+- **Terms:** CC BY 4.0 per DataCite (https://api.datacite.org/dois/10.6084/m9.figshare.32112508.v1). The Figshare API license fields were empty when checked.
+- **Access:** Public CSV downloads from Figshare. Only Q1-1.csv, Q1-2_playbackdata.csv and Q1-2_whistledata.csv used.
+- **Cite as:** Terada et al. (2026). Testing mechanisms underlying vocal overlap during vocal exchange of signature whistles in common bottlenose dolphins. Animal Behaviour 239, 123680. https://doi.org/10.1016/j.anbehav.2026.123680
+- **Record:** [S13-terada-playback.md](sources/S13-terada-playback.md)
+
+[Study and open paper](https://ir.library.osaka-u.ac.jp/repo/ouka/all/107260/).
+Q1-1 summarizes three trials in a managed setting. Q1-2 provides event
+times only for the trial passing the authors' initial response criterion.
+Its whistle rows contain no individual receiver IDs. The trial numbers
+1, 2, 3 correspond to the stimulus labels t5, t1, t2 respectively.
+
+<a id="s14"></a>
+### S14 · Female dolphins use individual vocal labels to track coercive males, Dataset S1
+
+- **Researchers or stewards:** Alice Bouchard, Simon J. Allen, Pernille M. Sørensen, Michael Krützen, Svenja M. Marfurt, Richard C. Connor and Stephanie L. King
+- **Year:** 2026
+- **Link:** https://doi.org/10.1073/pnas.2531602123
+- **Version or checksum:** PMC13273335.1, pnas.2531602123.sd01.xlsx (15,978 bytes), SHA-256 f07dc49dfb7c04489a179dac1522dfd1a874d2a843ee25fa1a8baf45b9aab39c
+- **Terms:** Article CC BY-NC-ND 4.0. No separate license identified in the workbook. Consult the source before reuse. No workbook, video or annotated rows redistributed.
+- **Access:** Public Dataset S1 in the PNAS supporting information and NCBI open archive. Videos require a separate request to the researchers.
+- **Cite as:** Bouchard A et al. (2026). Female dolphins use individual vocal labels to track coercive males. PNAS 123, e2531602123. https://doi.org/10.1073/pnas.2531602123
+- **Record:** [S14-shark-bay.md](sources/S14-shark-bay.md)
+
+[Article, methods and supporting information](https://pmc.ncbi.nlm.nih.gov/articles/PMC13273335/) ·
+[Workbook from NCBI](https://pmc-oa-opendata.s3.amazonaws.com/PMC13273335.1/pnas.2531602123.sd01.xlsx) ·
+[Article terms](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+
+Bouchard and colleagues ran playback trials with wild Indo-Pacific
+bottlenose dolphins in Shark Bay, Western Australia, in March–August
+2024. The researchers acknowledge the Traditional Owners of Gathaagudu,
+Malgana Country. Dataset S1A supplies trial measures and S1B defines the
+columns. The researchers estimated movement from video using a dolphin
+body length as a scale. They report using a second observer blind to the
+stimulus for the analysis. This archive supplies neither the stimulus
+audio nor an independently measured hearing threshold for each female.
+
+<a id="s15"></a>
+### S15 · Parameterizing animal sounds and motion with animal-attached tags to study acoustic communication, first case study
+
+- **Researchers or stewards:** Marco Casoli, Mark Johnson, Katherine A. McHugh, Randall S. Wells and Peter L. Tyack
+- **Year:** 2022
+- **Link:** https://doi.org/10.6084/m9.figshare.14040218.v3
+- **Version or checksum:** Figshare v3, 2022-02-27, workbook 26488034 and dictionary 34197606. SHA-256 digests below.
+- **Terms:** CC BY 4.0 per https://api.datacite.org/dois/10.6084/m9.figshare.14040218.v3 (Figshare API license fields empty when checked).
+- **Access:** Public downloads from Figshare. Keep both files outside the repository.
+- **Cite as:** Casoli M, Johnson M, McHugh KA, Wells RS, Tyack PL (2022). Parameterizing animal sounds and motion with animal-attached tags to study acoustic communication. Behavioral Ecology and Sociobiology. https://doi.org/10.1007/s00265-022-03154-0
+- **Record:** [S15-casoli-case-one.md](sources/S15-casoli-case-one.md)
+
+[Workbook](https://ndownloader.figshare.com/files/26488034) · SHA-256
+`c78be42da8eac518556420d7dab8025b3d593fad15015e7e167cf14b2f6ce4c8`
+
+[Dictionary](https://ndownloader.figshare.com/files/34197606) · SHA-256
+`2ba8de297d08abdd9fdb08d8f00e4f16ccc0b10474519215ce3de325021937f8`
+
+One tagged female common bottlenose dolphin during two interactions with
+allied males in Sarasota Bay on 11 May 2015. The workbook gives consecutive
+two-second summaries of female motion and male-group sound. The authors
+selected sounds for quality and attribution. Missing acoustic metrics
+cannot establish silence. The table has no individual male IDs, raw
+waveforms or per-call onset times. The lagged forecasts are our analysis.
