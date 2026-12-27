@@ -1417,6 +1417,60 @@ detected continuous audio with localized callers, powered ≥80% at +0.03
 with at least 30 primary sessions, pre-registering cross-minus-same and
 the placebo contrast alongside cross-type onset.
 
+## Same-type overlap chorus (H41, 2026-12-24)
+
+**Verdict: failed.** A signature whistle overlapped by another labeled
+whistle of the same type is followed by a different type *less* often,
+not more: adjusted RD **−0.0481**, session 95% CI [−0.0946,−0.0022],
+day CI [−0.0903,−0.0026], permutation p = 0.0058 two-sided. A ≥+3-point
+same-type-chorus solicitation lift is refuted on these labels.
+
+Plan: [h41-overlap-chorus-plan.md](../../experiments/h41-overlap-chorus-plan.md).
+Pushed commits: plan `5492585`, script+result `c548729`, record entry in PR #38 (branch snapshot-pushed; original local commits are
+not in the pushed history and plan-before-scoring order can't be
+verified from the pushed history). Script:
+[h41_overlap_chorus.py](../../experiments/h41_overlap_chorus.py).
+Distinct from H4/H4o overlap avoidance (onset placement) and H26
+repetition count: exposure is simultaneous same-type box overlap.
+
+Held-out eligible 2,232 (330 overlap, 1,902 no-overlap, 180 outcomes;
+116 sessions/64 days); primary session×type strata 1,001 opportunities
+(316/685, 64 outcomes, 72 strata, 51 sessions, 39 days), so no
+abstention. Pooled 18/330 = 5.45% vs 162/1,902 = 8.52%; raw RD
+−0.0332. Validation −0.0232, test −0.0657; leave-one-session/day/type
+ranges all negative.
+
+Controls point to same-type continuation/double-labeling, not
+solicitation: dose residuals fall with overlap count (+0.0039 /
+−0.0210 / −0.0809 for 0/1/≥2; count≥2 had 0/55 outcomes), continuous
+slope −0.0545 per unit overlap fraction, latency negative at every bin,
+placebo (5,10] s −0.0402, pre-window +0.0439, same-type outcome
++0.1427 (cross-minus-same −0.1908), any-label placebo +0.0092,
+B-pool shifts +0.0301/+0.0041 vs real raw −0.0332, pair exclusions
+−0.0493..−0.0276, clean-turn −0.0361, density/phase/subtype/matched
+−0.0480/−0.0481/−0.0523/−0.0231, identity gain −0.1772 bits/B.
+Specificity contrast cuts the other way: cross-type-overlap-only A
+(91 exposed) vs no overlap gave +0.0565 — overlapping *another* type
+marks exchanges, overlapping one's *own* type marks a same-type bout.
+Exposed A are longer (0.99 vs 0.81 s) and higher-SNR (14.91 vs
+12.62 dB), consistent with merged/double-labeled contours. Independent
+plain-loop recount (all earlier boxes) PASS; two runs deterministic
+apart from runtime.
+
+Departure from plan, disclosed after review: the plan makes a whistle eligible when its onset is at least 10 s into the session, but the script (and recount) used 60 s. The numbers above are under the 60 s rule; under the plan's 10 s rule the maintainer's rerun gives adjusted RD −0.0484, session 95% CI [−0.0923, −0.0029], verdict still failed.
+
+**Strongest limitation.** Box overlap is not sound overlap (H10): a
+same-type overlapping pair may be one contour double-labeled, two
+animals, or merged annotation; labels are types on one hydrophone,
+missing B is not silence.
+
+### Next test (H41 follow-up)
+
+Same frozen same-type-overlap exposure on exhaustively detected
+continuous audio with localized callers, where overlapping same-type
+whistles are verified as two sources, powered ≥80% at +0.03, with the
+cross-type-overlap specificity contrast pre-registered.
+
 ## Partner recency and next-type identity (H42, 2026-12-24)
 
 **Verdict: failed for a meaningful partner-return gain.** Conditional on
@@ -1511,6 +1565,57 @@ coverage; types on one hydrophone, missing B ≠ silence; 26 primary
 outcomes. Next: frozen CV exposure on exhaustively detected continuous
 audio with localized callers, ≥80% power at +0.03, any-label pre-window
 and matched contrasts preregistered. No discovery/progress change.
+
+## Cross-type overlap (H44, 2026-12-24, exploratory)
+
+**Verdict: inconclusive (exploratory, abstention triggered).** A
+signature whistle overlapped by a different-type labeled whistle (no
+same-type overlap) is followed by a different type more often in point
+estimate — adjusted RD **+0.0565** — but session 95% CI
+[-0.0379,+0.1600], day CI [-0.0361,+0.1729], permutation p = 0.1979
+two-sided, and primary strata (652 opportunities, 72 exposed, 55
+outcomes, 29 sessions) fall below the preregistered 30-session/
+100-exposed minima. **Exploratory disclosure:** H44 was motivated by
+H41's specificity contrast (+0.0565) on this same held-out set, so this
+is a sensitivity check on the data that suggested the rule, not
+independent confirmation.
+
+Plan: [h44-cross-overlap-plan.md](../../experiments/h44-cross-overlap-plan.md).
+Pushed commits: plan `8a3ac6c`, script+result `89a9bb1`, record entry in PR #41 (snapshot-pushed; original local commits not in pushed history, plan-before-scoring order can't be verified from it). Script:
+[h44_cross_overlap.py](../../experiments/h44_cross_overlap.py).
+
+Held-out eligible 2,232 (91 cross-overlap, 1,811 no-overlap, 180
+outcomes; 116 sessions/64 days). Pooled 23/91 = 25.27% vs
+139/1,811 = 7.68%; raw RD +0.1121. Validation +0.0559, test +0.0572;
+leave-one-session [+0.0291,+0.0792], but leave-one-type reaches
+-0.0542 without Luna — a few Luna strata drive much of the estimate.
+
+Controls favour exchange-in-progress over a reply cue: dose residuals
+rise (-0.0009/+0.0906/+0.1859) and latency peaks at [0.5,1.0) s
+(+0.0677) with placebo -0.0637 and pre-window -0.2555, but same-type
+outcome rises more (+0.0833; cross-minus-same -0.0268), B is the
+overlapping partner continuing in 15/23 exposed outcomes (third type
+8/23), clean-turn collapses to +0.0041, B-pool shifts (+0.0521/+0.0475
+raw) retain about half the raw RD, and any-label placebo is -0.1022.
+Pair exclusions +0.0703..+0.0941; density/phase/subtype/matched
++0.0571/+0.0561/+0.0651/+0.0873; identity gain +0.0265 bits/B, CI
+covers 0. Same-type-overlap arm replicates H41's direction (-0.0339
+here vs -0.0481 in H41's primary, different comparison set).
+Independent plain-loop recount (all earlier boxes) PASS; two runs
+deterministic apart from runtime.
+
+**Strongest limitation.** Exploratory reuse of the suggesting data,
+plus only 91 exposed held-out whistles: the overlapping partner is
+already a second caller, so "another type next" mostly measures an
+exchange continuing. Labels are types on one hydrophone; missing B is
+not silence.
+
+### Next test (H44 follow-up)
+
+Same frozen cross-type-overlap exposure on unseen sessions/population
+or exhaustively detected continuous audio with localized callers,
+powered >=80% at +0.03, with B=partner vs third-type split and
+clean-turn contrast pre-registered. Only that can confirm H44.
 
 ## Long+regular combo (H45, 2026-12-24) — exploratory
 
@@ -1617,6 +1722,64 @@ exposure on exhaustively detected continuous audio with localized
 callers, ≥80% power at +0.03, Luna/Neo heterogeneity and any-label
 pre-window preregistered. No discovery/progress change.
 
+## Contour complexity (H47, 2026-12-24)
+
+Question: does A with many f0 direction changes (zigzag reversal
+count, 0.5-semitone hysteresis on the H15-cleaned 20 ms contour,
+`f0_conf ≥ 0.2`, train within-type upper tercile) predict a different
+type B starting 0.5–2.0 s after offset, beyond session/type/activity/
+duration/SNR/FM extent/habits? Distinct from H35 unsigned extent,
+H36 signed net sweep, H24 ending drop: reversals regardless of range
+or net direction. Plan: `experiments/h47-contour-complexity-plan.md`;
+script `experiments/h47_contour_complexity.py`; S01 classification
+unbalanced revision `1026daf811`, CC BY 4.0.
+
+Result: **failed**. Held-out eligible 1,786 (355 complex, 55 middle,
+1,376 simple, 142 outcomes; 113 sessions/64 days); primary strata
+1,301 (327/974, 91 outcomes; 129 strata, 72 sessions, 46 days).
+Pooled 36/355 = 10.14% vs 98/1,376 = 7.12%, raw RD +0.0136, but
+adjusted RD **−0.0119**, session CI [−0.0416,+0.0249], day CI
+[−0.0406,+0.0244], permutation p=0.4907 two-sided. Failure rule fired under a departed fallback (below): a ≥+3-point
+complexity lift is refuted on these labels as scored, but this is
+not the preregistered test as written. No abstention.
+
+Trying to break it: dose non-monotone (residuals simple −0.0103,
+middle −0.0418, complex −0.0088; middle vs simple −0.0606);
+continuous slope −0.0014 per +3 reversals; latency rises at (2,4]/
+(4,8] s (+0.0235/+0.0288), not short lag; placebo +0.0179, pre
++0.0047, any-label placebo +0.0282; same-type +0.0170,
+cross-minus-same −0.0289; validation +0.0327 vs test −0.0540;
+pair exclusions −0.0242..+0.0016; clean-turn −0.0176; conf ≥0.3
+−0.0295; hysteresis 0.25/1.0 st −0.0093/−0.0167; subtype −0.0082;
+duration/SNR/FM-matched −0.0004; identity gain −0.0727 bits/B.
+Equal-session/day RDs positive (+0.0134/+0.0353) — weighting
+sensitivity noted, primary estimator preregistered.
+
+Counterexamples: Luna strata drive the negative (per-type −0.0274,
+n=715) while Neo/Dana are positive (+0.0295/+0.0319); most negative
+stratum Exp_13_Dec_2019_1245pm Luna diff −0.0803.
+
+Limits: reversal count mixes rendition complexity with tracker
+jitter/harmonics/merged contours (H21); discrete counts make
+terciles uneven and Luna/Neo/Nikita fell back to overall cuts (1,1),
+so "complex" is ≥2 reversals vs ≤1 for most types. Departure from
+plan, disclosed after review: the plan allows the overall-cut
+fallback only below 30 eligible training whistles, but the script
+also used it when a type's own tercile cuts did not increase
+(Luna, Neo, Nikita), leaving those types no middle group; the
+verdict above is failed under that departed fallback, not under
+the plan as written; labels are types
+on one hydrophone, missing B is not silence. Independent recount
+PASS after it caught a float-quantile cut bug (Yosefa upper cut
+0.9999999999999432 vs exact 1.0, 18 clips mis-armed); cuts rounded,
+primary moved −0.0157 → −0.0119, verdict unchanged. Two runs
+deterministic apart from runtime.
+
+Next test: same frozen zigzag exposure on exhaustively detected
+continuous audio with localized callers, ≥80% power at +0.03,
+any-label placebo preregistered. No discovery changed; no progress
+change. Pushed commits: plan `a470710`, script+result `0b55aa9`, record entry in PR #44 (snapshot-pushed; original local commits not in pushed history, plan-before-scoring order can't be verified from it).
+
 ## Session rarity (H48, 2026-12-24)
 
 Plan: [h48-session-rarity-plan.md](../../experiments/h48-session-rarity-plan.md).
@@ -1669,3 +1832,636 @@ labels are types on one hydrophone, missing B is not silence.
 Next test: frozen share exposure on exhaustively detected continuous
 audio with localized callers, ≥80% power at +0.03, ≥30 primary
 sessions, pre-window contrast pre-registered.
+
+## Preceding moderate gap (H50, 2026-12-25)
+
+Plan: [h50-preceding-gap-plan.md](../../experiments/h50-preceding-gap-plan.md).
+Pushed commits: plan `0fd9358`, script+result `42c8c04`, record entry to follow (snapshot-push disclosure placeholder; original
+local commits are not in the pushed history, so plan-before-scoring
+order can't be verified from it). Script:
+[h50_preceding_gap.py](../../experiments/h50_preceding_gap.py).
+
+Question: does A after a moderate labeled gap — no labeled signature
+onset 2–10 s before A, but one 10–60 s before (most recent prior
+onset (10, 60] s earlier, any type) — predict a different type
+starting 0.5–2.0 s after offset more than A in dense flow (previous
+labeled onset < 2 s before), beyond session/type/duration/SNR/
+longer-run activity? Distinct from H33 bout initiation (no onset in
+prior 60 s vs 10–60 s) and H46 exchange chain (cross-type onset
+within prior 2 s vs none in prior 10 s): H50 is the direct
+moderate-gap-vs-dense contrast, and H33's dose already leaned
+against it.
+
+Result: **failed** by the preregistered rules. Held-out eligible
+2,024 (375 moderate-gap, 611 gap [2,10] s, 591 dense, 447 gap
+>60 s-or-none, 155 outcomes, 115 sessions/64 days); primary strata
+720 (282/438, 50 outcomes, 105 strata, 61 sessions/45 days), no
+abstention. Pooled 24/375 = 6.40% vs 54/591 = 9.14%; raw RD
+−0.0296; adjusted RD **−0.0233**, session CI [−0.0651, +0.0177], day
+CI [−0.0645, +0.0186], permutation p=0.2509 two-sided / 0.8731
+one-sided. RD ≤ 0 with CI upper below the +0.03 bar refutes a
+≥+3-point re-engagement lift on these labels; dense flow, not a
+pause, precedes cross-type onsets.
+
+Controls agree: dose residuals fall monotonically with prior gap
+(+0.0086 dense / −0.0106 [2,10] / −0.0236 (10,60] / −0.0308
+>60-or-none), continuous slope −0.0062 per doubling; latency
+negative in every bin, placebo (5,10] −0.0290, pre-window −0.0905
+(partly mechanical: dense A has a recent onset by construction);
+same-type +0.0043, cross-minus-same −0.0276; any-label placebo
+−0.1133; B-pool shifts +0.0182/+0.0031 sit above the real raw RD;
+pair exclusions −0.0213 to −0.0257; clean-turn −0.0190, no-overlap
+−0.0291, matched −0.0464; validation −0.0009, test −0.0480;
+leave-one-session/day/type ranges all negative; prior-type splits
+−0.0167 (same) / −0.0392 (cross); identity gain −0.0309 bits/B, CI
+covers 0. Exploratory gap windows all negative ((2,10] −0.0092,
+(10,30] −0.0158, (5,60] −0.0309). Counterexample strata in script
+output. Planted +0.03 clears the bar 54.5% (SD 0.0243). Recount
+PASS (all earlier boxes scanned), two runs deterministic apart from
+runtime.
+
+Strongest limitation: a labeled gap mixes true quiet with annotator
+non-coverage, and dense flow selects well-labeled stretches, so the
+negative estimate may partly measure annotation density rather than
+behaviour; types on one hydrophone, missing B ≠ silence. Next:
+frozen prior-gap exposure on exhaustively detected continuous audio
+with localized callers (H49 protocol), where gaps are verified
+quiet, powered ≥80% at +0.03. No discovery/progress change.
+
+## Same-type doublet (H51, 2026-12-25)
+
+Plan: [h51-same-type-doublet-plan.md](../../experiments/h51-same-type-doublet-plan.md).
+Pushed commits: plan `753dc43`, script+result `1440ee0`, record entry to follow (snapshot-push disclosure placeholder).
+Script: [h51_same_type_doublet.py](../../experiments/h51_same_type_doublet.py)
+(S01 `labels.csv` only, revision `1026daf811`).
+
+Question: does A second of a clean same-type doublet (exactly one
+same-type onset in prior 10 s, 0.5–2.0 s before A onset) predict a
+different type B 0.5–2.0 s after offset vs isolated A (no same-type
+onset prior 10 s), beyond session/type/activity/duration/SNR/habits?
+Distinct from H26 (≥2 prior same-type, A at least third) and H43
+(IOI regularity).
+
+Result: inconclusive, leaning against. Held-out eligible 2,067
+(156 doublet, 306 single-older, 531 run, 1,074 isolated, 160 outcomes,
+115 sessions/64 days); primary strata 654 (155/499, 48 outcomes, 110
+strata, 68 sessions/44 days), no abstention. Pooled 12/156=7.69% vs
+98/1,074=9.12%; raw RD −0.0129; adjusted RD **−0.0109**, session CI
+[−0.0492,+0.0315], day CI [−0.0471,+0.0281], permutation p=0.6366
+two-sided / 0.6767 one-sided. Estimate negative, CI just covers the
++0.03 bar, so a ≥+3-point doublet lift is neither supported nor
+quite refuted.
+
+Controls lean against: latency [0.5,1)+0.0082, [1,1.5)+0.0016,
+[1.5,2]−0.0227, (2,4]−0.0187; placebo −0.0017, pre +0.0045;
+any-label placebo **+0.0687** (doublet A sits where labels continue);
+same-type −0.0701, cross-minus-same +0.0592 (doublet ends same-type
+continuation without cross-type gain); dose residuals doublet
++0.0095, single-older +0.0057, run −0.0193, isolated +0.0021;
+single-older vs isolated +0.0118, run vs isolated +0.0034;
+continuous slope −0.0011 per prior same-type onset; gap 0.5–1.0 s
+−0.0458, 1.0–2.0 s −0.0022; exploratory 0.5–3.0 s window +0.0141.
+Validation +0.0178 vs test −0.0497; LOO session/day/type all
+negative; pair exclusions −0.0140 to −0.0253; clean-turn −0.0088;
+duration/SNR-matched −0.0442; B-pool shifts −0.0003/+0.0225 raw vs
+real −0.0129; identity gain −0.1959 bits/B (CI excludes 0). Planted
++0.03 clears bar 48.0% (SD 0.0257). Recount PASS (all earlier boxes
+scanned), two runs deterministic apart from runtime.
+
+Strongest limitation: only 156 doublet A / 12 pooled exposed outcomes,
+and selective annotation can manufacture or erase both doublet and B;
+types on one hydrophone, missing B ≠ silence. Next: frozen doublet
+exposure on exhaustively detected continuous audio with localized
+callers, ≥80% power at +0.03. No discovery/progress change.
+
+## Initial slope (H52, 2026-12-25)
+
+Question: does a steep initial upsweep (rise from first tenth to
+first quarter of the contour, within-type train upper tercile,
+st/100 ms) predict a different type B 0.5–2.0 s after offset more
+than a flat/falling onset (lower tercile), beyond session, type,
+activity, duration, SNR and FM extent? Distinct from H36 whole-
+contour net sweep, H35 FM extent, H34 pitch height, H24 ending drop,
+H47 direction-change count. Plan:
+`experiments/h52-initial-slope-plan.md`; script:
+`experiments/h52_initial_slope.py`; S01 classification unbalanced
+revision `1026daf811`, labels+f0 SHA-256 verified, no audio read.
+
+Held-out eligible 1,786 (528 steep, 601 middle, 657 flat, 142
+outcomes, 113 sessions/64 days); primary strata 904 (437/467, 56
+outcomes, 121 strata, 69 sessions/47 days), no abstention. Pooled
+42/528=7.95% vs 49/657=7.46%; raw RD +0.0086; adjusted RD +0.0002,
+session CI [−0.0328,+0.0301], day CI [−0.0298,+0.0276], permutation
+p=0.9913 two-sided. Verdict: inconclusive by frozen rules — estimate
+at zero, but session CI just covers the +0.03 bar so the failed rule
+(RD ≤0 and CI upper <+0.03) is not met.
+
+Controls lean against: dose residuals flat/middle/steep
+−0.0087/−0.0080/−0.0174 (steep lowest); continuous slope −0.0003 per
++1 st/100 ms; no latency peak; placebo −0.0260, pre −0.0132,
+any-label placebo −0.0132, any-label pre −0.0010; same-type +0.0325,
+cross-minus-same −0.0323; clean-turn −0.0030, no-overlap −0.0059;
+pair exclusions −0.0031..+0.0039; validation −0.0040 vs test
++0.0043; conf/window/quartile variants −0.0117..+0.0018; identity
+gain −0.0443 bits/B. One favourable sensitivity: duration/SNR/FM-
+tercile matched strata +0.0621, but on only 204 strata opportunities
+vs 904 primary — treat as small-strata noise unless replicated.
+Planted +0.03 clears bar 49.5% (SD 0.0206). Recount PASS (all
+earlier boxes scanned), two runs deterministic apart from runtime.
+Counterexample strata in script output. Pushed commits: plan `c4c29fd`, script+result `ae50495`, record entry to follow
+(snapshot-push disclosure placeholder).
+
+Strongest limitation: first-quarter slope mixes rendition onset with
+f0 lock-on/harmonic error and truncated box onsets (H21 tracker
+audit); labels are types on one hydrophone, missing B is not silence.
+
+Next test: frozen initial-slope exposure on exhaustively detected
+continuous audio with localized callers, powered ≥80% at +0.03;
+matched-strata sensitivity preregistered if pursued.
+
+## Session density (H54, 2026-12-25)
+
+Plan: [h54-session-density-plan.md](../../experiments/h54-session-density-plan.md).
+Pushed commits: plan `4f90e02`, script+result `13e1348`, record entry to follow (snapshot-push disclosure placeholder; original
+local commits will not be in the pushed history, so
+plan-before-scoring order can't be verified from it). Script:
+[h54_session_density.py](../../experiments/h54_session_density.py)
+(S01 `labels.csv` only, revision `1026daf811`).
+
+Question: does A in a high labeled-density stretch (signature onsets
+in prior 600 s > train upper tercile 2.4/min, A onset ≥600 s) predict
+a different type starting 0.5–2.0 s after offset vs low-density A
+(≤0.8/min), beyond A type and session phase? Distinct from H38
+chorus diversity, H40 session phase, H46 exchange chain and H48
+session rarity: type-blind labeled rate over 10 minutes. The
+annotation-density rival is central and was given veto power in the
+robustness bundle (placebo/pre/any-label/shift must sit below the
+primary).
+
+Result: inconclusive by preregistered abstention. Held-out eligible
+1,269 (211 high, 438 middle, 620 low, 91 outcomes, 105 sessions/60
+days), but primary within-session strata hold only 244 opportunities
+(159/85, 16 outcomes, 11 sessions/11 days): density is largely a
+session-level property, so few sessions contain both arms. Pooled
+18/211=8.53% vs 40/620=6.45%; raw RD +0.0651; adjusted RD +0.0606,
+session CI [−0.0002,+0.1283], day CI [−0.0013,+0.1272], permutation
+p=0.0683/0.0328. Estimate clears the +0.03 bar and dose residuals
+are monotone (+0.0006/−0.0065/−0.0239), continuous slope +0.0104 per
++1 onset/min, latency peaks at [0.5,1) s (+0.0358) with placebo
+−0.0163, both splits positive, pair exclusions +0.0421 to +0.0586,
+clean-turn +0.0539, matched +0.0848.
+
+But the rival wins the controls, exactly as preregistered to matter:
+pre-window [-10,-5) s +0.0898 and any-label placebo (5,10] s +0.0837
+both exceed the primary +0.0606, any-label pre-window is +0.3872,
+and the +30 s B-pool shift raw RD (+0.0834) exceeds the real raw RD
+(+0.0651; −30 s shift −0.0202). High-density A is followed (and
+preceded) by more labels of every kind, at higher SNR (first B
+16.68 vs 13.94 dB; placebo B 18.00 vs 13.66 dB) — the signature of
+denser annotation / co-activity, not a reply-specific lift.
+Same-type also rises (+0.0455, cross-minus-same only +0.0151);
+identity gain −0.0078 bits/B. Planted +0.03 clears the bar 46.5%
+(SD 0.0453). Recount PASS (all earlier boxes scanned), two runs
+deterministic apart from runtime. Counterexample strata in script
+output.
+
+Strongest limitation: labeled density mixes true vocal activity with
+annotator coverage and is mostly session-level (11 primary
+sessions); types on one hydrophone, missing B is not silence. This
+quantifies the dense-stretch rival behind H32/H44/H46/H48 rather
+than supporting facilitation. Next test: same frozen exposure on
+exhaustively detected continuous audio with localized callers, where
+density is detector-measured, ≥30 primary sessions, any-label
+pre-window preregistered as the rival contrast. No
+discovery/progress change.
+
+## Bout slowdown (H55, 2026-12-26)
+
+Question: does a same-type bout that slows down (last inter-onset
+interval / median earlier bout intervals > train upper tercile
+1.6752, bout intervals ≤60 s, A at least 4th onset) end within
+120 s (≤2 further same-type onsets) more often than a speeding-up
+bout (ratio ≤0.7061), beyond bout length, mean interval, type,
+duration, SNR, session progress and other-type activity? Bout-level
+analogue of whales2human's click-slowdown ending forecast; distinct
+from H15 within-whistle ending and H26/H33/H51 reply tests. This
+forecasts the caller's own bout, not a reply.
+
+Result: inconclusive by preregistered rules, estimate strongly
+positive. Held-out eligible 831 (265/245/321 by tercile, 282
+outcomes, 71 sessions/49 days); primary strata 535 (244/291, 169
+outcomes, 60 strata, 51 sessions/41 days), no abstention. Pooled
+112/265=42.26% vs 104/321=32.40%; raw RD +0.0988; adjusted RD
++0.0972, session CI [+0.0098,+0.1842], day CI [+0.0080,+0.1882],
+permutation p=0.0116 two-sided / 0.0063 one-sided. Validation
++0.1355, test +0.0528; leave-one-session/day/type-out all positive
+(+0.0766 to +0.1351); equal-session +0.0730, equal-day +0.0768;
+continuous slope +0.0346 per doubling; elapsed-length-only baseline
+RD +0.1047, so counting alone does not explain it; time-reversed
+ratio −0.0972 — the reversed ratio is 1/slowdown ratio, so this
+is the primary with its sign flipped and adds no independent
+evidence. Planted +0.03 clears bar 50.5%. Recount PASS (831
+held-out, all boxes scanned), two runs deterministic apart from
+runtime. Counterexample strata 28/60 negative.
+
+Why not supported: dose residuals +0.0364/+0.0071/+0.1169
+(comparison/middle/exposed) are non-monotone — the middle tercile
+ends least, so the pattern is a threshold at extreme slowdown at
+best, not graded slowdown. Placebo other-type slowdown RD +0.3356
+vetoes by the frozen rule, though it rests on only 15
+primary-strata opportunities (placebo finite for 208/831 held-out
+A), so it is a weak veto. The any-type ending control passed under the frozen rule
+(+0.0855 below the primary +0.0972; script prints `any-type ok:
+True`) and did not block support; what blocked support was the
+placebo-type control and the non-monotone dose. The any-type
+result is still close to the primary: when A's bout slows,
+everything tends to stop, so session/annotation ending is not
+well separated from bout ending.
+
+Strongest limitation: labeled bouts on one hydrophone — missing
+labels are not silence, types are not verified callers, and
+annotation coverage ending can mimic bout ending (any-type
+ending +0.0855, close to the primary though below it).
+Next test: frozen ratio/cuts on exhaustively detected continuous
+audio, or a preregistered extreme-slowdown threshold with a
+better-powered placebo (e.g. all other types pooled) and any-type
+contrast as primary rival.
+
+Pushed commits: plan `e0065e4`, script+result `061a894`, record entry in this PR (snapshot-pushed).
+
+## Dyadic shared state (H57, 2026-12-26)
+
+Whales-transfer design: X-Y alternations in prior 600 s (Y = most active
+other type) predicting Y onset 0.5-2.0 s after A offset, against a
+stranger-session twin (same pair, alternations from a different
+same-month session at the same relative position, 20 draws per
+seed; the first submission used the same absolute onset instead of
+the planned relative position, corrected here). Held-out eligible 1,012 (213 high >=4
+alternations, 312 mid, 487 low <=1, 46 outcomes, 90 sessions); primary
+session x X strata only 196 (127/69, 14 outcomes, 12 sessions), so
+preregistered abstention triggered. Adjusted RD +0.0182, session CI
+[-0.0990,+0.1167], permutation p=0.6791. Stranger median -0.0147
+(real-minus-stranger +0.0329 on the frozen seed), but that gap is
+seed-dependent: +0.0329/-0.0120/+0.0294/+0.0278/+0.0449 across
+5 seeds, so it does not reliably beat the twin. Pre-window +0.0270
+exceeds primary, dose non-monotone (residuals
++0.0016/-0.0211/+0.0181), validation -0.1099 vs test +0.0953,
+clean-turn -0.0171, leave-one-day-out [-0.0230,+0.0700]. Verdict: inconclusive by
+abstention; dyad co-activity is mostly a session property on these
+labels and annotation density remains live (H54). Pushed commits: plan `9daf882`, script+result `e972d47`, record entry in this PR (snapshot-pushed; original local commits not in pushed history).
+
+Next: same frozen design on exhaustively detected continuous audio
+with localized callers and >=30 primary sessions.
+
+## Duration transfer to wild any-onset (H58, 2026-12-26)
+
+Question: does H32's frozen duration exposure predict near-term
+whistling in wild bottlenose contours (S02 DCLDE 2011 evaluation,
+Palmyra + SoCal), with the outcome honestly relabeled **any other
+contour onset** 0.5–2.0 s after offset (S02 has no type labels, so
+this cannot test replies)? Cuts frozen on H32-eligible S01 train
+overall terciles (lo 0.7104 s, hi 0.9451 s; within-type form
+impossible without types). Plan committed before S02 download;
+development files used only for pipeline counts (matched README:
+1542/1666/2170/1805; manifest `0cc292fa...`, 17/17 .ann verified).
+
+Result: inconclusive by preregistered abstention — the frozen
+S01-scale cuts do not transfer. Evaluation eligible 364 contours
+(6 files) but only 1 long (palmyra 1, socal 0) and 6 middle vs
+357 short; eligible duration median 0.140 s, p90 0.422 s, vs the
+0.9451 s long cut. The one long contour was followed by an onset
+(within-file RD +0.1224 resting on that single contour in 1 file,
+permutation p=0.8960 two-sided; pooled short 314/357=88.0% — any
+onset within 2 s is the norm in these dense annotations, leaving
+little headroom). Site RDs: palmyra +0.1224 (1 long), socal
+undefined (0 long). Controls are uninterpretable at n=1 exposed
+(pre/placebo 0.0000, shuffled-duration null SD 0.3367).
+Development with frozen cuts: 9 long/755 short, RD +0.1504.
+Exploratory S02-relative terciles (cuts ~0.09–0.26 s, not the
+frozen rule): RD +0.0427, no verdict and no uncertainty claim.
+Recount PASS, two runs deterministic apart from runtime and a
+disclosed leave-one-file-out label fix. Positive control cited:
+H15 ending rule transferred to S02 eval at +3.8 pp, so S02
+contours do carry some signal — duration at S01 box scale is
+simply the wrong ruler for traced wild contours (fragments/
+harmonics, overlap exclusion removed most contours: 364 eligible
+of 3,975 evaluation contours).
+
+Strongest limitation: scale/annotation mismatch is the finding,
+not a nuisance — S01 signature boxes and S02 traced contours are
+different units; contours are not verified callers, types, or
+whole whistles, and missing onsets are not silence.
+
+Next test: a duration rule designed on S02 development contours
+(relative scale, harmonic/fragment merging as in H4) frozen before
+scoring evaluation any-onset, or H32's exposure on exhaustively
+detected continuous audio with localized callers (H49 protocol).
+Pushed commits: plan `b670978`, script+result `b2a6162`, record entry to follow (snapshot-push disclosure placeholder).
+
+## Net sweep direction (H36, 2026-12-23)
+
+**Question.** Does a signature whistle A that ends net higher than it
+started — strongly upsweeping relative to its own type — predict a
+different signature type B starting 0.5–2.0 s after A ends more often
+than a relatively downsweeping A, beyond session/type/activity/duration/
+SNR/habits? Rising-contour solicitation predicts a positive lift;
+falling-contour turn-yielding (the H15/H24 ending-drop family) predicts
+the opposite; contour measurement/subtype mix can mimic either.
+
+Plan: [h36-net-sweep-plan.md](../../experiments/h36-net-sweep-plan.md).
+Pushed commits: plan `617d67e`, script+result `f437141`, record entry to follow (branch snapshot-pushed; original local commits are
+not in the pushed history and plan/evidence commits may land seconds
+apart, so plan-before-scoring order can't be verified from pushed
+history). Script:
+[h36_net_sweep.py](../../experiments/h36_net_sweep.py)
+(S01 `labels.csv` + `f0.csv`, revision `1026daf811`). Net sweep is the
+last-quarter minus first-quarter median pitch of the H15-cleaned 20 ms
+contour; terciles frozen within type on train (Shy overall fallback).
+Train sessions fit a no-net-sweep baseline (duration/SNR/activity
+included); validation+test were scored once.
+
+**Verdict: inconclusive by the preregistered rules, estimate at zero.**
+Held-out eligible 1,820 (627 upsweeping, 589 middle, 604 downsweeping,
+145 outcomes; 113 sessions/64 days); primary session × A-type strata 982
+opportunities (498 exposed, 484 comparison, 74 outcomes; 134 strata, 73
+sessions, 52 days). Pooled rates 52/627 = 8.29% after upsweeping vs
+54/604 = 8.94% after downsweeping; raw within-stratum RD **−0.0041**,
+adjusted RD **+0.0007** (session-bootstrap 95% CI [−0.0269,+0.0276];
+day CI [−0.0260,+0.0264]; permutation p = 0.9661 two-sided, 0.4767
+one-sided). The interval excludes the +0.03 meaningful-effect bar, but
+the frozen failed rule also requires RD ≤ 0, so this is inconclusive,
+not failed — while ruling out a ≥+3-point lift at the stated precision.
+
+Dose is non-monotone: mean residuals −0.0027 (downsweeping), −0.0213
+(middle), −0.0047 (upsweeping); middle vs downsweeping adjusted RD
+−0.0071; continuous slope −0.0026 per +3 semitones. Latency shows no
+short-lag peak ([0.5,1) +0.0021, [1,1.5) −0.0069, [1.5,2] +0.0005;
+(2,4] −0.0048, (4,8] −0.0165, placebo (5,10] −0.0130, pre-window
+−0.0188). Same-type onsets rise after upsweeping A (+0.0289), so
+cross-minus-same is **−0.0283**: an upsweeping A tends to repeat its own
+type rather than draw another type in 0.5–2.0 s. Validation (−0.0054)
+and test (+0.0086) disagree in sign; leave-one-session (−0.0054 to
++0.0043), leave-one-day (−0.0054 to +0.0063), and leave-one-type
+(−0.0128 without Luna to +0.0121 without Nikita) ranges straddle zero.
+Pair exclusions: Nana–Yosefa −0.0006, Neo–Dana +0.0155, both +0.0145,
+Nana/Yosefa as A or B −0.0144; no-overlap −0.0022, clean-turn +0.0018.
+Exploratory definitions agree near zero (overall terciles −0.0092,
+median split −0.0069, quartile +0.0083, first/last-100 ms +0.0063,
+`f0_conf ≥ 0.5` −0.0006; [0.5,4] s window −0.0120). B-pool shifts
+(+30 s −0.0078, +60 s +0.0232 raw) bracket the real raw RD.
+
+Bias probes stay near zero: any-label placebo −0.0463 and any-label
+pre-window −0.0345 (upsweeping A sit in quieter labeled stretches, not
+denser ones), density (−0.0000), session-phase (+0.0006), subtype
+(−0.0008), duration/SNR-quadratic (+0.0008), and duration/SNR-matched
+(−0.0068) sensitivities; ending-drop-adjusted (+0.0147), FM-extent-
+adjusted (+0.0075), and start-pitch-adjusted (+0.0045) baselines move
+the estimate up but nowhere near +0.03. Net sweep is strongly entangled
+with the H24 cue: ending-drop share is 0.203 after upsweeping A vs 0.882
+after downsweeping A, and FM extent averages 9.49 vs 11.28 st.
+Upsweeping A are slightly longer (0.875 vs 0.847 s) and quieter (12.56
+vs 14.01 dB); first B after them is longer (0.90 vs 0.82 s) and
+lower-SNR (13.30 vs 15.98 dB), with the same SNR gap in the placebo
+window. B identity gain is −0.1201 bits/B opportunity (95% CI
+[−0.1943,−0.0335]; top-1 38/74 vs 39/74): knowing sweep arm makes
+which-B prediction worse. (Tercile cuts are rounded to 9 decimals;
+without rounding a Luna training whistle sits exactly on the upper
+cut and the identity gain is version-dependent: −0.1202 originally,
+−0.1186 in the maintainer's rerun. Primary estimate unchanged.)
+Per-type estimates are heterogeneous and
+sparse (Yosefa +0.1734, Dana −0.1777, Nana −0.1090, Nikita −0.1031 on
+few strata; Luna +0.0154 and Neo +0.0093 on the most strata; Shy has no
+primary strata). Planted calibration: a true +0.03 clears the +0.03
+estimate bar in 52% of worlds (SD ≈0.018). Independent plain-loop
+recount passed; two runs identical apart from runtime.
+
+**Strongest limitation.** Net sweep from `f0.csv` mixes true contour
+shape, subtype, truncated/merged boxes, and tracker error (H21 audit),
+and is near-collinear with the ending-drop cue; labels are types on one
+hydrophone, not verified callers/listeners, and a missing B label is not
+silence.
+
+### Next test (H36 follow-up)
+
+Run the same frozen net-sweep tercile exposure on exhaustively detected
+continuous audio with localized callers and independently traced
+contours, powered ≥80% at +0.03, with the same-type repetition contrast
+and ending-drop adjustment pre-registered alongside cross-type onset.
+
+## Pitch stability (H53, 2026-12-25)
+
+**Question.** Does a pitch-stable signature whistle A — within-whistle
+f0 IQR (75th−25th percentile of the H15-cleaned 20 ms contour,
+semitones, `f0_conf ≥ 0.2`) at or below its type's train lower tercile
+cut — predict a different signature type B starting 0.5–2.0 s after A
+ends more often than a pitch-variable A above the upper cut, beyond
+session/type/FM extent/duration/SNR/local activity? A stable, settled
+rendition as a clear signal predicts a positive lift; tracker/annotation
+artefact (flat clearly-tracked clips vs tracker jumps, harmonics,
+merged contours in dense stretches) predicts same-type and any-label
+elevation and collapse under matching. IQR is the central spread,
+distinct from H35's 95th−5th robust range (+0.0068, inconclusive) and
+H47's direction-reversal count (failed); FM extent itself is in the
+baseline, so any lift is beyond sweep width.
+
+Plan: [h53-pitch-stability-plan.md](../../experiments/h53-pitch-stability-plan.md).
+Pushed commits: plan `4a592d6`, script+result `0eb6e38`, record entry to follow (snapshot-push disclosure placeholder).
+Script: [h53_pitch_stability.py](../../experiments/h53_pitch_stability.py)
+(S01 `labels.csv` + `f0.csv`, revision `1026daf811`). Train sessions fit
+tercile cuts and a no-IQR baseline (FM extent/duration/SNR/activity
+included); validation+test were scored once. No type needed the
+overall-cut fallback.
+
+**Verdict: inconclusive by the preregistered rules.** Held-out eligible
+1,786 (663 stable, 560 middle, 563 variable, 142 outcomes; 113
+sessions/64 days); primary session × A-type strata 886 opportunities
+(438 exposed, 448 comparison, 62 outcomes; 111 strata, 65 sessions, 48
+days). Pooled rates 46/663 = 6.94% after stable vs 53/563 = 9.41%
+after variable; raw within-stratum RD **−0.0085**, adjusted RD
+**+0.0221** (session-bootstrap 95% CI [−0.0024,+0.0462]; day CI
+[−0.0027,+0.0470]; permutation p = 0.2073 two-sided, 0.1021 one-sided).
+The estimate is below the +0.03 bar and the interval covers zero, so a
+≥+3-point stable-signal lift is neither supported nor refuted.
+Equal-session RD is +0.0043 and equal-day −0.0072.
+
+The adjusted sign itself is fragile: it appears only after baseline
+adjustment (raw −0.0085, pooled rates reversed), shrinks to +0.0057
+with a baseline without FM extent, and flips to −0.0351 under
+FM-extent/duration/SNR-tercile matched strata (162 strata
+opportunities). Dose residuals are +0.0008 (stable), −0.0180 (middle),
+−0.0181 (variable) — middle and variable are indistinguishable, not a
+graded stability effect; middle-vs-variable adjusted RD +0.0049.
+Continuous slope is −0.0034 per +1 st IQR, the predicted direction but
+small. Latency peaks at [1.0,1.5)s (+0.0139) rather than the short lag
+([0.5,1) −0.0015; [1.5,2] +0.0063; (2,4] −0.0027); placebo (5,10]
++0.0072, pre-window −0.0162, any-label placebo −0.0187 and any-label
+pre −0.0263 — no annotation-density elevation after stable A, the one
+bias probe that favours a real reading. But same-type onsets rise much
+more after stable A (+0.0735), so cross-minus-same is −0.0515: stable A
+mostly predicts more of the same type, consistent with a settled bout
+continuing rather than a cross-type reply cue. Validation (+0.0213) and
+test (+0.0228) agree; leave-one-session (+0.0182 to +0.0256), day
+(+0.0176 to +0.0257), and type (+0.0145 without Neo to +0.0312 without
+Luna) ranges stay positive. Pair exclusions +0.0132 to +0.0194
+(Nana/Yosefa as A or B +0.0024); no-overlap +0.0194, clean-turn
++0.0322. B-pool +60 s shift raw RD (+0.0318) exceeds the real raw RD;
++30 s is −0.0127. Density (+0.0223), session-median (+0.0250), subtype
+(+0.0194), and duration²/SNR² (+0.0222) baselines barely move the
+estimate; stricter f0 variants stay small-positive (conf ≥0.3 +0.0264,
+conf ≥0.1 +0.0214; `f0_ok`-only identical to primary), as do raw-range
+(+0.0287), 90th−10th (+0.0196), overall terciles (+0.0369), and
+quartile split (+0.0376) exploratory exposures. B identity gain is
+−0.0899 bits/B opportunity (95% CI [−0.2040,+0.0122]; top-1 38/62
+baseline vs 28/62 exposed). (Tercile cuts are rounded to 9 decimals;
+without rounding, training whistles exactly on a cut make the
+identity gain version-dependent: −0.0919 originally, −0.0899 in the
+maintainer's rerun, which rounding reproduces. Primary estimate
+unchanged.) Per-type estimates are sparse and
+heterogeneous (Nana +0.2132 on 5 strata, Dana +0.0830, Neo +0.0408,
+Luna +0.0132 on 38, Nikita −0.0297, Yosefa −0.0785, Shy +0.9409 on 1
+stratum). Planted calibration: a true +0.03 clears the +0.03 estimate
+bar in 56% of worlds (SD ≈0.021). Independent plain-loop recount (own
+f0 IQR, all earlier boxes) passed; two runs identical apart from
+runtime.
+
+**Strongest limitation.** The positive adjusted estimate is
+model-dependent — raw, pooled, equal-day, no-extent-baseline, and
+matched-strata contrasts are near zero or negative — and measured IQR
+on one hydrophone mixes true pitch stability with tracker behaviour,
+merged contours, and annotator selection (H21 audit); labels are types,
+not verified callers/listeners, and a missing B label is not silence.
+
+### Next test (H53 follow-up)
+
+Run the same frozen IQR-tercile exposure on exhaustively detected
+continuous audio with localized callers and independently traced
+contours, powered ≥80% at +0.03, with the FM-extent-matched contrast
+and same-type outcome pre-registered alongside cross-type onset, since
+those two controls are what the current estimate does not survive.
+
+## Tracker-corrected H47 (H59, 2026-12-26)
+
+Question: does H47's failed verdict (contour complexity adjusted
+RD −0.0119, CI [−0.0416,+0.0249]) survive H21 tracker correction?
+Design verbatim H47; only f0 preprocessing changes (spike removal,
+octave-lock correction, noise-floor drop at the corrected
+frequency, frozen H21 definitions).
+Pushed commits: plan `86823b3`, script+result `f3a692e`, record entry `d9ae55b` (snapshot-pushed; original local commits not in pushed history, plan-before-scoring order cannot be verified from it).
+This builds on H47 (PR #44), which is not merged yet, so it should
+wait for that one.
+
+Result: weakened to inconclusive, not flipped. Raw replication
+exact (eligible 1,786, primary 1,301, RD −0.0119, CI
+[−0.0416,+0.0249], recount PASS). Corrected eligible 1,783,
+primary 1,299 (332 exposed/967 comparison, 88 outcomes, 128
+strata, 74 sessions/48 days), pooled 37/356=10.39% vs
+98/1392=7.04%, raw RD +0.0201, adjusted RD −0.0027, session CI
+[−0.0363,+0.0347], day CI [−0.0340,+0.0332], permutation
+p=0.8655/0.5626. CI upper crosses the +0.03 failed boundary,
+so verdict class moves failed -> inconclusive while the estimate
+stays negative. Of 2,544 octave-corrected frames (841 2x, 1,703
+0.5x), 47 are then dropped by the noise-floor step, which measures
+peak strength at the corrected frequency. Arm flips 69/1783
+held-out (3.87%, above the 2% insensitivity floor); 3 raw-only
+eligible, 0 corrected-only.
+Shuffled-track control RD +0.0084, CI [−0.0280,+0.0431] — correction
+does not manufacture support. Dose residuals −0.0130/+0.0094/−0.0030
+(middle highest, n=35); latency no short-lag peak, (4,8] +0.0219;
+placebo +0.0078, pre +0.0056, any-label placebo −0.0015/pre −0.0355;
+same-type +0.0232, cross-minus-same −0.0260; validation +0.0486 vs
+test −0.0485; pair exclusions −0.0185 to +0.0069; clean-turn −0.0135;
+matched −0.0053; identity gain −0.0878 bits. Planted +0.03 clears
+bar 45.5%.
+
+Disclosure: Luna, Neo, Nikita and Yosefa use the overall-cut
+fallback because their own tercile cuts do not increase (both
+overall cuts 1.000), so they have no middle group; for those types
+the comparison is 2 or more reversals against 1 or fewer. This
+departs from H47's plan, which allows the overall-cut fallback
+only for types with fewer than 30 training whistles.
+
+Strongest limitation: correction itself is H21's STFT rule, which
+can misfire on genuine harmonics/overlaps; corrected estimate is
+still negative with split disagreement, so no complexity cue is
+supported either way. Labels are types on one hydrophone, missing
+B is not silence.
+
+Next test: H52/H53 tracker-corrected reruns are now worthwhile
+(same audit, f0-exposure verdicts), and any future complexity claim
+needs exhaustively detected continuous audio with localized callers.
+
+## Archival window coverage
+
+**Exploratory audit, 2026-12-26.** A delayed window can miss overlapping
+calls and assign an onset to an earlier stimulus. This matters for the
+[H49 design](https://github.com/kirylsol/dolphins2human/pull/46), which
+asks whether an identified receiver whistles in (0.5, 2] seconds after
+a sender finishes. We isolate that time rule here. We do not apply H49's
+bout, receiver or control criteria.
+
+[Terada et al. (S13)](../../sources/S13-terada-playback.md) played a
+separated dolphin's signature whistle to four others. Their initial test
+selected only trial 1. The Q1-1 table gives 73 whistles in 44.83 minutes
+during playback periods versus 19 in 27 minutes after, then 6 versus 1
+and 0 versus 2 in trials 2 and 3. Trial 2 totals seven in this table,
+while the paper's discussion reports eight. The reason is unresolved.
+These are descriptive counts using the published exposure columns.
+We did not refit the authors' model.
+
+Q1-2 uses a shorter window, from the start of each five-stimulus block
+through five seconds after its end. Trial 1 has 270 stimuli in 54 blocks
+across three sessions, with 48 whistle onsets in 23 blocks. We reproduced
+the published overlap count by asking whether each onset occurred during
+a stimulus. We also checked every delayed window, even when another
+stimulus had started. Each column counts distinct whistle onsets.
+
+| Session | Onsets | During stimulus | In any delayed window | Delayed from most recent stimulus |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 4 | 1 | 2 | 2 |
+| 2 | 11 | 6 | 2 | 1 |
+| 3 | 33 | 17 | 12 | 8 |
+| Total | 48 | 24 | 16 | 11 |
+
+Five onsets fit both definitions. Each occurred during a stimulus and
+inside the previous stimulus's delayed window. Another 19 occurred only
+during a stimulus, 11 only in a delayed window and 13 in neither.
+Just two began within 400 ms of a stimulus starting. This last count
+does not model the OpenWhistle annotation pipeline. Omitting one session
+at a time leaves 14/44, 14/37 or 4/15 in any delayed window.
+
+For uniformly distributed onsets within each block's observation window,
+the expected counts are 17.11 during and 16.28 delayed. These are the
+sums of the fractions of window time covered, weighted by observed
+block counts. Rotating the onsets together within each block 10,000
+times gives central 95% ranges of 11–23 and 11–22. These are reference
+ranges under shifted timing, not population confidence intervals.
+A direct scan across all 270 stimuli and a check against the published
+offset differences agree with the block calculation.
+
+The most active session contributed 33/48 onsets. The trial was selected
+for elevated activity and used a roughly 1.6 s stimulus. With this little
+duration variation we cannot separate onset locking from offset locking.
+The tables cannot tell which animal emitted an onset, which stimulus it
+answered or whether it would have whistled anyway. These fractions
+measure window coverage only. No progress check changed.
+
+**Next test.** Freeze separate overlapping and delayed outcomes before
+scoring independent sessions with varying whistle lengths and localized
+callers. Compare both against the same receiver's recent activity and
+time-shifted trains, track ambiguous assignments, and adjust jointly
+for the two windows. Keep reciprocal exchanges as a separate analysis.
+
+[Plan](../../experiments/archival-window-coverage-plan.md) ·
+[Reproduction commands](../../experiments/README.md#t02--coverage-of-delayed-windows-in-archived-playback-data)
+
+## Wav2Vec2 detector pilot (H65, 2026-12-26)
+
+Backbone-only weights; frozen-embedding logistic head (train only)
+held-out acc 0.7969, macro recall 0.6394, below H60 0.85 type target.
+Confidence abstention trades coverage for accuracy (>=0.9: keep 52%,
+acc 0.967). Continuous sliding window lacks a background class
+(75.1% windows SW_Yosefa), so detections/hour are not yet meaningful;
+CPU cost ~3,944 s/audio-hour (~125 h for 114.3 h). Verdict
+inconclusive. Next: fine-tune with detection windows incl. noise
+class, validate on detection split, then H60 continuous gold gate
+(recall/precision >=0.90) before any pseudo-label scoring.
