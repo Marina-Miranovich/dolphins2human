@@ -454,7 +454,7 @@ Combined with merged `H12` (wild whistle-presence detection: `0.844` F1 / `0.982
 
 Plan: [h64-s03-audit-plan.md](../../experiments/h64-s03-audit-plan.md).
 Script: [h64_s03_audit.py](../../experiments/h64_s03_audit.py).
-Pushed commits: TBD (snapshot-push disclosure placeholder).
+Pushed commits: plan `341d955`, script+result `6fda8cf`, record entry to follow (snapshot-pushed; original local commits not in pushed history).
 
 S03 (doi:10.5061/dryad.z34tmpgq6, Sugarman et al. JASA 2025) was
 ledgered as "open download, not yet checked". Checked 2026-12-26:
