@@ -77,6 +77,7 @@ The original researchers collected and released these data. The predictions, sel
 | 2026-12-26 | @Marina-Miranovich · [#55](https://github.com/kirylsol/dolphins2human/pull/55) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels.csv only (revision 1026daf811, SHA-256 verified), read outside repository; no redistribution. Train froze terciles/baseline; validation+test scored once. |
 | 2026-12-26 | @Marina-Miranovich · [#56](https://github.com/kirylsol/dolphins2human/pull/56) | T02 | [S01](SOURCES.md#s01), [S02](SOURCES.md#s02) · S01 OpenWhistle classification-unbalanced labels.csv only (revision 1026daf811, SHA-256 verified) to freeze overall duration tercile cuts on H32-eligible train; S02 DCLDE 2011 bottlenose .ann contours (2011 annotations, manifest-2011.csv sha256 0cc292fa..., 17/17 verified) downloaded outside repo via fetch_dclde.py, development for pipeline counts only, evaluation scored once; no files redistributed. |
 | 2026-12-26 | @Marina-Miranovich · [#57](https://github.com/kirylsol/dolphins2human/pull/57) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels.csv, f0.csv and wav clips read outside repository (revision 1026daf811, SHA-256 verified); no audio or data redistributed. H47 design verbatim, H21 correction definitions frozen. |
+| 2026-12-26 | @kirylsol · [#70](https://github.com/kirylsol/dolphins2human/pull/70) | T-70 | [S15](SOURCES.md#s15), [S16](SOURCES.md#s16), [S17](SOURCES.md#s17) · Matched Casoli et al. Fig. 3 call categories to case 1 v3 encounter 2. Separately compared paired female responses in Sørensen Table 5.8.1. No source rows redistributed. |
 | 2026-12-26 | @kirylsol · [#61](https://github.com/kirylsol/dolphins2human/pull/61) | T-61 | [S14](SOURCES.md#s14) · Bouchard et al. (2026), Dataset S1A playback labels, state, earlier social measures, recorded avoidance and checks against S1B definitions. No video, source code or data rows redistributed. |
 | 2026-12-26 | @kirylsol · [#62](https://github.com/kirylsol/dolphins2human/pull/62) | T-62 | [S15](SOURCES.md#s15) · Casoli et al. case 1 v3 workbook and dictionary. Aligned processed male-group sound and female motion within each encounter. No source rows redistributed. |
 | 2026-12-26 | @kirylsol · [#63](https://github.com/kirylsol/dolphins2human/pull/63) | T-63 | [S15](SOURCES.md#s15) · Casoli et al. case 1 v3 workbook and dictionary. Paired male-group sound and female motion with next-interval pointing angle change within encounters. No source rows redistributed. |
@@ -325,3 +326,51 @@ two-second summaries of female motion and male-group sound. The authors
 selected sounds for quality and attribution. Missing acoustic metrics
 cannot establish silence. The table has no individual male IDs, raw
 waveforms or per-call onset times. The lagged forecasts are our analysis.
+
+<a id="s16"></a>
+### S16 · Parameterizing animal sounds and motion with animal-attached tags to study acoustic communication, Figure 3
+
+- **Researchers or stewards:** Marco Casoli, Mark Johnson, Katherine A. McHugh, Randall S. Wells and Peter L. Tyack
+- **Year:** 2022
+- **Link:** https://doi.org/10.1007/s00265-022-03154-0
+- **Version or checksum:** Published PDF, page 11, University of St Andrews copy. SHA-256 8e09e6fe40c7c6232c9749d384e40c41ab08c95740bc2ef2604e2b55bd7cf5fb
+- **Terms:** CC BY 4.0 per article. Figure 3 has no separate credit restriction.
+- **Access:** Public PDF from the University of St Andrews repository. Download outside the checkout.
+- **Cite as:** Casoli M, Johnson M, McHugh KA, Wells RS, Tyack PL (2022). Behavioral Ecology and Sociobiology 76, 59, Fig. 3. https://doi.org/10.1007/s00265-022-03154-0
+- **Record:** [S16-casoli-call-figure.md](sources/S16-casoli-call-figure.md)
+
+[Repository](https://research-repository.st-andrews.ac.uk/handle/10023/25212) ·
+[PDF](https://research-repository.st-andrews.ac.uk/bitstream/10023/25212/1/Casoli_2022_BESS_ParameterizingAnimalSounds_CC.pdf) ·
+[License](https://creativecommons.org/licenses/by/4.0/)
+
+Figure 3 shows the longer of the two encounters in S15. T-70 converts
+the authors' vector marks into approximate time intervals and checks the
+frequency trace against the workbook. The grouping and lagged comparisons
+are our reanalysis. No figure, time series or sound files redistributed.
+
+<a id="s17"></a>
+### S17 · Social Complexity and Communication in Bottlenose Dolphins, Chapter 5 and Table 5.8.1
+
+- **Researchers or stewards:** Pernille Meyer Sørensen, University of Bristol
+- **Year:** 2023
+- **Link:** https://research-information.bris.ac.uk/en/studentTheses/social-complexity-and-communication-in-bottlenose-dolphins/
+- **Version or checksum:** Final redacted PhD thesis, awarded 3 October 2023, portal file 383014073. Appendix 5.8.1, printed page 154, PDF page 172.
+- **Terms:** CC BY-NC-ND 4.0 per PDF cover. Third-party content may carry separate rights. No PDF, images or table rows redistributed.
+- **Access:** Download the public thesis from the University of Bristol Research Portal. Keep the PDF outside this checkout.
+- **Cite as:** Sørensen PM (2023). Social Complexity and Communication in Bottlenose Dolphins. PhD thesis, University of Bristol. Chapter 5, The function of acoustic synchrony in multilevel dolphin alliances.
+- **Record:** [S17-shark-bay-pops.md](sources/S17-shark-bay-pops.md)
+
+[Table 5.8.1](https://research-information.bris.ac.uk/ws/portalfiles/portal/383014073/Final_Copy_2023_10_03_Sorensen_P_M_PhD_Redacted.pdf#page=172) ·
+[License](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+
+The portal can regenerate PDF metadata. For pypdf 7.4.2, the SHA-256
+of the extracted page text after splitting on whitespace, joining with
+single spaces and encoding as UTF-8 is
+`ca0fc3ca2150f0b2f2f13f6a31d1d0ab533ae9abbb823fc229a99c4d96e089e8`.
+
+Sørensen studied wild Indo-Pacific bottlenose dolphins in Shark Bay in
+August 2021. Each playback pair used the same pops from two localized
+adult males with different timing. Drone video supplied the response
+observations. The table reports the first observer's scores for each
+focal individual or group. It gives neither trial dates nor explicit
+playback order. The paired analysis here uses aggregate results only.
