@@ -2422,7 +2422,7 @@ one hydrophone, missing B is not silence.
 
 Next test: frozen corrected IQR exposure on exhaustively
 detected continuous audio with localized callers; H52 rerun
-completes the f0-exposure audit set. Pushed commits: TBD
+completes the f0-exposure audit set. Pushed commits: plan `e2ac410`, script+result `1055cbc`, record entry to follow
 (snapshot-push disclosure placeholder).
 
 ## Archival window coverage
