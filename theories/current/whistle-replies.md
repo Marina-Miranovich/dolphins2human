@@ -2392,7 +2392,7 @@ needs exhaustively detected continuous audio with localized callers.
 
 ## Bout slowdown transfer H61 (2026-12-26)
 
-H61 took H55's bout-slowdown design to S13 DOLPHINFREE common dolphins
+H61 took H55's bout-slowdown design to S14 DOLPHINFREE common dolphins
 (4,637 contours, no type/caller labels, all-whistle bouts). Eligible
 test A 569 in only 3 encounters (2022), primary 389 with 2 bout-ending
 outcomes; adjusted RD -0.0002, CI [-0.0028,+0.0306]. Inconclusive by
@@ -2411,7 +2411,7 @@ asks whether an identified receiver whistles in (0.5, 2] seconds after
 a sender finishes. We isolate that time rule here. We do not apply H49's
 bout, receiver or control criteria.
 
-[Terada et al. (S13)](../../sources/S13-terada-playback.md) played a
+[Terada et al. (S14)](../../sources/S14-terada-playback.md) played a
 separated dolphin's signature whistle to four others. Their initial test
 selected only trial 1. The Q1-1 table gives 73 whistles in 44.83 minutes
 during playback periods versus 19 in 27 minutes after, then 6 versus 1

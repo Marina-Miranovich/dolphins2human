@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""H61: bout slowdown -> bout ending, DOLPHINFREE common dolphins (S13).
+"""H61: bout slowdown -> bout ending, DOLPHINFREE common dolphins (S14).
 Usage: python3 -I experiments/h61_dolphinfree_slowdown.py "$D/DOLPHINFREE"
 """
 import json, os, re, sys, glob

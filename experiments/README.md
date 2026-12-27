@@ -1864,7 +1864,7 @@ only for types with fewer than 30 training whistles.
 ## H61 (T02): bout slowdown transfer to DOLPHINFREE common dolphins
 
 Plan: [h61-dolphinfree-slowdown-plan.md](h61-dolphinfree-slowdown-plan.md).
-Source S13 DOLPHINFREE (Zenodo 10.5281/zenodo.14637674, CC BY 4.0);
+Source S14 DOLPHINFREE (Zenodo 10.5281/zenodo.14637674, CC BY 4.0);
 contours/metadata only extracted by HTTP range from the 39.9 GB zip
 (CRC-verified), audio not downloaded. All-whistle bout analogue of H55
 (no type/caller labels): slowdown ratio terciles fit 2020+2021, 2022
@@ -1883,7 +1883,7 @@ ending analogue is not estimable at this scale/unit. Recount PASS.
 
 ## T02 · Coverage of delayed windows in archived playback data
 
-[Exploratory plan](archival-window-coverage-plan.md) · [S13, Terada et al.](../sources/S13-terada-playback.md) · [Results](../theories/current/whistle-replies.md#archival-window-coverage)
+[Exploratory plan](archival-window-coverage-plan.md) · [S14, Terada et al.](../sources/S14-terada-playback.md) · [Results](../theories/current/whistle-replies.md#archival-window-coverage)
 
 From the repository root, use Python 3.11+ and the three public Q1
 tables. The script checks SHA-256 before reading each file.
