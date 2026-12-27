@@ -2396,7 +2396,7 @@ Question: does H52's inconclusive verdict (initial slope adjusted
 RD +0.0002, CI [−0.0328,+0.0301]) survive H21 tracker correction?
 Design verbatim H52; only f0 preprocessing changes (spike removal,
 octave-lock correction, noise-floor drop, frozen H21 definitions,
-as H59). Pushed commits: TBD (snapshot-push disclosure placeholder).
+as H59). Pushed commits: plan `043248a`, script+result `c528ae8`, record entry to follow (snapshot-pushed; original local commits not in pushed history).
 
 Result: strengthened to failed, not flipped to supported. Raw
 replication exact (eligible 1,786, primary 904, RD +0.0002, CI
