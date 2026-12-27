@@ -2400,7 +2400,7 @@ abstention, and structurally: pooled group whistling ends (<=2 onsets
 in next 120 s) under 1% of the time inside annotated encounters, unlike
 S01 same-type bouts. The analogue needs caller/type separation or
 encounter-ending as outcome, not more contours of this kind.
-Pushed commits: TBD (snapshot-push disclosure placeholder).
+Pushed commits: plan `73c9ac8`, script+result `6f1834c`, record entry to follow (snapshot-pushed; original local commits not in pushed history).
 
 ## Archival window coverage
 
