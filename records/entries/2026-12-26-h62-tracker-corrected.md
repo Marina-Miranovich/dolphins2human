@@ -4,11 +4,13 @@ id: T02
 owner: @Marina-Miranovich
 pr: 67
 question: Does H52's inconclusive initial-slope verdict survive H21 tracker correction (spike removal, octave-lock correction, noise-floor drop)?
-result: Corrected implementation fixed to match H59 (recomputes sf_corr at corrected hz for low-SNR and low-band checks) and pending S01 rerun (unverified; no new empirical claim). Superseded pre-fix run (buggy sf0 noise check, unverified for corrected code): raw replication exact (eligible 1786, primary 904, adjusted RD +0.0002, CI [-0.0328,+0.0301]); corrected eligible 1783, primary 899 (441/458, 56 outcomes), pooled 44/528 vs 45/650, adjusted RD -0.0012, session CI [-0.0356,+0.0297], p=0.9421, arm flips 39/1783 (2.19%), shuffled -0.0052, prior verdict failed.
-verdict: inconclusive
+result: Exploratory rerun after recomputing signal strength at corrected pitch. Adjusted RD −0.0053 (session 95% CI [−0.0406, +0.0259]) vs raw-track +0.0002 and shuffled −0.0295. Among 1,783 eligible whistles, 42 changed arms. Primary analysis included 894 opportunities and 56 outcomes across 69 sessions on 47 days. Supersedes −0.0012 from the incorrect noise check.
+verdict: failed
 sources: S01
-source_use: S01 OpenWhistle classification-unbalanced labels.csv, f0.csv and wav clips read outside repository in the superseded pre-fix run (revision 1026daf811, SHA-256 verified); no audio or data redistributed. Corrected implementation matches H59 and requires rerun on checksum-verified S01 inputs.
+source_use: Mustun et al. OpenWhistle classification-unbalanced rev 1026daf811. Verified labels and pitch-track checksums and used the corresponding WAV clips outside the repository for the original, corrected and shuffled analyses.
 discovery_change: No discovery changed.
-next: Rerun corrected experiments/h62_tracker_corrected.py on checksum-verified S01 classification-unbalanced export to verify corrected and shuffled counts, RD, CI and verdict; then update this record.
+next: Test the frozen rule on independent continuous recordings with localized callers and complete annotation.
 ---
-Pushed commits: plan `043248a`, script+result `c528ae8`, initial record `0a09625` (snapshot-pushed; original local commits not in pushed history, plan-before-scoring order cannot be verified from it). Review fix: `corrected_frames` now recomputes `sf_corr` at the octave-corrected frequency for both `lowsnr` and `lowband` checks (matching H59), `all_maps` aggregates per-frame correction counts, raw replication + plain-loop recount gate stops before the corrected verdict on mismatch, and `tests/test_h62_tracker_corrected.py` adds synthetic regression coverage. Because checksum-verified S01 inputs were unavailable during the review fix, the prior `failed` verdict and corrected/shuffled scores are marked superseded and unverified for the corrected implementation. Reproduction: `python3 -I experiments/h62_tracker_corrected.py "$D/S01/classification-unbalanced"` (~21 min, STFT).
+Pushed commits: plan `043248a`, script+result `c528ae8`, initial record `0a09625` (snapshot-pushed; original local commits not in pushed history, plan-before-scoring order cannot be verified from it).
+
+Reran `python3 -I experiments/h62_tracker_corrected.py "$D/S01/classification-unbalanced"` at `2834281` on 2026-12-28. The raw replication and independent recount passed before the corrected verdict. This reanalysis uses previously scored sessions.

@@ -2401,25 +2401,36 @@ commits: plan `043248a`, script+result `c528ae8`, record entry
 `0a09625` (snapshot-pushed; original local commits not in pushed
 history).
 
-Status: **implementation fixed; S01 rerun pending (no new empirical
-claim).** In the initial PR revision (`59cbfce`), `corrected_frames`
-changed `hz` on octave-locked frames but reused pre-correction
-`sf0` for both `lowsnr` and `lowband` rejection, discarding
-octave-corrected frames whose corrected peak exceeded 6 dB. The
-script now recomputes `sf_corr = peak_at(fb, sw, hz, tidx)` after
-octave correction (matching H59 exactly), enforces the plan's raw
-replication + recount check before emitting a corrected verdict,
-and is covered by `tests/test_h62_tracker_corrected.py`. Because
-checksum-verified S01 inputs were unavailable in the fix
-environment, the corrected and shuffled analyses have not yet been
-rerun; reproduce with:
+### H62 rerun with corrected peak measurements (2026-12-28)
 
-```sh
-python3 -I experiments/h62_tracker_corrected.py "$D/S01/classification-unbalanced"
-```
+**Failed under the original H52 rule.** The adjusted risk difference was
+−0.0053. Its session 95% interval [−0.0406, +0.0259] ends below the
++0.03 target. The day interval was [−0.0382, +0.0234] and the two-sided
+permutation p-value was 0.7497. This exploratory correction reuses the
+same [S01](../../SOURCES.md#s01) recordings.
 
-Superseded pre-fix run (buggy `sf0` noise check; **unverified for
-the corrected implementation**): raw replication exact (eligible
+After octave correction we measured peak strength again at the new pitch
+before filtering weak frames. The uncorrected H52 run reproduced 1,786
+eligible whistles, 904 primary comparisons and +0.0002 [−0.0328, +0.0301].
+The correction retained 1,783 and changed the slope category of 42
+(2.36%). Pooled counts were 43/530 steep and 46/646 flat. The primary
+within-session and type comparison covered 894 opportunities (439 steep,
+455 flat, 56 outcomes) in 120 strata across 69 sessions and 47 days.
+The unadjusted within-stratum difference was +0.0035.
+
+Dropping one day at a time gave −0.0097 to +0.0040. Matching duration,
+signal-to-noise ratio and frequency range gave +0.0432 in just 205
+opportunities. Shuffling pitch frames gave −0.0295 [−0.0588, −0.0036].
+The shuffle did not produce the hypothesized increase, but its negative
+shift argues for caution about measurement effects. The result applies
+to labeled types on a single hydrophone. It cannot rule out a response
+by an identified animal in continuous audio.
+
+[Reproduce the analysis](../../experiments/h62_tracker_corrected.py) ·
+[Regression tests](../../tests/test_h62_tracker_corrected.py)
+
+**Earlier run, superseded.** Using the old peak for the noise check
+gave the following results. The raw replication matched (eligible
 1,786, primary 904, RD +0.0002, CI [−0.0328,+0.0301], recount
 PASS); corrected eligible 1,783, primary 899 (441 exposed/458
 comparison, 56 outcomes, 121 strata, 69 sessions/47 days), pooled
