@@ -1861,6 +1861,26 @@ the comparison is 2 or more reversals against 1 or fewer. This
 departs from H47's plan, which allows the overall-cut fallback
 only for types with fewer than 30 training whistles.
 
+## H64 (T01): S03 Dryad feasibility audit
+
+Plan: [h64-s03-audit-plan.md](h64-s03-audit-plan.md).
+Track: [wild transfer](../theories/current/wild-transfer.md).
+No download, no account: Dryad requires login to download since
+2026-12-11, so S03 (4 files, 8.25 GB, CC0) is infeasible without a
+logged-in user. Paper Table I recomputed: 7,363 Whistle + 1,189
+Overlap boxes + 7,050 synthetic Noise across two aquariums and two
+open-ocean sets; no type/caller/behaviour labels, sampled not
+exhaustive. Useful after download for detector training/validation
+only, not reply tests.
+
+```sh
+python3 -I experiments/h64_s03_audit.py            # audit summary
+python3 -I experiments/h64_s03_audit.py "$D/S03"   # + inventory a download
+```
+
+Ends `plan verdict: infeasible without login; useful after logged-in
+download for detector work only`. Deterministic.
+
 ## T02 · Coverage of delayed windows in archived playback data
 
 [Exploratory plan](archival-window-coverage-plan.md) · [S13, Terada et al.](../sources/S13-terada-playback.md) · [Results](../theories/current/whistle-replies.md#archival-window-coverage)
