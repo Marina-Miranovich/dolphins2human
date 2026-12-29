@@ -1985,3 +1985,36 @@ is needed to repeat the analysis. Expect 5/20 vs 3/13 turns, 19 wins,
 The second checks the normalized text digest of the thesis appendix.
 Expect five female pairs, −4.40 m mean signed difference, three ties
 and 32/32 sign flips as extreme. Neither script writes source data.
+
+## Acoustics and spacing
+
+[T-71 recordings](../theories/current/acoustics-and-spacing.md) ·
+[Plan](acoustics-and-spacing-plan.md) · [Results](../theories/failed/F71-acoustics-and-spacing.md)
+
+Run from the repository root with Python 3.13. The four files are
+[Florida tag and video summaries](../SOURCES.md#s18) and
+[Shark Bay field observations](../SOURCES.md#s19). No manual annotations
+or raw audio are needed. The script verifies the SHA-256 digests and
+checks the joins. It uses the logistic model from T-63.
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/venv"
+P="$D/venv/bin/python"
+"$P" -m pip install numpy==2.2.6 openpyxl==3.1.5
+for f in Data_behaviour.csv Data_echolocation.csv
+do
+  curl -fsSL "https://zenodo.org/records/7545977/files/$f?download=1" -o "$D/$f"
+done
+for f in MOESM2_ESM.csv MOESM3_ESM.csv
+do
+  curl -fsSL "https://pmc-oa-opendata.s3.amazonaws.com/PMC6834747.1/10071_2019_1290_$f" -o "$D/$f"
+done
+"$P" -I experiments/acoustics_and_spacing.py "$D" --details
+"$P" -I -m unittest discover -s tests -p test_acoustics_and_spacing.py
+```
+
+Expect 15/179 events, 0.09434350 baseline vs 0.09659048 with clicks
+(175/200 timing rank). Wild broad changes 53/142, 0.25138975 vs
+0.24877373 with pops (92/200). Omit `--details` to suppress individual
+classification errors. The program always prints fold results.

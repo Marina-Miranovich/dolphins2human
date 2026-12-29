@@ -11,3 +11,4 @@ A well-supported negative result is a real contribution: put it here with an ID 
 | [F28](F28-whistle-order.md) | T02 | Adding direction to recent activity and unordered pair preferences failed the +0.05 bits threshold on 111 next-label predictions. |
 | [F62](F62-two-second-movement.md) | T-62 | Adding male-group sound features to motion did not lower next-bin activity error in either of two encounters of a single female. |
 | [F70](F70-male-call-types.md) | T-70 | Quacks did not predict fewer turns than other identified male sounds in 33 eligible intervals of one encounter. |
+| [F71](F71-acoustics-and-spacing.md) | T-71 | Individual click percentages did not improve next-trial close-swimming predictions on any of eight days in one male pair. |
