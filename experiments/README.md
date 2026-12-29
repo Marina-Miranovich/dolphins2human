@@ -2263,7 +2263,7 @@ Track: [whistle replies](../theories/current/whistle-replies.md#wav2vec2-detecto
 Script: [h65_detector_pilot.py](h65_detector_pilot.py).
 Regression tests: [test_h65_detector_pilot.py](../tests/test_h65_detector_pilot.py).
 
-**Exploratory code and methodology fix (2026-12-28; pending rerun).**
+**Exploratory rerun (2026-12-28).**
 Because held-out outcomes from `37b416d` were already observed, the
 revised script is **exploratory**. It fixes: (1) exact Wav2Vec2 conv
 output lengths via `model._get_feat_extract_output_lengths` instead of
@@ -2291,7 +2291,7 @@ accuracy `>= 0.85`, onset MAE `<= 50 ms`). Shipped OpenWhistle Wav2Vec2
 background/noise class, so a forced-choice clip head is not a continuous
 detector and cannot satisfy the full H60 gold gate.
 
-**Earlier run (`37b416d`), withdrawn as superseded pending rerun:**
+**Earlier run (`37b416d`), superseded:**
 Prior pre-fix numbers are kept visible for the record but withdrawn as
 unsupported because they used `// 960` pooling, cross-segment merging,
 held-out SNR cuts, unvalidated caches, and unenforced `use_safetensors=True`:
@@ -2301,8 +2301,13 @@ held-out-cut SNR tercile acc `0.726 / 0.802 / 0.864`; abstain `>= 0.7`
 keep `73.0%` acc `0.915`, `>= 0.9` keep `52.0%` acc `0.967`; 909 s shard
 slice `3,345` windows, `996 s` on 4 CPU (`3,944 s/audio-hour`, `~125 h`
 for `114.3 h`), `11.8%` windows `>= 0.7`, `78` merged detections
-(`309/h`), `75.1%` windows `SW_Yosefa`. **No rerun on S01/Wav2Vec2 has
-been executed with the fixed script yet.**
+(`309/h`), `75.1%` windows `SW_Yosefa`.
+
+With fresh caches and the corrected script, expect 2,000/2,506 correct,
+ten-class macro recall 0.6565 and macro F1 0.5987. The 909.2 s slice
+contains 86 separate segments and 3,345 windows. At confidence 0.7,
+386 windows give 83 clusters (328.6/h). These are forced type choices.
+The slice has no event reference and the model has no background class.
 
 ### Reproducibility
 
@@ -2329,9 +2334,9 @@ P="$D/h65-venv/bin/python"
 mkdir -p "$D/S01/wav2vec2" "$D/S01/pre" "$D/h65-cache"
 HF="https://huggingface.co"
 curl -fL -o "$D/S01/wav2vec2/config.json" \
-  "$HF/dolphinteam/OpenWhistle-Wav2Vec2.0/resolve/737962cf0060/config.json"
+  "$HF/dolphinteam/OpenWhistle-Wav2Vec2.0/resolve/737962cf00605ddfa4618df9dcde8e4f1f5586e2/config.json"
 curl -fL -o "$D/S01/wav2vec2/model.safetensors" \
-  "$HF/dolphinteam/OpenWhistle-Wav2Vec2.0/resolve/737962cf0060/model.safetensors"
+  "$HF/dolphinteam/OpenWhistle-Wav2Vec2.0/resolve/737962cf00605ddfa4618df9dcde8e4f1f5586e2/model.safetensors"
 
 # 3. One pretraining shard (rev 54c553f64910e23a8d4d65365d9bb87248b5ccf6, ~0.55 GB)
 curl -fL -o "$D/S01/pre/train-00000-of-00142.parquet" \

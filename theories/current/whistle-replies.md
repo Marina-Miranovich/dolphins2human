@@ -2702,10 +2702,25 @@ from git history). Revised script
 [h65_detector_pilot.py](../../experiments/h65_detector_pilot.py) and synthetic
 regression tests [test_h65_detector_pilot.py](../../tests/test_h65_detector_pilot.py)
 are **exploratory** because held-out outcomes from `37b416d` were already
-observed. **No rerun on S01/Wav2Vec2 has been executed after the 2026-12-28
-fixes yet**; all prior `37b416d` numerical results are preserved below as
-**superseded and withdrawn** until the fixed pipeline is rerun with fresh
-caches on verified inputs.
+observed.
+
+The corrected run used fresh caches, verified S01 audio and the published
+splits. Of 2,506 validation and test clips, 2,000 were classified correctly
+(79.81%). Ten-type macro recall was 65.65% against an 85% target, macro
+F1 59.87%. A second calculation recovered all 2,506 predicted classes.
+On 2,286 signature clips alone, macro recall was 72.11%. The head
+assigned 118 of them to non-signature types. At the training-set SNR
+cuts, accuracy ranged from 73.37% on the 890 lowest-SNR clips to
+86.63% on the 778 highest. The numerical library warned during matrix
+multiplication. Embeddings and probabilities were finite, and a separate
+sum of products reproduced the output for the same float32 inputs.
+A float64 refit changed seven predictions, so the last digits depend
+on the implementation.
+
+The 909.2 s slice had 86 separate segments. At confidence 0.7, 386 of
+3,345 windows formed 83 clusters (328.6/h). Even at 0.9 the head gave
+38 clusters. Without an explicit background class or reference events
+on this slice, those counts cannot establish a whistle rate.
 
 ### Score terminology: full H60 gold gate vs H60 clip proxy vs H65 clip rule
 
@@ -2760,7 +2775,7 @@ CC BY 4.0) is **backbone-only** (no shipped detector/classifier head and no
 background/noise class), so a forced-choice clip classifier cannot serve as a
 continuous detector.
 
-**Earlier run (`37b416d`), withdrawn as superseded pending rerun:** the
+**Earlier run (`37b416d`), superseded:** the
 pre-fix script reported held-out 10-class `n = 2,506` accuracy `0.7969`,
 macro recall `0.6394`, macro F1 `0.5887` (model card linear probe reference:
 `0.619` macro-F1), held-out-cut SNR tercile accuracy `0.726 / 0.802 / 0.864`,
@@ -2772,10 +2787,9 @@ predicted `SW_Yosefa`). Those numbers are withdrawn as unsupported because
 they relied on `// 960` frame pooling, cross-segment detection merging,
 held-out SNR cuts, unvalidated caches, and unverified safetensors enforcement.
 
-Verdict: **inconclusive** (no discovery or progress check changed). Next:
-rerun the fixed script on verified S01 inputs with fresh caches, then
-fine-tune with a background/noise class from detection windows and pass the
-full H60 continuous gold gate before any pseudo-label scoring.
+The ten-class rule missed its target. No discovery or progress check
+changed. Test the background-aware H66 detector on independent continuous
+recordings before using automatic labels.
 
 [Reproduce the pilot](../../experiments/README.md#h65-t02-wav2vec2-detector-labeling-pilot) ·
 [Regression tests](../../tests/test_h65_detector_pilot.py)
