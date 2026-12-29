@@ -1865,21 +1865,28 @@ only for types with fewer than 30 training whistles.
 
 Plan: [h61-dolphinfree-slowdown-plan.md](h61-dolphinfree-slowdown-plan.md).
 Source [S21](../sources/S21-dolphinfree.md) DOLPHINFREE (Zenodo 10.5281/zenodo.14637674, CC BY 4.0);
-contours/metadata only extracted by HTTP range from the 39.9 GB zip
-(CRC-verified), audio not downloaded. All-whistle bout analogue of H55
+contours/metadata only extracted by bounded HTTP range from the 39.9 GB zip
+(CRC-32 verified), audio not downloaded. All-whistle bout analogue of H55
 (no type/caller labels): slowdown ratio terciles fit 2020+2021, 2022
-scored once, outcome <=2 further onsets in 120 s.
+scored once, outcome <=2 further onsets in 120 s with full continuous
+annotation across `(offset, offset + 120]`.
 
 ```sh
+python3 -I -m unittest tests/test_h61_dolphinfree_slowdown.py
 python3 -I experiments/h61_dolphinfree_slowdown.py "$D/DOLPHINFREE"
 ```
 
-275 files, 4,637 contours, 64 encounters; eligible train 3,340
-(14 encounters), test 569 (3 encounters); primary 389, outcomes 2.
-Adjusted RD -0.0002, encounter CI [-0.0028,+0.0306], permutation
-p=1.0000: inconclusive by abstention. Group whistling almost never
-ends within an encounter (pooled ending rate <1%), so the H55 bout-
-ending analogue is not estimable at this scale/unit. Recount PASS.
+Corrected recount (2026-12-28 continuous-coverage fix): 275 files, 4,637
+contours, 64 encounters; eligible train 3,141 (14 encounters, 10 outcomes;
+199 rows dropped in 2020 encounter 13 including 3 false bout-ending outcomes
+across unannotated gaps), test 569 (3 contiguous encounters); primary 384,
+outcomes 2. Adjusted RD +0.0000, encounter CI [-0.0028,+0.0311], permutation
+p=1.0000: inconclusive by abstention. Prior pre-fix run (`6f1834c`, buggy
+gap check): eligible train 3,340 (13 outcomes), test 569, primary 389,
+outcomes 2, adjusted RD -0.0002, CI [-0.0028,+0.0306], p=1.0000. Group
+whistling almost never ends within an encounter (pooled ending rate <1%),
+so the H55 bout-ending analogue is not estimable at this scale/unit.
+Deterministic across two runs; recount PASS.
 
 ## H64 (T01): S03 Dryad feasibility audit
 

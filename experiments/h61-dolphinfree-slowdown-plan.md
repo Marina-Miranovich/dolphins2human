@@ -64,3 +64,26 @@ python3 -I experiments/h61_dolphinfree_slowdown.py "$D/DOLPHINFREE"
 ```
 
 Ends `plan verdict: supported|failed|inconclusive`.
+
+## Post-review corrections (2026-12-28)
+
+The original preregistered plan above (commit `73c9ac8`) is preserved with
+two disclosed post-review fixes:
+
+1. **Source ID reassignment.** Originally labeled `S13` (`73c9ac8`) and
+   temporarily `S14` (`6335e56`); reassigned to `S21` after merging `main`
+   because `S13` belongs to Terada et al. and `S14` belongs to Bouchard et
+   al. Shark Bay.
+2. **Continuous outcome-window coverage.** The original eligibility check
+   (`offset + 120 <= cov_end` and no file-start gap `> 120 s` inside
+   `(offset, offset + 120]`) allowed an unannotated minute inside an
+   outcome window (for example, one-minute files at `0 s` and `120 s` with
+   candidate `offset = 20.1 s`, or a `180 s` gap whose next start exceeds
+   `offset + 120`) to pass as silence. `experiments/h61_dolphinfree_slowdown.py`
+   now merges per-file annotated spans `[start, start + 60]` into maximal
+   continuous intervals and requires `[offset, offset + 120]` to lie wholly
+   within one continuous span, verified by synthetic regression tests in
+   `tests/test_h61_dolphinfree_slowdown.py`. On S21, this removes 199
+   training rows in 2020 encounter 13 (`2020-07-13T06:41:00`, including 3
+   false bout-ending outcomes); all 2022 test encounters are contiguous.
+   Both prior and corrected scores are kept in the record and theory entry.
