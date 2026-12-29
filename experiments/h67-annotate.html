@@ -1,0 +1,90 @@
+<!doctype html><meta charset="utf-8"><title>H67 gold annotation (blind)</title>
+<style>body{font-family:system-ui;margin:16px}canvas{width:100%;height:320px;background:#111;cursor:crosshair}
+button,select,input{margin:2px;padding:6px}.mark{border:1px solid #ccc;padding:4px;margin:2px}
+#blind{color:#a00;font-weight:bold}</style>
+<h2>H67 gold annotation</h2>
+<p id="blind">BLIND MODE: detector proposals are not loaded or shown.</p>
+<label>Annotator <input id="who" placeholder="name/id"></label>
+<label>Manifest <input type="file" id="manfile" accept=".json"></label>
+<button id="loadman">Load manifest.json from server</button>
+<select id="seg"></select><span id="meta"></span><br>
+<audio id="au" controls style="width:100%"></audio>
+<canvas id="spec" width="1400" height="320"></canvas>
+<p>Drag on spectrogram to mark onset→offset. Then choose type:
+<select id="type"></select>
+<label><input type="checkbox" id="unc"> uncertain</label>
+<label>stratum <select id="stratum"><option>mid</option><option>overlap</option>
+<option>quiet</option></select></label>
+<button id="add">Add mark</button>
+<button id="playmark">Play last mark</button></p>
+<div id="marks"></div>
+<button id="expj">Export JSON</button><button id="expc">Export CSV</button>
+<h3>Adjudication diff (after both blind exports)</h3>
+<label>A <input type="file" id="fa"></label><label>B <input type="file" id="fb"></label>
+<button id="diff">Compare</button><pre id="diffout"></pre>
+<script>
+const TYPES=['NSW_1','NSW_2','NSW_3','SW_Dana','SW_Luna','SW_Nana','SW_Neo',
+ 'SW_Nikita','SW_Shy','SW_Yosefa','unknown'];
+type.innerHTML=TYPES.map(t=>`<option>${t}</option>`).join('');
+let man=null,marks=[],drag=null,pending=null;
+function setMan(m){man=m;seg.innerHTML=m.segments.map((s,i)=>
+ `<option value="${i}">${s.id} ${s.duration}s</option>`).join('');showSeg();}
+loadman.onclick=async()=>setMan(await (await fetch('manifest.json')).json());
+manfile.onchange=async e=>setMan(JSON.parse(await e.target.files[0].text()));
+seg.onchange=showSeg;
+function cur(){return man.segments[+seg.value];}
+async function showSeg(){const s=cur();meta.textContent=
+ ` ${s.id} year/hydrophone hidden in blind mode, ${s.duration}s`;
+ au.src=s.wav;drawSpec(s);}
+async function drawSpec(s){const c=spec.getContext('2d');c.fillStyle='#111';
+ c.fillRect(0,0,spec.width,spec.height);
+ try{const r=await fetch(s.spec.replace('.spec.npz','.spec.json'));
+  if(r.ok){const d=await r.json(),img=c.createImageData(d.w,d.h);
+   for(let i=0;i<d.w*d.h;i++){const v=d.px[i];img.data.set([v,v*0.7,255-v,255],i*4);}
+   const t=document.createElement('canvas');t.width=d.w;t.height=d.h;
+   t.getContext('2d').putImageData(img,0,0);
+   c.drawImage(t,0,0,spec.width,spec.height);}}catch(e){}
+ drawMarks();}
+function x2t(x){const r=spec.getBoundingClientRect();
+ return (x-r.left)/r.width*cur().duration;}
+spec.onmousedown=e=>drag=x2t(e.clientX);
+spec.onmouseup=e=>{const t=x2t(e.clientX);
+ pending={onset:Math.min(drag,t),offset:Math.max(drag,t)};drawMarks();};
+function drawMarks(){const c=spec.getContext('2d'),s=cur();
+ c.strokeStyle='#ff0';c.lineWidth=2;
+ const box=(a,b,col)=>{c.strokeStyle=col;c.strokeRect(
+   a/s.duration*spec.width,0,(b-a)/s.duration*spec.width,spec.height);};
+ marks.filter(m=>m.segment===s.id).forEach(m=>box(m.onset,m.offset,'#0f0'));
+ if(pending)box(pending.onset,pending.offset,'#ff0');}
+add.onclick=()=>{if(!pending)return alert('drag a mark first');
+ marks.push({segment:cur().id,onset:+pending.onset.toFixed(3),
+  offset:+pending.offset.toFixed(3),type:type.value,
+  uncertain:unc.checked,stratum:stratum.value,annotator:who.value});
+ pending=null;render();};
+playmark.onclick=()=>{const m=marks[marks.length-1];if(!m)return;
+ au.currentTime=m.onset;au.play();
+ setTimeout(()=>au.pause(),(m.offset-m.onset)*1000);};
+function render(){marksEl=document.getElementById('marks');
+ marksEl.innerHTML=marks.map((m,i)=>`<div class="mark">${i} ${m.segment}
+ ${m.onset}-${m.offset}s ${m.type}${m.uncertain?' ?':''} ${m.stratum}
+ <button onclick="marks.splice(${i},1);render();drawMarks()">delete</button></div>`).join('');
+ drawMarks();}
+function dl(name,text){const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([text]));a.download=name;a.click();}
+expj.onclick=()=>dl(`gold-${who.value||'anon'}.json`,JSON.stringify(marks,null,1));
+expc.onclick=()=>dl(`gold-${who.value||'anon'}.csv`,
+ 'segment,onset,offset,type,uncertain,stratum,annotator\n'+marks.map(m=>
+ [m.segment,m.onset,m.offset,m.type,m.uncertain,m.stratum,m.annotator].join(',')).join('\n'));
+diff.onclick=async()=>{const A=JSON.parse(await fa.files[0].text()),
+ B=JSON.parse(await fb.files[0].text());let out=[];
+ const used=new Set();
+ for(const a of A){let best=-1,bd=9;
+  B.forEach((b,i)=>{const d=Math.abs(a.onset-b.onset);
+   if(a.segment===b.segment&&d<bd){bd=d;best=i;}});
+  if(best<0||bd>0.25)out.push('A only '+JSON.stringify(a));
+  else{used.add(best);const b=B[best];
+   if(a.type!==b.type||Math.abs(a.offset-b.offset)>0.25)
+    out.push(`disagree A ${JSON.stringify(a)} B ${JSON.stringify(b)}`);}}
+ B.forEach((b,i)=>{if(!used.has(i))out.push('B only '+JSON.stringify(b));});
+ diffout.textContent=out.length?out.join('\n'):'no disagreements';};
+</script>
