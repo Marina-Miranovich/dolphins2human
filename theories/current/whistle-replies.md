@@ -2693,6 +2693,107 @@ receiver presence/caller assignment per event, and ask S01 stewards
 whether multi-hydrophone recordings with animal positions exist.
 Pushed commits: plan `f9ff769`, script+result `582df3e`, record entry `2d2384d` (snapshot-pushed).
 
+## Wav2Vec2 detector pilot (H65, 2026-12-26; code and methodology fix 2026-12-28)
+
+Plan: [h65-detector-pilot-plan.md](../../experiments/h65-detector-pilot-plan.md)
+(pushed `b7263c4`; original script+result `37b416d`, initial record `d5e9a67`;
+snapshot-pushed so original local plan-before-scoring order cannot be verified
+from git history). Revised script
+[h65_detector_pilot.py](../../experiments/h65_detector_pilot.py) and synthetic
+regression tests [test_h65_detector_pilot.py](../../tests/test_h65_detector_pilot.py)
+are **exploratory** because held-out outcomes from `37b416d` were already
+observed.
+
+The corrected run used fresh caches, verified S01 audio and the published
+splits. Of 2,506 validation and test clips, 2,000 were classified correctly
+(79.81%). Ten-type macro recall was 65.65% against an 85% target, macro
+F1 59.87%. A second calculation recovered all 2,506 predicted classes.
+On 2,286 signature clips alone, macro recall was 72.11%. The head
+assigned 118 of them to non-signature types. At the training-set SNR
+cuts, accuracy ranged from 73.37% on the 890 lowest-SNR clips to
+86.63% on the 778 highest. The numerical library warned during matrix
+multiplication. Embeddings and probabilities were finite, and a separate
+sum of products reproduced the output for the same float32 inputs.
+A float64 refit changed seven predictions, so the last digits depend
+on the implementation.
+
+The 909.2 s slice had 86 separate segments. At confidence 0.7, 386 of
+3,345 windows formed 83 clusters (328.6/h). Even at 0.9 the head gave
+38 clusters. Without an explicit background class or reference events
+on this slice, those counts cannot establish a whistle rate.
+
+### Score terminology: full H60 gold gate vs H60 clip proxy vs H65 clip rule
+
+The original H65 write-up conflated three distinct criteria:
+
+1. **Full H60 continuous gold gate (untested here):** requires `>= 2 h` of
+   manually annotated continuous stretches (overlap-dense + quiet, two blind
+   annotators) with event recall `>= 0.90` overall (`>= 0.80` overlap),
+   precision `>= 0.90`, **type accuracy `>= 0.85` on matched signature
+   events**, and onset MAE `<= 50 ms`. Pre-cut expert clips cannot pass or
+   substitute for this continuous gate.
+2. **H60 bounded clip-level proxy:** evaluates the **7 `SW_*` signature
+   classes only** (`n = 2,286` validation+test clips) against **macro recall
+   `>= 0.70`** with **abstention `<= 30%`** (threshold fit on train only).
+3. **H65's frozen clip-level rule:** evaluates **all 10 classes** (`7 SW_*` +
+   `3 NSW_*`, `n = 2,506` held-out clips) against **10-class macro recall
+   `>= 0.85`**. The revised script reports all three clearly and never treats
+   a clip-level score as satisfying the continuous H60 gold gate.
+
+### Code and methodology fixes (2026-12-28)
+
+- **Exact conv frame counts:** replaced `mask.sum(1) // 960` with
+  `model._get_feat_extract_output_lengths` (validating `1 <= fl <= out.shape[1]`
+  and rejecting inputs shorter than the conv receptive field), preventing
+  padded tail frames from contaminating mean-pooled clip and window embeddings.
+- **Segment-bounded detection merging:** sliding windows now carry
+  `(segment_id, window_idx)` and detections never merge across discontinuous
+  pretraining audio segment boundaries.
+- **Safetensors-only model loading & no-pickle cache policy:** model loading
+  validates `config.json` and safetensors binary headers, forbids pickle /
+  non-safetensors weight files (`.bin`, `.pt`, `.pth`, `.pkl`, `.pickle`,
+  `.ckpt`, `.joblib`, `.dill`, `.h5`, `.msgpack`), and enforces
+  `use_safetensors=True, local_files_only=True, trust_remote_code=False`.
+  `.npz` caches are inspected in pure Python before loading (`allow_pickle=False`,
+  no object dtypes), keyed by schema version, pooling method, model fingerprint,
+  and input/shard fingerprints, and unsafe or stale/legacy caches are
+  automatically invalidated (unlinked). Cached runs explicitly flag that fresh
+  CPU embedding timing was not measured.
+- **Leakage-free metrics & independent recount:** verifies `labels.csv`
+  SHA-256 (`55fd5fe3...`), fits SNR terciles strictly on the training split
+  (counting missing SNR explicitly), reports 7-class `SW_*` signature-only
+  accuracy/macro recall/macro F1 (plus `SW_* -> NSW_*` leaks), reports
+  selective and overall macro recall under abstention, and runs an independent
+  plain-loop recount. All fixes are covered by stdlib regression tests in
+  [test_h65_detector_pilot.py](../../tests/test_h65_detector_pilot.py).
+
+### Structural finding and withdrawn prior scores (`37b416d`, superseded)
+
+What remains structurally established from the model card and config is that
+shipped `dolphinteam/OpenWhistle-Wav2Vec2.0` (`737962cf0060`, safetensors,
+CC BY 4.0) is **backbone-only** (no shipped detector/classifier head and no
+background/noise class), so a forced-choice clip classifier cannot serve as a
+continuous detector.
+
+**Earlier run (`37b416d`), superseded:** the
+pre-fix script reported held-out 10-class `n = 2,506` accuracy `0.7969`,
+macro recall `0.6394`, macro F1 `0.5887` (model card linear probe reference:
+`0.619` macro-F1), held-out-cut SNR tercile accuracy `0.726 / 0.802 / 0.864`,
+confidence abstention `>= 0.7` keeping `73.0%` at acc `0.915` and `>= 0.9`
+keeping `52.0%` at acc `0.967`, and a 909 s sliding-window slice (`3,345`
+windows, `996 s` on 4 CPU = `3,944 s/audio-hour` / `~125 CPU-h` for `114.3 h`,
+`11.8%` windows `>= 0.7`, `78` merged detections = `309/h`, `75.1%` windows
+predicted `SW_Yosefa`). Those numbers are withdrawn as unsupported because
+they relied on `// 960` frame pooling, cross-segment detection merging,
+held-out SNR cuts, unvalidated caches, and unverified safetensors enforcement.
+
+The ten-class rule missed its target. No discovery or progress check
+changed. Test the background-aware H66 detector on independent continuous
+recordings before using automatic labels.
+
+[Reproduce the pilot](../../experiments/README.md#h65-t02-wav2vec2-detector-labeling-pilot) ·
+[Regression tests](../../tests/test_h65_detector_pilot.py)
+
 ## Wav2Vec2 fine-tune with background (H66, 2026-12-27)
 
 Top-4-layer fine-tune (layers 8–11 + 11-class head incl. background,
