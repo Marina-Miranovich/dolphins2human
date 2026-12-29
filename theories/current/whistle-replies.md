@@ -2695,15 +2695,62 @@ Pushed commits: plan `f9ff769`, script+result `582df3e`, record entry `2d2384d` 
 
 ## Wav2Vec2 fine-tune with background (H66, 2026-12-27)
 
-Top-4-layer fine-tune + background class: window detector passes
-H60 targets on curated detection windows (recall 0.970, precision
-0.994, n=1,680), but type macro recall 0.643 (0.653 after rare-class
-oversampling) stays far below 0.85, dragged by rare types with
-19-57 train examples; signature-only macro 0.733. On continuous
-shard audio only 18-19% of windows are background and detections
-run 147-174/h with Yosefa/Nana-dominated type shares, so curated
-precision does not establish continuous precision. Verdict
-inconclusive. Next: H60 continuous gold annotation (>=2 h,
-overlap/quiet strata) to measure real recall/precision and type
-accuracy in situ before any pseudo-label scoring; type target may
-need rare-type data or a signature-only gate definition.
+Top-4-layer fine-tune (layers 8–11 + 11-class head incl. background,
+`seed=0`, trained on S01 `classification-unbalanced` train clips +
+`detection-finetuning` train windows).
+
+**Pilot results (original `b924889` run; prior scores kept visible,
+affected metrics marked superseded pending independent rerun after
+2026-12-28 code fixes; no rerun fabricated here):**
+- *Curated 0.5 s window pilot* (`detection-finetuning` val+test,
+  `n=1,680`, thr `0.5`): recall `0.9702`, precision `0.9939`, noise FPR
+  `0.0060` (`top4over` exploratory: `0.9738` / `0.9915`). This passes
+  the curated-window pilot check, **not** H60's frozen continuous-audio
+  event gates (`>=2 h` manually annotated gold stretches, event recall
+  `>=0.90` overall / `>=0.80` overlap-dense, event precision `>=0.90`,
+  onset MAE `<=50 ms`).
+- *Isolated-clip 10-class type pilot* (`classification-unbalanced`
+  val+test, `n=2,506`): 10-class macro recall `0.6430` (acc `0.8216`;
+  exploratory `top4over` macro recall `0.6532`, acc `0.8284`), far below
+  the `0.85` pilot target, dragged by rare types with 19–57 train
+  examples that are also absent from `det_train` (`NSW_2 0/8`,
+  `SW_Shy 0.417`, `NSW_3 0.429`); 7-class signature-only isolated-clip
+  macro recall was `0.733`. Note that 10-class isolated-clip macro
+  recall is distinct from H60's frozen matched continuous
+  signature-event type accuracy gate (`>=0.85`).
+- *Superseded original metrics pending rerun:* Held-out SNR tercile
+  accuracies (`0.761/0.824/0.880`) used held-out-fit SNR cutoffs (fixed
+  to train-fit cuts), and continuous 909 s shard consolidated detections
+  (`147–174 det/h`) allowed merging positive starts `<=1.0 s` across
+  independent recording segment boundaries (fixed to within-segment
+  consolidation only). Even before recounting segment-bounded events,
+  only `18–19%` of shard windows were predicted as background with
+  Yosefa/Nana-dominated type shares, confirming that curated-window
+  precision does not establish continuous precision.
+
+**Audit & assumptions (2026-12-28):** The original `top4` (`seed=0`)
+training model, training set, and recipe are preserved unchanged for
+independent reproduction and external validation. Code fixes add
+segment-bounded detection consolidation, cache schema v2 SHA-256
+fingerprinting/invalidation, fail-closed rejection of pickle payloads
+and non-safetensors weights, train-fit SNR terciles, separate
+`validation`/`test` reporting, and split-leakage guards. Remaining
+disclosed limits: OpenWhistle splits separate recording sessions rather
+than days; if detection parquets omit session IDs, cross-subset
+same-session cropped-window overlap between `det_train` and held-out
+clips cannot be verified from parquet metadata alone; `OpenWhistle-Wav2Vec2.0`
+was self-supervised pretrained on `OpenWhistle-Pretraining` (including
+2019–2020 segments and the shard slice); and `top4over` is exploratory on
+already-seen held-out data. Verdict **inconclusive**; no progress check
+changed.
+
+**Next:** Independently reproduce `top4` with the hardened script and
+external validation; run H60 continuous gold annotation (`>=2 h`,
+overlap/quiet strata) to measure in-situ event recall, precision, onset
+MAE, and matched signature-event accuracy before any pseudo-label
+scoring.
+
+[Plan](../../experiments/h66-finetune-background-plan.md) ·
+[Script](../../experiments/h66_finetune_background.py) ·
+[Regression tests](../../tests/test_h66_finetune_background.py) ·
+[Reproduction commands](../../experiments/README.md#h66-t02-fine-tune-wav2vec2-with-background-class)

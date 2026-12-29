@@ -2259,29 +2259,74 @@ Ends `plan verdict: proposal (design ready, test not yet runnable)`.
 ## H66 (T02): fine-tune Wav2Vec2 with background class
 
 Plan: [h66-finetune-background-plan.md](h66-finetune-background-plan.md).
-Partial fine-tune (layers 8-11 + 11-class head incl. background, via
-cached layer-8 hidden states, exact vs full forward) on classification
-train clips (5,848) + detection train windows (3,920; 1,960 noise),
-3 epochs CPU. Held-out type (n=2,506): acc 0.8216, macro recall
-0.6430, macro F1 0.6179 (H65 frozen: 0.7969/0.6394/0.5887); rare types
-drag macro (NSW_2 recall 0/8, SW_Shy 0.417, NSW_3 0.429; signature-only
-macro 0.733). SNR tercile acc 0.761/0.824/0.880; abstain >=0.9 keeps
-61.3% at acc 0.962. Window detector (detection val+test, n=1,680,
-threshold 0.5): recall 0.9702, precision 0.9939, noise FPR 0.0060 —
-passes H60 window targets. Type target 0.85 missed: inconclusive.
-Rare-class oversampling iteration (continue 2 epochs): acc 0.8284,
-macro recall 0.6532, window recall 0.9738/precision 0.9915; still
-inconclusive. Continuous 909 s shard slice: background fraction only
-18-19% of windows, merged detections 147-174/h (H65 forced-choice
-309/h), type shares still Yosefa/Nana-dominated — curated-window
-precision does not yet transfer to continuous audio; H60 gold gate
-(>=2 h continuous annotation) remains required. Runtime ~4,287
-s/audio-hour CPU (~136 h for 114.3 h). Eval reruns identical.
-No pseudo-label hypothesis scoring.
+Track: [whistle replies](../theories/current/whistle-replies.md#wav2vec2-fine-tune-with-background-h66-2026-12-27).
+Regression tests: [test_h66_finetune_background.py](../tests/test_h66_finetune_background.py).
+
+Partial fine-tune (layers 8–11 + 11-class head incl. background, via
+cached layer-8 hidden states, exact for stable-LN encoders) on S01
+classification train clips (5,848) + detection-finetuning train windows
+(3,920; 1,960 noise, 1,960 whistles across 7 source types), 3 epochs
+CPU, `seed=0`. Runtime dependencies (keep environment, data, and weights
+outside the repository): Python 3.11+ with `numpy`, `pandas`, `scipy`,
+`scikit-learn`, `soundfile`, `pyarrow`, `torch`, `transformers>=4.53`
+(providing `transformers.masking_utils.create_bidirectional_mask`), and
+`safetensors`. The synthetic regression tests use the Python standard
+library only (with optional NumPy tests when installed).
 
 ```sh
+python3 -I -m unittest discover -s tests -p test_h66_finetune_background.py -v
 H66_MODEL=... H66_CLIPS=... H66_DET_DIR=... H66_SHARD=... H66_CACHE=... \
   python3 -I experiments/h66_finetune_background.py extract
 H66_MODEL=... H66_CLIPS=... H66_DET_DIR=... H66_SHARD=... H66_CACHE=... \
   python3 -I experiments/h66_finetune_background.py train
 ```
+
+**Pilot checks vs H60 event gates:** H66 scores two pilot checks —
+isolated-clip **10-class macro recall** (`>=0.85` across 7 signature +
+3 non-signature types, `n=2,506`) and **curated 0.5 s balanced-window
+detection** (`recall >=0.90`, `precision >=0.90`, `n=1,680`, threshold
+`0.5`). Both are distinct from H60's frozen continuous-audio event gates
+(`>=2 h` manually annotated gold stretches, event recall `>=0.90`
+overall and `>=0.80` overlap-dense, event precision `>=0.90`, matched
+signature-event type accuracy `>=0.85`, onset MAE `<=50 ms`). Passing
+curated 0.5 s windows does not satisfy H60's continuous event gates.
+
+**Original `b924889` run (scores kept visible; affected metrics marked
+superseded pending independent rerun after 2026-12-28 fixes — no rerun
+fabricated here):**
+- Primary `top4` (`seed=0`, training model/set/recipe preserved):
+  isolated-clip held-out type (`n=2,506`) acc `0.8216`, 10-class macro
+  recall `0.6430`, macro F1 `0.6179`, 7-class signature-only macro
+  `0.733` (rare types absent from `det_train` drag 10-class macro:
+  `NSW_2 0/8`, `SW_Shy 0.417`, `NSW_3 0.429`; abstain `>=0.9` keeps
+  `61.3%` at acc `0.962`); curated 0.5 s detection windows (`val+test`,
+  `n=1,680`, thr `0.5`) recall `0.9702`, precision `0.9939`, noise FPR
+  `0.0060` — passes curated-window pilot only, misses 10-class macro
+  recall pilot target (`0.85`), verdict **inconclusive**.
+- Exploratory `top4over` (post-hoc rare-class oversampling, +2 epochs
+  after inspecting `top4` held-out results): acc `0.8284`, 10-class
+  macro recall `0.6532`, curated-window recall `0.9738` / precision
+  `0.9915`; still **inconclusive**.
+- **Superseded pending rerun:** (1) Held-out SNR tercile accuracies
+  `0.761/0.824/0.880` from `b924889` used held-out-fit SNR cutoffs
+  (now fixed to train-fit cutoffs with explicit missing-SNR reporting).
+  (2) Continuous 909 s shard slice consolidated detections `147–174/h`
+  from `b924889` allowed merging positive starts `<=1.0 s` across
+  independent recording segment boundaries (now fixed to consolidate
+  only within each segment). Background window fraction on the shard
+  slice was only `18–19%` with Yosefa/Nana-dominated shares, confirming
+  that curated-window precision does not establish continuous precision;
+  CPU runtime was ~`4,287 s/audio-hour` (~`136 h` for `114.3 h`).
+
+**2026-12-28 code audit & safety hardening:** Enforced within-segment
+consolidation (`1.0 s` window, `0.25 s` hop, `<=1.0 s` start spacing),
+cache schema v2 SHA-256 fingerprinting and stale-cache invalidation,
+fail-closed rejection of pickle payloads and non-safetensors weights,
+train-fit SNR terciles, separate `validation`/`test` breakdowns,
+stable-LN encoder check, and split-leakage audits (hard guards on
+train/held-out session/file/SHA-256 overlap in `cls` and exact audio
+bytes in `det`; explicit reporting of shared days, unverified
+cross-subset `det_train` vs `cls` held-out session overlap when
+detection parquets omit session IDs, and `OpenWhistle-Wav2Vec2.0`
+pretraining exposure on `OpenWhistle-Pretraining`). No pseudo-label
+hypothesis scoring.
