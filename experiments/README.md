@@ -1973,3 +1973,68 @@ Expect 7/24 and 36/103 turns. Equal-encounter Brier scores for motion
 and full models are 0.22239241 and 0.23400698 (+5.22% error), with
 117/1,560 alignments as good or better. Verdict **inconclusive**.
 Omit `--details` to suppress the list of individual classification errors.
+
+## Male call types
+
+[T-70](../theories/current/male-call-types.md) ·
+[Plan](male-call-types-plan.md) · [Turn results](../theories/failed/F70-male-call-types.md)
+
+Run with Python 3.13. Keep both papers and the workbook outside the checkout.
+See [S15](../SOURCES.md#s15), [S16](../SOURCES.md#s16) and
+[S17](../SOURCES.md#s17) for attribution, terms and input versions.
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/venv"
+P="$D/venv/bin/python"
+"$P" -m pip install numpy==2.2.6 openpyxl==3.1.5 pypdf==7.4.2
+curl -fsSL https://ndownloader.figshare.com/files/26488034 -o "$D/case1.xlsx"
+curl -fsSL 'https://research-repository.st-andrews.ac.uk/bitstream/10023/25212/1/Casoli_2022_BESS_ParameterizingAnimalSounds_CC.pdf' -o "$D/article.pdf"
+curl -fsSL 'https://research-information.bris.ac.uk/ws/portalfiles/portal/383014073/Final_Copy_2023_10_03_Sorensen_P_M_PhD_Redacted.pdf' -o "$D/thesis.pdf"
+"$P" -I experiments/male_call_types.py "$D/article.pdf" "$D/case1.xlsx" --details
+"$P" -I experiments/pop_timing.py "$D/thesis.pdf"
+"$P" -I -m unittest discover -s tests -p test_male_call_types.py
+"$P" -I -m unittest discover -s tests -p test_pop_timing.py
+```
+
+The first script checks both file digests and the plotted frequency
+trace before using Figure 3. The row positions and tick coordinates
+were identified manually once for this PDF. No manual transcription
+is needed to repeat the analysis. Expect 5/20 vs 3/13 turns, 19 wins,
+28 losses, 103 ties and 67/103 circular alignments as good or better.
+The second checks the normalized text digest of the thesis appendix.
+Expect five female pairs, −4.40 m mean signed difference, three ties
+and 32/32 sign flips as extreme. Neither script writes source data.
+
+## Acoustics and spacing
+
+[T-71 recordings](../theories/current/acoustics-and-spacing.md) ·
+[Plan](acoustics-and-spacing-plan.md) · [Results](../theories/failed/F71-acoustics-and-spacing.md)
+
+Run from the repository root with Python 3.13. The four files are
+[Florida tag and video summaries](../SOURCES.md#s18) and
+[Shark Bay field observations](../SOURCES.md#s19). No manual annotations
+or raw audio are needed. The script verifies the SHA-256 digests and
+checks the joins. It uses the logistic model from T-63.
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/venv"
+P="$D/venv/bin/python"
+"$P" -m pip install numpy==2.2.6 openpyxl==3.1.5
+for f in Data_behaviour.csv Data_echolocation.csv
+do
+  curl -fsSL "https://zenodo.org/records/7545977/files/$f?download=1" -o "$D/$f"
+done
+for f in MOESM2_ESM.csv MOESM3_ESM.csv
+do
+  curl -fsSL "https://pmc-oa-opendata.s3.amazonaws.com/PMC6834747.1/10071_2019_1290_$f" -o "$D/$f"
+done
+"$P" -I experiments/acoustics_and_spacing.py "$D" --details
+"$P" -I -m unittest discover -s tests -p test_acoustics_and_spacing.py
+```
+
+Expect 15/179 events, 0.09434350 baseline vs 0.09659048 with clicks
+(175/200 timing rank). Wild broad changes 53/142, 0.25138975 vs
+0.24877373 with pops (92/200). Omit `--details` to suppress individual
+classification errors. The program always prints fold results.
