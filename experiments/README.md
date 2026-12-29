@@ -1879,18 +1879,22 @@ python3 -I experiments/h63_tracker_corrected.py "$D/S01/classification-unbalance
 python3 -I -m unittest discover -s tests -p test_h63_tracker_corrected.py -v
 ```
 
-**Rerun pending on corrected code (no new empirical claim).**
-The peak-strength recomputation bug (`sf0` reused after octave
-correction instead of recomputing `sf_corr` as in H59) was fixed
-and covered by `tests/test_h63_tracker_corrected.py`, raw
-replication gating was enforced before reading the corrected
-verdict, and quantile rounding was synced with current H53.
-Checksum-verified S01 inputs were not available in the fix
-environment, so the corrected implementation has not yet been
-rerun on S01.
+**Exploratory rerun on 2026-12-28** using `f357ada` with Python 3.11,
+NumPy 2.2.6, pandas 2.3.3 and SciPy 1.16.1. Both input checksums,
+the raw replication and the independent recount passed. Expect
+876 primary opportunities and 65 outcomes over 64 sessions and 46 days.
+Adjusted risk difference +0.0249, session 95% CI [+0.0003, +0.0497],
+shuffled +0.0161. The script ends with `plan verdict: inconclusive`.
 
-**Superseded pre-fix scores (buggy `sf0` noise check; unverified
-for the corrected implementation):** raw replication exact
+Across 7,347 clips, 2,544 of 553,388 frames received octave
+corrections. The noise filter flagged 1,243 frames, including
+47 that had received an octave correction. Frame counts can overlap.
+NumPy reported matrix multiplication warnings on macOS. Replacing those
+products with explicit `numpy.einsum` contractions in a separate check
+gave the same primary estimate and interval at the reported precision.
+
+**Earlier run, superseded.** The noise filter used the original peak
+strength after changing the pitch. The raw replication matched
 (eligible 1,786, primary 886, RD +0.0221, CI [−0.0024,+0.0462],
 recount PASS); corrected eligible 1,783 (639/577/567, 142
 outcomes), primary 876 (420/456, 65 outcomes, 63 sessions), pooled
