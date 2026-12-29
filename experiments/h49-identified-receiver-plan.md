@@ -84,7 +84,9 @@ excluding 0. The bar is deliberately below the assumed true effect:
 powering for estimate ≥ +0.05 at a true +0.05 succeeds only ~55% of the
 time at any size, so the earlier draft's 80% figure was power for
 significance alone, not for its own success rule (maintainer review,
-2026-12-26). Power in §6 is for the joint success rule.
+2026-12-26). Power in §6 simulates only the reduced-form primary effect
+rule (estimate ≥ +0.03 AND 95% CI excludes 0), omitting the adjustment
+model, control-window matching, and the gated §4 controls.
 
 Baseline model (fitted on development sessions only, frozen): receiver's
 own whistle rate in session, time since receiver's last whistle, receiver
@@ -93,40 +95,58 @@ sender–receiver distance band, and context/activity code if available.
 Primary estimand: adjusted risk difference (response minus control),
 clustered by session and sender–receiver pair.
 
-Verdict rules (frozen): **supported** if adjusted RD ≥ +0.03, 95% CI
-(session+pair cluster bootstrap) excludes 0, time-shift and placebo
-controls pass (§4), and detection targets were met. Role-swap is
-reported, not gated: a genuine two-way exchange makes both directions
-positive, and a near-zero gate would fail it; under no effect the old
-|RD| < 0.02 gate also false-misses ~18% at headline size (simulated).
-**Failed** if RD ≤ 0 with CI upper bound < +0.03 under the same
-conditions. Otherwise **inconclusive**. This PR's own verdict is
-**proposal**: design ready, test not yet runnable. Any threshold change after seeing
-test outcomes relabels the work exploratory.
+Verdict rules (frozen): **supported** if all of the following hold:
+(a) detection targets (§1) are met; (b) primary-window adjusted RD
+≥ +0.03 and its 95% CI (session+pair cluster bootstrap) excludes 0;
+and (c) all gated §4 controls pass — mandatory pre-window control
+`(onset−2.0 s, onset−0.5 s]` has adjusted RD strictly below the
+primary-window adjusted RD (`pre-window RD < primary RD`), circular
+time-shift passes (observed RD > 97.5th percentile of 999 shifts),
+placebo window `(5, 10] s` passes, and pair/session heterogeneity
+passes (all leave-one-pair-out and leave-one-session-out RDs remain
+positive). Role-swap is reported, not gated: a genuine two-way
+exchange makes both directions positive, and a near-zero gate would
+fail it; under no effect the old |RD| < 0.02 gate also false-misses
+~18% at headline size (simulated). **Failed** if detection targets
+(§1) are met and primary-window adjusted RD ≤ 0 with 95% CI upper
+bound < +0.03. Otherwise **inconclusive** (including when the primary
+RD passes but any gated §4 control fails). This PR's own verdict is
+**proposal**: design ready, test not yet runnable. Any threshold
+change after seeing test outcomes relabels the work exploratory.
 
 ## 4. Controls preserving rates and bout structure
 
-1. **Matched control windows:** for each event, control windows for the
-   same receiver in the same session, ≥60 s from any eligible sender
-   call, matched on session phase (±10 min) and prior-60 s group rate
-   (nearest neighbour, frozen caliper); response scored identically.
-2. **Direction reversal (reported, not gated):** swap sender/receiver
+1. **Matched control windows (primary baseline):** for each event,
+   control windows for the same receiver in the same session, ≥60 s from
+   any eligible sender call, matched on session phase (±10 min) and
+   prior-60 s group rate (nearest neighbour, frozen caliper); response
+   scored identically.
+2. **Pre-window control (gated, mandatory for supported):** score
+   receiver whistle onset in `(onset−2.0 s, onset−0.5 s]` relative to
+   sender onset with the identical matched-control and adjustment
+   pipeline. For a **supported** verdict (§3), the pre-window adjusted
+   RD must be strictly below the primary-window adjusted RD
+   (`pre-window RD < primary RD`); otherwise the test cannot be
+   supported. Report pre-window RD and its 95% CI alongside the primary
+   window.
+3. **Direction reversal (reported, not gated):** swap sender/receiver
    roles and rerun the identical pipeline; report the swapped RD and
-   the asymmetry (primary − swapped). Both directions positive is
-   evidence of two-way exchange, not a failure. The gated time control
-   is the pre-window (onset−2.0 s, onset−0.5 s], which must be near
-   zero / below the primary window.
-3. **Circular time-shift:** shift the receiver's whole whistle train
-   within the session by a random offset in ±[30, 300] s (wrap-around),
-   preserving receiver rate, bout structure and inter-onset intervals;
-   999 shifts, frozen seed; sender events fixed. Observed RD must exceed
-   the 97.5th percentile of shift RDs for support.
-4. **Placebo windows:** (5, 10] s post-offset scored identically;
-   elevation there comparable to the primary window counts against a
-   reply interpretation (shared activity).
-5. **Pair/session heterogeneity:** leave-one-pair-out and
+   the asymmetry (`primary − swapped`). Both directions positive is
+   evidence of two-way exchange, not a failure.
+4. **Circular time-shift (gated):** shift the receiver's whole whistle
+   train within the session by a random offset in ±[30, 300] s
+   (wrap-around), preserving receiver rate, bout structure and
+   inter-onset intervals; 999 shifts, frozen seed; sender events fixed.
+   Observed RD must exceed the 97.5th percentile of shift RDs for
+   support (§3).
+5. **Placebo windows (gated):** `(5, 10] s` post-offset scored
+   identically; elevation there comparable to the primary window counts
+   against a reply interpretation (shared activity) and withholds
+   support (§3).
+6. **Pair/session heterogeneity (gated):** leave-one-pair-out and
    leave-one-session-out RD ranges reported; no single pair/session may
-   be solely responsible for a supported verdict (sign must hold).
+   be solely responsible for a supported verdict (all leave-one-pair-out
+   and leave-one-session-out RDs must remain positive, §3).
 
 ## 5. Holdout discipline
 
@@ -147,19 +167,23 @@ results, and counterexamples (pairs/sessions with negative RD).
 `experiments/h49_power_analysis.py` simulates a **reduced form** of this
 design — binary paired response/control windows, baseline rate, +RD
 effect, random intercepts for session and sender–receiver pair (latent
-ICC), session-cluster-robust SE. It omits the adjustment model,
-control-window matching and the control checks, and session/pair
-intercepts largely cancel in paired response-minus-control differences,
-so clustering barely moves the required size; treat sizes as lower
-bounds pending pilot data. Power is for the joint success rule
-(estimate ≥ +0.03 AND CI excludes 0). Grid: baseline 0.05/0.08/0.12,
+ICC), session-cluster-robust SE. It evaluates **only the primary effect
+rule** (estimate ≥ +0.03 AND 95% CI excludes 0) and **omits** the
+adjustment model, control-window matching, and all gated §4 control
+checks (pre-window `pre-window RD < primary RD`, circular time-shift,
+placebo window, and leave-one-out heterogeneity). Session/pair
+intercepts also largely cancel in paired response-minus-control
+differences, so clustering barely moves the required size. Because the
+full protocol additionally requires all gated §4 controls and detection
+targets to pass, treat these reduced-form sample sizes as lower bounds
+pending pilot data. Grid: baseline 0.05/0.08/0.12,
 true effect 0.03/0.05/0.08 (0.03 rows are inestimable: success ≤ ~50%
 when true effect equals the bar), ICC 0.02/0.05/0.10, events/session
 20/40. Headline (baseline 0.08, true effect +0.05, ICC 0.05,
-20 events/session): **80% success-rule power at 35 sessions / 700
-eligible sender events; 90% at 45 sessions / 900 events** (1000-rep
-recheck at 35: 0.878). Role-swap null false-miss of the old gate at
-35 sessions: 0.178. Recruitment stops only
+20 events/session): **80% reduced-form primary-rule power at 35
+sessions / 700 eligible sender events; 90% at 45 sessions / 900
+events** (1000-rep recheck at 35: 0.878). Role-swap null false-miss of
+the old gate at 35 sessions: 0.178. Recruitment stops only
 at the preregistered eligible-event count from this table; interim
 outcome peeking is prohibited (attrition counts only).
 
