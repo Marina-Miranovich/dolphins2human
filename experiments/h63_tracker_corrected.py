@@ -356,14 +356,21 @@ def corrected_frames(wav,tt,hz,shuffle=False,rng=None,white=None):
     harm=(hz/2>=F_LO)&np.isfinite(shalf)&(shalf>=6.0)&np.where(np.isfinite(sf0),shalf>=sf0+3.0,True)
     sub=(2*hz<=F_HI)&(hz>=F_LO)&np.isfinite(sdbl)&(sdbl>=6.0)&np.isfinite(sf0)&(sdbl>=sf0+3.0)
     hz=np.where(harm,hz/2,hz); hz=np.where(sub&~harm,hz*2,hz)
+    # Noise-floor step runs after octave correction, so measure peak
+    # strength at the corrected frequency, not the original sf0.
+    sf_corr=peak_at(fb,sw,hz,tidx)
     besthi=sw[fb>5500][:,tidx].max(axis=0)
-    lowsnr=(~np.isfinite(sf0))|(sf0<6.0)
-    lowband=(hz<=5000)&(besthi>=8.0)&np.where(np.isfinite(sf0),besthi>=sf0+3.0,True)
+    lowsnr=(~np.isfinite(sf_corr))|(sf_corr<6.0)
+    lowband=(hz<=5000)&(besthi>=8.0)&np.where(np.isfinite(sf_corr),besthi>=sf_corr+3.0,True)
     noise=lowsnr|lowband; keep&=~noise
+    octave=harm|(sub&~harm)
+    stats={"frames":len(hz),"spike":int(sp.sum()),"harm2x":int(harm.sum()),
+           "sub05x":int((sub&~harm).sum()),"octave":int(octave.sum()),
+           "noise":int(noise.sum()),"noise_octave":int((noise&octave).sum())}
     if not shuffle:
         CORR_STATS["clips"]+=1; CORR_STATS["frames"]+=len(hz); CORR_STATS["spike"]+=int(sp.sum())
         CORR_STATS["harm2x"]+=int(harm.sum()); CORR_STATS["sub05x"]+=int(sub.sum()); CORR_STATS["noise"]+=int(noise.sum())
-    return tt[keep],hz[keep]
+    return tt[keep],hz[keep],stats
 
 
 # ---------------------------------------------------------------------------
@@ -517,8 +524,11 @@ def assign_arms(elig: pd.DataFrame, col: str = "iqr",
     train = elig[elig["split"] == "train"]
     qs = {"within_type_tercile": (1/3, 2/3), "overall_tercile": (1/3, 2/3),
           "median": (0.5, 0.5), "quartile": (0.25, 0.75)}[mode]
-    overall = (float(train[col].quantile(qs[0])),
-               float(train[col].quantile(qs[1])))
+    # round cuts to 9 decimals: float quantile interpolation can put a
+    # training whistle exactly on a cut, making arm assignment version-
+    # dependent (maintainer review PR #51, as in h53_pitch_stability.py)
+    overall = (round(float(train[col].quantile(qs[0])), 9),
+               round(float(train[col].quantile(qs[1])), 9))
     cuts, fallback = {}, []
     for t in SIG_TYPES:
         sub = train[train["a_type"] == t][col]
@@ -527,7 +537,7 @@ def assign_arms(elig: pd.DataFrame, col: str = "iqr",
             if mode != "overall_tercile":
                 fallback.append(t)
             continue
-        lo, hi = float(sub.quantile(qs[0])), float(sub.quantile(qs[1]))
+        lo, hi = round(float(sub.quantile(qs[0])), 9), round(float(sub.quantile(qs[1])), 9)
         if mode != "median" and not lo < hi:
             cuts[t] = overall
             fallback.append(t)
@@ -718,7 +728,8 @@ def _clip_feats(task):
     white=whitened(Path(wav))
     for mode in ("corrected","shuffled"):
         rng=np.random.default_rng(SEED+index) if mode=="shuffled" else None
-        t2,h2=corrected_frames(Path(wav),tt,hz,shuffle=(mode=="shuffled"),rng=rng,white=white)
+        t2,h2,stats=corrected_frames(Path(wav),tt,hz,shuffle=(mode=="shuffled"),rng=rng,white=white)
+        if mode=="corrected": out["corr_stats"]=stats
         if len(t2)>=5:
             st2=causal_clean_20ms(t2,h2)
             if st2 is not None: out[mode]=_feats_from_st(st2)
@@ -737,10 +748,37 @@ def all_maps(f0,keys,export_dir,file_map):
     print(f"correction clips {len(tasks)}")
     with Pool(4) as pool: results=pool.map(_clip_feats,tasks,chunksize=16)
     maps={"raw":{},"corrected":{},"shuffled":{}}
+    tot={}
     for key,out in results:
+        for k,v in out.get("corr_stats",{}).items(): tot[k]=tot.get(k,0)+v
         for mode in maps:
             if mode in out: maps[mode][key]=out[mode]
+    print(f"correction frames {tot.get('frames',0)} spike {tot.get('spike',0)} "
+          f"octave-corrected {tot.get('octave',0)} (2x {tot.get('harm2x',0)}, 0.5x {tot.get('sub05x',0)}) "
+          f"noise-dropped {tot.get('noise',0)} of which octave-corrected {tot.get('noise_octave',0)}")
     return maps
+
+RAW_H53_PUBLISHED = {
+    "eligible": 1786,
+    "primary": 886,
+    "adj": 0.0221,
+    "ci_lo": -0.0024,
+    "ci_hi": 0.0462,
+}
+
+def raw_replication_ok(held_n: int, primary_n: int, adj_rd: float, ci,
+                       recount_ok: bool = True, tol: float = 1e-4) -> bool:
+    return (
+        bool(recount_ok)
+        and held_n == RAW_H53_PUBLISHED["eligible"]
+        and primary_n == RAW_H53_PUBLISHED["primary"]
+        and math.isfinite(adj_rd)
+        and math.isfinite(ci[0])
+        and math.isfinite(ci[1])
+        and abs(adj_rd - RAW_H53_PUBLISHED["adj"]) <= tol
+        and abs(ci[0] - RAW_H53_PUBLISHED["ci_lo"]) <= tol
+        and abs(ci[1] - RAW_H53_PUBLISHED["ci_hi"]) <= tol
+    )
 
 def pipeline_primary(opp,iqr_col,extent_col):
     o=opp.copy(); o["iqr"]=o[iqr_col]; o["extent"]=o[extent_col]
@@ -782,7 +820,7 @@ def main() -> int:
     feats = maps["corrected"]
     for variant in ["extent","extent_90_10","extent_raw","iqr"]:
         opp[variant] = [feats.get((str(r.split),int(r.index)),{}).get(variant,math.nan) for r in opp.itertuples()]
-    print(f"corrected contours for {len(feats)} clips; correction stats {CORR_STATS}")
+    print(f"corrected contours for {len(feats)} clips")
     for mode,suffix in [("raw","_rawpipe"),("shuffled","_shuf")]:
         feats = maps[mode]
         opp["iqr"+suffix] = [feats.get((str(r.split),int(r.index)),{}).get("iqr",math.nan) for r in opp.itertuples()]
@@ -797,6 +835,29 @@ def main() -> int:
         print(f"f0 conf>={conf_th}: contours for {len(feats)} clips")
     opp["duration_sq"] = opp["duration"] ** 2
     opp["snr_sq"] = opp["snr_db"] ** 2
+
+    # Plan control 1: verify raw H53 replication and plain-loop recount
+    # before reading corrected results or verdict.
+    print("\n== Raw replication (H53 published: eligible 1786, primary 886, RD +0.0221 CI [-0.0024,+0.0462]) ==")
+    elig_raw, held_raw, hp_raw, res_raw, ci_raw = pipeline_primary(opp,"iqr_rawpipe","extent_rawpipe")
+    print(f"raw eligible held-out {len(held_raw)} primary {res_raw['sn']} exposed {res_raw['sn1']} comparison {res_raw['sn0']} outcomes {res_raw['soutcomes']}")
+    print(f"raw adjusted RD {fmt(res_raw['adj'])} session CI [{fmt(ci_raw[0])}, {fmt(ci_raw[1])}] raw RD {fmt(res_raw['raw'])}")
+    print("\n== Independent plain-loop recount ==")
+    rec = plain_recount(labels_path, f0_path)
+    print(f"eligible {rec['eligible']}, stable {rec['exposed']}, middle {rec['dose1']}, "
+          f"comparison {rec['comparison']}, outcomes {rec['outcomes']}, "
+          f"strata {rec['strata']}, raw RD {fmt(rec['raw_rd'], 6)}")
+    ok = (rec["eligible"] == len(held_raw) and rec["exposed"] == int(held_raw["exposed"].sum())
+          and rec["dose1"] == int(held_raw["dose1"].sum())
+          and rec["comparison"] == int(held_raw["comparison"].sum())
+          and rec["outcomes"] == int(held_raw["y"].sum())
+          and rec["strata"] == res_raw["strata"]
+          and abs(rec["raw_rd"] - res_raw["raw"]) < 1e-9)
+    print(f"raw recount {'PASS' if ok else 'FAIL'}")
+    if not raw_replication_ok(len(held_raw), res_raw["sn"], res_raw["adj"], ci_raw, recount_ok=ok):
+        print("RAW REPLICATION MISMATCH: stopping before corrected verdict", file=sys.stderr)
+        return 3
+
     elig = eligible(opp)
     cuts, fallback = assign_arms(elig)
     print("\n== Pitch-stability IQR tercile cuts (train only, within type, semitones) ==")
@@ -864,10 +925,6 @@ def main() -> int:
                or primary["sn0"] < 100 or primary["soutcomes"] < 20)
     print(f"abstention rule triggered: {abstain}")
 
-    print("\n== Raw replication (H53 published: eligible 1786, primary 886, RD +0.0221 CI [-0.0024,+0.0462]) ==")
-    elig_raw, held_raw, hp_raw, res_raw, ci_raw = pipeline_primary(opp,"iqr_rawpipe","extent_rawpipe")
-    print(f"raw eligible held-out {len(held_raw)} primary {res_raw['sn']} exposed {res_raw['sn1']} comparison {res_raw['sn0']} outcomes {res_raw['soutcomes']}")
-    print(f"raw adjusted RD {fmt(res_raw['adj'])} session CI [{fmt(ci_raw[0])}, {fmt(ci_raw[1])}] raw RD {fmt(res_raw['raw'])}")
     print("\n== Arm flips under correction (held-out, own train cuts) ==")
     def arm_label(df): return np.where(df["exposed"],"exposed",np.where(df["comparison"],"comparison","middle"))
     m=held[["split","index"]].copy(); m["arm_corr"]=arm_label(held)
@@ -1115,9 +1172,9 @@ def main() -> int:
     print(f"primary + baseline without FM extent (exploratory): adjusted RD {fmt(res_noext['adj'])} "
           f"(raw {fmt(res_noext['raw'])})")
     # extent/duration/SNR-tercile matching: session x type x extent x dur x snr terciles
-    ext_cuts = train["extent"].quantile([1/3, 2/3]).to_numpy(float)
-    dur_cuts = train["duration"].quantile([1/3, 2/3]).to_numpy(float)
-    snr_cuts = train["snr_db"].quantile([1/3, 2/3]).to_numpy(float)
+    ext_cuts = np.round(train["extent"].quantile([1/3, 2/3]).to_numpy(float), 9)
+    dur_cuts = np.round(train["duration"].quantile([1/3, 2/3]).to_numpy(float), 9)
+    snr_cuts = np.round(train["snr_db"].quantile([1/3, 2/3]).to_numpy(float), 9)
     tmp = held_primary.copy()
     tmp["session"] = (tmp["session"] + "|e" + np.digitize(tmp["extent"], ext_cuts).astype(str)
                       + "|d" + np.digitize(tmp["duration"], dur_cuts).astype(str)
@@ -1182,20 +1239,6 @@ def main() -> int:
         print(f"planted RD {delta:+.2f}: mean estimate {fmt(float(estimates.mean()))}, "
               f"SD {estimates.std():.4f}, share >= +0.03 {np.mean(estimates >= 0.03):.3f}, "
               f"share > 0 {np.mean(estimates > 0):.3f}")
-
-    # independent recount
-    print("\n== Independent plain-loop recount ==")
-    rec = plain_recount(labels_path, f0_path)
-    print(f"eligible {rec['eligible']}, stable {rec['exposed']}, middle {rec['dose1']}, "
-          f"comparison {rec['comparison']}, outcomes {rec['outcomes']}, "
-          f"strata {rec['strata']}, raw RD {fmt(rec['raw_rd'], 6)}")
-    ok = (rec["eligible"] == len(held_raw) and rec["exposed"] == int(held_raw["exposed"].sum())
-          and rec["dose1"] == int(held_raw["dose1"].sum())
-          and rec["comparison"] == int(held_raw["comparison"].sum())
-          and rec["outcomes"] == int(held_raw["y"].sum())
-          and rec["strata"] == res_raw["strata"]
-          and abs(rec["raw_rd"] - res_raw["raw"]) < 1e-9)
-    print(f"raw recount {'PASS' if ok else 'FAIL'}")
 
     # verdict
     robust = (

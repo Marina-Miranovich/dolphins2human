@@ -2396,34 +2396,55 @@ H59 flagged H52/H53 for tracker-corrected reruns. H63 reruns
 H53 (pitch-stable IQR tercile vs variable, beyond FM extent;
 inconclusive, RD +0.0221, CI [−0.0024,+0.0462]) verbatim with
 H21/H59 frozen f0 correction (spike removal, octave-lock /2
-and ×2, noise-floor drop), IQR/FM extent recomputed, cuts
-refit on corrected train. Raw replication exact (eligible
-1,786, primary 886, RD +0.0221, recount PASS). Corrected
-eligible 1,783, primary 876 (420/456, 65 outcomes, 63
-sessions); pooled 46/639=7.20% vs 53/567=9.35%; raw RD
-−0.0062; adjusted RD +0.0250, session CI [+0.0001,+0.0498],
-day CI [+0.0009,+0.0495], p=0.1685/0.0824. Verdict
-inconclusive, unchanged: estimate rises slightly and CI
-barely clears zero, but RD stays below the +0.03 bar and the
-robustness bundle fails — dose middle ≈ variable
-(+0.0041/−0.0188/−0.0185), same-type +0.0638 exceeds cross
-(cross-minus-same −0.0388), FM/duration/SNR-matched −0.0089,
-no-FM-extent baseline +0.0084, equal-session +0.0045,
-exclude Nana/Yosefa −0.0022, identity −0.1173 bits. Arm flips
-86/1,783=4.82% (above 2% insensitivity floor); shuffled-track
-RD +0.0048, so correction manufactures no support. Favouring:
-placebo +0.0058, pre −0.0228, any-label probes negative,
-both splits positive, LOO all positive, clean-turn +0.0319.
+and ×2, noise-floor drop at the corrected frequency `sf_corr`),
+IQR/FM extent recomputed, cuts refit on corrected train.
 
-Strongest limitation: positive adjusted estimate remains
-model-dependent (raw/pooled reversed, matched negative);
-correction rule imperfect on harmonics/overlaps; types on
-one hydrophone, missing B is not silence.
+Status: **implementation fixed; S01 rerun pending (no new empirical
+claim).** In the initial PR revision (`1ab10cc`), `corrected_frames`
+changed `hz` on octave-locked frames but reused pre-correction
+`sf0` for both `lowsnr` and `lowband` rejection, discarding
+octave-corrected frames whose corrected peak exceeded 6 dB. The
+script now recomputes `sf_corr = peak_at(fb, sw, hz, tidx)` after
+octave correction (matching H59 exactly), syncs H53's 9-decimal
+quantile rounding, enforces the plan's raw replication + recount
+check before emitting a corrected verdict, and is covered by
+`tests/test_h63_tracker_corrected.py`. Because checksum-verified
+S01 inputs were unavailable in the fix environment, the corrected
+and shuffled analyses have not yet been rerun; reproduce with:
 
-Next test: frozen corrected IQR exposure on exhaustively
-detected continuous audio with localized callers; H52 rerun
-completes the f0-exposure audit set. Pushed commits: plan `e2ac410`, script+result `1055cbc`, record entry to follow
-(snapshot-push disclosure placeholder).
+```sh
+python3 -I experiments/h63_tracker_corrected.py "$D/S01/classification-unbalanced"
+```
+
+Superseded pre-fix run (buggy `sf0` noise check; **unverified for
+the corrected implementation**): raw replication exact (eligible
+1,786, primary 886, RD +0.0221, recount PASS); corrected eligible
+1,783, primary 876 (420/456, 65 outcomes, 63 sessions); pooled
+46/639=7.20% vs 53/567=9.35%; raw RD −0.0062; adjusted RD +0.0250,
+session CI [+0.0001,+0.0498], day CI [+0.0009,+0.0495],
+p=0.1685/0.0824 (prior verdict `inconclusive`: below +0.03 bar,
+robustness bundle failed — dose middle ≈ variable
++0.0041/−0.0188/−0.0185, same-type +0.0638, cross-minus-same
+−0.0388, FM/duration/SNR-matched −0.0089, no-FM-extent baseline
++0.0084, equal-session +0.0045, exclude Nana/Yosefa −0.0022,
+identity −0.1173 bits; favouring: placebo +0.0058, pre −0.0228,
+any-label probes negative, both splits positive, LOO all positive,
+clean-turn +0.0319); arm flips 86/1,783=4.82%; shuffled-track RD
++0.0048.
+
+Strongest limitation: positive adjusted estimate in the superseded
+run was model-dependent (raw/pooled reversed, matched negative) and
+remains unverified under the corrected implementation; correction
+rule imperfect on harmonics/overlaps; types on one hydrophone,
+missing B is not silence.
+
+Next test: rerun corrected `experiments/h63_tracker_corrected.py`
+on checksum-verified S01 inputs to verify counts, shuffled control
+and verdict, then test frozen corrected IQR exposure on
+exhaustively detected continuous audio with localized callers.
+Pushed commits: plan `e2ac410`, script+result `1055cbc`, record
+entry `6e8c9de` (snapshot-pushed; original local commits not in
+pushed history).
 
 ## Archival window coverage
 
@@ -2488,3 +2509,51 @@ for the two windows. Keep reciprocal exchanges as a separate analysis.
 
 [Plan](../../experiments/archival-window-coverage-plan.md) ·
 [Reproduction commands](../../experiments/README.md#t02--coverage-of-delayed-windows-in-archived-playback-data)
+
+## Identified-receiver response design (H49, 2026-12-24)
+
+H6–H48 test timing among signature *types* on one hydrophone; none
+identifies a sender or a receiver animal. H49 preregisters the test
+that could: continuous recordings capturing overlaps, detector
+validated on manually checked overlap and quiet portions
+(recall ≥0.90 overall, ≥0.80 overlapping; precision ≥0.90; caller
+accuracy ≥0.90), whistles localized to identified callers, one
+eligible sender call and the nearest verifiably-present receiver
+defined before test data are examined, response = receiver onset in
+`(offset+0.5, offset+2.0] s`, uncertain-identity/merged-contour/copy
+events flagged and excluded from the primary count. Directional
+prediction: true adjusted response RD `+0.05`, supported bar primary
+adjusted RD `≥ +0.03` with 95% CI excluding 0, beyond the receiver's
+own rate/bout state and shared group activity. Gated controls required
+for **supported** preserve rates and bout structure: matched control
+windows, mandatory pre-window control `(onset−2.0, onset−0.5] s` with
+strict `pre-window RD < primary RD`, 999 circular within-session
+time-shifts of the receiver train (`> 97.5th` pct), a `(5, 10] s`
+placebo window, and positive leave-one-pair-out and
+leave-one-session-out RDs; role-swap is reported, not gated, so two-way
+exchange cannot fail support. Whole sessions are held out of
+development and scored once; missed detections and ambiguous/missing
+events are reported by reason.
+
+Power was recalculated by **reduced-form** simulation
+(`experiments/h49_power_analysis.py`: session+pair random intercepts
+that mostly cancel in paired differences, session-cluster-robust SE)
+for the **primary effect rule only** (`estimate ≥ +0.03` AND 95% CI
+excludes 0) at true effect `+0.05`: baseline `0.08`, ICC `0.05`, 20
+events/session gives 80% reduced-form power at 35 sessions / 700
+eligible sender events (90%: 45 / 900). Because the simulation omits
+the adjustment model, control-window matching, and all gated §4
+controls (pre-window, circular time-shift, placebo, heterogeneity),
+these sample sizes are lower bounds for the full gated protocol.
+
+Feasibility audit (S01–S12): no ledgered source currently permits the
+test. S01 OpenWhistle is mono, types not animals (Dana/Shy are not
+emitters); S02/S03/S05/S08/S12 lack individual ID; S06/S07 bring no
+open identified recordings; S04 Sarasota has known individuals but is
+by-request and per-event receiver presence/localization is unverified.
+Verdict: **proposal — design ready, test not yet runnable**; no
+biological result is claimed and no REPLY check passes. Next step:
+request S04 access with this protocol, asking specifically about
+receiver presence/caller assignment per event, and ask S01 stewards
+whether multi-hydrophone recordings with animal positions exist.
+Pushed commits: plan `f9ff769`, script+result `582df3e`, record entry `2d2384d` (snapshot-pushed).
