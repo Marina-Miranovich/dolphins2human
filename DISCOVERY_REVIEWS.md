@@ -64,11 +64,13 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-24 | [#43](https://github.com/kirylsol/dolphins2human/pull/43) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-24 | [#44](https://github.com/kirylsol/dolphins2human/pull/44) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-24 | [#45](https://github.com/kirylsol/dolphins2human/pull/45) | @Marina-Miranovich | T02 | No discovery changed. |
+| 2026-12-24 | [#46](https://github.com/kirylsol/dolphins2human/pull/46) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-25 | [#48](https://github.com/kirylsol/dolphins2human/pull/48) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-25 | [#49](https://github.com/kirylsol/dolphins2human/pull/49) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-25 | [#50](https://github.com/kirylsol/dolphins2human/pull/50) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-25 | [#51](https://github.com/kirylsol/dolphins2human/pull/51) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-25 | [#52](https://github.com/kirylsol/dolphins2human/pull/52) | @Marina-Miranovich | T02 | No discovery changed. |
+| 2026-12-26 | [#71](https://github.com/kirylsol/dolphins2human/pull/71) | @kirylsol | T-71 | No discovery changed. The two-tag forecast missed and the wild comparison was inconclusive. |
 | 2026-12-26 | [#59](https://github.com/kirylsol/dolphins2human/pull/59) | @kirylsol | T02 | No discovery changed. Reproduced a published overlap count and measured time-window coverage only. |
 | 2026-12-26 | [#53](https://github.com/kirylsol/dolphins2human/pull/53) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-26 | [#54](https://github.com/kirylsol/dolphins2human/pull/54) | @Marina-Miranovich | T01 | No discovery changed. |
@@ -76,6 +78,8 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-26 | [#56](https://github.com/kirylsol/dolphins2human/pull/56) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-26 | [#57](https://github.com/kirylsol/dolphins2human/pull/57) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-26 | [#67](https://github.com/kirylsol/dolphins2human/pull/67) | @Marina-Miranovich | T02 | No discovery changed. |
+| 2026-12-26 | [#69](https://github.com/kirylsol/dolphins2human/pull/69) | @Marina-Miranovich | T01 | No discovery changed. |
+| 2026-12-26 | [#70](https://github.com/kirylsol/dolphins2human/pull/70) | @kirylsol | T-70 | No discovery changed. One forecast missed on a reused encounter. Five paired timing comparisons cannot establish an effect. |
 | 2026-12-26 | [#61](https://github.com/kirylsol/dolphins2human/pull/61) | @kirylsol | T-61 | No discovery changed. Exploratory playback reanalysis with known male identity and potentially retrospective state labels. |
 | 2026-12-26 | [#62](https://github.com/kirylsol/dolphins2human/pull/62) | @kirylsol | T-62 | No discovery changed. This exploratory failure applies to a specific forecast on one animal and day. |
 | 2026-12-26 | [#63](https://github.com/kirylsol/dolphins2human/pull/63) | @kirylsol | T-63 | No discovery changed. Mixed exploratory result on one female and one day. |

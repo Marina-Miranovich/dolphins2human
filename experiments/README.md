@@ -1870,25 +1870,57 @@ Needs numpy/pandas/scipy, `labels.csv` + `f0.csv` + wav clips
 H52 design verbatim; only f0 preprocessing changes, frozen from
 H21 as in H59: remove isolated spikes, octave-lock frames corrected
 (2x divided by 2, 0.5x multiplied by 2, whitened-STFT rule),
-noise-floor-lock frames dropped, before H15 contour/initial slope.
-Raw replication, arm-flip share and shuffled-track control included.
-Runtime ~21 min (STFT per clip, 4 processes).
+noise-floor-lock frames dropped at the corrected frequency (`sf_corr`
+recomputed for both low-SNR and low-band checks, matching H59),
+before H15 contour/initial slope. Raw replication and plain-loop
+recount are checked before the corrected verdict; arm-flip share
+and shuffled-track control are included. Runtime ~21 min (STFT per
+clip, 4 processes).
 
 ```sh
 python3 -I experiments/h62_tracker_corrected.py "$D/S01/classification-unbalanced"
+python3 -I -m unittest discover -s tests -p test_h62_tracker_corrected.py -v
 ```
 
-Raw replication exact: eligible 1,786, primary 904, adjusted RD
-+0.0002, CI [−0.0328,+0.0301] (H52 inconclusive). Corrected:
-eligible 1,783, primary 899 (441/458, 56 outcomes, 69 sessions),
-pooled 44/528=8.33% vs 45/650=6.92%, adjusted RD −0.0012, session
-CI [−0.0356,+0.0297], p=0.9421: failed by H52's own rule (RD ≤ 0,
-CI upper < +0.03). Arm flips 39/1783 (2.19%). Shuffled-track
-control −0.0052, CI [−0.0352,+0.0225], not supported. Audit: H52
-inconclusive verdict strengthened to failed under correction, not
-flipped to supported; estimate stays at zero, dose non-monotone,
-cross-minus-same −0.0336. Raw recount PASS; deterministic apart
-from runtime.
+**Rerun pending on corrected code (no new empirical claim).**
+The peak-strength recomputation bug (`sf0` reused after octave
+correction instead of recomputing `sf_corr` as in H59) was fixed
+and covered by `tests/test_h62_tracker_corrected.py`, and raw
+replication gating was enforced before reading the corrected
+verdict. Checksum-verified S01 inputs were not available in the
+fix environment, so the corrected implementation has not yet been
+rerun on S01.
+
+**Superseded pre-fix scores (buggy `sf0` noise check; unverified
+for the corrected implementation):** raw replication exact
+(eligible 1,786, primary 904, adjusted RD +0.0002, CI
+[−0.0328,+0.0301], recount PASS); corrected eligible 1,783,
+primary 899 (441/458, 56 outcomes, 69 sessions), pooled
+44/528=8.33% vs 45/650=6.92%, adjusted RD −0.0012, session CI
+[−0.0356,+0.0297], p=0.9421 (prior verdict `failed` rested on CI
+upper +0.0297 vs +0.0300); arm flips 39/1783 (2.19%);
+shuffled-track control −0.0052, CI [−0.0352,+0.0225]; dose
+non-monotone, cross-minus-same −0.0336.
+
+## H64 (T01): S03 Dryad feasibility audit
+
+Plan: [h64-s03-audit-plan.md](h64-s03-audit-plan.md).
+Track: [wild transfer](../theories/current/wild-transfer.md).
+No download, no account: Dryad requires login to download since
+2026-12-11, so S03 (4 files, 8.25 GB, CC0) is infeasible without a
+logged-in user. Paper Table I recomputed: 7,363 Whistle + 1,189
+Overlap boxes + 7,050 synthetic Noise across two aquariums and two
+open-ocean sets; no type/caller/behaviour labels, sampled not
+exhaustive. Useful after download for detector training/validation
+only, not reply tests.
+
+```sh
+python3 -I experiments/h64_s03_audit.py            # audit summary
+python3 -I experiments/h64_s03_audit.py "$D/S03"   # + inventory a download
+```
+
+Ends `plan verdict: infeasible without login; useful after logged-in
+download for detector work only`. Deterministic.
 
 ## T02 · Coverage of delayed windows in archived playback data
 
@@ -1982,3 +2014,109 @@ Expect 7/24 and 36/103 turns. Equal-encounter Brier scores for motion
 and full models are 0.22239241 and 0.23400698 (+5.22% error), with
 117/1,560 alignments as good or better. Verdict **inconclusive**.
 Omit `--details` to suppress the list of individual classification errors.
+
+## Male call types
+
+[T-70](../theories/current/male-call-types.md) ·
+[Plan](male-call-types-plan.md) · [Turn results](../theories/failed/F70-male-call-types.md)
+
+Run with Python 3.13. Keep both papers and the workbook outside the checkout.
+See [S15](../SOURCES.md#s15), [S16](../SOURCES.md#s16) and
+[S17](../SOURCES.md#s17) for attribution, terms and input versions.
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/venv"
+P="$D/venv/bin/python"
+"$P" -m pip install numpy==2.2.6 openpyxl==3.1.5 pypdf==7.4.2
+curl -fsSL https://ndownloader.figshare.com/files/26488034 -o "$D/case1.xlsx"
+curl -fsSL 'https://research-repository.st-andrews.ac.uk/bitstream/10023/25212/1/Casoli_2022_BESS_ParameterizingAnimalSounds_CC.pdf' -o "$D/article.pdf"
+curl -fsSL 'https://research-information.bris.ac.uk/ws/portalfiles/portal/383014073/Final_Copy_2023_10_03_Sorensen_P_M_PhD_Redacted.pdf' -o "$D/thesis.pdf"
+"$P" -I experiments/male_call_types.py "$D/article.pdf" "$D/case1.xlsx" --details
+"$P" -I experiments/pop_timing.py "$D/thesis.pdf"
+"$P" -I -m unittest discover -s tests -p test_male_call_types.py
+"$P" -I -m unittest discover -s tests -p test_pop_timing.py
+```
+
+The first script checks both file digests and the plotted frequency
+trace before using Figure 3. The row positions and tick coordinates
+were identified manually once for this PDF. No manual transcription
+is needed to repeat the analysis. Expect 5/20 vs 3/13 turns, 19 wins,
+28 losses, 103 ties and 67/103 circular alignments as good or better.
+The second checks the normalized text digest of the thesis appendix.
+Expect five female pairs, −4.40 m mean signed difference, three ties
+and 32/32 sign flips as extreme. Neither script writes source data.
+
+## Acoustics and spacing
+
+[T-71 recordings](../theories/current/acoustics-and-spacing.md) ·
+[Plan](acoustics-and-spacing-plan.md) · [Results](../theories/failed/F71-acoustics-and-spacing.md)
+
+Run from the repository root with Python 3.13. The four files are
+[Florida tag and video summaries](../SOURCES.md#s18) and
+[Shark Bay field observations](../SOURCES.md#s19). No manual annotations
+or raw audio are needed. The script verifies the SHA-256 digests and
+checks the joins. It uses the logistic model from T-63.
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/venv"
+P="$D/venv/bin/python"
+"$P" -m pip install numpy==2.2.6 openpyxl==3.1.5
+for f in Data_behaviour.csv Data_echolocation.csv
+do
+  curl -fsSL "https://zenodo.org/records/7545977/files/$f?download=1" -o "$D/$f"
+done
+for f in MOESM2_ESM.csv MOESM3_ESM.csv
+do
+  curl -fsSL "https://pmc-oa-opendata.s3.amazonaws.com/PMC6834747.1/10071_2019_1290_$f" -o "$D/$f"
+done
+"$P" -I experiments/acoustics_and_spacing.py "$D" --details
+"$P" -I -m unittest discover -s tests -p test_acoustics_and_spacing.py
+```
+
+Expect 15/179 events, 0.09434350 baseline vs 0.09659048 with clicks
+(175/200 timing rank). Wild broad changes 53/142, 0.25138975 vs
+0.24877373 with pops (92/200). Omit `--details` to suppress individual
+classification errors. The program always prints fold results.
+
+## H49 identified-receiver response design + power analysis (2026-12-24)
+
+Preregistered protocol for testing whether an *identified* receiver
+dolphin responds vocally after an *identified* sender whistles:
+continuous multi-hydrophone/tag recordings, detector validated on
+manually checked overlap+quiet portions (recall/precision/caller
+targets frozen), eligible sender call and nearest-present receiver
+defined in advance, response = receiver onset in `(offset+0.5,
+offset+2.0] s`, uncertain/merged/copy events flagged not counted,
+directional prediction: true RD `+0.05`, supported bar primary adjusted
+RD `≥ +0.03` with 95% CI excluding 0, beyond receiver baseline + shared
+activity. Gated controls required for **supported**: matched control
+windows, mandatory pre-window control `(onset−2.0, onset−0.5] s` with
+strict `pre-window RD < primary RD`, circular within-session time-shift
+(999 shifts, `> 97.5th` pct), placebo `(5, 10] s`, and positive
+leave-one-pair/session-out RDs; role-swap is reported, not gated
+(two-way exchange must not fail support). Whole sessions are held out
+and scored once. Feasibility audit of S01–S12: no ledgered source
+provides identified sender+receiver localization (S01 is types on one
+hydrophone; S04 Sarasota is by-request). Verdict: proposal — design
+ready, test not yet runnable; no biological claim. Plan:
+[h49-identified-receiver-plan.md](h49-identified-receiver-plan.md).
+
+```sh
+python3 -I experiments/h49_power_analysis.py
+```
+
+`h49_power_analysis.py` (numpy only, deterministic) simulates a
+**reduced form** of this design — paired response/control windows,
+session+pair random intercepts (which largely cancel in paired
+differences), and session-cluster-robust SE — evaluating **only the
+primary effect rule** (`estimate ≥ +0.03` AND 95% CI excludes 0) at
+true effect `+0.05`. It omits the adjustment model, control-window
+matching, and all gated §4 control checks (pre-window, circular
+time-shift, placebo, and leave-one-out heterogeneity), so full-protocol
+power under all controls can be lower and these sizes are lower bounds
+pending pilot data. Headline (baseline `0.08`, ICC `0.05`, 20
+events/session): 80% reduced-form primary-rule power at 35 sessions /
+700 events; 90% at 45 / 900. Two runs deterministic apart from runtime.
+Ends `plan verdict: proposal (design ready, test not yet runnable)`.
