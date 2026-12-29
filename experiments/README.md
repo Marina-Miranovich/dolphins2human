@@ -1861,6 +1861,136 @@ the comparison is 2 or more reversals against 1 or fewer. This
 departs from H47's plan, which allows the overall-cut fallback
 only for types with fewer than 30 training whistles.
 
+## H60 (T02): detector-labeling S01 pretraining corpus — feasibility
+
+Plan: [h60-detector-labeling-plan.md](h60-detector-labeling-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#detector-labeling-feasibility-h60-2026-12-26).
+Feasibility + frozen continuous-audio validation design, no pretraining
+corpus download (S01 Pretraining is 79.0 GB at revision `54c553f649`,
+CC BY 4.0; per-shard ~0.55 GB pilot feasible).
+
+Bounded clip-level proxy on the local S01 unbalanced export
+(`openwhistle_export.py`, revision `1026daf811f1f134d98a977e0cdd1e1129692497`,
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`;
+requires Python 3.11+ and `numpy` for WAV FFT contour extraction; the
+synthetic regression tests need only the standard library):
+
+```sh
+python3 -I -m unittest discover -s tests -p test_h60_detector_labeling.py -v
+python3 -I experiments/h60_detector_labeling.py "$D/S01/classification-unbalanced"
+```
+
+**Original run (`0e6e402`, prior scores kept visible):** Nearest-centroid
+peak-frequency contour fit on train (up to 300 clips per type, deterministic
+stride) and scored on validation+test (2,286 signature clips): full-set
+accuracy `0.307`, full-set macro recall `0.326` (median-centered variant
+failed at `0.220` macro recall); held-out-cut SNR tercile accuracies
+`0.214 / 0.291 / 0.416`; abstaining the bottom 30% of held-out margins
+lifted accuracy to `0.343`, but that original script leaked the margin and
+SNR thresholds from held-out data, omitted unextractable clips from the
+denominator, did not compute post-abstention macro recall, and ignored the
+margin in its verdict. **Withdrawn unverified score:** the previously
+reported `0.540` expert-f0 contour centroid macro recall was not computed
+by `h60_detector_labeling.py` and is withdrawn as unverified.
+
+**Exploratory reanalysis on S01 (2026-12-28).** Because held-out
+outcomes from `0e6e402` were already observed, the revised script is
+**exploratory**. It now fits the margin threshold (maximizing training
+selective macro recall subject to training abstention `<= 30%`, plus a
+training-only quantile sensitivity grid) and SNR terciles strictly on
+training data, keeps every held-out example (including unextractable clips
+and ties) in the coverage/abstention denominator, explicitly abstains
+nearest-centroid ties while keeping and counting exact threshold ties,
+handles missing train/held-out/zero-kept classes explicitly (zero-kept
+present classes contribute `0.0` to selective macro recall), and evaluates
+the intended gate (`macro recall >= 0.70` with `abstention <= 0.30`).
+
+The training split selected a margin of `0.2587` on 5,338 clips.
+On validation and test, the rule kept 1,686 of 2,286 clips and abstained on
+600 (26.2%). All abstentions were due to the margin. Macro recall on kept
+clips was **0.341** versus **0.326** without a cutoff. Counting abstentions
+as misses gave **0.257**. Kept accuracy was 0.339 overall and
+0.236 / 0.325 / 0.473 across increasing training-defined SNR bands.
+The proxy met the coverage requirement and missed the 0.70 recall target.
+Verdict **inconclusive**. Reproduced with Python 3.11 and NumPy 2.2.6.
+
+H14 templates reached roughly 50% recall for Neo and 34–44% for Dana.
+Continuous detection still needs manual validation for event recall,
+precision and signature accuracy. At assumed recall of 0.8–0.9 and
+50–70% usable events the scenarios yield 66k–103k signatures.
+
+## H61 (T02): bout slowdown transfer to DOLPHINFREE common dolphins
+
+Plan: [h61-dolphinfree-slowdown-plan.md](h61-dolphinfree-slowdown-plan.md).
+Source [S21](../sources/S21-dolphinfree.md) DOLPHINFREE (Zenodo 10.5281/zenodo.14637674, CC BY 4.0);
+contours/metadata only extracted by bounded HTTP range from the 39.9 GB zip
+(CRC-32 verified), audio not downloaded. All-whistle bout analogue of H55
+(no type/caller labels): slowdown ratio terciles fit 2020+2021, 2022
+scored once, outcome <=2 further onsets in 120 s with full continuous
+annotation across `(offset, offset + 120]`.
+
+```sh
+python3 -I -m unittest tests/test_h61_dolphinfree_slowdown.py
+python3 -I experiments/h61_dolphinfree_slowdown.py "$D/DOLPHINFREE"
+```
+
+Corrected recount (2026-12-28 continuous-coverage fix): 275 files, 4,637
+contours, 64 encounters; eligible train 3,141 (14 encounters, 10 outcomes;
+199 rows dropped in 2020 encounter 13 including 3 false bout-ending outcomes
+across unannotated gaps), test 569 (3 contiguous encounters); primary 384,
+outcomes 2. Adjusted RD +0.0000, encounter CI [-0.0028,+0.0311], permutation
+p=1.0000: inconclusive by abstention. Prior pre-fix run (`6f1834c`, buggy
+gap check): eligible train 3,340 (13 outcomes), test 569, primary 389,
+outcomes 2, adjusted RD -0.0002, CI [-0.0028,+0.0306], p=1.0000. Group
+whistling almost never ends within an encounter (pooled ending rate <1%),
+so the H55 bout-ending analogue is not estimable at this scale/unit.
+Deterministic across two runs; recount PASS.
+
+## H62 (T02): tracker-corrected rerun of H52 initial slope
+
+Plan: [h62-tracker-corrected-plan.md](h62-tracker-corrected-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#tracker-corrected-h52-h62-2026-12-26).
+Needs numpy/pandas/scipy, `labels.csv` + `f0.csv` + wav clips
+(revision `1026daf811`, SHA-256 verified, audio read in memory).
+H52 design verbatim; only f0 preprocessing changes, frozen from
+H21 as in H59: remove isolated spikes, octave-lock frames corrected
+(2x divided by 2, 0.5x multiplied by 2, whitened-STFT rule),
+noise-floor-lock frames dropped at the corrected frequency (`sf_corr`
+recomputed for both low-SNR and low-band checks, matching H59),
+before H15 contour/initial slope. Raw replication and plain-loop
+recount are checked before the corrected verdict; arm-flip share
+and shuffled-track control are included. The script uses four worker processes.
+
+```sh
+python3 -I experiments/h62_tracker_corrected.py "$D/S01/classification-unbalanced"
+python3 -I -m unittest discover -s tests -p test_h62_tracker_corrected.py -v
+```
+
+**Exploratory rerun on 2026-12-28** using `2834281` with Python 3.11,
+NumPy 2.2.6, pandas 2.3.3 and SciPy 1.16.1. Both input checksums,
+the raw replication and the independent recount passed. Expect
+894 primary opportunities and 56 outcomes over 69 sessions and 47 days.
+Adjusted risk difference −0.0053, session 95% CI [−0.0406, +0.0259],
+shuffled −0.0295. The script ends with `plan verdict: failed`.
+
+Across 7,347 clips, 2,544 of 553,388 frames received octave
+corrections. The noise filter flagged 1,243 frames, including
+47 that had received an octave correction. Frame counts can overlap.
+NumPy reported matrix multiplication warnings on macOS. Replacing those
+products with explicit `numpy.einsum` contractions in a separate check
+gave the same primary estimate and interval at the reported precision.
+
+**Earlier run, superseded.** The noise filter used the original peak
+strength after changing the pitch. The raw replication matched
+(eligible 1,786, primary 904, adjusted RD +0.0002, CI
+[−0.0328,+0.0301], recount PASS); corrected eligible 1,783,
+primary 899 (441/458, 56 outcomes, 69 sessions), pooled
+44/528=8.33% vs 45/650=6.92%, adjusted RD −0.0012, session CI
+[−0.0356,+0.0297], p=0.9421 (prior verdict `failed` rested on CI
+upper +0.0297 vs +0.0300); arm flips 39/1783 (2.19%);
+shuffled-track control −0.0052, CI [−0.0352,+0.0225]; dose
+non-monotone, cross-minus-same −0.0336.
+
 ## H63 (T02): tracker-corrected rerun of H53 pitch stability
 
 Plan: [h63-tracker-corrected-plan.md](h63-tracker-corrected-plan.md).
