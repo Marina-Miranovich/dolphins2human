@@ -1893,7 +1893,7 @@ margin in its verdict. **Withdrawn unverified score:** the previously
 reported `0.540` expert-f0 contour centroid macro recall was not computed
 by `h60_detector_labeling.py` and is withdrawn as unverified.
 
-**Revised exploratory rule (pending re-score on S01):** Because held-out
+**Exploratory reanalysis on S01 (2026-12-28).** Because held-out
 outcomes from `0e6e402` were already observed, the revised script is
 **exploratory**. It now fits the margin threshold (maximizing training
 selective macro recall subject to training abstention `<= 30%`, plus a
@@ -1903,19 +1903,21 @@ and ties) in the coverage/abstention denominator, explicitly abstains
 nearest-centroid ties while keeping and counting exact threshold ties,
 handles missing train/held-out/zero-kept classes explicitly (zero-kept
 present classes contribute `0.0` to selective macro recall), and evaluates
-the intended gate (`macro recall >= 0.70` with `abstention <= 0.30`). Raw
-S01 clips were unavailable during revision, so no new S01 scores are
-claimed here; re-run the command above on S01 to record the revised
-post-abstention macro recall and held-out abstention rate.
+the intended gate (`macro recall >= 0.70` with `abstention <= 0.30`).
 
-Simple contour methods remain below the frozen continuous-audio targets
-(recall ≥0.90, precision ≥0.90, type accuracy ≥0.85; H14 templates recall
-~50% Neo / 34–44% Dana). Detector-labeling is feasible only with shipped
-neural weights (Wav2Vec2 safetensors 380 MB CC BY; `.pt` weights need
-safe-loader review) validated on manually checked continuous gold stretches
-per plan. Scenarios at recall 0.8–0.9 and 50–70% usable: ~66k–103k
-signature events vs 2,506 held-out expert clips (2,286 signature).
-Verdict: **inconclusive**.
+The training split selected a margin of `0.2587` on 5,338 clips.
+On validation and test, the rule kept 1,686 of 2,286 clips and abstained on
+600 (26.2%). All abstentions were due to the margin. Macro recall on kept
+clips was **0.341** versus **0.326** without a cutoff. Counting abstentions
+as misses gave **0.257**. Kept accuracy was 0.339 overall and
+0.236 / 0.325 / 0.473 across increasing training-defined SNR bands.
+The proxy met the coverage requirement and missed the 0.70 recall target.
+Verdict **inconclusive**. Reproduced with Python 3.11 and NumPy 2.2.6.
+
+H14 templates reached roughly 50% recall for Neo and 34–44% for Dana.
+Continuous detection still needs manual validation for event recall,
+precision and signature accuracy. At assumed recall of 0.8–0.9 and
+50–70% usable events the scenarios yield 66k–103k signatures.
 
 ## H64 (T01): S03 Dryad feasibility audit
 

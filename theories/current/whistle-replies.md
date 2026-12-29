@@ -2412,7 +2412,7 @@ reach macro-F1 ~0.78. **Withdrawn unverified score:** the previously reported
 [h60_detector_labeling.py](../../experiments/h60_detector_labeling.py) and is
 explicitly withdrawn as unverified.
 
-**Changed rule (exploratory, pending re-score on S01):** The original script
+**Exploratory correction (2026-12-28).** The original script
 computed only accuracy after margin abstention, cut margin and SNR thresholds
 on held-out data, dropped unextractable clips from the denominator, and
 ignored margin abstention in its verdict. The revised script fixes the margin
@@ -2423,9 +2423,15 @@ missing train/held-out/zero-kept classes explicitly, and evaluates the
 intended `>= 0.70` post-abstention selective macro recall with `<= 0.30`
 abstention gate (verified on synthetic regression tests in
 [test_h60_detector_labeling.py](../../tests/test_h60_detector_labeling.py)).
-Because raw S01 inputs were unavailable during this revision, **no new S01
-scores are claimed**; revised post-abstention macro recall and held-out
-abstention await re-scoring on S01 rev `1026daf811`.
+
+On the same S01 split, the training-only margin of 0.2587 retained
+1,686/2,286 signature clips (600 abstentions, 26.2%). Macro recall
+on retained clips was 0.341 against the required 0.70, versus 0.326
+without a cutoff. Counting abstentions as misses reduced macro recall
+to 0.257. The classifier missed all 19 retained Shy clips. Retained
+macro recall rose from 0.266 to 0.445 between low and high SNR bands.
+This sensitivity to noise matters if label density varies with recording
+conditions. Feasibility remains **inconclusive**.
 
 Frozen gate before any pseudo-label scoring: ≥2 h manually checked continuous
 gold stretches (overlap + quiet, two blind annotators), recall ≥0.90
@@ -2433,8 +2439,7 @@ gold stretches (overlap + quiet, two blind annotators), recall ≥0.90
 confidence abstention, SNR-stratified recall, audit 385/stratum for ±3 pp at
 p=0.9, shard/year clustering, 2019–2020 validation-only. Expected gain if
 gate passes: ~66k–103k signature events. Until then, the annotation-density
-rival stands and no hypothesis is scored on pseudo-labels. Next: re-score the
-revised H60 proxy on local S01 clips; safe-load Wav2Vec2 safetensors, pilot
+rival stands and no hypothesis is scored on pseudo-labels. Next, load Wav2Vec2 safetensors, pilot
 one shard, and annotate gold stretches.
 
 ## Archival window coverage
