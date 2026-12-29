@@ -37,3 +37,12 @@ recall >=80%, reference precision >=90%, MAE <=50 ms and better recall
 than shifted in every leave-day-out split for a promising transfer.
 A failure rules out deployment of this rule here. A pass still requires
 a separate H60 gold test on S01 before any automatic labels are used.
+
+## Duration correction before aggregate scoring
+
+One selected file (20210709_113600) decoded to 18,605,261 samples at
+512 kHz. Keep the selected files. Use the actual duration, score only
+complete windows, and compute RMS for whole seconds. The single reference
+is inside the available audio. Rotate by 120 hops modulo the valid window
+count in each file. No padding, substitution or new threshold. Inference
+had begun, but no aggregate scores had been computed.
