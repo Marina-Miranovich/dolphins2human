@@ -44,9 +44,11 @@ def merged(positive):
 
 def match(events, predictions):
     """Each extra match outweighs all possible onset error in a minute."""
-    from scipy.optimize import linear_sum_assignment
     if not events or not predictions:
         return []
+
+    from scipy.optimize import linear_sum_assignment
+
     penalty = 61 * (1 + min(len(events), len(predictions)))
     costs = [[abs(a - c) if a < d and b > c else penalty
               for c, d in predictions] for a, b in events]

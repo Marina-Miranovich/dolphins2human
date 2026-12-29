@@ -25,6 +25,11 @@ class TransferTests(unittest.TestCase):
         self.assertIsNone(stats["recall"])
         self.assertIsNone(stats["mae_ms"])
 
+    def test_no_predictions_counts_all_references_as_missed(self):
+        stats = transfer.measure([(0, .5), (.8, 1)], [False, False])
+        self.assertEqual(stats["missed"], [0, 1])
+        self.assertEqual(stats["matched"], 0)
+
     @unittest.skipUnless(importlib.util.find_spec("scipy"), "requires scipy")
     def test_one_long_detection_cannot_claim_two_overlapping_whistles(self):
         stats = transfer.measure([(0, .8), (.1, 1.1)], [True, True])
