@@ -79,6 +79,8 @@ The original researchers collected and released these data. The predictions, sel
 | 2026-12-26 | @Marina-Miranovich · [#55](https://github.com/kirylsol/dolphins2human/pull/55) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels.csv only (revision 1026daf811, SHA-256 verified), read outside repository; no redistribution. Train froze terciles/baseline; validation+test scored once. |
 | 2026-12-26 | @Marina-Miranovich · [#56](https://github.com/kirylsol/dolphins2human/pull/56) | T02 | [S01](SOURCES.md#s01), [S02](SOURCES.md#s02) · S01 OpenWhistle classification-unbalanced labels.csv only (revision 1026daf811, SHA-256 verified) to freeze overall duration tercile cuts on H32-eligible train; S02 DCLDE 2011 bottlenose .ann contours (2011 annotations, manifest-2011.csv sha256 0cc292fa..., 17/17 verified) downloaded outside repo via fetch_dclde.py, development for pipeline counts only, evaluation scored once; no files redistributed. |
 | 2026-12-26 | @Marina-Miranovich · [#57](https://github.com/kirylsol/dolphins2human/pull/57) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels.csv, f0.csv and wav clips read outside repository (revision 1026daf811, SHA-256 verified); no audio or data redistributed. H47 design verbatim, H21 correction definitions frozen. |
+| 2026-12-26 | @Marina-Miranovich · [#65](https://github.com/kirylsol/dolphins2human/pull/65) | T02 | [S01](SOURCES.md#s01) · Mustun et al. OpenWhistle pretraining rev 54c553f649 metadata only. Classification-unbalanced rev 1026daf811 labels and clips for the original and revised contour proxy, checksum verified outside the repository. |
+| 2026-12-26 | @Marina-Miranovich · [#66](https://github.com/kirylsol/dolphins2human/pull/66) | T02 | [S21](SOURCES.md#s21) · S21 DOLPHINFREE Zenodo 10.5281/zenodo.14637674 (record 14637675, CC BY 4.0); 275 whistle-contour JSONs and README (1.71 MB) extracted outside repo by bounded HTTP range requests, CRC-32 verified per file, no audio downloaded or redistributed. |
 | 2026-12-26 | @Marina-Miranovich · [#67](https://github.com/kirylsol/dolphins2human/pull/67) | T02 | [S01](SOURCES.md#s01) · Mustun et al. OpenWhistle classification-unbalanced rev 1026daf811. Verified labels and pitch-track checksums and used the corresponding WAV clips outside the repository for the original, corrected and shuffled analyses. |
 | 2026-12-26 | @Marina-Miranovich · [#69](https://github.com/kirylsol/dolphins2human/pull/69) | T01 | [S03](SOURCES.md#s03) · S03 ledger entry, Dryad public file listing and login/CC0 policy pages, and Sugarman et al. JASA 2025 methods/Table I; no dataset files downloaded or redistributed. |
 | 2026-12-26 | @kirylsol · [#70](https://github.com/kirylsol/dolphins2human/pull/70) | T-70 | [S15](SOURCES.md#s15), [S16](SOURCES.md#s16), [S17](SOURCES.md#s17) · Matched Casoli et al. Fig. 3 call categories to case 1 v3 encounter 2. Separately compared paired female responses in Sørensen Table 5.8.1. No source rows redistributed. |
@@ -485,3 +487,25 @@ was played was absent. The experimental source was a speaker 100–150 m
 from the focal male or group. The workbook includes orientation and
 approach measurements. T-71 screened the index, notes and workbook for
 coverage only. No video outcome was scored.
+
+<a id="s21"></a>
+### S21 · DOLPHINFREE common dolphin recordings
+
+- **Researchers or stewards:** Loïc Lehnhoff, Bastien Mérigot, Hervé Glotin and DOLPHINFREE project partners
+- **Year:** 2025
+- **Link:** https://doi.org/10.5281/zenodo.14637674 · https://essd.copernicus.org/articles/17/4495/2025/
+- **Version or checksum:** Zenodo record 14637675, DOLPHINFREE_public.zip (39,906,734,089 bytes, md5 ae067e5302c8bd7efb1248f5c2c55e2d)
+- **Terms:** CC BY 4.0 (Zenodo API license cc-by-4.0)
+- **Access:** Open download from Zenodo; H61 extracted non-audio files (275 whistle-contour JSONs, observations, README; 1.7 MB compressed) by bounded HTTP range requests, CRC-32 verified per file, no audio downloaded or redistributed
+- **Cite as:** Lehnhoff, L. (2025). A dataset of acoustic recordings of wild free-ranging short-beaked common dolphins. Zenodo. https://doi.org/10.5281/zenodo.14637674
+- **Record:** [S21-dolphinfree.md](sources/S21-dolphinfree.md)
+
+Short-beaked common dolphins (*Delphinus delphis*), northern Bay of
+Biscay, summers 2020–2022. Over 400 min of unedited audio (single
+icListen hydrophone plus a 4-hydrophone Tetra array subset), visual
+behaviour observations, and 4,637 verified whistle contours (DYOC
+extraction, manually cleaned) stored as per-minute PyAVA JSON
+time-frequency point lists under
+`DOLPHINFREE_public/Single_hydrophone/Whistle_annotations/`. No caller
+or whistle-type labels. Bottlenose dolphins were observed once; treat
+as common dolphin.
