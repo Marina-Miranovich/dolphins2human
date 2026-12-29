@@ -2266,7 +2266,7 @@ Partial fine-tune (layers 8–11 + 11-class head incl. background, via
 cached layer-8 hidden states, exact for stable-LN encoders) on S01
 classification train clips (5,848) + detection-finetuning train windows
 (3,920; 1,960 noise, 1,960 whistles across 7 source types), 3 epochs
-CPU, `seed=0`. Runtime dependencies (keep environment, data, and weights
+with `seed=0`. Runtime dependencies (keep environment, data, and weights
 outside the repository): Python 3.11+ with `numpy`, `pandas`, `scipy`,
 `scikit-learn`, `soundfile`, `pyarrow`, `torch`, `transformers>=4.53`
 (providing `transformers.masking_utils.create_bidirectional_mask`), and
@@ -2281,7 +2281,7 @@ H66_MODEL=... H66_CLIPS=... H66_DET_DIR=... H66_SHARD=... H66_CACHE=... \
   python3 -I experiments/h66_finetune_background.py train
 ```
 
-**Pilot checks vs H60 event gates:** H66 scores two pilot checks —
+**Pilot checks and H60 event gates** H66 scores two pilot checks —
 isolated-clip **10-class macro recall** (`>=0.85` across 7 signature +
 3 non-signature types, `n=2,506`) and **curated 0.5 s balanced-window
 detection** (`recall >=0.90`, `precision >=0.90`, `n=1,680`, threshold
@@ -2291,9 +2291,7 @@ overall and `>=0.80` overlap-dense, event precision `>=0.90`, matched
 signature-event type accuracy `>=0.85`, onset MAE `<=50 ms`). Passing
 curated 0.5 s windows does not satisfy H60's continuous event gates.
 
-**Original `b924889` run (scores kept visible; affected metrics marked
-superseded pending independent rerun after 2026-12-28 fixes — no rerun
-fabricated here):**
+**Original `b924889` pilot, before corrections**
 - Primary `top4` (`seed=0`, training model/set/recipe preserved):
   isolated-clip held-out type (`n=2,506`) acc `0.8216`, 10-class macro
   recall `0.6430`, macro F1 `0.6179`, 7-class signature-only macro
@@ -2307,7 +2305,7 @@ fabricated here):**
   after inspecting `top4` held-out results): acc `0.8284`, 10-class
   macro recall `0.6532`, curated-window recall `0.9738` / precision
   `0.9915`; still **inconclusive**.
-- **Superseded pending rerun:** (1) Held-out SNR tercile accuracies
+- **Superseded figures** (1) Held-out SNR tercile accuracies
   `0.761/0.824/0.880` from `b924889` used held-out-fit SNR cutoffs
   (now fixed to train-fit cutoffs with explicit missing-SNR reporting).
   (2) Continuous 909 s shard slice consolidated detections `147–174/h`
@@ -2330,3 +2328,52 @@ cross-subset `det_train` vs `cls` held-out session overlap when
 detection parquets omit session IDs, and `OpenWhistle-Wav2Vec2.0`
 pretraining exposure on `OpenWhistle-Pretraining`). No pseudo-label
 hypothesis scoring.
+
+### Independent H66 transfer check
+
+See the [plan](h66-transfer-plan.md) and [results](h66-transfer-results.md).
+Use the pinned [OpenWhistle](../SOURCES.md#s01) inputs above and the
+original three-epoch top-four head. Keep data, weights and outputs
+outside the checkout. Obtain the detection split manifest from
+`artifacts/split_manifest.csv` in the same detection revision. The
+audit checks both metadata checksums and joins detection rows by name.
+Export the five H66 variables above for all commands. Use the unbalanced
+S01 export from `openwhistle_export.py`, model revision
+`737962cf00605ddfa4618df9dcde8e4f1f5586e2` (config.json and
+model.safetensors), first train shard of Pretraining
+(`54c553f64910e23a8d4d65365d9bb87248b5ccf6`) and Detection-Finetuning
+(`c2e89807b51142e106b76d486f4cf620ec63c1fb`). Copy the three data parquets to
+`detection-{train,validation,test}.parquet` and the manifest to
+`split_manifest.csv` in the detection directory.
+
+The primary reproduction used Python 3.11, torch 2.16.0, transformers
+5.27.1, safetensors 0.8.0, numpy 2.2.6, scipy 1.16.1, pandas 2.3.3,
+scikit-learn 1.9.1, soundfile 0.14.0 and pyarrow 27.0.0. Use a fresh
+cache. The primary command skips the exploratory oversampling iteration.
+Weights can vary by platform. The first local reproduction saved a top-four head with SHA-256
+`cb5a6e56941c91e2b1d169f26b673559e2039cfd38564de8a86667619bfa0f6d`.
+
+
+Use Lehnhoff and colleagues' [DOLPHINFREE](../SOURCES.md#s21)
+record 14637675. Set `S21` to the extracted `Single_hydrophone`
+directory with all 275 `Whistle_annotations/*-contours.json` files.
+To avoid downloading the full archive, only the 125 WAVs listed below
+are required in `Audio_data/`. Verify each extracted member against its archive CRC.
+The published files and labels keep their CC BY 4.0 terms.
+
+```sh
+H66_DEVICE=mps python3 -I experiments/h66_finetune_background.py primary
+python3 -c 'from experiments.h66_transfer import references; from pathlib import Path; import sys; print(*sorted(k + ".wav" for k in references(Path(sys.argv[1]))), sep="\n")' "$S21/Whistle_annotations"
+python3 -I experiments/h66_session_audit.py "$H66_CLIPS/labels.csv" \
+  "$H66_DET_DIR/split_manifest.csv" "$H66_DET_DIR" "$H66_CACHE/preds_top4.npz"
+python3 experiments/h66_transfer.py "$S21" "$H66_CACHE/top4.safetensors" \
+  "$H66_CACHE/independent" --device mps
+```
+
+The last command uses an unused output directory. Use `H66_DEVICE=cpu` and `--device cpu`
+on machines without Apple Metal. It writes per-file probabilities and
+one-second band RMS arrays, then a results report with all missed
+reference indices, assignment pairs, predictions, recording-day totals
+and leave-day-out estimates. Indices are zero-based in sorted time
+order. Each pair of results lists H66 first and the rotated control
+second. Never use the S21 test files to select a threshold for this run.

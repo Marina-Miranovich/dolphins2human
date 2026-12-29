@@ -36,3 +36,22 @@ class TransferTests(unittest.TestCase):
         events = [(.1, 5), (.3, .6)]
         self.assertEqual(transfer.match(events, [(0, 1), (3, 4)]), [(0, 1), (1, 0)])
         self.assertEqual(transfer.match([(0, 1)], [(1, 2)]), [])
+
+    def test_recount_reserves_later_reference_for_second_alert(self):
+        flags = [i in (0, 12) for i in range(13)]
+        self.assertEqual(transfer.recount([(.1, 5), (.3, .6)], flags), (2, 2))
+        self.assertEqual(transfer.recount([(0, 1)], [False]), (0, 0))
+
+    def test_short_recording_has_no_padded_tail(self):
+        frames = transfer.sample_count("SCW6070_20210709_113600")
+        self.assertEqual(1 + (frames - 512000) // 128000, 142)
+        self.assertEqual(frames // 512000, 36)
+
+    @unittest.skipUnless(all(importlib.util.find_spec(p) for p in
+                             ("numpy", "pandas", "pyarrow", "sklearn")), "audit dependencies")
+    def test_other_training_task_and_same_day_are_excluded(self):
+        import h66_session_audit as audit
+        sessions = ["Exp_13_Nov_2019_0915am", "Exp_14_Nov_2019_0845am", "13-11-19-1221"]
+        masks = dict(audit.masks(sessions, {"13-11-19-1221"}))
+        self.assertEqual(masks["new_session"].tolist(), [True, True, False])
+        self.assertEqual(masks["new_day"].tolist(), [False, True, False])

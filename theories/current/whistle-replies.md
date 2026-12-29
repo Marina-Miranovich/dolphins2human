@@ -2699,9 +2699,20 @@ Top-4-layer fine-tune (layers 8–11 + 11-class head incl. background,
 `seed=0`, trained on S01 `classification-unbalanced` train clips +
 `detection-finetuning` train windows).
 
-**Pilot results (original `b924889` run; prior scores kept visible,
-affected metrics marked superseded pending independent rerun after
-2026-12-28 code fixes; no rerun fabricated here):**
+**Independent transfer failed.** On [S21](../../SOURCES.md#s21) wild
+recordings (124 min 36 s), the fixed primary detector matched 167/2,062
+contours (8.10%) against 163 with a 30 s time shift. It matched 35/1,109
+overlapping contours. Long positive runs collapsed many whistles into one
+alert. On the quietest 1,800 seconds of reference-empty recordings, the
+detector marked 1,228 positive. Quiet is relative and coverage is uncertain.
+The [reproduction and external test](../../experiments/h66-transfer-results.md)
+also found 1,107/1,680 detection evaluation windows shared a session
+with the classification training set. On the other 573 windows the model
+still detected 223/230 whistles with 2/343 noise windows flagged. These
+curated clips cannot validate event timing. No progress check changed.
+
+**Original pilot results from `b924889`**
+
 - *Curated 0.5 s window pilot* (`detection-finetuning` val+test,
   `n=1,680`, thr `0.5`): recall `0.9702`, precision `0.9939`, noise FPR
   `0.0060` (`top4over` exploratory: `0.9738` / `0.9915`). This passes
@@ -2718,7 +2729,7 @@ affected metrics marked superseded pending independent rerun after
   macro recall was `0.733`. Note that 10-class isolated-clip macro
   recall is distinct from H60's frozen matched continuous
   signature-event type accuracy gate (`>=0.85`).
-- *Superseded original metrics pending rerun:* Held-out SNR tercile
+- *Superseded original metrics* Held-out SNR tercile
   accuracies (`0.761/0.824/0.880`) used held-out-fit SNR cutoffs (fixed
   to train-fit cuts), and continuous 909 s shard consolidated detections
   (`147–174 det/h`) allowed merging positive starts `<=1.0 s` across
@@ -2744,11 +2755,9 @@ was self-supervised pretrained on `OpenWhistle-Pretraining` (including
 already-seen held-out data. Verdict **inconclusive**; no progress check
 changed.
 
-**Next:** Independently reproduce `top4` with the hardened script and
-external validation; run H60 continuous gold annotation (`>=2 h`,
-overlap/quiet strata) to measure in-situ event recall, precision, onset
-MAE, and matched signature-event accuracy before any pseudo-label
-scoring.
+**Next** — Keep automatic labels out of reply analyses. Develop an event
+separator on separate recordings and run H60 on untouched S01 stretches
+with independently adjudicated references.
 
 [Plan](../../experiments/h66-finetune-background-plan.md) ·
 [Script](../../experiments/h66_finetune_background.py) ·

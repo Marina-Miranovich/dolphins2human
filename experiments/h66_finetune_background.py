@@ -3,8 +3,8 @@
 including background) via cached layer-4/8 hidden states (exact for stable-LN
 encoder; verified max diff 0.0 vs full forward).
 
-Phases: extract | train | iter | all
-Env: H66_MODEL H66_CLIPS H66_DET_DIR H66_SHARD H66_CACHE
+Phases: extract | train | iter | all | primary (extract + top4 only)
+Env: H66_MODEL H66_CLIPS H66_DET_DIR H66_SHARD H66_CACHE, optional H66_DEVICE (default cpu)
 
 Dependencies (runtime extract/train/iter):
   numpy, pandas, scipy, scikit-learn, soundfile, pyarrow, torch,
@@ -100,15 +100,13 @@ DISALLOWED_WEIGHT_SUFFIXES = frozenset(
         ".onnx",
     }
 )
+# S01 detection "name" is a window filename, unlike classification "name".
 SESSION_META_CANDIDATE_COLS = (
-    "name",
     "session",
     "session_id",
     "recording",
     "recording_id",
     "source_file",
-    "filename",
-    "file",
 )
 DAY_RE = re.compile(r"(20\d{2}[-_]?\d{2}[-_]?\d{2})")
 MAX_SAFETENSORS_HEADER_BYTES = 100_000_000
@@ -892,8 +890,24 @@ def count_naive_flat_detections(
 
 
 def parse_day(session: str) -> str | None:
+    from datetime import datetime
+
+    # The year followed by a clock time can also match a numeric date regex.
+    if session.startswith("Exp_"):
+        try:
+            return datetime.strptime(session.rsplit("_", 1)[0], "Exp_%d_%b_%Y").date().isoformat()
+        except ValueError:
+            return None
+    if session == "13-11-19-1221":
+        return "2019-11-13"
     m = DAY_RE.search(str(session))
-    return m.group(1) if m else None
+    if m:
+        try:
+            digits = re.sub(r"[-_]", "", m.group(1))
+            return datetime.strptime(digits, "%Y%m%d").date().isoformat()
+        except ValueError:
+            pass
+    return None
 
 
 def _is_finite_number(val: Any) -> bool:
@@ -1047,17 +1061,12 @@ def audit_det_splits(
             f"({len(cross_byte_overlap)} clips)."
         )
 
-    all_sess_cols = tuple(
-        sorted(
-            {
-                c
-                for s in VALID_SPLITS
-                for c in det_meta_by_split[s].get("session_columns", ())
-            }
-        )
-    )
+    common = set(SESSION_META_CANDIDATE_COLS)
+    for split in VALID_SPLITS:
+        common.intersection_update(det_meta_by_split[split].get("session_columns", ()))
+    all_sess_cols = tuple(sorted(common))
     warnings: list[str] = []
-    if all_sess_cols:
+    if common and all(det_meta_by_split[s].get("sessions") for s in VALID_SPLITS):
         tr_sess = {str(x) for x in det_meta_by_split["train"].get("sessions", ()) if str(x)}
         he_sess = {
             str(x)
@@ -1306,7 +1315,8 @@ def _atomic_save_safetensors(path: Path, state_dict: dict[str, Any], meta: dict[
 
 class Trunk:
     def __init__(self, model_dir: str | Path):
-        self.m = load_backbone_safetensors(model_dir, start_layer=8)
+        self.device = os.environ.get("H66_DEVICE", "cpu")
+        self.m = load_backbone_safetensors(model_dir, start_layer=8).to(self.device)
 
     def batch(self, waves):
         import numpy as np
@@ -1320,14 +1330,14 @@ class Trunk:
                 x[i, : len(w)] = norm(w)
                 mask[i, : len(w)] = 1
             out = self.m(
-                torch.from_numpy(x),
-                attention_mask=torch.from_numpy(mask),
+                torch.from_numpy(x).to(self.device),
+                attention_mask=torch.from_numpy(mask).to(self.device),
                 output_hidden_states=True,
             )
             fl = self.m._get_feat_extract_output_lengths(
                 torch.from_numpy(mask.sum(1))
             ).numpy()
-            return out.hidden_states[4].numpy(), out.hidden_states[8].numpy(), fl
+            return out.hidden_states[4].cpu().numpy(), out.hidden_states[8].cpu().numpy(), fl
 
 
 def extract_set(
@@ -1417,7 +1427,10 @@ def det_waves_and_meta(det_dir: Path, split: str):
                 raise ValueError(f"Unexpected positive source_label={s!r} in '{pq_path}' row {i}.")
             y_vals.append(TYPES.index(DET_MAP[s]))
 
-    session_cols = [c for c in SESSION_META_CANDIDATE_COLS if c in cols]
+    session_cols = [
+        c for c in SESSION_META_CANDIDATE_COLS if c in cols
+        and all(v is not None and str(v).strip() for v in t.column(c).to_pylist())
+    ]
     sessions: set[str] = set()
     for c in session_cols:
         for val in t.column(c).to_pylist():
@@ -1530,7 +1543,8 @@ def _load_labels_and_audit(clips_dir: Path):
 
 
 def _compute_all_fingerprints(cfg: Config, labels_rows: Sequence[dict[str, Any]]) -> dict[str, str]:
-    model_fp = compute_model_fingerprint(cfg.model)
+    device = os.environ.get("H66_DEVICE", "cpu")
+    model_fp = hashlib.sha256((device + ":" + compute_model_fingerprint(cfg.model)).encode()).hexdigest()
     cls_fp = compute_cls_fingerprint(model_fp, cfg.clips, labels_rows=labels_rows)
     det_fps = {
         f"det_{split}": compute_det_fingerprint(model_fp, cfg.det_dir, split)
@@ -1830,14 +1844,15 @@ def train_one(
     print(f"top{12 - start} train n={len(y)} counts={counts.tolist()}")
 
     Top = _build_top_class()
-    model = Top(base, start)
+    device = os.environ.get("H66_DEVICE", "cpu")
+    model = Top(base, start).to(device)
     if init is not None:
         validate_checkpoint_cache(init, fps["train_top4"])
         model.load_state_dict(load_safetensors_state_dict(init))
         print("init from", init)
 
     w_arr = 1.0 / counts
-    w = None if oversample else torch.tensor(w_arr / w_arr.mean(), dtype=torch.float32)
+    w = None if oversample else torch.tensor(w_arr / w_arr.mean(), dtype=torch.float32).to(device)
     params = [
         {"params": model.layers.parameters(), "lr": 1e-4 * lr_scale},
         {
@@ -1883,15 +1898,16 @@ def train_one(
         rng.shuffle(batches)
         for b in batches:
             x, fl = make_batch(H, b, hidden_size=hidden_size)
-            loss = F.cross_entropy(model(x, fl), torch.from_numpy(y[b]), weight=w)
+            loss = F.cross_entropy(model(x.to(device), fl.to(device)), torch.from_numpy(y[b]).to(device), weight=w)
             opt.zero_grad()
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
             sched.step()
-            tot += float(loss) * len(b)
+            tot += float(loss.detach()) * len(b)
         print(f" epoch {ep + 1} loss={tot / len(pool):.4f} {round(time.time() - t0)}s", flush=True)
 
+    model.cpu()
     sd = {k: v.contiguous() for k, v in model.state_dict().items()}
     ckpt_name = f"top{12 - start}{'_over' if oversample else ''}.safetensors"
     _atomic_save_safetensors(
@@ -2032,7 +2048,6 @@ def evaluate(
         else:
             print(f"abstain>={th} keep=0.000 acc_kept=nan")
     print("recount acc", float((yt == pred10).mean()))
-    _atomic_savez(cfg.cache / f"preds_{tag}.npz", yt=yt, pred=pred10, P=P)
 
     # Curated 0.5 s detection windows (validation + test, reported separately and pooled)
     Pall = []
@@ -2054,6 +2069,7 @@ def evaluate(
     yd = np.concatenate(yall)
     recw, prec, _fpr = _report_det_split(tag, "heldout(val+test)", yd, Pd, threshold=0.5)
     pw = 1.0 - Pd[:, BG]
+    _atomic_savez(cfg.cache / f"preds_{tag}.npz", yt=yt, pred=pred10, P=P, pw=pw)
     true_w = yd != BG
     n_pos_total = max(int(true_w.sum()), 1)
     for th in (0.3, 0.7, 0.9):
@@ -2190,7 +2206,7 @@ def _report_cached_det_audit(cfg: Config, fps: dict[str, str], labels_rows: Sequ
         print(f"[assumption] {warn}")
 
 
-def train(cfg: Config) -> None:
+def train(cfg: Config, primary_only: bool = False) -> None:
     labels, labels_rows, _ = _load_labels_and_audit(cfg.clips)
     fps = _compute_all_fingerprints(cfg, labels_rows)
     validate_all_caches_for_train(cfg, fps)
@@ -2203,9 +2219,24 @@ def train(cfg: Config) -> None:
     )
     m = train_one(cfg, fps, 8, base, labels)
     primary_gate = evaluate(cfg, fps, m, 8, labels, "top4", is_exploratory=False)
+    manifest = cfg.det_dir / "split_manifest.csv"
+    if manifest.is_file():
+        # The public detection Parquets omit the recording session identifiers.
+        import importlib.util
+        import numpy as np
+        spec = importlib.util.spec_from_file_location(
+            "h66_session_audit", Path(__file__).with_name("h66_session_audit.py")
+        )
+        audit_module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(audit_module)
+        with np.load(cfg.cache / "preds_top4.npz", allow_pickle=False) as scores:
+            audit_module.audit(cfg.clips / "labels.csv", manifest, cfg.det_dir,
+                               scores["P"], scores["pw"])
+    else:
+        print("Cross-task session independence unverified. Supply split_manifest.csv.")
     print("eval rerun (top4):")
     evaluate(cfg, fps, m, 8, labels, "top4", is_exploratory=False)
-    if not primary_gate["pilot_all_pass"]:
+    if not primary_only and not primary_gate["pilot_all_pass"]:
         print(
             "primary top4 pilot targets missed: running disclosed EXPLORATORY rare-class "
             "oversampling iteration on same held-out data (cannot confirm primary verdict)"
@@ -2258,13 +2289,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     torch.set_num_threads(2)
     args = list(sys.argv[1:] if argv is None else argv)
     phase = args[0] if args else "all"
-    if phase not in ("extract", "train", "iter", "all"):
-        raise ValueError(f"Unknown phase {phase!r}; expected extract | train | iter | all.")
+    if phase not in ("extract", "train", "iter", "all", "primary"):
+        raise ValueError(f"Unknown phase {phase!r}; expected extract | train | iter | all | primary.")
     cfg = Config.from_env()
-    if phase in ("extract", "all"):
+    if phase in ("extract", "all", "primary"):
         extract(cfg)
-    if phase in ("train", "all"):
-        train(cfg)
+    if phase in ("train", "all", "primary"):
+        train(cfg, primary_only=phase == "primary")
     if phase == "iter":
         run_iter(cfg)
     return 0

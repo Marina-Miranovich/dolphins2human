@@ -645,14 +645,22 @@ class H66LeakageAndAssumptionAuditTests(unittest.TestCase):
 
         # Cross-dataset session overlap fails closed when session metadata is present.
         meta_sess = {
-            "train": {"n": 1, "audio_sha256": ["h1"], "session_columns": ["name"], "sessions": ["s1"]},
-            "validation": {"n": 1, "audio_sha256": ["h2"], "session_columns": ["name"], "sessions": ["s2"]},
-            "test": {"n": 1, "audio_sha256": ["h3"], "session_columns": ["name"], "sessions": ["s3"]},
+            "train": {"n": 1, "audio_sha256": ["h1"], "session_columns": ["session_id"], "sessions": ["s1"]},
+            "validation": {"n": 1, "audio_sha256": ["h2"], "session_columns": ["session_id"], "sessions": ["s2"]},
+            "test": {"n": 1, "audio_sha256": ["h3"], "session_columns": ["session_id"], "sessions": ["s3"]},
         }
         audit_ok = h66.audit_det_splits(meta_sess, cls_heldout_sessions=["s9"])
         self.assertTrue(audit_ok.session_disjointness_verified)
         with self.assertRaises(h66.SplitLeakageError):
             h66.audit_det_splits(meta_sess, cls_heldout_sessions=["s1"])
+
+    def test_s01_day_and_window_names(self):
+        self.assertEqual(h66.parse_day("Exp_13_Nov_2019_0915am"), "2019-11-13")
+        self.assertEqual(h66.parse_day("13-11-19-1221"), "2019-11-13")
+        self.assertEqual(h66.parse_day("Exp_01_Feb_2020_0945am"), "2020-02-01")
+        meta = {split: {"n": 1, "session_columns": ["name"], "sessions": [split + ".wav"]}
+                for split in ("train", "validation", "test")}
+        self.assertFalse(h66.audit_det_splits(meta).session_disjointness_verified)
 
     def test_train_fit_snr_terciles_prevent_heldout_leakage_and_track_missing(self):
         train_snrs = [0.0, 10.0, 20.0, 30.0, math.nan]

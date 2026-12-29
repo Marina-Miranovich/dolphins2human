@@ -54,6 +54,23 @@ def match(events, predictions):
             if costs[i][j] < penalty]
 
 
+def recount(events, positive):
+    """Check cardinality independently with earliest-ending intervals first."""
+    starts = [i for i, flag in enumerate(positive) if flag]
+    groups = [i for i in range(1, len(starts)) if starts[i] - starts[i - 1] > 4]
+    remaining = [(b, a) for a, b in events]
+    count = 0
+    if starts:
+        for left, right in zip([0] + groups, groups + [len(starts)]):
+            begin = starts[left] / 4
+            end = starts[right - 1] / 4 + 1
+            eligible = [(b, a) for b, a in remaining if b > begin and a < end]
+            if eligible:
+                remaining.remove(min(eligible))
+            count += 1
+    return count, len(events) - len(remaining)
+
+
 def simultaneous(events):
     active, duration, last = 0, 0., 0.
     for t, delta in sorted(edge for a, b in events for edge in ((a, 1), (b, -1))):
@@ -68,12 +85,16 @@ def measure(events, positive):
     ov = overlap(events)
     pred = merged(positive)
     matches = match(events, pred)
+    if recount(events, positive) != (len(pred), len(matches)):
+        raise ValueError("Event recount disagrees with primary matching")
     found = {i for i, _ in matches}
     return dict(ref=len(events), alerts=len(pred), matched=len(matches),
                 overlap=sum(ov), overlap_found=sum(ov[i] for i in found),
                 overlap_s=simultaneous(events), overlap_files=int(any(ov)),
                 empty=int(not events), empty_alerts=len(pred) if not events else 0,
-                active_windows=sum(map(int, positive)),
+                windows=len(positive), active_windows=sum(map(int, positive)),
+                long_alerts=sum(int(b - a >= 30) for a, b in pred),
+                alert_seconds=sum(b - a for a, b in pred),
                 error_s=sum(abs(events[i][0] - pred[j][0]) for i, j in matches),
                 missed=[i for i in range(len(events)) if i not in found],
                 assignments=matches, predictions=pred)
@@ -84,11 +105,15 @@ def summarize(rows):
               if not isinstance(v, list)}
     def ratio(num, den):
         return num / den if den else None
-    return dict(counts, minutes=len(rows),
+    return dict(counts, files=len(rows), minutes=counts.get("audio_s", 0) / 60,
                 recall=ratio(counts["matched"], counts["ref"]),
                 precision=ratio(counts["matched"], counts["alerts"]),
                 overlap_recall=ratio(counts["overlap_found"], counts["overlap"]),
                 mae_ms=ratio(1000 * counts["error_s"], counts["matched"]))
+
+
+def sample_count(stem):
+    return 18605261 if stem == "SCW6070_20210709_113600" else 60 * 512000
 
 
 def score(refs, outputs):
@@ -97,11 +122,17 @@ def score(refs, outputs):
     for stem, events in sorted(refs.items()):
         with np.load(outputs / (stem + ".npz"), allow_pickle=False) as result:
             pw, rms = result["pw"], result["rms"]
-        if (pw.shape != (237,) or rms.shape != (60,) or
+        frames = sample_count(stem)
+        duration = frames / 512000
+        if any(b > duration for _, b in events):
+            raise ValueError(f"Label outside audio for {stem}")
+        if (pw.shape != (1 + (frames - 512000) // 128000,) or rms.shape != (frames // 512000,) or
                 not np.isfinite(rms).all() or not ((pw >= 0) & (pw <= 1)).all()):
             raise ValueError(f"Invalid outputs for {stem}")
         positive = pw >= .5
         details[stem] = [measure(events, positive), measure(events, np.roll(positive, 120))]
+        for row in details[stem]:
+            row["audio_s"] = duration
         if not events:
             quiet.extend((float(x), stem, t, int(positive[t * 4]))
                          for t, x in enumerate(rms))
@@ -111,7 +142,7 @@ def score(refs, outputs):
     daily = {d: aggregate([k for k in refs if k.split("_")[1] == d]) for d in days}
     leave = {d: aggregate([k for k in refs if k.split("_")[1] != d]) for d in days}
     quiet = sorted(quiet)[:1800]
-    if len(refs) != 125 or len(quiet) != 1800:
+    if len(refs) != 125 or len(quiet) != 1800 or sum(map(sample_count, refs)) < 7200 * 512000:
         raise ValueError("Incomplete validation")
     report = dict(overall=aggregate(refs), daily=daily, leave_day_out=leave,
                   quiet_positive=sum(x[-1] for x in quiet), quiet_seconds=len(quiet),
@@ -124,13 +155,13 @@ def score(refs, outputs):
 def detector(weights, device):
     import numpy as np
     import torch
-    from safetensors.torch import load_file
-    from transformers import Wav2Vec2Model
-    from h66_finetune_background import MODEL, Top, BG, norm
-    base = Wav2Vec2Model.from_pretrained(
-        MODEL, local_files_only=True, use_safetensors=True).eval()
-    top = Top(base, 8)
-    top.load_state_dict(load_file(str(weights)))
+    import os
+    from h66_finetune_background import (
+        BG, _build_top_class, load_backbone_safetensors, load_safetensors_state_dict, norm,
+    )
+    base = load_backbone_safetensors(os.environ["H66_MODEL"])
+    top = _build_top_class()(base, 8)
+    top.load_state_dict(load_safetensors_state_dict(weights))
     base.to(device)
     top.eval().to(device)
 
@@ -153,11 +184,11 @@ def detector(weights, device):
 def process(samples, predict, output):
     import numpy as np
     from scipy.signal import butter, sosfilt
-    if samples.shape != (60 * 44100,) or not np.isfinite(samples).all():
-        raise ValueError("Expected one finite minute of mono 44.1 kHz audio")
+    if samples.ndim != 1 or len(samples) < 44100 or not np.isfinite(samples).all():
+        raise ValueError("Expected finite mono 44.1 kHz audio")
     band = butter(4, [3000, 20000], btype="bandpass", fs=44100, output="sos")
     filtered = sosfilt(band, samples)
-    rms = np.sqrt(np.mean(filtered.reshape(60, 44100) ** 2, axis=1))
+    rms = np.sqrt(np.mean(filtered[:len(filtered) // 44100 * 44100].reshape(-1, 44100) ** 2, axis=1))
     np.savez(output, pw=predict(samples), rms=rms)
 
 
@@ -175,7 +206,7 @@ def main():
     predict = detector(args.weights, args.device)
     for stem in sorted(refs):
         samples, sr = sf.read(args.root / "Audio_data" / (stem + ".wav"), dtype="float32")
-        if sr != 512000 or samples.shape != (sr * 60,):
+        if sr != 512000 or samples.shape != (sample_count(stem),):
             raise ValueError(f"Unexpected recording {stem}")
         process(resample_poly(samples, 441, 5120), predict, args.outputs / (stem + ".npz"))
     score(refs, args.outputs)
