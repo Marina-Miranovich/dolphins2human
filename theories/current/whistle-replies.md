@@ -2522,6 +2522,65 @@ identity gain −0.0346 bits. Labels are types on one hydrophone,
 missing B is not silence; correction rule itself can misfire on
 harmonics/overlaps.
 
+## Pitch stability tracker audit (H63, 2026-12-26)
+
+H59 flagged H52/H53 for tracker-corrected reruns. H63 reruns
+H53 (pitch-stable IQR tercile vs variable, beyond FM extent;
+inconclusive, RD +0.0221, CI [−0.0024,+0.0462]) verbatim with
+H21/H59 frozen f0 correction (spike removal, octave-lock /2
+and ×2, noise-floor drop at the corrected frequency `sf_corr`),
+IQR/FM extent recomputed, cuts refit on corrected train.
+
+### H63 rerun with corrected peak measurements (2026-12-28)
+
+**Inconclusive.** The adjusted risk difference of +0.0249 missed the
++0.03 target. The session 95% interval was [+0.0003, +0.0497] and the
+day interval was [+0.0008, +0.0495]. The two-sided permutation p-value
+was 0.1679. This exploratory correction reuses the same
+[S01](../../SOURCES.md#s01) recordings.
+
+After octave correction we measured peak strength again at the new pitch
+before filtering weak frames. The uncorrected H53 run reproduced 1,786
+eligible whistles, 886 primary comparisons and +0.0221 [−0.0024, +0.0462].
+The correction retained 1,783 and changed the stability category of 84
+(4.71%). Pooled counts were 46/637 stable and 53/566 variable. The primary
+within-session and type comparison covered 876 opportunities (421 stable,
+455 variable, 65 outcomes) in 110 strata across 64 sessions and 46 days.
+The unadjusted within-stratum difference was −0.0063.
+
+Dropping one day at a time gave +0.0196 to +0.0287. Matching frequency
+range, duration and signal-to-noise ratio reversed the sign (−0.0091
+in 138 opportunities). The same-type contrast was larger (+0.0696) and
+shuffled pitch frames gave +0.0161 [−0.0190, +0.0504]. Dependence on
+the adjustment model and uncertain caller identity limit interpretation.
+A new test needs continuous coverage and independently localized callers.
+
+[Reproduce the analysis](../../experiments/h63_tracker_corrected.py) ·
+[Regression tests](../../tests/test_h63_tracker_corrected.py)
+
+**Earlier run, superseded.** Using the old peak for the noise check
+gave the following results. The raw replication matched (eligible
+1,786, primary 886, RD +0.0221, recount PASS); corrected eligible
+1,783, primary 876 (420/456, 65 outcomes, 63 sessions); pooled
+46/639=7.20% vs 53/567=9.35%; raw RD −0.0062; adjusted RD +0.0250,
+session CI [+0.0001,+0.0498], day CI [+0.0009,+0.0495],
+p=0.1685/0.0824 (prior verdict `inconclusive`: below +0.03 bar,
+robustness bundle failed — dose middle ≈ variable
++0.0041/−0.0188/−0.0185, same-type +0.0638, cross-minus-same
+−0.0388, FM/duration/SNR-matched −0.0089, no-FM-extent baseline
++0.0084, equal-session +0.0045, exclude Nana/Yosefa −0.0022,
+identity −0.1173 bits; favouring: placebo +0.0058, pre −0.0228,
+any-label probes negative, both splits positive, LOO all positive,
+clean-turn +0.0319); arm flips 86/1,783=4.82%; shuffled-track RD
++0.0048.
+
+The next test needs continuously annotated audio and localized callers.
+A missing type label cannot establish silence.
+
+Pushed commits: plan `e2ac410`, script+result `1055cbc`, record
+entry `6e8c9de` (snapshot-pushed; original local commits not in
+pushed history).
+
 ## Archival window coverage
 
 **Exploratory audit, 2026-12-26.** A delayed window can miss overlapping

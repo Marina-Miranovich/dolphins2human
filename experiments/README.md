@@ -1991,6 +1991,52 @@ upper +0.0297 vs +0.0300); arm flips 39/1783 (2.19%);
 shuffled-track control −0.0052, CI [−0.0352,+0.0225]; dose
 non-monotone, cross-minus-same −0.0336.
 
+## H63 (T02): tracker-corrected rerun of H53 pitch stability
+
+Plan: [h63-tracker-corrected-plan.md](h63-tracker-corrected-plan.md).
+H53 verbatim (stable IQR tercile vs variable, FM-extent baseline,
+with H53's 9-decimal quantile rounding), only f0 preprocessing
+changed: H21/H59 frozen spike removal, octave-lock correction, and
+noise-floor drop at the corrected frequency (`sf_corr` recomputed
+for both low-SNR and low-band checks, matching H59); IQR/FM extent
+recomputed, cuts refit on corrected train. Raw replication and
+plain-loop recount are checked before the corrected verdict;
+arm-flip share and shuffled-track control are included. Needs
+numpy/pandas/scipy, S01 labels/f0/wav (revision `1026daf811`).
+
+```sh
+python3 -I experiments/h63_tracker_corrected.py "$D/S01/classification-unbalanced"
+python3 -I -m unittest discover -s tests -p test_h63_tracker_corrected.py -v
+```
+
+**Exploratory rerun on 2026-12-28** using `f357ada` with Python 3.11,
+NumPy 2.2.6, pandas 2.3.3 and SciPy 1.16.1. Both input checksums,
+the raw replication and the independent recount passed. Expect
+876 primary opportunities and 65 outcomes over 64 sessions and 46 days.
+Adjusted risk difference +0.0249, session 95% CI [+0.0003, +0.0497],
+shuffled +0.0161. The script ends with `plan verdict: inconclusive`.
+
+Across 7,347 clips, 2,544 of 553,388 frames received octave
+corrections. The noise filter flagged 1,243 frames, including
+47 that had received an octave correction. Frame counts can overlap.
+NumPy reported matrix multiplication warnings on macOS. Replacing those
+products with explicit `numpy.einsum` contractions in a separate check
+gave the same primary estimate and interval at the reported precision.
+
+**Earlier run, superseded.** The noise filter used the original peak
+strength after changing the pitch. The raw replication matched
+(eligible 1,786, primary 886, RD +0.0221, CI [−0.0024,+0.0462],
+recount PASS); corrected eligible 1,783 (639/577/567, 142
+outcomes), primary 876 (420/456, 65 outcomes, 63 sessions), pooled
+46/639=7.20% vs 53/567=9.35%, raw RD −0.0062, adjusted RD +0.0250,
+session CI [+0.0001,+0.0498], p=0.1685/0.0824 (prior verdict
+`inconclusive`, below +0.03 bar, robustness bundle failed); arm
+flips 86/1,783=4.82%; shuffled-track RD +0.0048 CI
+[−0.0276,+0.0351]; dose residuals +0.0041/−0.0188/−0.0185;
+same-type +0.0638, cross-minus-same −0.0388; matched −0.0089;
+no-FM-extent +0.0084; validation +0.0354/test +0.0154; identity
+−0.1173 bits (~22 min, STFT).
+
 ## H64 (T01): S03 Dryad feasibility audit
 
 Plan: [h64-s03-audit-plan.md](h64-s03-audit-plan.md).
