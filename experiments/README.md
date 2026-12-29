@@ -2094,3 +2094,44 @@ Expect 15/179 events, 0.09434350 baseline vs 0.09659048 with clicks
 (175/200 timing rank). Wild broad changes 53/142, 0.25138975 vs
 0.24877373 with pops (92/200). Omit `--details` to suppress individual
 classification errors. The program always prints fold results.
+
+## H49 identified-receiver response design + power analysis (2026-12-24)
+
+Preregistered protocol for testing whether an *identified* receiver
+dolphin responds vocally after an *identified* sender whistles:
+continuous multi-hydrophone/tag recordings, detector validated on
+manually checked overlap+quiet portions (recall/precision/caller
+targets frozen), eligible sender call and nearest-present receiver
+defined in advance, response = receiver onset in `(offset+0.5,
+offset+2.0] s`, uncertain/merged/copy events flagged not counted,
+directional prediction: true RD `+0.05`, supported bar primary adjusted
+RD `≥ +0.03` with 95% CI excluding 0, beyond receiver baseline + shared
+activity. Gated controls required for **supported**: matched control
+windows, mandatory pre-window control `(onset−2.0, onset−0.5] s` with
+strict `pre-window RD < primary RD`, circular within-session time-shift
+(999 shifts, `> 97.5th` pct), placebo `(5, 10] s`, and positive
+leave-one-pair/session-out RDs; role-swap is reported, not gated
+(two-way exchange must not fail support). Whole sessions are held out
+and scored once. Feasibility audit of S01–S12: no ledgered source
+provides identified sender+receiver localization (S01 is types on one
+hydrophone; S04 Sarasota is by-request). Verdict: proposal — design
+ready, test not yet runnable; no biological claim. Plan:
+[h49-identified-receiver-plan.md](h49-identified-receiver-plan.md).
+
+```sh
+python3 -I experiments/h49_power_analysis.py
+```
+
+`h49_power_analysis.py` (numpy only, deterministic) simulates a
+**reduced form** of this design — paired response/control windows,
+session+pair random intercepts (which largely cancel in paired
+differences), and session-cluster-robust SE — evaluating **only the
+primary effect rule** (`estimate ≥ +0.03` AND 95% CI excludes 0) at
+true effect `+0.05`. It omits the adjustment model, control-window
+matching, and all gated §4 control checks (pre-window, circular
+time-shift, placebo, and leave-one-out heterogeneity), so full-protocol
+power under all controls can be lower and these sizes are lower bounds
+pending pilot data. Headline (baseline `0.08`, ICC `0.05`, 20
+events/session): 80% reduced-form primary-rule power at 35 sessions /
+700 events; 90% at 45 / 900. Two runs deterministic apart from runtime.
+Ends `plan verdict: proposal (design ready, test not yet runnable)`.
