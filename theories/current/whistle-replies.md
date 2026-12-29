@@ -2442,6 +2442,29 @@ gate passes: ~66k–103k signature events. Until then, the annotation-density
 rival stands and no hypothesis is scored on pseudo-labels. Next, load Wav2Vec2 safetensors, pilot
 one shard, and annotate gold stretches.
 
+## Bout slowdown transfer H61 (2026-12-26; coverage fix 2026-12-28)
+
+H61 took H55's bout-slowdown design to [S21 DOLPHINFREE](../../sources/S21-dolphinfree.md) common dolphins
+(4,637 contours, no type/caller labels, all-whistle bouts). A post-review
+fix replaced the original file-start gap check (which allowed unannotated
+minutes inside `(offset, offset + 120]` to pass as silence, e.g., files at
+0 s and 120 s with `offset = 20.1 s`) with full continuous-span coverage
+verified by synthetic regression tests (`tests/test_h61_dolphinfree_slowdown.py`).
+On S21, requiring continuous coverage dropped 199 training candidates in
+2020 encounter 13 (`2020-07-13T06:41:00`, including 3 false bout-ending
+outcomes; eligible train 3,340 -> 3,141, train outcomes 13 -> 10, cuts
+`0.5978`/`1.6845`), while all 3 held-out 2022 test encounters were already
+contiguous (eligible test unchanged at 569). Corrected held-out primary:
+384 in 3 encounters (2022) with 2 bout-ending outcomes; adjusted RD +0.0000,
+encounter CI [-0.0028,+0.0311], permutation p=1.0000 (prior pre-fix run
+`6f1834c`: primary 389, 2 outcomes, adjusted RD -0.0002, CI [-0.0028,+0.0306],
+p=1.0000). Verdict remains inconclusive by abstention, and structurally:
+pooled group whistling ends (<=2 onsets in next 120 s) under 1% of the time
+inside annotated encounters, unlike S01 same-type bouts. The analogue needs
+caller/type separation or encounter-ending as outcome, not more contours of
+this kind.
+Pushed commits: plan `73c9ac8`, original script+result `6f1834c`, record entry `29b2901` (snapshot-pushed; original local commits not in pushed history), plus 2026-12-28 S21 renumbering and continuous-coverage recount.
+
 ## Archival window coverage
 
 **Exploratory audit, 2026-12-26.** A delayed window can miss overlapping
