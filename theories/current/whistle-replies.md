@@ -2793,3 +2793,74 @@ recordings before using automatic labels.
 
 [Reproduce the pilot](../../experiments/README.md#h65-t02-wav2vec2-detector-labeling-pilot) ·
 [Regression tests](../../tests/test_h65_detector_pilot.py)
+
+## Wav2Vec2 fine-tune with background (H66, 2026-12-27)
+
+Top-4-layer fine-tune (layers 8–11 + 11-class head incl. background,
+`seed=0`, trained on S01 `classification-unbalanced` train clips +
+`detection-finetuning` train windows).
+
+**Independent transfer failed.** On [S21](../../SOURCES.md#s21) wild
+recordings (124 min 36 s), the fixed primary detector matched 167/2,062
+contours (8.10%) against 163 with a 30 s time shift. It matched 35/1,109
+overlapping contours. Long positive runs collapsed many whistles into one
+alert. On the quietest 1,800 seconds of reference-empty recordings, the
+detector marked 1,228 positive. Quiet is relative and coverage is uncertain.
+The [reproduction and external test](../../experiments/h66-transfer-results.md)
+also found 1,107/1,680 detection evaluation windows shared a session
+with the classification training set. On the other 573 windows the model
+still detected 223/230 whistles with 2/343 noise windows flagged. These
+curated clips cannot validate event timing. No progress check changed.
+
+**Original pilot results from `b924889`**
+
+- *Curated 0.5 s window pilot* (`detection-finetuning` val+test,
+  `n=1,680`, thr `0.5`): recall `0.9702`, precision `0.9939`, noise FPR
+  `0.0060` (`top4over` exploratory: `0.9738` / `0.9915`). This passes
+  the curated-window pilot check, **not** H60's frozen continuous-audio
+  event gates (`>=2 h` manually annotated gold stretches, event recall
+  `>=0.90` overall / `>=0.80` overlap-dense, event precision `>=0.90`,
+  onset MAE `<=50 ms`).
+- *Isolated-clip 10-class type pilot* (`classification-unbalanced`
+  val+test, `n=2,506`): 10-class macro recall `0.6430` (acc `0.8216`;
+  exploratory `top4over` macro recall `0.6532`, acc `0.8284`), far below
+  the `0.85` pilot target, dragged by rare types with 19–57 train
+  examples that are also absent from `det_train` (`NSW_2 0/8`,
+  `SW_Shy 0.417`, `NSW_3 0.429`); 7-class signature-only isolated-clip
+  macro recall was `0.733`. Note that 10-class isolated-clip macro
+  recall is distinct from H60's frozen matched continuous
+  signature-event type accuracy gate (`>=0.85`).
+- *Superseded original metrics* Held-out SNR tercile
+  accuracies (`0.761/0.824/0.880`) used held-out-fit SNR cutoffs (fixed
+  to train-fit cuts), and continuous 909 s shard consolidated detections
+  (`147–174 det/h`) allowed merging positive starts `<=1.0 s` across
+  independent recording segment boundaries (fixed to within-segment
+  consolidation only). Even before recounting segment-bounded events,
+  only `18–19%` of shard windows were predicted as background with
+  Yosefa/Nana-dominated type shares, confirming that curated-window
+  precision does not establish continuous precision.
+
+**Audit & assumptions (2026-12-28):** The original `top4` (`seed=0`)
+training model, training set, and recipe are preserved unchanged for
+independent reproduction and external validation. Code fixes add
+segment-bounded detection consolidation, cache schema v2 SHA-256
+fingerprinting/invalidation, fail-closed rejection of pickle payloads
+and non-safetensors weights, train-fit SNR terciles, separate
+`validation`/`test` reporting, and split-leakage guards. Remaining
+disclosed limits: OpenWhistle splits separate recording sessions rather
+than days; if detection parquets omit session IDs, cross-subset
+same-session cropped-window overlap between `det_train` and held-out
+clips cannot be verified from parquet metadata alone; `OpenWhistle-Wav2Vec2.0`
+was self-supervised pretrained on `OpenWhistle-Pretraining` (including
+2019–2020 segments and the shard slice); and `top4over` is exploratory on
+already-seen held-out data. Verdict **inconclusive**; no progress check
+changed.
+
+**Next** — Keep automatic labels out of reply analyses. Develop an event
+separator on separate recordings and run H60 on untouched S01 stretches
+with independently adjudicated references.
+
+[Plan](../../experiments/h66-finetune-background-plan.md) ·
+[Script](../../experiments/h66_finetune_background.py) ·
+[Regression tests](../../tests/test_h66_finetune_background.py) ·
+[Reproduction commands](../../experiments/README.md#h66-t02-fine-tune-wav2vec2-with-background-class)
