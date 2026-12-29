@@ -121,6 +121,14 @@ shard slice, the same 2,885 positive windows out of 3,345 yielded
 122 alerts (483.1/h) with segment boundaries respected. Ignoring the
 boundaries would give 45 alerts. The shard supplies no reference events.
 
+A fresh end-to-end replay using the revised training script reproduced
+all 68 saved weight tensors, the 2,506 type-probability vectors and
+1,680 curated-window scores exactly on this machine. Running the revised
+head on the same 125 external recordings reproduced all 29,530 window
+probabilities and both sets of event assignments. This checks the
+implementation on the same recordings. The transfer evidence comes from
+using S21 after fitting only on S01.
+
 The next test should separate the effect of the merger from classification.
 Use new development audio to split long positive runs into candidate
 events, test a shorter hop and a background-only control, then freeze the
