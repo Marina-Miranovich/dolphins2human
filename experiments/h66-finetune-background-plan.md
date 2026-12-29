@@ -58,3 +58,67 @@ Design frozen before scoring:
 Data already looked at: H60/H65 results, proposal, detection train
 label counts/schema, model config, CPU timing probes. Held-out
 labels/outcomes not inspected for design choices.
+
+## Audit & code-fix addendum (2026-12-28)
+
+- **Main sync & H65 cleanup:** Merged `origin/main` (`da92c4b`, with
+  H49 and H60–H64 merged) and removed copied H65 README/theory sections
+  from this PR so H66 stands independently of unmerged H65 docs.
+- **Pilot checks vs H60 continuous event gates:** H66's primary checks
+  are isolated-clip **10-class macro recall** (`>=0.85` across 7
+  signature + 3 non-signature types on `classification-unbalanced`
+  validation+test, `n=2,506`) and **curated 0.5 s balanced-window
+  detection** (`recall >=0.90`, `precision >=0.90` on
+  `detection-finetuning` validation+test, `n=1,680`). These are pilot
+  diagnostics and are distinct from H60's frozen continuous-audio event
+  gates (`>=2 h` manually annotated gold stretches, event recall
+  `>=0.90` overall and `>=0.80` overlap-dense, event precision `>=0.90`,
+  type accuracy `>=0.85` on matched continuous signature events, and
+  onset MAE `<=50 ms`). Passing curated 0.5 s windows does not pass H60
+  event gates.
+- **Preserved training recipe:** The original `top4` (`start=8`,
+  `seed=0`, 3 epochs, inverse-frequency normalized weights, AdamW
+  `1e-4`/`1e-3`, OneCycleLR, length-bucketed batch 32) model, training
+  set (`cls train` + `det_train`), and training recipe are preserved
+  unchanged for independent reproduction and external validation.
+- **Code & validity fixes (`experiments/h66_finetune_background.py`):**
+  1. *Segment-bounded consolidation:* track `segment_id` and
+     `start_sample` for every 1.0 s (0.25 s hop) shard window and
+     consolidate consecutive positive starts `<=1.0 s` (`<=44,100`
+     samples) strictly within each independent recording segment; never
+     merge across segment boundaries. Original `b924889` shard
+     `merged_det`/`det_per_h` (`147–174/h`) is therefore **superseded
+     pending rerun**.
+  2. *Stale-cache invalidation:* cache schema v2 records SHA-256
+     fingerprints of model config/safetensors weights, input datasets,
+     and windowing parameters; `extract` invalidates stale caches and
+     downstream checkpoints automatically, and `train`/`iter` fail
+     closed immediately before training if any cache or checkpoint is
+     legacy, missing, or stale.
+  3. *Fail closed on pickle and non-safetensors weights:* reject any
+     pickle/object `.npy`/`.npz` payload (`allow_pickle=False` plus
+     pre-load NPY/NPZ header validation) and reject any non-`.safetensors`
+     weight files or `config.json` `auto_map` remote code, enforcing
+     `use_safetensors=True, local_files_only=True, trust_remote_code=False`.
+  4. *Split-leakage audit & assumption guards:* fit SNR tercile cutoffs
+     strictly on training clips (marking original `b924889` held-out-cut
+     SNR terciles `0.761/0.824/0.880` **superseded pending rerun**),
+     report missing/NaN SNRs and separate `validation`/`test` splits,
+     fail closed on train/held-out session/file/SHA-256 overlap in `cls`
+     and exact audio-byte (or session, when present) overlap in `det`,
+     explicitly report shared days (OpenWhistle splits by session rather
+     than day), disclose when `det` parquets lack session metadata
+     (leaving cross-subset same-session cropped-window overlap
+     unverified), guard `do_stable_layer_norm=True` for the cached
+     layer-8 shortcut, disclose self-supervised pretraining exposure of
+     `OpenWhistle-Wav2Vec2.0` to `OpenWhistle-Pretraining` (including
+     2019–2020 and `H66_SHARD`), and keep `top4over` marked exploratory
+     so post-hoc iteration cannot upgrade the primary verdict.
+- **Dependencies & regression tests:** Runtime requires Python 3.11+
+  with `numpy`, `pandas`, `scipy`, `scikit-learn`, `soundfile`,
+  `pyarrow`, `torch`, `transformers>=4.53` (for
+  `transformers.masking_utils.create_bidirectional_mask`), and
+  `safetensors`. Regression tests in
+  `tests/test_h66_finetune_background.py` run with the Python standard
+  library only (plus optional NumPy tests when installed). No rerun
+  numbers are fabricated in this revision.
