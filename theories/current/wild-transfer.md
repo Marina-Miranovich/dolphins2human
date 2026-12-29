@@ -461,9 +461,13 @@ ledgered as "open download, not yet checked". Checked 2026-12-26:
 Dryad has required login to download since 2026-12-11 (bot-cost
 measure; browsing stays open, API needs registration), so no sample
 could be fetched without an account and none was. License is CC0 1.0
-under Dryad policy for all datasets; the record page itself was not
-directly inspected. Ledger size: 4 files, 8.25 GB total, individual
-sizes not public without login.
+under Dryad policy. The original audit did not inspect the record page.
+
+During review on 2026-12-28, the [public Dryad record](https://datadryad.org/dataset/doi%3A10.5061/dryad.z34tmpgq6)
+listed four files totaling 8.25 GB. The networks and test results take
+5.09 GB, the README 7.53 KB, the testing archive 376.96 MB and the
+training archive 2.79 GB. Viewing the sizes is public. Downloading the
+files requires login.
 
 Content from the paper: bottlenose whistles from Oceanogràfic
 Valencia (13 dolphins), IMMS Gulfport (3), DCLDE 2011 Palmyra and

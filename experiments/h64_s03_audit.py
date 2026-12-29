@@ -25,13 +25,14 @@ TABLE_I = [
 def main() -> int:
     print("S03 Dryad audit (checked 2026-12-26, no download attempted)")
     print("record: doi:10.5061/dryad.z34tmpgq6, published 2025-08-01, "
-          "4 files, 8.25 GB total (ledger; individual sizes not public "
-          "without login)")
+          "4 files, 8.25 GB total. Public listing checked 2026-12-28: "
+          "networks and results 5.09 GB, README 7.53 KB, "
+          "testing 376.96 MB, training 2.79 GB.")
     print("access: browse/search open; download requires Dryad login "
           "since 2026-12-11 (Dryad news, bot-cost measure); API also "
           "needs account registration. No account created, no bypass.")
     print("license: CC0 1.0 for all Dryad datasets (Dryad reuse guide); "
-          "record page itself not directly inspected this audit")
+          "original audit relied on policy for the license")
     print()
     tot = [0] * 5
     for site, tw, to, tn, ew, eo in TABLE_I:
