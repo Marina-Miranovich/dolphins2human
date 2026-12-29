@@ -2392,24 +2392,50 @@ needs exhaustively detected continuous audio with localized callers.
 
 ## Detector-labeling feasibility (H60, 2026-12-26)
 
-Plan: experiments/h60-detector-labeling-plan.md. Pushed commits: plan `a199be9`, script+result `0e6e402`, record entry to follow
-(snapshot-push disclosure placeholder).
+Plan: [h60-detector-labeling-plan.md](../../experiments/h60-detector-labeling-plan.md)
+(pushed commit `a199be9`; original script+result `0e6e402`, original record
+`e47437e` / `179ca7a`; snapshot-pushed so local plan-before-scoring order
+cannot be verified from git history). Revised proxy script and scoring rule:
+**exploratory** (held-out outcomes from `0e6e402` were already observed before
+fixing the threshold and verdict rules).
 
 S01 pretraining corpus is downloadable (79.0 GB, CC BY 4.0, revision
-54c553f649; ~0.55 GB shards) but has no session names/dates, mostly
-2021/2023, and shape mix shifts by year. Bounded proxies on expert labels
-show simple contour methods are far below labeling quality (macro recall
-0.326 audio-peak, 0.540 expert-f0 centroid; H14 templates ~50% recall),
-while H5/H56 neural/contour models reach macro-F1 ~0.78. Frozen gate
-before any pseudo-label scoring: ≥2 h manually checked continuous gold
-stretches (overlap + quiet, two blind annotators), recall ≥0.90
+`54c553f649`; ~0.55 GB shards) but has no session names/dates, mostly
+2021/2023, and shape mix shifts by year. In the original `0e6e402` run on
+2,286 held-out S01 signature clips, the simple audio-peak centroid proxy
+scored full-set accuracy `0.307`, full-set macro recall `0.326`
+(median-centered variant failed at `0.220`), held-out-cut SNR tercile
+accuracies `0.214 / 0.291 / 0.416`, and held-out-cut 70%-coverage accuracy
+`0.343`; H14 templates reach ~50% recall, while H5/H56 contour/neural models
+reach macro-F1 ~0.78. **Withdrawn unverified score:** the previously reported
+`0.540` expert-f0 centroid macro recall was not computed in
+[h60_detector_labeling.py](../../experiments/h60_detector_labeling.py) and is
+explicitly withdrawn as unverified.
+
+**Changed rule (exploratory, pending re-score on S01):** The original script
+computed only accuracy after margin abstention, cut margin and SNR thresholds
+on held-out data, dropped unextractable clips from the denominator, and
+ignored margin abstention in its verdict. The revised script fixes the margin
+threshold and SNR terciles strictly on training data, keeps every held-out
+example in the coverage/abstention denominator, explicitly abstains
+nearest-centroid ties while keeping and counting threshold ties, handles
+missing train/held-out/zero-kept classes explicitly, and evaluates the
+intended `>= 0.70` post-abstention selective macro recall with `<= 0.30`
+abstention gate (verified on synthetic regression tests in
+[test_h60_detector_labeling.py](../../tests/test_h60_detector_labeling.py)).
+Because raw S01 inputs were unavailable during this revision, **no new S01
+scores are claimed**; revised post-abstention macro recall and held-out
+abstention await re-scoring on S01 rev `1026daf811`.
+
+Frozen gate before any pseudo-label scoring: ≥2 h manually checked continuous
+gold stretches (overlap + quiet, two blind annotators), recall ≥0.90
 (≥0.80 overlap), precision ≥0.90, type accuracy ≥0.85, onset MAE ≤50 ms,
-confidence abstention, SNR-stratified recall, audit 385/stratum for
-±3 pp at p=0.9, shard/year clustering, 2019–2020 validation-only.
-Expected gain if gate passes: ~66k–103k signature events. Until then,
-annotation-density rival stands and no hypothesis is scored on
-pseudo-labels. Next: safe-load Wav2Vec2 safetensors, pilot one shard,
-annotate gold stretches.
+confidence abstention, SNR-stratified recall, audit 385/stratum for ±3 pp at
+p=0.9, shard/year clustering, 2019–2020 validation-only. Expected gain if
+gate passes: ~66k–103k signature events. Until then, the annotation-density
+rival stands and no hypothesis is scored on pseudo-labels. Next: re-score the
+revised H60 proxy on local S01 clips; safe-load Wav2Vec2 safetensors, pilot
+one shard, and annotate gold stretches.
 
 ## Archival window coverage
 

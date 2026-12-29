@@ -1864,27 +1864,58 @@ only for types with fewer than 30 training whistles.
 ## H60 (T02): detector-labeling S01 pretraining corpus — feasibility
 
 Plan: [h60-detector-labeling-plan.md](h60-detector-labeling-plan.md).
-Feasibility + frozen validation design, no corpus download (pretraining is
-79.0 GB at revision 54c553f649, CC BY 4.0; per-shard ~0.55 GB pilot
-feasible). Bounded clip-level proxy on local expert labels:
+Track: [whistle replies](../theories/current/whistle-replies.md#detector-labeling-feasibility-h60-2026-12-26).
+Feasibility + frozen continuous-audio validation design, no pretraining
+corpus download (S01 Pretraining is 79.0 GB at revision `54c553f649`,
+CC BY 4.0; per-shard ~0.55 GB pilot feasible).
+
+Bounded clip-level proxy on the local S01 unbalanced export
+(`openwhistle_export.py`, revision `1026daf811f1f134d98a977e0cdd1e1129692497`,
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`;
+requires Python 3.11+ and `numpy` for WAV FFT contour extraction; the
+synthetic regression tests need only the standard library):
 
 ```sh
+python3 -I -m unittest discover -s tests -p test_h60_detector_labeling.py -v
 python3 -I experiments/h60_detector_labeling.py "$D/S01/classification-unbalanced"
 ```
 
-Nearest-centroid peak-frequency contour, train fit, validation+test scored
-once (2,286 signature clips): accuracy 0.307, macro recall 0.326
-(median-centered variant 0.220, recorded as failed version); abstaining
-lowest-margin 30% lifts accuracy only to 0.343; SNR terciles
-0.214/0.291/0.416. Expert-f0 contour centroid: macro recall 0.540.
-Simple methods do not meet the frozen targets (recall ≥0.90, precision
-≥0.90, type accuracy ≥0.85); H14 templates recall ~50% Neo / 34–44% Dana.
-Detector-labeling is feasible only with shipped neural weights
-(Wav2Vec2 safetensors 380 MB CC BY; .pt weights need safe-loader review)
-validated on manually checked continuous gold stretches per plan.
-Scenarios at recall 0.8–0.9 and 50–70% usable: ~66k–103k signature
-events vs 2,506 held-out expert labels. Verdict: inconclusive
-(feasibility conditional on neural detector passing gold validation).
+**Original run (`0e6e402`, prior scores kept visible):** Nearest-centroid
+peak-frequency contour fit on train (up to 300 clips per type, deterministic
+stride) and scored on validation+test (2,286 signature clips): full-set
+accuracy `0.307`, full-set macro recall `0.326` (median-centered variant
+failed at `0.220` macro recall); held-out-cut SNR tercile accuracies
+`0.214 / 0.291 / 0.416`; abstaining the bottom 30% of held-out margins
+lifted accuracy to `0.343`, but that original script leaked the margin and
+SNR thresholds from held-out data, omitted unextractable clips from the
+denominator, did not compute post-abstention macro recall, and ignored the
+margin in its verdict. **Withdrawn unverified score:** the previously
+reported `0.540` expert-f0 contour centroid macro recall was not computed
+by `h60_detector_labeling.py` and is withdrawn as unverified.
+
+**Revised exploratory rule (pending re-score on S01):** Because held-out
+outcomes from `0e6e402` were already observed, the revised script is
+**exploratory**. It now fits the margin threshold (maximizing training
+selective macro recall subject to training abstention `<= 30%`, plus a
+training-only quantile sensitivity grid) and SNR terciles strictly on
+training data, keeps every held-out example (including unextractable clips
+and ties) in the coverage/abstention denominator, explicitly abstains
+nearest-centroid ties while keeping and counting exact threshold ties,
+handles missing train/held-out/zero-kept classes explicitly (zero-kept
+present classes contribute `0.0` to selective macro recall), and evaluates
+the intended gate (`macro recall >= 0.70` with `abstention <= 0.30`). Raw
+S01 clips were unavailable during revision, so no new S01 scores are
+claimed here; re-run the command above on S01 to record the revised
+post-abstention macro recall and held-out abstention rate.
+
+Simple contour methods remain below the frozen continuous-audio targets
+(recall ≥0.90, precision ≥0.90, type accuracy ≥0.85; H14 templates recall
+~50% Neo / 34–44% Dana). Detector-labeling is feasible only with shipped
+neural weights (Wav2Vec2 safetensors 380 MB CC BY; `.pt` weights need
+safe-loader review) validated on manually checked continuous gold stretches
+per plan. Scenarios at recall 0.8–0.9 and 50–70% usable: ~66k–103k
+signature events vs 2,506 held-out expert clips (2,286 signature).
+Verdict: **inconclusive**.
 
 ## H64 (T01): S03 Dryad feasibility audit
 
