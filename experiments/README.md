@@ -2259,21 +2259,92 @@ Ends `plan verdict: proposal (design ready, test not yet runnable)`.
 ## H65 (T02): Wav2Vec2 detector-labeling pilot
 
 Plan: [h65-detector-pilot-plan.md](h65-detector-pilot-plan.md).
-Shipped OpenWhistle Wav2Vec2 is backbone-only (no detector/classifier
-head, 44.1 kHz, stride 960). Frozen mean-pooled embeddings + logistic
-head fit on train clips only: held-out n=2,506 acc 0.7969, macro recall
-0.6394, macro F1 0.5887 (card linear probe 0.619); SNR tercile acc
-0.726/0.802/0.864; abstain >=0.7 keeps 73.0% at acc 0.915, >=0.9 keeps
-52.0% at 0.967. Below H60 type target 0.85: inconclusive.
-Sliding window (1.0 s, hop 0.25 s) on 909 s of one pretraining shard:
-3,345 windows, 996 s inference on 4 CPU = 1.10x realtime inverse
-(3,944 s per audio-hour; 114.3 h extrapolates ~125 CPU-hours).
-Windows >=0.7: 11.8%, merged 78 (309/h) but 75.1% of windows predict
-SW_Yosefa — no background class, forced-choice head is not a detector.
-Next: fine-tune backbone + background class from detection-finetuning
-windows, then H60 gold gate. No pseudo-label hypothesis scoring.
+Track: [whistle replies](../theories/current/whistle-replies.md#wav2vec2-detector-pilot-h65-2026-12-26-code-and-methodology-fix-2026-12-28).
+Script: [h65_detector_pilot.py](h65_detector_pilot.py).
+Regression tests: [test_h65_detector_pilot.py](../tests/test_h65_detector_pilot.py).
+
+**Exploratory code and methodology fix (2026-12-28; pending rerun).**
+Because held-out outcomes from `37b416d` were already observed, the
+revised script is **exploratory**. It fixes: (1) exact Wav2Vec2 conv
+output lengths via `model._get_feat_extract_output_lengths` instead of
+`mask.sum(1) // 960`; (2) segment-bounded detection merging so windows
+never merge across discontinuous pretraining segments; (3) safetensors-only
+model validation (`use_safetensors=True`, `local_files_only=True`,
+`trust_remote_code=False`, binary header checks, forbidding pickle/legacy
+`.bin`/`.pt`/`.pth`/`.pkl`/`.pickle`/`.ckpt` weights); (4) versioned,
+fingerprinted `.npz` caches inspected in pure Python (`allow_pickle=False`,
+forbidding object dtypes) with automatic invalidation of unsafe or
+stale/legacy caches and explicit cached-timing disclosure; and
+(5) `labels.csv` SHA-256 verification, training-only SNR terciles,
+separate 10-class (`n = 2,506`) and 7-class `SW_*` signature-only
+(`n = 2,286`) clip-proxy metrics, selective/overall macro recall under
+abstention, and an independent plain-loop recount.
+
+**Score terminology:** distinguish H65's frozen 10-class clip rule
+(`macro recall >= 0.85` on all 10 classes), H60's bounded clip-level
+proxy (`macro recall >= 0.70`, `abstention <= 30%` on the 7 `SW_*`
+signature classes), and H60's untested full continuous gold gate
+(`>= 2 h` manually annotated continuous stretches, event recall `>= 0.90`,
+overlap recall `>= 0.80`, precision `>= 0.90`, matched signature type
+accuracy `>= 0.85`, onset MAE `<= 50 ms`). Shipped OpenWhistle Wav2Vec2
+(`737962cf0060`, safetensors, CC BY 4.0) is backbone-only with no
+background/noise class, so a forced-choice clip head is not a continuous
+detector and cannot satisfy the full H60 gold gate.
+
+**Earlier run (`37b416d`), withdrawn as superseded pending rerun:**
+Prior pre-fix numbers are kept visible for the record but withdrawn as
+unsupported because they used `// 960` pooling, cross-segment merging,
+held-out SNR cuts, unvalidated caches, and unenforced `use_safetensors=True`:
+10-class held-out `n = 2,506` acc `0.7969`, macro recall `0.6394`, macro
+F1 `0.5887` (model card linear probe reference: `0.619` macro-F1);
+held-out-cut SNR tercile acc `0.726 / 0.802 / 0.864`; abstain `>= 0.7`
+keep `73.0%` acc `0.915`, `>= 0.9` keep `52.0%` acc `0.967`; 909 s shard
+slice `3,345` windows, `996 s` on 4 CPU (`3,944 s/audio-hour`, `~125 h`
+for `114.3 h`), `11.8%` windows `>= 0.7`, `78` merged detections
+(`309/h`), `75.1%` windows `SW_Yosefa`. **No rerun on S01/Wav2Vec2 has
+been executed with the fixed script yet.**
+
+### Reproducibility
+
+Isolated regression tests (standard library only, no credentials, no
+downloads, no S01 audio or weights):
 
 ```sh
-H65_MODEL=... H65_CLIPS=... H65_SHARD=... H65_DET=... H65_CACHE=... \
-  python3 -I experiments/h65_detector_pilot.py
+python3 -I -m unittest discover -s tests -p test_h65_detector_pilot.py -v
 ```
+
+Full exploratory pilot (keep all inputs, venv, and cache outside the
+repository; S01 OpenWhistle is CC BY 4.0):
+
+```sh
+D="$HOME/dolphin-inputs"
+python3 -m venv "$D/h65-venv"
+P="$D/h65-venv/bin/python"
+"$P" -m pip install "datasets>=3" numpy pandas scipy scikit-learn soundfile pyarrow torch transformers safetensors
+
+# 1. Expert clips (classification-unbalanced rev 1026daf811; labels.csv SHA-256 55fd5fe3...feaafa)
+"$P" -I experiments/openwhistle_export.py --out "$D/S01/classification-unbalanced"
+
+# 2. Wav2Vec2 safetensors weights only (rev 737962cf0060; no .bin/.pt/pickle files)
+mkdir -p "$D/S01/wav2vec2" "$D/S01/pre" "$D/h65-cache"
+HF="https://huggingface.co"
+curl -fL -o "$D/S01/wav2vec2/config.json" \
+  "$HF/dolphinteam/OpenWhistle-Wav2Vec2.0/resolve/737962cf0060/config.json"
+curl -fL -o "$D/S01/wav2vec2/model.safetensors" \
+  "$HF/dolphinteam/OpenWhistle-Wav2Vec2.0/resolve/737962cf0060/model.safetensors"
+
+# 3. One pretraining shard (rev 54c553f64910e23a8d4d65365d9bb87248b5ccf6, ~0.55 GB)
+curl -fL -o "$D/S01/pre/train-00000-of-00142.parquet" \
+  "$HF/datasets/dolphinteam/OpenWhistle-Pretraining/resolve/54c553f64910e23a8d4d65365d9bb87248b5ccf6/data/train-00000-of-00142.parquet"
+
+# 4. Run pilot (legacy/unsafe caches in H65_CACHE are automatically invalidated)
+H65_MODEL="$D/S01/wav2vec2" \
+H65_CLIPS="$D/S01/classification-unbalanced" \
+H65_SHARD="$D/S01/pre/train-00000-of-00142.parquet" \
+H65_CACHE="$D/h65-cache" \
+  "$P" -I experiments/h65_detector_pilot.py
+```
+
+Optional: set `H65_DET` (or `--det`) to a local copy of the S01
+detection validation parquet (`c2e89807b511`) to print its schema
+metadata. No hypothesis is scored on pseudo-labels.
