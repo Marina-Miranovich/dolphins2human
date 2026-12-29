@@ -78,6 +78,7 @@ The original researchers collected and released these data. The predictions, sel
 | 2026-12-26 | @Marina-Miranovich · [#55](https://github.com/kirylsol/dolphins2human/pull/55) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels.csv only (revision 1026daf811, SHA-256 verified), read outside repository; no redistribution. Train froze terciles/baseline; validation+test scored once. |
 | 2026-12-26 | @Marina-Miranovich · [#56](https://github.com/kirylsol/dolphins2human/pull/56) | T02 | [S01](SOURCES.md#s01), [S02](SOURCES.md#s02) · S01 OpenWhistle classification-unbalanced labels.csv only (revision 1026daf811, SHA-256 verified) to freeze overall duration tercile cuts on H32-eligible train; S02 DCLDE 2011 bottlenose .ann contours (2011 annotations, manifest-2011.csv sha256 0cc292fa..., 17/17 verified) downloaded outside repo via fetch_dclde.py, development for pipeline counts only, evaluation scored once; no files redistributed. |
 | 2026-12-26 | @Marina-Miranovich · [#57](https://github.com/kirylsol/dolphins2human/pull/57) | T02 | [S01](SOURCES.md#s01) · S01 OpenWhistle classification-unbalanced labels.csv, f0.csv and wav clips read outside repository (revision 1026daf811, SHA-256 verified); no audio or data redistributed. H47 design verbatim, H21 correction definitions frozen. |
+| 2026-12-26 | @kirylsol · [#70](https://github.com/kirylsol/dolphins2human/pull/70) | T-70 | [S15](SOURCES.md#s15), [S16](SOURCES.md#s16), [S17](SOURCES.md#s17) · Matched Casoli et al. Fig. 3 call categories to case 1 v3 encounter 2. Separately compared paired female responses in Sørensen Table 5.8.1. No source rows redistributed. |
 | 2026-12-26 | @kirylsol · [#61](https://github.com/kirylsol/dolphins2human/pull/61) | T-61 | [S14](SOURCES.md#s14) · Bouchard et al. (2026), Dataset S1A playback labels, state, earlier social measures, recorded avoidance and checks against S1B definitions. No video, source code or data rows redistributed. |
 | 2026-12-26 | @kirylsol · [#62](https://github.com/kirylsol/dolphins2human/pull/62) | T-62 | [S15](SOURCES.md#s15) · Casoli et al. case 1 v3 workbook and dictionary. Aligned processed male-group sound and female motion within each encounter. No source rows redistributed. |
 | 2026-12-26 | @kirylsol · [#63](https://github.com/kirylsol/dolphins2human/pull/63) | T-63 | [S15](SOURCES.md#s15) · Casoli et al. case 1 v3 workbook and dictionary. Paired male-group sound and female motion with next-interval pointing angle change within encounters. No source rows redistributed. |
@@ -326,6 +327,27 @@ two-second summaries of female motion and male-group sound. The authors
 selected sounds for quality and attribution. Missing acoustic metrics
 cannot establish silence. The table has no individual male IDs, raw
 waveforms or per-call onset times. The lagged forecasts are our analysis.
+
+<a id="s16"></a>
+### S16 · Parameterizing animal sounds and motion with animal-attached tags to study acoustic communication, Figure 3
+
+- **Researchers or stewards:** Marco Casoli, Mark Johnson, Katherine A. McHugh, Randall S. Wells and Peter L. Tyack
+- **Year:** 2022
+- **Link:** https://doi.org/10.1007/s00265-022-03154-0
+- **Version or checksum:** Published PDF, page 11, University of St Andrews copy. SHA-256 8e09e6fe40c7c6232c9749d384e40c41ab08c95740bc2ef2604e2b55bd7cf5fb
+- **Terms:** CC BY 4.0 per article. Figure 3 has no separate credit restriction.
+- **Access:** Public PDF from the University of St Andrews repository. Download outside the checkout.
+- **Cite as:** Casoli M, Johnson M, McHugh KA, Wells RS, Tyack PL (2022). Behavioral Ecology and Sociobiology 76, 59, Fig. 3. https://doi.org/10.1007/s00265-022-03154-0
+- **Record:** [S16-casoli-call-figure.md](sources/S16-casoli-call-figure.md)
+
+[Repository](https://research-repository.st-andrews.ac.uk/handle/10023/25212) ·
+[PDF](https://research-repository.st-andrews.ac.uk/bitstream/10023/25212/1/Casoli_2022_BESS_ParameterizingAnimalSounds_CC.pdf) ·
+[License](https://creativecommons.org/licenses/by/4.0/)
+
+Figure 3 shows the longer of the two encounters in S15. T-70 converts
+the authors' vector marks into approximate time intervals and checks the
+frequency trace against the workbook. The grouping and lagged comparisons
+are our reanalysis. No figure, time series or sound files redistributed.
 
 <a id="s17"></a>
 ### S17 · Social Complexity and Communication in Bottlenose Dolphins, Chapter 5 and Table 5.8.1
