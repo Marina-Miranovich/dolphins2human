@@ -8,13 +8,13 @@ before this plan: 275 one-minute annotation files, 4,637 contours,
 H55 found S01 same-type bout slowdown RD +0.0972 for bout ending but
 inconclusive (non-monotone dose, placebo/any-type vetoes). H61 asks whether
 the analogue holds in an independent species/population with ready contours:
-short-beaked common dolphins, Bay of Biscay (S14 DOLPHINFREE, CC BY 4.0,
+short-beaked common dolphins, Bay of Biscay (S21 DOLPHINFREE, CC BY 4.0,
 Zenodo DOI 10.5281/zenodo.14637674; contours/metadata extracted by HTTP
 range from the 39.9 GB zip, CRC-verified per file, audio not downloaded).
 
 ## Adaptation (disclosed)
 
-S14 contours have no type/caller labels, so "same-type bout" becomes
+S21 contours have no type/caller labels, so "same-type bout" becomes
 all-whistle bout within an encounter, and H55's any-type control collapses
 into the primary outcome. This tests group whistle-bout ending, not a
 caller's own bout and not a reply. Encounter = maximal run of annotation

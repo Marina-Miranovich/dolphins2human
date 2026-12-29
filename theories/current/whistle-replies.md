@@ -2392,7 +2392,7 @@ needs exhaustively detected continuous audio with localized callers.
 
 ## Bout slowdown transfer H61 (2026-12-26)
 
-H61 took H55's bout-slowdown design to S14 DOLPHINFREE common dolphins
+H61 took H55's bout-slowdown design to [S21 DOLPHINFREE](../../sources/S21-dolphinfree.md) common dolphins
 (4,637 contours, no type/caller labels, all-whistle bouts). Eligible
 test A 569 in only 3 encounters (2022), primary 389 with 2 bout-ending
 outcomes; adjusted RD -0.0002, CI [-0.0028,+0.0306]. Inconclusive by
@@ -2411,7 +2411,7 @@ asks whether an identified receiver whistles in (0.5, 2] seconds after
 a sender finishes. We isolate that time rule here. We do not apply H49's
 bout, receiver or control criteria.
 
-[Terada et al. (S14)](../../sources/S14-terada-playback.md) played a
+[Terada et al. (S13)](../../sources/S13-terada-playback.md) played a
 separated dolphin's signature whistle to four others. Their initial test
 selected only trial 1. The Q1-1 table gives 73 whistles in 44.83 minutes
 during playback periods versus 19 in 27 minutes after, then 6 versus 1
@@ -2465,3 +2465,51 @@ for the two windows. Keep reciprocal exchanges as a separate analysis.
 
 [Plan](../../experiments/archival-window-coverage-plan.md) ·
 [Reproduction commands](../../experiments/README.md#t02--coverage-of-delayed-windows-in-archived-playback-data)
+
+## Identified-receiver response design (H49, 2026-12-24)
+
+H6–H48 test timing among signature *types* on one hydrophone; none
+identifies a sender or a receiver animal. H49 preregisters the test
+that could: continuous recordings capturing overlaps, detector
+validated on manually checked overlap and quiet portions
+(recall ≥0.90 overall, ≥0.80 overlapping; precision ≥0.90; caller
+accuracy ≥0.90), whistles localized to identified callers, one
+eligible sender call and the nearest verifiably-present receiver
+defined before test data are examined, response = receiver onset in
+`(offset+0.5, offset+2.0] s`, uncertain-identity/merged-contour/copy
+events flagged and excluded from the primary count. Directional
+prediction: true adjusted response RD `+0.05`, supported bar primary
+adjusted RD `≥ +0.03` with 95% CI excluding 0, beyond the receiver's
+own rate/bout state and shared group activity. Gated controls required
+for **supported** preserve rates and bout structure: matched control
+windows, mandatory pre-window control `(onset−2.0, onset−0.5] s` with
+strict `pre-window RD < primary RD`, 999 circular within-session
+time-shifts of the receiver train (`> 97.5th` pct), a `(5, 10] s`
+placebo window, and positive leave-one-pair-out and
+leave-one-session-out RDs; role-swap is reported, not gated, so two-way
+exchange cannot fail support. Whole sessions are held out of
+development and scored once; missed detections and ambiguous/missing
+events are reported by reason.
+
+Power was recalculated by **reduced-form** simulation
+(`experiments/h49_power_analysis.py`: session+pair random intercepts
+that mostly cancel in paired differences, session-cluster-robust SE)
+for the **primary effect rule only** (`estimate ≥ +0.03` AND 95% CI
+excludes 0) at true effect `+0.05`: baseline `0.08`, ICC `0.05`, 20
+events/session gives 80% reduced-form power at 35 sessions / 700
+eligible sender events (90%: 45 / 900). Because the simulation omits
+the adjustment model, control-window matching, and all gated §4
+controls (pre-window, circular time-shift, placebo, heterogeneity),
+these sample sizes are lower bounds for the full gated protocol.
+
+Feasibility audit (S01–S12): no ledgered source currently permits the
+test. S01 OpenWhistle is mono, types not animals (Dana/Shy are not
+emitters); S02/S03/S05/S08/S12 lack individual ID; S06/S07 bring no
+open identified recordings; S04 Sarasota has known individuals but is
+by-request and per-event receiver presence/localization is unverified.
+Verdict: **proposal — design ready, test not yet runnable**; no
+biological result is claimed and no REPLY check passes. Next step:
+request S04 access with this protocol, asking specifically about
+receiver presence/caller assignment per event, and ask S01 stewards
+whether multi-hydrophone recordings with animal positions exist.
+Pushed commits: plan `f9ff769`, script+result `582df3e`, record entry `2d2384d` (snapshot-pushed).
