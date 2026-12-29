@@ -123,8 +123,8 @@ Wild recordings from Palmyra Atoll, the Southern California Bight and the mid-At
 - **Year:** 2025
 - **Link:** https://doi.org/10.5061/dryad.z34tmpgq6
 - **Version or checksum:** Dryad record published 2025-08-01; four files, 8.25 GB in total
-- **Terms:** Not stated on the record page; Dryad's policy is to publish data under CC0. Confirm on the record before use.
-- **Access:** Open download from Dryad (not yet checked from this repository)
+- **Terms:** CC0 1.0 under Dryad policy for all datasets (checked 2026-12-26; record page not directly inspected).
+- **Access:** Browse open; download requires Dryad login since 2026-12-11 (checked 2026-12-26, H64; no account created, nothing downloaded)
 - **Record:** [S03-dryad-bounding-box.md](sources/S03-dryad-bounding-box.md)
 
 Audio with bounding-box whistle annotations and trained detection networks, from two aquariums and two open-ocean sites.
