@@ -1861,6 +1861,64 @@ the comparison is 2 or more reversals against 1 or fewer. This
 departs from H47's plan, which allows the overall-cut fallback
 only for types with fewer than 30 training whistles.
 
+## H60 (T02): detector-labeling S01 pretraining corpus — feasibility
+
+Plan: [h60-detector-labeling-plan.md](h60-detector-labeling-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#detector-labeling-feasibility-h60-2026-12-26).
+Feasibility + frozen continuous-audio validation design, no pretraining
+corpus download (S01 Pretraining is 79.0 GB at revision `54c553f649`,
+CC BY 4.0; per-shard ~0.55 GB pilot feasible).
+
+Bounded clip-level proxy on the local S01 unbalanced export
+(`openwhistle_export.py`, revision `1026daf811f1f134d98a977e0cdd1e1129692497`,
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`;
+requires Python 3.11+ and `numpy` for WAV FFT contour extraction; the
+synthetic regression tests need only the standard library):
+
+```sh
+python3 -I -m unittest discover -s tests -p test_h60_detector_labeling.py -v
+python3 -I experiments/h60_detector_labeling.py "$D/S01/classification-unbalanced"
+```
+
+**Original run (`0e6e402`, prior scores kept visible):** Nearest-centroid
+peak-frequency contour fit on train (up to 300 clips per type, deterministic
+stride) and scored on validation+test (2,286 signature clips): full-set
+accuracy `0.307`, full-set macro recall `0.326` (median-centered variant
+failed at `0.220` macro recall); held-out-cut SNR tercile accuracies
+`0.214 / 0.291 / 0.416`; abstaining the bottom 30% of held-out margins
+lifted accuracy to `0.343`, but that original script leaked the margin and
+SNR thresholds from held-out data, omitted unextractable clips from the
+denominator, did not compute post-abstention macro recall, and ignored the
+margin in its verdict. **Withdrawn unverified score:** the previously
+reported `0.540` expert-f0 contour centroid macro recall was not computed
+by `h60_detector_labeling.py` and is withdrawn as unverified.
+
+**Exploratory reanalysis on S01 (2026-12-28).** Because held-out
+outcomes from `0e6e402` were already observed, the revised script is
+**exploratory**. It now fits the margin threshold (maximizing training
+selective macro recall subject to training abstention `<= 30%`, plus a
+training-only quantile sensitivity grid) and SNR terciles strictly on
+training data, keeps every held-out example (including unextractable clips
+and ties) in the coverage/abstention denominator, explicitly abstains
+nearest-centroid ties while keeping and counting exact threshold ties,
+handles missing train/held-out/zero-kept classes explicitly (zero-kept
+present classes contribute `0.0` to selective macro recall), and evaluates
+the intended gate (`macro recall >= 0.70` with `abstention <= 0.30`).
+
+The training split selected a margin of `0.2587` on 5,338 clips.
+On validation and test, the rule kept 1,686 of 2,286 clips and abstained on
+600 (26.2%). All abstentions were due to the margin. Macro recall on kept
+clips was **0.341** versus **0.326** without a cutoff. Counting abstentions
+as misses gave **0.257**. Kept accuracy was 0.339 overall and
+0.236 / 0.325 / 0.473 across increasing training-defined SNR bands.
+The proxy met the coverage requirement and missed the 0.70 recall target.
+Verdict **inconclusive**. Reproduced with Python 3.11 and NumPy 2.2.6.
+
+H14 templates reached roughly 50% recall for Neo and 34–44% for Dana.
+Continuous detection still needs manual validation for event recall,
+precision and signature accuracy. At assumed recall of 0.8–0.9 and
+50–70% usable events the scenarios yield 66k–103k signatures.
+
 ## H64 (T01): S03 Dryad feasibility audit
 
 Plan: [h64-s03-audit-plan.md](h64-s03-audit-plan.md).

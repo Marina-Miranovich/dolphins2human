@@ -2390,6 +2390,58 @@ Next test: H52/H53 tracker-corrected reruns are now worthwhile
 (same audit, f0-exposure verdicts), and any future complexity claim
 needs exhaustively detected continuous audio with localized callers.
 
+## Detector-labeling feasibility (H60, 2026-12-26)
+
+Plan: [h60-detector-labeling-plan.md](../../experiments/h60-detector-labeling-plan.md)
+(pushed commit `a199be9`; original script+result `0e6e402`, original record
+`e47437e` / `179ca7a`; snapshot-pushed so local plan-before-scoring order
+cannot be verified from git history). Revised proxy script and scoring rule:
+**exploratory** (held-out outcomes from `0e6e402` were already observed before
+fixing the threshold and verdict rules).
+
+S01 pretraining corpus is downloadable (79.0 GB, CC BY 4.0, revision
+`54c553f649`; ~0.55 GB shards) but has no session names/dates, mostly
+2021/2023, and shape mix shifts by year. In the original `0e6e402` run on
+2,286 held-out S01 signature clips, the simple audio-peak centroid proxy
+scored full-set accuracy `0.307`, full-set macro recall `0.326`
+(median-centered variant failed at `0.220`), held-out-cut SNR tercile
+accuracies `0.214 / 0.291 / 0.416`, and held-out-cut 70%-coverage accuracy
+`0.343`; H14 templates reach ~50% recall, while H5/H56 contour/neural models
+reach macro-F1 ~0.78. **Withdrawn unverified score:** the previously reported
+`0.540` expert-f0 centroid macro recall was not computed in
+[h60_detector_labeling.py](../../experiments/h60_detector_labeling.py) and is
+explicitly withdrawn as unverified.
+
+**Exploratory correction (2026-12-28).** The original script
+computed only accuracy after margin abstention, cut margin and SNR thresholds
+on held-out data, dropped unextractable clips from the denominator, and
+ignored margin abstention in its verdict. The revised script fixes the margin
+threshold and SNR terciles strictly on training data, keeps every held-out
+example in the coverage/abstention denominator, explicitly abstains
+nearest-centroid ties while keeping and counting threshold ties, handles
+missing train/held-out/zero-kept classes explicitly, and evaluates the
+intended `>= 0.70` post-abstention selective macro recall with `<= 0.30`
+abstention gate (verified on synthetic regression tests in
+[test_h60_detector_labeling.py](../../tests/test_h60_detector_labeling.py)).
+
+On the same S01 split, the training-only margin of 0.2587 retained
+1,686/2,286 signature clips (600 abstentions, 26.2%). Macro recall
+on retained clips was 0.341 against the required 0.70, versus 0.326
+without a cutoff. Counting abstentions as misses reduced macro recall
+to 0.257. The classifier missed all 19 retained Shy clips. Retained
+macro recall rose from 0.266 to 0.445 between low and high SNR bands.
+This sensitivity to noise matters if label density varies with recording
+conditions. Feasibility remains **inconclusive**.
+
+Frozen gate before any pseudo-label scoring: ≥2 h manually checked continuous
+gold stretches (overlap + quiet, two blind annotators), recall ≥0.90
+(≥0.80 overlap), precision ≥0.90, type accuracy ≥0.85, onset MAE ≤50 ms,
+confidence abstention, SNR-stratified recall, audit 385/stratum for ±3 pp at
+p=0.9, shard/year clustering, 2019–2020 validation-only. Expected gain if
+gate passes: ~66k–103k signature events. Until then, the annotation-density
+rival stands and no hypothesis is scored on pseudo-labels. Next, load Wav2Vec2 safetensors, pilot
+one shard, and annotate gold stretches.
+
 ## Archival window coverage
 
 **Exploratory audit, 2026-12-26.** A delayed window can miss overlapping
