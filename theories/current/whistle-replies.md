@@ -2465,6 +2465,63 @@ caller/type separation or encounter-ending as outcome, not more contours of
 this kind.
 Pushed commits: plan `73c9ac8`, original script+result `6f1834c`, record entry `29b2901` (snapshot-pushed; original local commits not in pushed history), plus 2026-12-28 S21 renumbering and continuous-coverage recount.
 
+## Tracker-corrected H52 (H62, 2026-12-26)
+
+Question: does H52's inconclusive verdict (initial slope adjusted
+RD +0.0002, CI [−0.0328,+0.0301]) survive H21 tracker correction?
+Design verbatim H52; only f0 preprocessing changes (spike removal,
+octave-lock correction, noise-floor drop at the corrected
+frequency `sf_corr`, frozen H21 definitions, as H59). Pushed
+commits: plan `043248a`, script+result `c528ae8`, record entry
+`0a09625` (snapshot-pushed; original local commits not in pushed
+history).
+
+### H62 rerun with corrected peak measurements (2026-12-28)
+
+**Failed under the original H52 rule.** The adjusted risk difference was
+−0.0053. Its session 95% interval [−0.0406, +0.0259] ends below the
++0.03 target. The day interval was [−0.0382, +0.0234] and the two-sided
+permutation p-value was 0.7497. This exploratory correction reuses the
+same [S01](../../SOURCES.md#s01) recordings.
+
+After octave correction we measured peak strength again at the new pitch
+before filtering weak frames. The uncorrected H52 run reproduced 1,786
+eligible whistles, 904 primary comparisons and +0.0002 [−0.0328, +0.0301].
+The correction retained 1,783 and changed the slope category of 42
+(2.36%). Pooled counts were 43/530 steep and 46/646 flat. The primary
+within-session and type comparison covered 894 opportunities (439 steep,
+455 flat, 56 outcomes) in 120 strata across 69 sessions and 47 days.
+The unadjusted within-stratum difference was +0.0035.
+
+Dropping one day at a time gave −0.0097 to +0.0040. Matching duration,
+signal-to-noise ratio and frequency range gave +0.0432 in just 205
+opportunities. Shuffling pitch frames gave −0.0295 [−0.0588, −0.0036].
+The shuffle did not produce the hypothesized increase, but its negative
+shift argues for caution about measurement effects. The result applies
+to labeled types on a single hydrophone. It cannot rule out a response
+by an identified animal in continuous audio.
+
+[Reproduce the analysis](../../experiments/h62_tracker_corrected.py) ·
+[Regression tests](../../tests/test_h62_tracker_corrected.py)
+
+**Earlier run, superseded.** Using the old peak for the noise check
+gave the following results. The raw replication matched (eligible
+1,786, primary 904, RD +0.0002, CI [−0.0328,+0.0301], recount
+PASS); corrected eligible 1,783, primary 899 (441 exposed/458
+comparison, 56 outcomes, 121 strata, 69 sessions/47 days), pooled
+44/528=8.33% vs 45/650=6.92%, raw RD +0.0080, adjusted RD −0.0012,
+session CI [−0.0356,+0.0297], day CI [−0.0331,+0.0270],
+permutation p=0.9421/0.5296 (prior verdict `failed` rested on CI
+upper +0.0297 vs +0.0300, only 0.0003 below the boundary); arm
+flips 39/1783 held-out (2.19%); 3 raw-only eligible, 0
+corrected-only; shuffled-track control RD −0.0052, CI
+[−0.0352,+0.0225]; dose residuals −0.0137/−0.0050/−0.0130
+non-monotone; placebo −0.0264, pre −0.0124, same-type +0.0324,
+cross-minus-same −0.0336; validation −0.0053 vs test +0.0028;
+identity gain −0.0346 bits. Labels are types on one hydrophone,
+missing B is not silence; correction rule itself can misfire on
+harmonics/overlaps.
+
 ## Archival window coverage
 
 **Exploratory audit, 2026-12-26.** A delayed window can miss overlapping
