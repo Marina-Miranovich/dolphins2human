@@ -2390,6 +2390,197 @@ Next test: H52/H53 tracker-corrected reruns are now worthwhile
 (same audit, f0-exposure verdicts), and any future complexity claim
 needs exhaustively detected continuous audio with localized callers.
 
+## Detector-labeling feasibility (H60, 2026-12-26)
+
+Plan: [h60-detector-labeling-plan.md](../../experiments/h60-detector-labeling-plan.md)
+(pushed commit `a199be9`; original script+result `0e6e402`, original record
+`e47437e` / `179ca7a`; snapshot-pushed so local plan-before-scoring order
+cannot be verified from git history). Revised proxy script and scoring rule:
+**exploratory** (held-out outcomes from `0e6e402` were already observed before
+fixing the threshold and verdict rules).
+
+S01 pretraining corpus is downloadable (79.0 GB, CC BY 4.0, revision
+`54c553f649`; ~0.55 GB shards) but has no session names/dates, mostly
+2021/2023, and shape mix shifts by year. In the original `0e6e402` run on
+2,286 held-out S01 signature clips, the simple audio-peak centroid proxy
+scored full-set accuracy `0.307`, full-set macro recall `0.326`
+(median-centered variant failed at `0.220`), held-out-cut SNR tercile
+accuracies `0.214 / 0.291 / 0.416`, and held-out-cut 70%-coverage accuracy
+`0.343`; H14 templates reach ~50% recall, while H5/H56 contour/neural models
+reach macro-F1 ~0.78. **Withdrawn unverified score:** the previously reported
+`0.540` expert-f0 centroid macro recall was not computed in
+[h60_detector_labeling.py](../../experiments/h60_detector_labeling.py) and is
+explicitly withdrawn as unverified.
+
+**Exploratory correction (2026-12-28).** The original script
+computed only accuracy after margin abstention, cut margin and SNR thresholds
+on held-out data, dropped unextractable clips from the denominator, and
+ignored margin abstention in its verdict. The revised script fixes the margin
+threshold and SNR terciles strictly on training data, keeps every held-out
+example in the coverage/abstention denominator, explicitly abstains
+nearest-centroid ties while keeping and counting threshold ties, handles
+missing train/held-out/zero-kept classes explicitly, and evaluates the
+intended `>= 0.70` post-abstention selective macro recall with `<= 0.30`
+abstention gate (verified on synthetic regression tests in
+[test_h60_detector_labeling.py](../../tests/test_h60_detector_labeling.py)).
+
+On the same S01 split, the training-only margin of 0.2587 retained
+1,686/2,286 signature clips (600 abstentions, 26.2%). Macro recall
+on retained clips was 0.341 against the required 0.70, versus 0.326
+without a cutoff. Counting abstentions as misses reduced macro recall
+to 0.257. The classifier missed all 19 retained Shy clips. Retained
+macro recall rose from 0.266 to 0.445 between low and high SNR bands.
+This sensitivity to noise matters if label density varies with recording
+conditions. Feasibility remains **inconclusive**.
+
+Frozen gate before any pseudo-label scoring: ≥2 h manually checked continuous
+gold stretches (overlap + quiet, two blind annotators), recall ≥0.90
+(≥0.80 overlap), precision ≥0.90, type accuracy ≥0.85, onset MAE ≤50 ms,
+confidence abstention, SNR-stratified recall, audit 385/stratum for ±3 pp at
+p=0.9, shard/year clustering, 2019–2020 validation-only. Expected gain if
+gate passes: ~66k–103k signature events. Until then, the annotation-density
+rival stands and no hypothesis is scored on pseudo-labels. Next, load Wav2Vec2 safetensors, pilot
+one shard, and annotate gold stretches.
+
+## Bout slowdown transfer H61 (2026-12-26; coverage fix 2026-12-28)
+
+H61 took H55's bout-slowdown design to [S21 DOLPHINFREE](../../sources/S21-dolphinfree.md) common dolphins
+(4,637 contours, no type/caller labels, all-whistle bouts). A post-review
+fix replaced the original file-start gap check (which allowed unannotated
+minutes inside `(offset, offset + 120]` to pass as silence, e.g., files at
+0 s and 120 s with `offset = 20.1 s`) with full continuous-span coverage
+verified by synthetic regression tests (`tests/test_h61_dolphinfree_slowdown.py`).
+On S21, requiring continuous coverage dropped 199 training candidates in
+2020 encounter 13 (`2020-07-13T06:41:00`, including 3 false bout-ending
+outcomes; eligible train 3,340 -> 3,141, train outcomes 13 -> 10, cuts
+`0.5978`/`1.6845`), while all 3 held-out 2022 test encounters were already
+contiguous (eligible test unchanged at 569). Corrected held-out primary:
+384 in 3 encounters (2022) with 2 bout-ending outcomes; adjusted RD +0.0000,
+encounter CI [-0.0028,+0.0311], permutation p=1.0000 (prior pre-fix run
+`6f1834c`: primary 389, 2 outcomes, adjusted RD -0.0002, CI [-0.0028,+0.0306],
+p=1.0000). Verdict remains inconclusive by abstention, and structurally:
+pooled group whistling ends (<=2 onsets in next 120 s) under 1% of the time
+inside annotated encounters, unlike S01 same-type bouts. The analogue needs
+caller/type separation or encounter-ending as outcome, not more contours of
+this kind.
+Pushed commits: plan `73c9ac8`, original script+result `6f1834c`, record entry `29b2901` (snapshot-pushed; original local commits not in pushed history), plus 2026-12-28 S21 renumbering and continuous-coverage recount.
+
+## Tracker-corrected H52 (H62, 2026-12-26)
+
+Question: does H52's inconclusive verdict (initial slope adjusted
+RD +0.0002, CI [−0.0328,+0.0301]) survive H21 tracker correction?
+Design verbatim H52; only f0 preprocessing changes (spike removal,
+octave-lock correction, noise-floor drop at the corrected
+frequency `sf_corr`, frozen H21 definitions, as H59). Pushed
+commits: plan `043248a`, script+result `c528ae8`, record entry
+`0a09625` (snapshot-pushed; original local commits not in pushed
+history).
+
+### H62 rerun with corrected peak measurements (2026-12-28)
+
+**Failed under the original H52 rule.** The adjusted risk difference was
+−0.0053. Its session 95% interval [−0.0406, +0.0259] ends below the
++0.03 target. The day interval was [−0.0382, +0.0234] and the two-sided
+permutation p-value was 0.7497. This exploratory correction reuses the
+same [S01](../../SOURCES.md#s01) recordings.
+
+After octave correction we measured peak strength again at the new pitch
+before filtering weak frames. The uncorrected H52 run reproduced 1,786
+eligible whistles, 904 primary comparisons and +0.0002 [−0.0328, +0.0301].
+The correction retained 1,783 and changed the slope category of 42
+(2.36%). Pooled counts were 43/530 steep and 46/646 flat. The primary
+within-session and type comparison covered 894 opportunities (439 steep,
+455 flat, 56 outcomes) in 120 strata across 69 sessions and 47 days.
+The unadjusted within-stratum difference was +0.0035.
+
+Dropping one day at a time gave −0.0097 to +0.0040. Matching duration,
+signal-to-noise ratio and frequency range gave +0.0432 in just 205
+opportunities. Shuffling pitch frames gave −0.0295 [−0.0588, −0.0036].
+The shuffle did not produce the hypothesized increase, but its negative
+shift argues for caution about measurement effects. The result applies
+to labeled types on a single hydrophone. It cannot rule out a response
+by an identified animal in continuous audio.
+
+[Reproduce the analysis](../../experiments/h62_tracker_corrected.py) ·
+[Regression tests](../../tests/test_h62_tracker_corrected.py)
+
+**Earlier run, superseded.** Using the old peak for the noise check
+gave the following results. The raw replication matched (eligible
+1,786, primary 904, RD +0.0002, CI [−0.0328,+0.0301], recount
+PASS); corrected eligible 1,783, primary 899 (441 exposed/458
+comparison, 56 outcomes, 121 strata, 69 sessions/47 days), pooled
+44/528=8.33% vs 45/650=6.92%, raw RD +0.0080, adjusted RD −0.0012,
+session CI [−0.0356,+0.0297], day CI [−0.0331,+0.0270],
+permutation p=0.9421/0.5296 (prior verdict `failed` rested on CI
+upper +0.0297 vs +0.0300, only 0.0003 below the boundary); arm
+flips 39/1783 held-out (2.19%); 3 raw-only eligible, 0
+corrected-only; shuffled-track control RD −0.0052, CI
+[−0.0352,+0.0225]; dose residuals −0.0137/−0.0050/−0.0130
+non-monotone; placebo −0.0264, pre −0.0124, same-type +0.0324,
+cross-minus-same −0.0336; validation −0.0053 vs test +0.0028;
+identity gain −0.0346 bits. Labels are types on one hydrophone,
+missing B is not silence; correction rule itself can misfire on
+harmonics/overlaps.
+
+## Pitch stability tracker audit (H63, 2026-12-26)
+
+H59 flagged H52/H53 for tracker-corrected reruns. H63 reruns
+H53 (pitch-stable IQR tercile vs variable, beyond FM extent;
+inconclusive, RD +0.0221, CI [−0.0024,+0.0462]) verbatim with
+H21/H59 frozen f0 correction (spike removal, octave-lock /2
+and ×2, noise-floor drop at the corrected frequency `sf_corr`),
+IQR/FM extent recomputed, cuts refit on corrected train.
+
+### H63 rerun with corrected peak measurements (2026-12-28)
+
+**Inconclusive.** The adjusted risk difference of +0.0249 missed the
++0.03 target. The session 95% interval was [+0.0003, +0.0497] and the
+day interval was [+0.0008, +0.0495]. The two-sided permutation p-value
+was 0.1679. This exploratory correction reuses the same
+[S01](../../SOURCES.md#s01) recordings.
+
+After octave correction we measured peak strength again at the new pitch
+before filtering weak frames. The uncorrected H53 run reproduced 1,786
+eligible whistles, 886 primary comparisons and +0.0221 [−0.0024, +0.0462].
+The correction retained 1,783 and changed the stability category of 84
+(4.71%). Pooled counts were 46/637 stable and 53/566 variable. The primary
+within-session and type comparison covered 876 opportunities (421 stable,
+455 variable, 65 outcomes) in 110 strata across 64 sessions and 46 days.
+The unadjusted within-stratum difference was −0.0063.
+
+Dropping one day at a time gave +0.0196 to +0.0287. Matching frequency
+range, duration and signal-to-noise ratio reversed the sign (−0.0091
+in 138 opportunities). The same-type contrast was larger (+0.0696) and
+shuffled pitch frames gave +0.0161 [−0.0190, +0.0504]. Dependence on
+the adjustment model and uncertain caller identity limit interpretation.
+A new test needs continuous coverage and independently localized callers.
+
+[Reproduce the analysis](../../experiments/h63_tracker_corrected.py) ·
+[Regression tests](../../tests/test_h63_tracker_corrected.py)
+
+**Earlier run, superseded.** Using the old peak for the noise check
+gave the following results. The raw replication matched (eligible
+1,786, primary 886, RD +0.0221, recount PASS); corrected eligible
+1,783, primary 876 (420/456, 65 outcomes, 63 sessions); pooled
+46/639=7.20% vs 53/567=9.35%; raw RD −0.0062; adjusted RD +0.0250,
+session CI [+0.0001,+0.0498], day CI [+0.0009,+0.0495],
+p=0.1685/0.0824 (prior verdict `inconclusive`: below +0.03 bar,
+robustness bundle failed — dose middle ≈ variable
++0.0041/−0.0188/−0.0185, same-type +0.0638, cross-minus-same
+−0.0388, FM/duration/SNR-matched −0.0089, no-FM-extent baseline
++0.0084, equal-session +0.0045, exclude Nana/Yosefa −0.0022,
+identity −0.1173 bits; favouring: placebo +0.0058, pre −0.0228,
+any-label probes negative, both splits positive, LOO all positive,
+clean-turn +0.0319); arm flips 86/1,783=4.82%; shuffled-track RD
++0.0048.
+
+The next test needs continuously annotated audio and localized callers.
+A missing type label cannot establish silence.
+
+Pushed commits: plan `e2ac410`, script+result `1055cbc`, record
+entry `6e8c9de` (snapshot-pushed; original local commits not in
+pushed history).
+
 ## Archival window coverage
 
 **Exploratory audit, 2026-12-26.** A delayed window can miss overlapping
@@ -2454,32 +2645,439 @@ for the two windows. Keep reciprocal exchanges as a separate analysis.
 [Plan](../../experiments/archival-window-coverage-plan.md) ·
 [Reproduction commands](../../experiments/README.md#t02--coverage-of-delayed-windows-in-archived-playback-data)
 
-## Wav2Vec2 detector pilot (H65, 2026-12-26)
+## Identified-receiver response design (H49, 2026-12-24)
 
-Backbone-only weights; frozen-embedding logistic head (train only)
-held-out acc 0.7969, macro recall 0.6394, below H60 0.85 type target.
-Confidence abstention trades coverage for accuracy (>=0.9: keep 52%,
-acc 0.967). Continuous sliding window lacks a background class
-(75.1% windows SW_Yosefa), so detections/hour are not yet meaningful;
-CPU cost ~3,944 s/audio-hour (~125 h for 114.3 h). Verdict
-inconclusive. Next: fine-tune with detection windows incl. noise
-class, validate on detection split, then H60 continuous gold gate
-(recall/precision >=0.90) before any pseudo-label scoring.
+H6–H48 test timing among signature *types* on one hydrophone; none
+identifies a sender or a receiver animal. H49 preregisters the test
+that could: continuous recordings capturing overlaps, detector
+validated on manually checked overlap and quiet portions
+(recall ≥0.90 overall, ≥0.80 overlapping; precision ≥0.90; caller
+accuracy ≥0.90), whistles localized to identified callers, one
+eligible sender call and the nearest verifiably-present receiver
+defined before test data are examined, response = receiver onset in
+`(offset+0.5, offset+2.0] s`, uncertain-identity/merged-contour/copy
+events flagged and excluded from the primary count. Directional
+prediction: true adjusted response RD `+0.05`, supported bar primary
+adjusted RD `≥ +0.03` with 95% CI excluding 0, beyond the receiver's
+own rate/bout state and shared group activity. Gated controls required
+for **supported** preserve rates and bout structure: matched control
+windows, mandatory pre-window control `(onset−2.0, onset−0.5] s` with
+strict `pre-window RD < primary RD`, 999 circular within-session
+time-shifts of the receiver train (`> 97.5th` pct), a `(5, 10] s`
+placebo window, and positive leave-one-pair-out and
+leave-one-session-out RDs; role-swap is reported, not gated, so two-way
+exchange cannot fail support. Whole sessions are held out of
+development and scored once; missed detections and ambiguous/missing
+events are reported by reason.
+
+Power was recalculated by **reduced-form** simulation
+(`experiments/h49_power_analysis.py`: session+pair random intercepts
+that mostly cancel in paired differences, session-cluster-robust SE)
+for the **primary effect rule only** (`estimate ≥ +0.03` AND 95% CI
+excludes 0) at true effect `+0.05`: baseline `0.08`, ICC `0.05`, 20
+events/session gives 80% reduced-form power at 35 sessions / 700
+eligible sender events (90%: 45 / 900). Because the simulation omits
+the adjustment model, control-window matching, and all gated §4
+controls (pre-window, circular time-shift, placebo, heterogeneity),
+these sample sizes are lower bounds for the full gated protocol.
+
+Feasibility audit (S01–S12): no ledgered source currently permits the
+test. S01 OpenWhistle is mono, types not animals (Dana/Shy are not
+emitters); S02/S03/S05/S08/S12 lack individual ID; S06/S07 bring no
+open identified recordings; S04 Sarasota has known individuals but is
+by-request and per-event receiver presence/localization is unverified.
+Verdict: **proposal — design ready, test not yet runnable**; no
+biological result is claimed and no REPLY check passes. Next step:
+request S04 access with this protocol, asking specifically about
+receiver presence/caller assignment per event, and ask S01 stewards
+whether multi-hydrophone recordings with animal positions exist.
+Pushed commits: plan `f9ff769`, script+result `582df3e`, record entry `2d2384d` (snapshot-pushed).
+
+## H49 redesign
+
+**Synthetic design check, updated 2026-12-31.** If a partner starts
+whistling before the sender finishes, a test that starts after the
+sender stops will miss it. We tested a rule that can detect either
+overlapping or delayed responses. We did not observe any animals.
+
+With 35 dates, 20 candidate calls per date and a true five percentage
+point increase, **neither window came close to 80% support**. With a
+five-point minimum estimate, 146/2,000 studies passed for an overlap
+effect and 180/2,000 for a delayed effect. Lowering the minimum to
+three points gave 147 and 180 passes. The only extra pass came from
+the window with no planted effect.
+
+This extends @Marina-Miranovich's [H49 proposal](https://github.com/kirylsol/dolphins2human/pull/46)
+as it stood at `01e9e51`. The [archival timing audit](https://github.com/kirylsol/dolphins2human/pull/59)
+motivated checking both windows and later competing stimuli. No source
+rows or fitted parameters were imported.
+
+**Why this differs from the 80% figure above.** The
+[merged H49 plan](../../experiments/h49-identified-receiver-plan.md)
+tested a three-point minimum and a positive lower bound in one delayed
+window with 700 *eligible* calls. Here 700 *candidate* calls yield 535.7
+matches on average. We also model missed detections, use simultaneous
+intervals for two windows, and require the extra checks below. The two
+calculations answer different questions. This proposal leaves the
+original H49 protocol and its reduced simulation intact.
+
+### Proposed test on future archived recordings
+
+1. **Validate before scoring.** Require synchronized continuous recordings
+   and independent tracks or tags for both animals. Keep later whole dates
+   sealed. On development dates use #46's blind manual review of ≥2 h,
+   including ≥30 min each of overlap and quiet, with two readers and
+   adjudication. Require ≥90% overall recall, ≥80% overlap recall, ≥90%
+   precision, ≥90% caller accuracy on verifiable detections and ≤50 ms
+   median absolute onset error. Audit offset errors, close-call timing
+   errors, equipment, SNR and subgroup recall before freezing the detector.
+   Abstain if targets or coverage fail. A signature match alone cannot
+   establish identity, as [H28](../failed/F28-whistle-order.md) shows.
+2. **Define who and when.** Fix ten animal-disjoint pairs on development
+   data. At the first localized sender bout onset per direction and day
+   (no same sender in prior 10 s), require the assigned partner to be
+   the nearest present non-sender, breaking ties by roster ID. Require
+   localization probability ≥0.90 and no other non-receiver already
+   whistling or beginning a call in the prior 2 s. Record both directions.
+   No veto for a partner also answering in reverse. Do not substitute
+   later events based on outcomes. Report counts by direction and pair.
+3. **Match.** From the same session, compare the receiver at a shifted
+   anchor displaced by 60–300 whole seconds with both animals present,
+   no sender onset there and the same preceding quiet conditions for
+   the sender. Use the same nearest-partner, other-caller and data-quality
+   rules. Match prior 10 s receiver and group onset counts (0, 1, ≥2),
+   receiver currently calling, distance band (≤10 m, >10 m) and activity
+   code when recorded. Pick the closest time, earlier on ties. Keep a
+   receiver onset at the anchor eligible. Never exclude a control for a
+   subsequent call. Require continuous presence and annotation from 20 s
+   before through 10 s after the real or corresponding shifted offset.
+   Report unmatched events, competing anchors and overlapping observation
+   spans. A reused response can correlate opposite directions within a pair.
+4. **Score two outcomes.** Starting at sender onset, count any new
+   localized partner onset more than 50 ms later and strictly before
+   offset. Display near-simultaneous starts separately. Abstain for
+   durations ≤50 ms. The realized duration ends follow-up and sets
+   identical control exposure. It cannot enter a predictor at onset.
+   At offset start the second forecast in (0.5, 2] s. Also tabulate
+   the intervening 0–0.5 s gap. Analyze each binary endpoint once per
+   event. Allow both to be true. Ambiguous IDs, clipping and unresolved
+   contours give missing data. Tabulate exclusions and bound results
+   under adverse assignment of missing outcomes before interpretation.
+   Separately flag potential copies. Count verified emitters regardless
+   of contour class.
+5. **Challenge attribution.** Keep competing calls in the main result.
+   Recompute with exposed onsets at or after any subsequent non-receiver
+   onset discounted, including another whistle by the original sender.
+   Leave the control unchanged. Compare pre-anchor (−20, −18.5] s
+   and late (offset +5, +6.5] s differences. These disjoint 1.5 s checks
+   detect some residual shared activity. The matched time displacement
+   replaces the original circular randomization in this proposal. A
+   whole-train shift analysis preserving bouts is still needed before
+   making a project-level reply claim.
+
+[Window reference code](../../experiments/h49_windows.py) assumes
+prevalidated metadata, complete onset trains and eligible anchor lists.
+The simulation starts after such lists would be constructed.
+
+### Decision and uncertainty
+
+The estimate per window is the mean paired difference in detected
+onset indicators over matched events. Abstain below 30 represented
+dates or ten disjoint pairs. For each date and each pair, sum the
+event differences centered at the pooled estimate. For each grouping
+with G units, multiply the sum of squared group totals by G/(G−1).
+Add the two terms and divide by the squared event count. This working
+variance deliberately counts independent cell noise twice. It sacrifices
+power and does not guarantee nominal coverage with ten pairs. Use the
+0.9875 Student t quantile with the smaller group count minus one degrees
+of freedom for two simultaneous two-sided intervals (Bonferroni).
+
+Either window can pass. Require a nonzero standard error, positive
+lower bound, ≥5 percentage point estimate, positive difference after
+removing any date or pair, positive discounted difference, and both
+absolute placebo differences <2 points. Otherwise abstain from support.
+Report the interval even when a check fails. An upper bound below
+five points counts against that size of detected effect in that window.
+Insufficient power cannot establish absence.
+
+### Original five-point calibration
+
+Each synthetic study has ten recurring pairs (20 animals), each
+contributing one candidate in both directions per day. On average,
+90% remain localized with complete coverage and 85% of those match.
+The 35-day run retained 535.7/700 on average. A typical baseline risk
+of 8% varies by date, pair and activity by independent random signs
+times 1.2, 1.5 and 1.2 points. For overlap, duration scales that risk
+by 0.8 or 1.2. Matched controls share that risk. The planted *absolute*
+increase varies by independent date and pair signs with multipliers
+1 ± 0.15 ± 0.20, so its expectation equals the stated increase.
+All directions receive it unless marked one-way.
+
+Detection thins both arms to 90% sensitivity for overlaps and 95%
+otherwise. A competing caller precedes 10% of exposed positive windows
+in expectation. Given the modeled probabilities, binary outcome draws
+are independent. The model assumes no false detections, no residual
+identity errors and independent attrition. It does not simulate waveform
+masking, event trains, the matching algorithm, validation failure,
+informative dropout or the costs of finding enough distinct pairs.
+
+Each cell below counts studies passing either window out of 2,000.
+Columns reuse the same design at different sizes. Scenarios within
+each size share random draws. The first numeric column checks positive
+simultaneous lower bounds only.
+
+| Scenario (points) | Positive test at 35 days | Full rule at 35 | At 140 | At 280 |
+| --- | ---: | ---: | ---: | ---: |
+| Neither effect | 1 | 0 | 0 | 0 |
+| Overlap +5 | 251 | 146 | 543 | 446 |
+| Delayed +5 | 293 | 180 | 754 | 695 |
+| Overlap +8 | 1,041 | 619 | 1,910 | 1,994 |
+| Delayed +8 | 1,121 | 669 | 1,924 | 1,999 |
+| Both +8 | 1,574 | 945 | 1,940 | 1,999 |
+| Overlap +10 in one direction only | 263 | 145 | 536 | 462 |
+| Persistent shared activity +8 | 1,041 | 0 | 0 | 0 |
+| Acute shared activity +8 | 1,041 | 619 | 1,910 | 1,994 |
+| Ideal observation, overlap +5 | 524 | 339 | 987 | 1,039 |
+
+At 35 days, Wilson 95% Monte Carlo intervals are 6.24–8.52% for
+overlap +5, 7.82–10.33% for delayed +5 and 0–0.19% for the null.
+These quantify simulation noise only. Detection reduces five points
+to 4.5 and 4.75 in expectation. With more data those estimates can
+concentrate below the bar. Even ignoring every other condition, the
+estimate reached five points in either window in just 793/2,000 and
+888/2,000 studies at 35 days respectively. This upper bound was added
+after scoring to isolate the role of the conservative variance choice.
+
+### What changes with a three-point minimum?
+
+After seeing the original results we recorded a [sensitivity plan](../../experiments/h49-redesign-plan.md)
+in `59dda58`. We held the true effects, random draws and every other
+check fixed. Each cell counts studies passing either window out of
+2,000. Lowering the cutoff removed no earlier passes.
+
+| Scenario (points) | 35 dates | 140 dates | 280 dates |
+| --- | ---: | ---: | ---: |
+| Neither effect | 1 | 0 | 0 |
+| Overlap +5 | 147 | 1,660 | 1,984 |
+| Delayed +5 | 180 | 1,691 | 1,982 |
+| Overlap +8 | 621 | 1,937 | 1,999 |
+| Delayed +8 | 669 | 1,940 | 1,999 |
+| Both +8 | 946 | 1,940 | 1,999 |
+| Overlap +10 in one direction only | 150 | 1,675 | 1,971 |
+| Persistent shared activity +8 | 0 | 0 | 0 |
+| Acute shared activity +8 | 621 | 1,937 | 1,999 |
+| Ideal observation, overlap +5 | 345 | 1,924 | 1,998 |
+
+At 35 dates the overlap scenario passed 7.35% of the time (Wilson 95%
+Monte Carlo interval 6.29–8.58%) and delayed passed 9.00% (7.82–10.33%).
+Of the 147 overlap-scenario passes, 146 were for overlap and one for
+delay. Only 251 and 293 studies respectively cleared the positive
+simultaneous lower bound even before other checks. A lower estimate
+cutoff alone cannot overcome that limit.
+
+At 140 dates, support reached 83.00% for overlap and 84.55% for delay.
+These are conditional examples. Whether real recordings provide ten
+disjoint pairs, representative matches or equivalent detection is unknown.
+A short shared disturbance still passes as often as the corresponding
+planted effect.
+
+**Counterexample.** Persistent shared activity raises overlap and both
+placebo risks by eight points. The controls caught it in every simulated
+study. A short common shock that raises overlap alone is observationally
+identical by construction to the +8 overlap effect. At 140 dates both
+pass 95.5% under the five-point rule and 96.85% under the three-point rule. This is a failure of causal identification,
+not a measured frequency of such shocks. Even a reproducible forecast
+can have this explanation.
+
+**Audit trail.** [Plan](../../experiments/h49-redesign-plan.md) `23287cb`.
+The initial run (`f0052b6`) divided the family error twice for two-sided
+coverage, using 0.99375 instead of 0.9875. Its 35-day counts of 55 and
+74 for overlap and delayed +5 are superseded. Commit `a2b3423` corrects
+the quantile and checks it against a numeric reference. A separate
+scalar loop rechecks the first five worlds per cell. The estimate-only
+diagnostic was recorded in `4319f17`. The initial local plan and results
+were first pushed together. A separate recount using integer residual
+numerators agreed on both window counts and their union for all ten
+35-date scenarios at both cutoffs. [Run instructions](../../experiments/README.md#h49-redesign).
+
+**Next decision.** Do not set a sample target from these numbers. Seek
+an approved archive with independent presence and behavioral context.
+On development dates measure attrition, overlap-specific recall, matching
+yield, day and pair variation and timing of common disturbances. Replay
+the complete event pipeline under realistic negative controls and planted
+effects before sealing a new test. No discovery or progress check changed.
+
+## Wav2Vec2 detector pilot (H65, 2026-12-26; code and methodology fix 2026-12-28)
+
+Plan: [h65-detector-pilot-plan.md](../../experiments/h65-detector-pilot-plan.md)
+(pushed `b7263c4`; original script+result `37b416d`, initial record `d5e9a67`;
+snapshot-pushed so original local plan-before-scoring order cannot be verified
+from git history). Revised script
+[h65_detector_pilot.py](../../experiments/h65_detector_pilot.py) and synthetic
+regression tests [test_h65_detector_pilot.py](../../tests/test_h65_detector_pilot.py)
+are **exploratory** because held-out outcomes from `37b416d` were already
+observed.
+
+The corrected run used fresh caches, verified S01 audio and the published
+splits. Of 2,506 validation and test clips, 2,000 were classified correctly
+(79.81%). Ten-type macro recall was 65.65% against an 85% target, macro
+F1 59.87%. A second calculation recovered all 2,506 predicted classes.
+On 2,286 signature clips alone, macro recall was 72.11%. The head
+assigned 118 of them to non-signature types. At the training-set SNR
+cuts, accuracy ranged from 73.37% on the 890 lowest-SNR clips to
+86.63% on the 778 highest. The numerical library warned during matrix
+multiplication. Embeddings and probabilities were finite, and a separate
+sum of products reproduced the output for the same float32 inputs.
+A float64 refit changed seven predictions, so the last digits depend
+on the implementation.
+
+The 909.2 s slice had 86 separate segments. At confidence 0.7, 386 of
+3,345 windows formed 83 clusters (328.6/h). Even at 0.9 the head gave
+38 clusters. Without an explicit background class or reference events
+on this slice, those counts cannot establish a whistle rate.
+
+### Score terminology: full H60 gold gate vs H60 clip proxy vs H65 clip rule
+
+The original H65 write-up conflated three distinct criteria:
+
+1. **Full H60 continuous gold gate (untested here):** requires `>= 2 h` of
+   manually annotated continuous stretches (overlap-dense + quiet, two blind
+   annotators) with event recall `>= 0.90` overall (`>= 0.80` overlap),
+   precision `>= 0.90`, **type accuracy `>= 0.85` on matched signature
+   events**, and onset MAE `<= 50 ms`. Pre-cut expert clips cannot pass or
+   substitute for this continuous gate.
+2. **H60 bounded clip-level proxy:** evaluates the **7 `SW_*` signature
+   classes only** (`n = 2,286` validation+test clips) against **macro recall
+   `>= 0.70`** with **abstention `<= 30%`** (threshold fit on train only).
+3. **H65's frozen clip-level rule:** evaluates **all 10 classes** (`7 SW_*` +
+   `3 NSW_*`, `n = 2,506` held-out clips) against **10-class macro recall
+   `>= 0.85`**. The revised script reports all three clearly and never treats
+   a clip-level score as satisfying the continuous H60 gold gate.
+
+### Code and methodology fixes (2026-12-28)
+
+- **Exact conv frame counts:** replaced `mask.sum(1) // 960` with
+  `model._get_feat_extract_output_lengths` (validating `1 <= fl <= out.shape[1]`
+  and rejecting inputs shorter than the conv receptive field), preventing
+  padded tail frames from contaminating mean-pooled clip and window embeddings.
+- **Segment-bounded detection merging:** sliding windows now carry
+  `(segment_id, window_idx)` and detections never merge across discontinuous
+  pretraining audio segment boundaries.
+- **Safetensors-only model loading & no-pickle cache policy:** model loading
+  validates `config.json` and safetensors binary headers, forbids pickle /
+  non-safetensors weight files (`.bin`, `.pt`, `.pth`, `.pkl`, `.pickle`,
+  `.ckpt`, `.joblib`, `.dill`, `.h5`, `.msgpack`), and enforces
+  `use_safetensors=True, local_files_only=True, trust_remote_code=False`.
+  `.npz` caches are inspected in pure Python before loading (`allow_pickle=False`,
+  no object dtypes), keyed by schema version, pooling method, model fingerprint,
+  and input/shard fingerprints, and unsafe or stale/legacy caches are
+  automatically invalidated (unlinked). Cached runs explicitly flag that fresh
+  CPU embedding timing was not measured.
+- **Leakage-free metrics & independent recount:** verifies `labels.csv`
+  SHA-256 (`55fd5fe3...`), fits SNR terciles strictly on the training split
+  (counting missing SNR explicitly), reports 7-class `SW_*` signature-only
+  accuracy/macro recall/macro F1 (plus `SW_* -> NSW_*` leaks), reports
+  selective and overall macro recall under abstention, and runs an independent
+  plain-loop recount. All fixes are covered by stdlib regression tests in
+  [test_h65_detector_pilot.py](../../tests/test_h65_detector_pilot.py).
+
+### Structural finding and withdrawn prior scores (`37b416d`, superseded)
+
+What remains structurally established from the model card and config is that
+shipped `dolphinteam/OpenWhistle-Wav2Vec2.0` (`737962cf0060`, safetensors,
+CC BY 4.0) is **backbone-only** (no shipped detector/classifier head and no
+background/noise class), so a forced-choice clip classifier cannot serve as a
+continuous detector.
+
+**Earlier run (`37b416d`), superseded:** the
+pre-fix script reported held-out 10-class `n = 2,506` accuracy `0.7969`,
+macro recall `0.6394`, macro F1 `0.5887` (model card linear probe reference:
+`0.619` macro-F1), held-out-cut SNR tercile accuracy `0.726 / 0.802 / 0.864`,
+confidence abstention `>= 0.7` keeping `73.0%` at acc `0.915` and `>= 0.9`
+keeping `52.0%` at acc `0.967`, and a 909 s sliding-window slice (`3,345`
+windows, `996 s` on 4 CPU = `3,944 s/audio-hour` / `~125 CPU-h` for `114.3 h`,
+`11.8%` windows `>= 0.7`, `78` merged detections = `309/h`, `75.1%` windows
+predicted `SW_Yosefa`). Those numbers are withdrawn as unsupported because
+they relied on `// 960` frame pooling, cross-segment detection merging,
+held-out SNR cuts, unvalidated caches, and unverified safetensors enforcement.
+
+The ten-class rule missed its target. No discovery or progress check
+changed. Test the background-aware H66 detector on independent continuous
+recordings before using automatic labels.
+
+[Reproduce the pilot](../../experiments/README.md#h65-t02-wav2vec2-detector-labeling-pilot) ·
+[Regression tests](../../tests/test_h65_detector_pilot.py)
 
 ## Wav2Vec2 fine-tune with background (H66, 2026-12-27)
 
-Top-4-layer fine-tune + background class: window detector passes
-H60 targets on curated detection windows (recall 0.970, precision
-0.994, n=1,680), but type macro recall 0.643 (0.653 after rare-class
-oversampling) stays far below 0.85, dragged by rare types with
-19-57 train examples; signature-only macro 0.733. On continuous
-shard audio only 18-19% of windows are background and detections
-run 147-174/h with Yosefa/Nana-dominated type shares, so curated
-precision does not establish continuous precision. Verdict
-inconclusive. Next: H60 continuous gold annotation (>=2 h,
-overlap/quiet strata) to measure real recall/precision and type
-accuracy in situ before any pseudo-label scoring; type target may
-need rare-type data or a signature-only gate definition.
+Top-4-layer fine-tune (layers 8–11 + 11-class head incl. background,
+`seed=0`, trained on S01 `classification-unbalanced` train clips +
+`detection-finetuning` train windows).
+
+**Independent transfer failed.** On [S21](../../SOURCES.md#s21) wild
+recordings (124 min 36 s), the fixed primary detector matched 167/2,062
+contours (8.10%) against 163 with a 30 s time shift. It matched 35/1,109
+overlapping contours. Long positive runs collapsed many whistles into one
+alert. On the quietest 1,800 seconds of reference-empty recordings, the
+detector marked 1,228 positive. Quiet is relative and coverage is uncertain.
+The [reproduction and external test](../../experiments/h66-transfer-results.md)
+also found 1,107/1,680 detection evaluation windows shared a session
+with the classification training set. On the other 573 windows the model
+still detected 223/230 whistles with 2/343 noise windows flagged. These
+curated clips cannot validate event timing. No progress check changed.
+
+**Original pilot results from `b924889`**
+
+- *Curated 0.5 s window pilot* (`detection-finetuning` val+test,
+  `n=1,680`, thr `0.5`): recall `0.9702`, precision `0.9939`, noise FPR
+  `0.0060` (`top4over` exploratory: `0.9738` / `0.9915`). This passes
+  the curated-window pilot check, **not** H60's frozen continuous-audio
+  event gates (`>=2 h` manually annotated gold stretches, event recall
+  `>=0.90` overall / `>=0.80` overlap-dense, event precision `>=0.90`,
+  onset MAE `<=50 ms`).
+- *Isolated-clip 10-class type pilot* (`classification-unbalanced`
+  val+test, `n=2,506`): 10-class macro recall `0.6430` (acc `0.8216`;
+  exploratory `top4over` macro recall `0.6532`, acc `0.8284`), far below
+  the `0.85` pilot target, dragged by rare types with 19–57 train
+  examples that are also absent from `det_train` (`NSW_2 0/8`,
+  `SW_Shy 0.417`, `NSW_3 0.429`); 7-class signature-only isolated-clip
+  macro recall was `0.733`. Note that 10-class isolated-clip macro
+  recall is distinct from H60's frozen matched continuous
+  signature-event type accuracy gate (`>=0.85`).
+- *Superseded original metrics* Held-out SNR tercile
+  accuracies (`0.761/0.824/0.880`) used held-out-fit SNR cutoffs (fixed
+  to train-fit cuts), and continuous 909 s shard consolidated detections
+  (`147–174 det/h`) allowed merging positive starts `<=1.0 s` across
+  independent recording segment boundaries (fixed to within-segment
+  consolidation only). Even before recounting segment-bounded events,
+  only `18–19%` of shard windows were predicted as background with
+  Yosefa/Nana-dominated type shares, confirming that curated-window
+  precision does not establish continuous precision.
+
+**Audit & assumptions (2026-12-28):** The original `top4` (`seed=0`)
+training model, training set, and recipe are preserved unchanged for
+independent reproduction and external validation. Code fixes add
+segment-bounded detection consolidation, cache schema v2 SHA-256
+fingerprinting/invalidation, fail-closed rejection of pickle payloads
+and non-safetensors weights, train-fit SNR terciles, separate
+`validation`/`test` reporting, and split-leakage guards. Remaining
+disclosed limits: OpenWhistle splits separate recording sessions rather
+than days; if detection parquets omit session IDs, cross-subset
+same-session cropped-window overlap between `det_train` and held-out
+clips cannot be verified from parquet metadata alone; `OpenWhistle-Wav2Vec2.0`
+was self-supervised pretrained on `OpenWhistle-Pretraining` (including
+2019–2020 segments and the shard slice); and `top4over` is exploratory on
+already-seen held-out data. Verdict **inconclusive**; no progress check
+changed.
+
+**Next** — Keep automatic labels out of reply analyses. Develop an event
+separator on separate recordings and run H60 on untouched S01 stretches
+with independently adjudicated references.
+
+[Plan](../../experiments/h66-finetune-background-plan.md) ·
+[Script](../../experiments/h66_finetune_background.py) ·
+[Regression tests](../../tests/test_h66_finetune_background.py) ·
+[Reproduction commands](../../experiments/README.md#h66-t02-fine-tune-wav2vec2-with-background-class)
 
 ## Gold-gate preparation (H67, 2026-12-27)
 
