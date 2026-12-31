@@ -1263,6 +1263,35 @@ primary outcomes): within session × type, few strata contain both early
 and late A. Placebo and same-type elevations exceed the primary, so an
 early-session lift is neither supported nor refuted.
 
+## H41 (T02): same-type overlap chorus and next-type timing
+
+Tests whether a signature whistle overlapped by another labeled whistle
+of the same type predicts a different type starting 0.5-2.0 s after
+offset ([plan](h41-overlap-chorus-plan.md), [result](../theories/current/whistle-replies.md#same-type-overlap-chorus-h41-2026-12-24)).
+Reads only `labels.csv` from the OpenWhistle export; needs numpy/pandas.
+
+```sh
+python3 -I experiments/h41_overlap_chorus.py "$D/S01/classification-unbalanced"
+```
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 5,171; held-out 2,232 (330 overlap, 1,902 no-overlap, 180 outcomes) |
+| Primary strata | 1,001 opportunities (316 exposed, 685 comparison, 64 outcomes), 72 strata, 51 sessions, 39 days |
+| Primary raw RD | −0.0332 |
+| Primary adjusted RD | **−0.0481**, session 95% CI [−0.0946,−0.0022], day CI [−0.0903,−0.0026], permutation p = 0.0058 two-sided |
+| Validation / test adjusted RD | −0.0232 / −0.0657 |
+| Placebo (5,10] s / any-label placebo | −0.0402 / +0.0092 |
+| Same-type adjusted RD | +0.1427; cross-minus-same −0.1908 |
+| Cross-type-overlap-only vs none | +0.0565 (91 exposed) |
+| Identity gain | −0.1772 bits/B opportunity, 95% CI [−0.3524,−0.0223] |
+| Independent recount | PASS (eligible 2,232; overlap 330; outcomes 180; raw RD −0.033178) |
+| Verdict | `plan verdict: failed` |
+
+Same-type overlap predicts *fewer* different-type onsets and many more
+same-type onsets: chorus/bout continuation or double-labeling, not
+cross-type solicitation. A ≥+3-point lift is refuted on these labels.
+
 ## H42 (T02): partner recency and next-type identity
 
 Plan: [h42-partner-recency-plan.md](h42-partner-recency-plan.md). Data:
@@ -1330,6 +1359,39 @@ LOO ranges positive. Rivals live: any-label pre-window +0.1128 (regular
 A sits in dense stretches), duration/SNR-matched RD falls to +0.0088,
 identity gain −0.4141 bits. Recount PASS; deterministic apart from runtime.
 
+## H44 (T02, exploratory): cross-type overlap and next-type timing
+
+Tests whether a signature whistle overlapped by a different-type labeled
+whistle (no same-type overlap) predicts another different type starting
+0.5-2.0 s after offset ([plan](h44-cross-overlap-plan.md),
+[result](../theories/current/whistle-replies.md#cross-type-overlap-h44-2026-12-24-exploratory)).
+**Exploratory**: motivated by H41's specificity contrast (+0.0565) on the
+same held-out labels; not independent confirmation. Reads only
+`labels.csv`; needs numpy/pandas.
+
+```sh
+python3 -I experiments/h44_cross_overlap.py "$D/S01/classification-unbalanced"
+```
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 5,171; held-out 2,232 (91 cross-overlap, 1,811 no-overlap, 180 outcomes) |
+| Primary strata | 652 opportunities (72 exposed, 580 comparison, 55 outcomes), 56 strata, 29 sessions, 24 days — abstention triggered |
+| Primary raw RD | +0.1121 |
+| Primary adjusted RD | **+0.0565**, session 95% CI [-0.0379,+0.1600], day CI [-0.0361,+0.1729], permutation p = 0.1979 two-sided |
+| Validation / test adjusted RD | +0.0559 / +0.0572 |
+| Placebo (5,10] s / any-label placebo | -0.0637 / -0.1022 |
+| Same-type adjusted RD | +0.0833; cross-minus-same -0.0268 |
+| B identity split | partner 15/23 exposed outcomes, third type 8/23 |
+| Clean-turn | +0.0041 |
+| Independent recount | PASS (eligible 2,232; overlap 91; outcomes 180; raw RD +0.112068) |
+| Verdict | `plan verdict: inconclusive` |
+
+The point estimate is large but the interval is wide, abstention
+triggered (29 sessions, 72 exposed), same-type onsets rise more than
+cross-type, and clean-turn collapses the estimate: exchange-in-progress
+on the data that suggested the hypothesis, not confirmation.
+
 ## H45 (T02): long+regular combo and next-whistle timing (exploratory)
 
 Plan: [h45-long-regular-plan.md](h45-long-regular-plan.md).
@@ -1392,6 +1454,44 @@ exposure is itself a recent cross-type onset); validation +0.1011,
 test +0.0129; Luna strata +0.1974 vs Neo −0.1472, leave-Luna-out
 −0.0351. Recount PASS; deterministic apart from runtime.
 
+## H47 (T02): contour complexity and next-whistle timing
+
+Plan: `experiments/h47-contour-complexity-plan.md`. Script:
+`experiments/h47_contour_complexity.py`. Run:
+
+```sh
+python3 -I experiments/h47_contour_complexity.py "$D/S01/classification-unbalanced"
+```
+
+Compares signature A with many f0 direction changes (zigzag count,
+0.5-semitone hysteresis, H15-cleaned 20 ms contour, `f0_conf ≥ 0.2`;
+train within-type upper tercile) against few (lower tercile), within
+session × A-type strata, for a different type starting 0.5–2.0 s after
+offset. No-complexity ridge baseline (duration/SNR/FM extent/activity)
+fitted on train; validation+test scored once. Prints dose, latency,
+placebo/pre/same-type, shifts, pair/clean-turn, hysteresis/confidence
+sensitivities, density/subtype/matched probes, identity, calibration,
+counterexamples, independent recount (all earlier boxes scanned).
+
+| Check | Expected |
+| --- | --- |
+| Eligible held-out | 1,786 (355 complex, 55 middle, 1,376 simple, 142 outcomes), 113 sessions/64 days |
+| Primary strata | 1,301 (327/974, 91 outcomes), 129 strata, 72 sessions, 46 days |
+| Pooled | 36/355 = 10.14% vs 98/1,376 = 7.12%; raw RD +0.0136 |
+| Adjusted RD | **−0.0119**, session CI [−0.0416,+0.0249], day CI [−0.0406,+0.0244], p=0.4907 two-sided |
+| Validation / test | +0.0327 / −0.0540 |
+| Placebo / any-label placebo | +0.0179 / +0.0282 |
+| Same-type | +0.0170; cross-minus-same −0.0289 |
+| Identity gain | −0.0727 bits/B |
+| Recount | PASS |
+| Verdict | `plan verdict: failed` |
+
+A ≥+3-point complexity lift is refuted on these labels (RD ≤0, CI
+upper <+0.03). Discrete counts make terciles uneven (middle n=55);
+Luna/Neo/Nikita used overall fallback cuts (1,1). Recount caught a
+float-quantile cut bug (Yosefa hi cut 0.9999999999999432); cuts are
+rounded and the fix is disclosed in the theory section.
+
 ## H48 (T02): session rarity and next-whistle timing
 
 Plan: [h48-session-rarity-plan.md](h48-session-rarity-plan.md).
@@ -1421,6 +1521,33 @@ primary and latency grows to (4,8] +0.0637 — rare-so-far A sits in
 already-active, multi-type stretches. Same-type −0.0283,
 cross-minus-same +0.0692; both splits positive (+0.0386/+0.0432);
 identity gain −0.0133 bits. Recount PASS; deterministic apart from runtime.
+
+## H50 (T02): preceding moderate gap and next-whistle timing
+
+Plan: [h50-preceding-gap-plan.md](h50-preceding-gap-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#preceding-moderate-gap-h50-2026-12-25).
+Needs numpy/pandas, only `labels.csv` (revision `1026daf811`, SHA-256
+verified). Exposure: moderate gap — most recent prior labeled
+signature onset (10, 60] s before A (none 2–10 s before, one 10–60 s
+before) vs dense flow — previous labeled onset < 2 s before. Outcome:
+different type onset 0.5–2.0 s after offset, within session × A-type
+strata, no-prior-gap ridge baseline train only.
+
+```sh
+python3 -I experiments/h50_preceding_gap.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 2,024 (375 moderate-gap, 611 gap [2,10] s, 591
+dense, 447 gap >60 s-or-none, 155 outcomes); primary strata 720
+(282/438, 50 outcomes, 61 sessions/45 days). Pooled 24/375 = 6.40%
+vs 54/591 = 9.14%; raw RD −0.0296; adjusted RD −0.0233, session CI
+[−0.0651, +0.0177], day CI [−0.0645, +0.0186], permutation p=0.2509
+two-sided / 0.8731 one-sided: **failed** — a ≥+3-point moderate-gap
+lift is refuted on these labels. Dose residuals fall monotonically
+with prior gap (+0.0086 / −0.0106 / −0.0236 / −0.0308); placebo
+−0.0290; same-type +0.0043 (cross-minus-same −0.0276); validation
+−0.0009, test −0.0480; identity gain −0.0309 bits. Recount PASS;
+deterministic apart from runtime.
 
 ## H51 (T02): same-type doublet and next-whistle timing
 
@@ -1543,6 +1670,592 @@ S02-relative terciles (not the frozen rule): RD +0.0427, no verdict.
 Recount PASS; deterministic apart from runtime. H15 ending rule
 remains the S02 positive control (+3.8 pp eval, cited).
 
+## H36 (T02): net sweep direction and next-whistle timing
+
+Plan: [h36-net-sweep-plan.md](h36-net-sweep-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#net-sweep-direction-h36-2026-12-23).
+Needs numpy and pandas, and `labels.csv` + `f0.csv` from the OpenWhistle
+classification (unbalanced) export above (revision `1026daf811`;
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`,
+`f0.csv` SHA-256 `0b4cf15fe25432582b505ef7a6386d3f6d9af58f02cf4a48f48bc64ca643b3cb`,
+both verified by the script). No audio is read and no source files are
+redistributed.
+
+```sh
+python3 -I experiments/h36_net_sweep.py "$D/S01/classification-unbalanced"
+```
+
+About 340 s on one core, deterministic (seed `20261223`; two runs
+identical apart from `runtime_s`). Net sweep is the last-quarter minus
+first-quarter median pitch (semitones) of the H15-causally-cleaned 20 ms
+contour. Compares strongly upsweeping signature whistles (above their
+type's train upper tercile; Shy uses overall fallback cuts) against
+downsweeping ones (at/below lower tercile), within session × A-type
+strata, for a different type starting 0.5–2.0 s after offset. A
+no-net-sweep ridge logistic baseline (duration/SNR/activity included) is
+fitted on train sessions only; validation + test are scored once. Prints
+attrition, primary contrast, tercile dose, latency, placebo/pre-window/
+same-type controls, B-pool shifts, pair and clean-turn sensitivities,
+density/session-phase/subtype/duration-SNR-matching and
+ending-drop/FM-extent/start-pitch-adjusted probes, identity log-loss,
+planted calibration, counterexamples, and an independent plain-loop
+recount (own contour cleaning and terciles). Expected:
+
+| Check | Expected |
+| --- | --- |
+| Eligible opportunities | train 4,286; held-out 1,820 (627 upsweeping, 589 middle, 604 downsweeping, 145 outcomes) |
+| Primary strata | 982 opportunities (498 exposed, 484 comparison, 74 outcomes), 134 strata, 73 sessions, 52 days |
+| Primary raw RD | −0.0041 |
+| Primary adjusted RD | **+0.0007**, session 95% CI [−0.0269,+0.0276], day CI [−0.0260,+0.0264], permutation p = 0.9661 two-sided / 0.4767 one-sided |
+| Validation / test adjusted RD | −0.0054 / +0.0086 |
+| Placebo (5,10] s / any-label placebo | −0.0130 / −0.0463 |
+| Same-type adjusted RD | +0.0289; cross-minus-same −0.0283 |
+| Ending-drop / FM-extent / start-pitch adjusted | +0.0147 / +0.0075 / +0.0045 |
+| Identity gain | −0.1201 bits/B opportunity, 95% CI [−0.1943,−0.0335] |
+| Independent recount | PASS (eligible 1,820; upsweeping 627; middle 589; downsweeping 604; outcomes 145; raw RD −0.004118) |
+| Verdict | `plan verdict: inconclusive` |
+
+The estimate is essentially zero and the interval excludes the
+preregistered +0.03 meaningful-effect bar, but the frozen failed rule
+also requires RD ≤ 0, so the verdict is inconclusive rather than failed:
+no ≥+3-point net-upsweep solicitation lift is visible on these labels.
+
+## H53 (T02): pitch stability and next-whistle timing
+
+Plan: [h53-pitch-stability-plan.md](h53-pitch-stability-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#pitch-stability-h53-2026-12-25).
+Needs numpy/pandas, `labels.csv` + `f0.csv` (revision `1026daf811`,
+SHA-256 verified). Exposure: pitch-stable A (within-whistle f0 IQR,
+75th−25th percentile of H15-cleaned 20 ms contour, at/below type's
+train lower tercile) vs pitch-variable A (above upper tercile);
+outcome different type onset 0.5–2.0 s after offset, within
+session × A-type strata, no-IQR ridge baseline train only including
+FM extent (95th−5th), duration, SNR and activity. Distinct from H35
+robust range and H47 direction reversals.
+
+```sh
+python3 -I experiments/h53_pitch_stability.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 1,786 (663 stable, 560 middle, 563 variable, 142
+outcomes; 113 sessions/64 days); primary strata 886 (438/448, 62
+outcomes, 111 strata, 65 sessions/48 days). Pooled 46/663 = 6.94% vs
+53/563 = 9.41%; raw RD −0.0085; adjusted RD +0.0221, session CI
+[−0.0024,+0.0462], day CI [−0.0027,+0.0470], permutation p=0.2073
+two-sided / 0.1021 one-sided: inconclusive — estimate below the +0.03
+bar, CI covers zero, and the positive adjusted sign rests on the
+FM-extent baseline (without extent +0.0057; extent/duration/SNR-matched
+−0.0351; raw and pooled go the other way). Dose residuals
++0.0008/−0.0180/−0.0181; continuous slope −0.0034 per +1 st IQR;
+latency peaks at [1.0,1.5)s +0.0139, not short lag; placebo +0.0072,
+pre-window −0.0162, any-label placebo −0.0187; same-type +0.0735
+(cross-minus-same −0.0515); validation +0.0213, test +0.0228;
+clean-turn +0.0322; identity gain −0.0899 bits/B. Recount PASS;
+deterministic apart from runtime (~6 min).
+
+## H55 (T02): bout slowdown and bout ending
+
+Plan: [h55-bout-slowdown-plan.md](h55-bout-slowdown-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#bout-slowdown-h55-2026-12-26).
+Needs numpy/pandas, only `labels.csv` (revision `1026daf811`, SHA-256
+verified). Bout = same-type run, intervals ≤60 s; A at least 4th onset,
+≥120 s recording after offset. Exposure: slowdown ratio = last
+interval / median earlier bout intervals; exposed > train upper
+tercile (1.6752), comparison ≤ lower tercile (0.7061). Outcome: ≤2
+further same-type onsets in (offset, offset+120 s], within
+session × type strata, no-slowdown ridge baseline (train).
+
+```sh
+python3 -I experiments/h55_bout_slowdown.py "$D/S01/classification-unbalanced"
+```
+
+Held-out eligible 831 (265 exposed, 245 middle, 321 comparison, 282
+outcomes, 71 sessions/49 days); primary strata 535 (244/291, 169
+outcomes, 60 strata, 51 sessions/41 days), no abstention. Pooled
+112/265=42.26% vs 104/321=32.40%; adjusted RD +0.0972, session CI
+[+0.0098,+0.1842], day CI [+0.0080,+0.1882], permutation p=0.0116:
+inconclusive by preregistered rules despite the estimate — dose
+residuals +0.0364/+0.0071/+0.1169 are non-monotone (middle lowest)
+and the placebo other-type slowdown RD is +0.3356, albeit on only
+15 primary-strata opportunities (placebo finite 208/831 held-out).
+Elapsed-length-only baseline RD +0.1047 (counting rival beaten),
+time-reversed −0.0972 (the reciprocal ratio, so just the primary
+sign-flipped; it adds no independent evidence). The any-type
+ending control passed (+0.0855 below the primary +0.0972), though
+it is close, so session/annotation ending is not well separated.
+Validation +0.1355, test +0.0528; LOO all positive; equal-session
++0.0730. Recount PASS; deterministic apart from runtime.
+
+## H56 (T01): voice fingerprint beyond contour
+
+Plan `experiments/h56-voice-fingerprint-plan.md`. H5 split (fit Nov-Jan,
+Feb secondary, March primary); contour vs non-contour voice features
+(harmonic ratios, bandwidth, centroid offset, envelope) vs combined;
+5-type macro-F1 (Nana 26 March whistles <30 abstains, Shy excluded as H5);
+H20 masked/mask controls rerun; within-session voice shuffle; SNR strata.
+
+```sh
+python3 -I experiments/h56_voice_fingerprint.py "$D/S01/classification-unbalanced"
+```
+
+March: contour 0.781, voice-only 0.510, combined 0.788; gain +0.007,
+session-bootstrap CI [-0.032,+0.044] — inconclusive (below +0.03 bar, CI
+covers zero and +0.03). Feb gain +0.011. Shuffle gain -0.034 (voice
+features carry real per-whistle signal, but mostly redundant with contour).
+Masked control 0.215, mask-occupancy 0.667. SNR gains low +0.017, mid
+-0.022, high +0.032. Session-label permutation of March predictions
+(200 draws, whole-session true-label blocks permuted): contour mean
+0.190, voice 0.189, combined 0.192, gain mean +0.002 (range
+[-0.018,+0.027]; 26.0% of permuted gains >= observed +0.007), so scores
+collapse toward chance as expected. Missing-voice indicator is 1 only
+when no spectral voice features could be computed (56/7,624 whistles,
+10 in March), 0 otherwise; other voice features median-imputed as
+planned. Deterministic apart from runtime.
+
+## H57 (T02): dyadic shared state vs stranger-session twin
+
+`h57_dyad_shared_state.py` — partner Y = most active other type prior
+600 s; exposure X-Y alternations prior 600 s (>=4 vs <=1, train terciles);
+outcome Y onset 0.5-2.0 s after A offset. Held-out eligible 1,012;
+primary strata 196 (127/69, 14 outcomes, 12 sessions), abstention
+triggered. Adjusted RD +0.0182, session CI [-0.0990,+0.1167], p=0.6791;
+stranger twin (relative position, as planned) median -0.0147, real-minus-stranger +0.0329 on the frozen seed but seed-dependent: +0.0329/-0.0120/+0.0294/+0.0278/+0.0449 across 5 seeds (range [-0.0120,+0.0449]), so no claim that it beats the twin; pre-window +0.0270 exceeds primary, dose non-monotone, splits disagree, leave-one-day-out [-0.0230,+0.0700]. Verdict: inconclusive by abstention. Recount PASS, deterministic.
+
+## H59 (T02): tracker-corrected rerun of H47 contour complexity
+
+Plan: [h59-tracker-corrected-plan.md](h59-tracker-corrected-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#tracker-corrected-h47-h59-2026-12-26).
+Needs numpy/pandas/scipy, `labels.csv` + `f0.csv` + wav clips
+(revision `1026daf811`, SHA-256 verified, audio read in memory).
+H47 design verbatim; only f0 preprocessing changes, frozen from
+H21: remove isolated spikes, octave-lock frames corrected
+(2x divided by 2, 0.5x multiplied by 2, whitened-STFT rule),
+noise-floor-lock frames dropped (peak strength measured at the
+corrected frequency), before H15 contour/complexity.
+Raw replication, arm-flip share and shuffled-track control included.
+Runtime ~18 min (STFT per clip, 4 processes).
+This builds on H47 (PR #44), which is not merged yet, so it should
+wait for that one.
+
+```sh
+python3 -I experiments/h59_tracker_corrected.py "$D/S01/classification-unbalanced"
+```
+
+Raw replication exact: eligible 1,786, primary 1,301, adjusted RD
+−0.0119, CI [−0.0416,+0.0249] (H47 failed). Corrected: eligible
+1,783, primary 1,299 (332/967, 88 outcomes, 74 sessions), pooled
+37/356=10.39% vs 98/1392=7.04%, adjusted RD −0.0027, session CI
+[−0.0363,+0.0347], p=0.8655: inconclusive. Of 2,544
+octave-corrected frames, 47 are then dropped by the noise-floor
+step. Arm flips 69/1783 (3.87%). Shuffled-track control +0.0084,
+CI [−0.0280,+0.0431], not supported. Audit: H47 failed verdict
+weakened to inconclusive (CI upper crosses +0.03), not flipped to
+supported; estimate stays negative, validation +0.0486 vs test
+−0.0485, cross-minus-same −0.0260. Raw recount PASS; deterministic
+apart from runtime.
+
+Disclosure: Luna, Neo, Nikita and Yosefa use the overall-cut
+fallback because their own tercile cuts do not increase (both
+overall cuts 1.000), so they have no middle group; for those types
+the comparison is 2 or more reversals against 1 or fewer. This
+departs from H47's plan, which allows the overall-cut fallback
+only for types with fewer than 30 training whistles.
+
+## H60 (T02): detector-labeling S01 pretraining corpus — feasibility
+
+Plan: [h60-detector-labeling-plan.md](h60-detector-labeling-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#detector-labeling-feasibility-h60-2026-12-26).
+Feasibility + frozen continuous-audio validation design, no pretraining
+corpus download (S01 Pretraining is 79.0 GB at revision `54c553f649`,
+CC BY 4.0; per-shard ~0.55 GB pilot feasible).
+
+Bounded clip-level proxy on the local S01 unbalanced export
+(`openwhistle_export.py`, revision `1026daf811f1f134d98a977e0cdd1e1129692497`,
+`labels.csv` SHA-256 `55fd5fe38b15d9573840b370601c6c4456a0ad0ffc32f6f5b14f70f628feaafa`;
+requires Python 3.11+ and `numpy` for WAV FFT contour extraction; the
+synthetic regression tests need only the standard library):
+
+```sh
+python3 -I -m unittest discover -s tests -p test_h60_detector_labeling.py -v
+python3 -I experiments/h60_detector_labeling.py "$D/S01/classification-unbalanced"
+```
+
+**Original run (`0e6e402`, prior scores kept visible):** Nearest-centroid
+peak-frequency contour fit on train (up to 300 clips per type, deterministic
+stride) and scored on validation+test (2,286 signature clips): full-set
+accuracy `0.307`, full-set macro recall `0.326` (median-centered variant
+failed at `0.220` macro recall); held-out-cut SNR tercile accuracies
+`0.214 / 0.291 / 0.416`; abstaining the bottom 30% of held-out margins
+lifted accuracy to `0.343`, but that original script leaked the margin and
+SNR thresholds from held-out data, omitted unextractable clips from the
+denominator, did not compute post-abstention macro recall, and ignored the
+margin in its verdict. **Withdrawn unverified score:** the previously
+reported `0.540` expert-f0 contour centroid macro recall was not computed
+by `h60_detector_labeling.py` and is withdrawn as unverified.
+
+**Exploratory reanalysis on S01 (2026-12-28).** Because held-out
+outcomes from `0e6e402` were already observed, the revised script is
+**exploratory**. It now fits the margin threshold (maximizing training
+selective macro recall subject to training abstention `<= 30%`, plus a
+training-only quantile sensitivity grid) and SNR terciles strictly on
+training data, keeps every held-out example (including unextractable clips
+and ties) in the coverage/abstention denominator, explicitly abstains
+nearest-centroid ties while keeping and counting exact threshold ties,
+handles missing train/held-out/zero-kept classes explicitly (zero-kept
+present classes contribute `0.0` to selective macro recall), and evaluates
+the intended gate (`macro recall >= 0.70` with `abstention <= 0.30`).
+
+The training split selected a margin of `0.2587` on 5,338 clips.
+On validation and test, the rule kept 1,686 of 2,286 clips and abstained on
+600 (26.2%). All abstentions were due to the margin. Macro recall on kept
+clips was **0.341** versus **0.326** without a cutoff. Counting abstentions
+as misses gave **0.257**. Kept accuracy was 0.339 overall and
+0.236 / 0.325 / 0.473 across increasing training-defined SNR bands.
+The proxy met the coverage requirement and missed the 0.70 recall target.
+Verdict **inconclusive**. Reproduced with Python 3.11 and NumPy 2.2.6.
+
+H14 templates reached roughly 50% recall for Neo and 34–44% for Dana.
+Continuous detection still needs manual validation for event recall,
+precision and signature accuracy. At assumed recall of 0.8–0.9 and
+50–70% usable events the scenarios yield 66k–103k signatures.
+
+## H61 (T02): bout slowdown transfer to DOLPHINFREE common dolphins
+
+Plan: [h61-dolphinfree-slowdown-plan.md](h61-dolphinfree-slowdown-plan.md).
+Source [S21](../sources/S21-dolphinfree.md) DOLPHINFREE (Zenodo 10.5281/zenodo.14637674, CC BY 4.0);
+contours/metadata only extracted by bounded HTTP range from the 39.9 GB zip
+(CRC-32 verified), audio not downloaded. All-whistle bout analogue of H55
+(no type/caller labels): slowdown ratio terciles fit 2020+2021, 2022
+scored once, outcome <=2 further onsets in 120 s with full continuous
+annotation across `(offset, offset + 120]`.
+
+```sh
+python3 -I -m unittest tests/test_h61_dolphinfree_slowdown.py
+python3 -I experiments/h61_dolphinfree_slowdown.py "$D/DOLPHINFREE"
+```
+
+Corrected recount (2026-12-28 continuous-coverage fix): 275 files, 4,637
+contours, 64 encounters; eligible train 3,141 (14 encounters, 10 outcomes;
+199 rows dropped in 2020 encounter 13 including 3 false bout-ending outcomes
+across unannotated gaps), test 569 (3 contiguous encounters); primary 384,
+outcomes 2. Adjusted RD +0.0000, encounter CI [-0.0028,+0.0311], permutation
+p=1.0000: inconclusive by abstention. Prior pre-fix run (`6f1834c`, buggy
+gap check): eligible train 3,340 (13 outcomes), test 569, primary 389,
+outcomes 2, adjusted RD -0.0002, CI [-0.0028,+0.0306], p=1.0000. Group
+whistling almost never ends within an encounter (pooled ending rate <1%),
+so the H55 bout-ending analogue is not estimable at this scale/unit.
+Deterministic across two runs; recount PASS.
+
+## H62 (T02): tracker-corrected rerun of H52 initial slope
+
+Plan: [h62-tracker-corrected-plan.md](h62-tracker-corrected-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#tracker-corrected-h52-h62-2026-12-26).
+Needs numpy/pandas/scipy, `labels.csv` + `f0.csv` + wav clips
+(revision `1026daf811`, SHA-256 verified, audio read in memory).
+H52 design verbatim; only f0 preprocessing changes, frozen from
+H21 as in H59: remove isolated spikes, octave-lock frames corrected
+(2x divided by 2, 0.5x multiplied by 2, whitened-STFT rule),
+noise-floor-lock frames dropped at the corrected frequency (`sf_corr`
+recomputed for both low-SNR and low-band checks, matching H59),
+before H15 contour/initial slope. Raw replication and plain-loop
+recount are checked before the corrected verdict; arm-flip share
+and shuffled-track control are included. The script uses four worker processes.
+
+```sh
+python3 -I experiments/h62_tracker_corrected.py "$D/S01/classification-unbalanced"
+python3 -I -m unittest discover -s tests -p test_h62_tracker_corrected.py -v
+```
+
+**Exploratory rerun on 2026-12-28** using `2834281` with Python 3.11,
+NumPy 2.2.6, pandas 2.3.3 and SciPy 1.16.1. Both input checksums,
+the raw replication and the independent recount passed. Expect
+894 primary opportunities and 56 outcomes over 69 sessions and 47 days.
+Adjusted risk difference −0.0053, session 95% CI [−0.0406, +0.0259],
+shuffled −0.0295. The script ends with `plan verdict: failed`.
+
+Across 7,347 clips, 2,544 of 553,388 frames received octave
+corrections. The noise filter flagged 1,243 frames, including
+47 that had received an octave correction. Frame counts can overlap.
+NumPy reported matrix multiplication warnings on macOS. Replacing those
+products with explicit `numpy.einsum` contractions in a separate check
+gave the same primary estimate and interval at the reported precision.
+
+**Earlier run, superseded.** The noise filter used the original peak
+strength after changing the pitch. The raw replication matched
+(eligible 1,786, primary 904, adjusted RD +0.0002, CI
+[−0.0328,+0.0301], recount PASS); corrected eligible 1,783,
+primary 899 (441/458, 56 outcomes, 69 sessions), pooled
+44/528=8.33% vs 45/650=6.92%, adjusted RD −0.0012, session CI
+[−0.0356,+0.0297], p=0.9421 (prior verdict `failed` rested on CI
+upper +0.0297 vs +0.0300); arm flips 39/1783 (2.19%);
+shuffled-track control −0.0052, CI [−0.0352,+0.0225]; dose
+non-monotone, cross-minus-same −0.0336.
+
+## H63 (T02): tracker-corrected rerun of H53 pitch stability
+
+Plan: [h63-tracker-corrected-plan.md](h63-tracker-corrected-plan.md).
+H53 verbatim (stable IQR tercile vs variable, FM-extent baseline,
+with H53's 9-decimal quantile rounding), only f0 preprocessing
+changed: H21/H59 frozen spike removal, octave-lock correction, and
+noise-floor drop at the corrected frequency (`sf_corr` recomputed
+for both low-SNR and low-band checks, matching H59); IQR/FM extent
+recomputed, cuts refit on corrected train. Raw replication and
+plain-loop recount are checked before the corrected verdict;
+arm-flip share and shuffled-track control are included. Needs
+numpy/pandas/scipy, S01 labels/f0/wav (revision `1026daf811`).
+
+```sh
+python3 -I experiments/h63_tracker_corrected.py "$D/S01/classification-unbalanced"
+python3 -I -m unittest discover -s tests -p test_h63_tracker_corrected.py -v
+```
+
+**Exploratory rerun on 2026-12-28** using `f357ada` with Python 3.11,
+NumPy 2.2.6, pandas 2.3.3 and SciPy 1.16.1. Both input checksums,
+the raw replication and the independent recount passed. Expect
+876 primary opportunities and 65 outcomes over 64 sessions and 46 days.
+Adjusted risk difference +0.0249, session 95% CI [+0.0003, +0.0497],
+shuffled +0.0161. The script ends with `plan verdict: inconclusive`.
+
+Across 7,347 clips, 2,544 of 553,388 frames received octave
+corrections. The noise filter flagged 1,243 frames, including
+47 that had received an octave correction. Frame counts can overlap.
+NumPy reported matrix multiplication warnings on macOS. Replacing those
+products with explicit `numpy.einsum` contractions in a separate check
+gave the same primary estimate and interval at the reported precision.
+
+**Earlier run, superseded.** The noise filter used the original peak
+strength after changing the pitch. The raw replication matched
+(eligible 1,786, primary 886, RD +0.0221, CI [−0.0024,+0.0462],
+recount PASS); corrected eligible 1,783 (639/577/567, 142
+outcomes), primary 876 (420/456, 65 outcomes, 63 sessions), pooled
+46/639=7.20% vs 53/567=9.35%, raw RD −0.0062, adjusted RD +0.0250,
+session CI [+0.0001,+0.0498], p=0.1685/0.0824 (prior verdict
+`inconclusive`, below +0.03 bar, robustness bundle failed); arm
+flips 86/1,783=4.82%; shuffled-track RD +0.0048 CI
+[−0.0276,+0.0351]; dose residuals +0.0041/−0.0188/−0.0185;
+same-type +0.0638, cross-minus-same −0.0388; matched −0.0089;
+no-FM-extent +0.0084; validation +0.0354/test +0.0154; identity
+−0.1173 bits (~22 min, STFT).
+
+## H64 (T01): S03 Dryad feasibility audit
+
+Plan: [h64-s03-audit-plan.md](h64-s03-audit-plan.md).
+Track: [wild transfer](../theories/current/wild-transfer.md).
+No download, no account: Dryad requires login to download since
+2026-12-11, so S03 (4 files, 8.25 GB, CC0) is infeasible without a
+logged-in user. Paper Table I recomputed: 7,363 Whistle + 1,189
+Overlap boxes + 7,050 synthetic Noise across two aquariums and two
+open-ocean sets; no type/caller/behaviour labels, sampled not
+exhaustive. Useful after download for detector training/validation
+only, not reply tests.
+
+```sh
+python3 -I experiments/h64_s03_audit.py            # audit summary
+python3 -I experiments/h64_s03_audit.py "$D/S03"   # + inventory a download
+```
+
+Ends `plan verdict: infeasible without login; useful after logged-in
+download for detector work only`. Deterministic.
+
+## T02 · Coverage of delayed windows in archived playback data
+
+[Exploratory plan](archival-window-coverage-plan.md) · [S13, Terada et al.](../sources/S13-terada-playback.md) · [Results](../theories/current/whistle-replies.md#archival-window-coverage)
+
+From the repository root, use Python 3.11+ and the three public Q1
+tables. The script checks SHA-256 before reading each file.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://ndownloader.figshare.com/files/64054879 -o "$D/Q1-1.csv"
+curl -fLsS https://ndownloader.figshare.com/files/64054882 -o "$D/Q1-2_playbackdata.csv"
+curl -fLsS https://ndownloader.figshare.com/files/64054885 -o "$D/Q1-2_whistledata.csv"
+python3 -I experiments/archival_window_coverage.py "$D"
+```
+
+Expect 24 of 48 onsets during a stimulus, 16 in any delayed window,
+11 in the latest stimulus's delayed window and 2 within 400 ms of onset.
+The output includes session omissions, missed row numbers, the uniform
+expectation and 10,000 rotations preserving within-block spacing.
+
+## Shark Bay avoidance distance
+
+[Plan](shark-bay-avoidance-plan.md) · [Post hoc baseline](shark-bay-mae-sensitivity.md) ·
+[Results](../theories/current/shark-bay-avoidance.md) · [Bouchard et al., S14](../SOURCES.md#s14)
+
+From the clone root, keep Dataset S1 and the Python environment outside
+the repository. Tested with Python 3.13. The script checks the digest
+before reading the workbook and uses no original R code.
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.2.6 openpyxl==3.1.5
+curl -fsSL https://pmc-oa-opendata.s3.amazonaws.com/PMC13273335.1/pnas.2531602123.sd01.xlsx -o "$D/S14.xlsx"
+"$D/env/bin/python" -I experiments/shark_bay_avoidance.py "$D/S14.xlsx"
+"$D/env/bin/python" -I -m unittest discover -s tests -p 'test_shark_bay_avoidance.py'
+```
+
+Expect 34 trials, 17 female folds, a passed independent recount, primary
+errors 30.9195 and 25.4819 m, 211/999 shuffles matching or beating the
+history model and an inconclusive verdict. The script prints every
+female's errors and the gain after deleting her trials, followed by the
+planned sensitivity checks and the separate post hoc median comparison.
+
+## Two-second movement
+
+[T-62](../theories/current/two-second-movement.md) · [Plan](two-second-movement-plan.md) ·
+[Results](../theories/failed/F62-two-second-movement.md) · [Casoli et al., S15](../SOURCES.md#s15)
+
+Run from the root with Python 3.13. The program checks the original
+workbook's SHA-256. The [data dictionary](../sources/S15-casoli-case-one.md)
+documents the columns. No external analysis code is needed.
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.2.6 openpyxl==3.1.5
+curl -fsSL https://ndownloader.figshare.com/files/26488034 -o "$D/case1.xlsx"
+"$D/env/bin/python" -I -W error experiments/two_second_movement.py "$D/case1.xlsx" --verify
+"$D/env/bin/python" -I -m unittest discover -s tests -p 'test_two_second_movement.py'
+```
+
+Expect 103 forward and 24 reverse forecasts, equal-weight movement MAE
+0.0695005 g versus 0.0897094 g with sound and 1,328/1,560 alignments as
+good or better. The two-second prediction failed. The program also prints
+a one-bin gap sensitivity and a same-time comparison. Add `--details`
+for absolute errors by target bin in each test encounter.
+
+## Two-second turns
+
+[T-63 results](../theories/current/two-second-turns.md) ·
+[Plan](two-second-turns-plan.md) · [Casoli et al., case 1 v3](../SOURCES.md#s15)
+
+Use Python 3.13. Keep the input and environment outside the checkout.
+The script verifies the workbook digest, schema, interval spacing and
+sound coverage. The [dictionary](https://ndownloader.figshare.com/files/34197606)
+documents the columns and units. No manual labels are needed.
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/venv"
+P="$D/venv/bin/python"
+"$P" -m pip install numpy==2.2.6 openpyxl==3.1.5
+curl -fsSL https://ndownloader.figshare.com/files/26488034 -o "$D/case1.xlsx"
+"$P" -I experiments/two_second_turns.py "$D/case1.xlsx" --details
+"$P" -I -m unittest discover -s tests -p test_two_second_turns.py
+```
+
+Expect 7/24 and 36/103 turns. Equal-encounter Brier scores for motion
+and full models are 0.22239241 and 0.23400698 (+5.22% error), with
+117/1,560 alignments as good or better. Verdict **inconclusive**.
+Omit `--details` to suppress the list of individual classification errors.
+
+## Male call types
+
+[T-70](../theories/current/male-call-types.md) ·
+[Plan](male-call-types-plan.md) · [Turn results](../theories/failed/F70-male-call-types.md)
+
+Run with Python 3.13. Keep both papers and the workbook outside the checkout.
+See [S15](../SOURCES.md#s15), [S16](../SOURCES.md#s16) and
+[S17](../SOURCES.md#s17) for attribution, terms and input versions.
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/venv"
+P="$D/venv/bin/python"
+"$P" -m pip install numpy==2.2.6 openpyxl==3.1.5 pypdf==7.4.2
+curl -fsSL https://ndownloader.figshare.com/files/26488034 -o "$D/case1.xlsx"
+curl -fsSL 'https://research-repository.st-andrews.ac.uk/bitstream/10023/25212/1/Casoli_2022_BESS_ParameterizingAnimalSounds_CC.pdf' -o "$D/article.pdf"
+curl -fsSL 'https://research-information.bris.ac.uk/ws/portalfiles/portal/383014073/Final_Copy_2023_10_03_Sorensen_P_M_PhD_Redacted.pdf' -o "$D/thesis.pdf"
+"$P" -I experiments/male_call_types.py "$D/article.pdf" "$D/case1.xlsx" --details
+"$P" -I experiments/pop_timing.py "$D/thesis.pdf"
+"$P" -I -m unittest discover -s tests -p test_male_call_types.py
+"$P" -I -m unittest discover -s tests -p test_pop_timing.py
+```
+
+The first script checks both file digests and the plotted frequency
+trace before using Figure 3. The row positions and tick coordinates
+were identified manually once for this PDF. No manual transcription
+is needed to repeat the analysis. Expect 5/20 vs 3/13 turns, 19 wins,
+28 losses, 103 ties and 67/103 circular alignments as good or better.
+The second checks the normalized text digest of the thesis appendix.
+Expect five female pairs, −4.40 m mean signed difference, three ties
+and 32/32 sign flips as extreme. Neither script writes source data.
+
+## Acoustics and spacing
+
+[T-71 recordings](../theories/current/acoustics-and-spacing.md) ·
+[Plan](acoustics-and-spacing-plan.md) · [Results](../theories/failed/F71-acoustics-and-spacing.md)
+
+Run from the repository root with Python 3.13. The four files are
+[Florida tag and video summaries](../SOURCES.md#s18) and
+[Shark Bay field observations](../SOURCES.md#s19). No manual annotations
+or raw audio are needed. The script verifies the SHA-256 digests and
+checks the joins. It uses the logistic model from T-63.
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/venv"
+P="$D/venv/bin/python"
+"$P" -m pip install numpy==2.2.6 openpyxl==3.1.5
+for f in Data_behaviour.csv Data_echolocation.csv
+do
+  curl -fsSL "https://zenodo.org/records/7545977/files/$f?download=1" -o "$D/$f"
+done
+for f in MOESM2_ESM.csv MOESM3_ESM.csv
+do
+  curl -fsSL "https://pmc-oa-opendata.s3.amazonaws.com/PMC6834747.1/10071_2019_1290_$f" -o "$D/$f"
+done
+"$P" -I experiments/acoustics_and_spacing.py "$D" --details
+"$P" -I -m unittest discover -s tests -p test_acoustics_and_spacing.py
+```
+
+Expect 15/179 events, 0.09434350 baseline vs 0.09659048 with clicks
+(175/200 timing rank). Wild broad changes 53/142, 0.25138975 vs
+0.24877373 with pops (92/200). Omit `--details` to suppress individual
+classification errors. The program always prints fold results.
+
+## H49 identified-receiver response design + power analysis (2026-12-24)
+
+Preregistered protocol for testing whether an *identified* receiver
+dolphin responds vocally after an *identified* sender whistles:
+continuous multi-hydrophone/tag recordings, detector validated on
+manually checked overlap+quiet portions (recall/precision/caller
+targets frozen), eligible sender call and nearest-present receiver
+defined in advance, response = receiver onset in `(offset+0.5,
+offset+2.0] s`, uncertain/merged/copy events flagged not counted,
+directional prediction: true RD `+0.05`, supported bar primary adjusted
+RD `≥ +0.03` with 95% CI excluding 0, beyond receiver baseline + shared
+activity. Gated controls required for **supported**: matched control
+windows, mandatory pre-window control `(onset−2.0, onset−0.5] s` with
+strict `pre-window RD < primary RD`, circular within-session time-shift
+(999 shifts, `> 97.5th` pct), placebo `(5, 10] s`, and positive
+leave-one-pair/session-out RDs; role-swap is reported, not gated
+(two-way exchange must not fail support). Whole sessions are held out
+and scored once. Feasibility audit of S01–S12: no ledgered source
+provides identified sender+receiver localization (S01 is types on one
+hydrophone; S04 Sarasota is by-request). Verdict: proposal — design
+ready, test not yet runnable; no biological claim. Plan:
+[h49-identified-receiver-plan.md](h49-identified-receiver-plan.md).
+
+```sh
+python3 -I experiments/h49_power_analysis.py
+```
+
+`h49_power_analysis.py` (numpy only, deterministic) simulates a
+**reduced form** of this design — paired response/control windows,
+session+pair random intercepts (which largely cancel in paired
+differences), and session-cluster-robust SE — evaluating **only the
+primary effect rule** (`estimate ≥ +0.03` AND 95% CI excludes 0) at
+true effect `+0.05`. It omits the adjustment model, control-window
+matching, and all gated §4 control checks (pre-window, circular
+time-shift, placebo, and leave-one-out heterogeneity), so full-protocol
+power under all controls can be lower and these sizes are lower bounds
+pending pilot data. Headline (baseline `0.08`, ICC `0.05`, 20
+events/session): 80% reduced-form primary-rule power at 35 sessions /
+700 events; 90% at 45 / 900. Two runs deterministic apart from runtime.
+Ends `plan verdict: proposal (design ready, test not yet runnable)`.
+
 ## H49 redesign
 
 [T02 proposal and calibration](../theories/current/whistle-replies.md#h49-redesign) ·
@@ -1568,3 +2281,223 @@ with NumPy's default generator. At 35 dates expect `pass-any` counts of
 acute, and 339 for ideal05, each out of 2,000. A separate loop recounts
 the first five decisions per cell. A small run with `--reps 50` is a
 smoke test only. Never use these synthetic rates as sample requirements.
+
+## H65 (T02): Wav2Vec2 detector-labeling pilot
+
+Plan: [h65-detector-pilot-plan.md](h65-detector-pilot-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#wav2vec2-detector-pilot-h65-2026-12-26-code-and-methodology-fix-2026-12-28).
+Script: [h65_detector_pilot.py](h65_detector_pilot.py).
+Regression tests: [test_h65_detector_pilot.py](../tests/test_h65_detector_pilot.py).
+
+**Exploratory rerun (2026-12-28).**
+Because held-out outcomes from `37b416d` were already observed, the
+revised script is **exploratory**. It fixes: (1) exact Wav2Vec2 conv
+output lengths via `model._get_feat_extract_output_lengths` instead of
+`mask.sum(1) // 960`; (2) segment-bounded detection merging so windows
+never merge across discontinuous pretraining segments; (3) safetensors-only
+model validation (`use_safetensors=True`, `local_files_only=True`,
+`trust_remote_code=False`, binary header checks, forbidding pickle/legacy
+`.bin`/`.pt`/`.pth`/`.pkl`/`.pickle`/`.ckpt` weights); (4) versioned,
+fingerprinted `.npz` caches inspected in pure Python (`allow_pickle=False`,
+forbidding object dtypes) with automatic invalidation of unsafe or
+stale/legacy caches and explicit cached-timing disclosure; and
+(5) `labels.csv` SHA-256 verification, training-only SNR terciles,
+separate 10-class (`n = 2,506`) and 7-class `SW_*` signature-only
+(`n = 2,286`) clip-proxy metrics, selective/overall macro recall under
+abstention, and an independent plain-loop recount.
+
+**Score terminology:** distinguish H65's frozen 10-class clip rule
+(`macro recall >= 0.85` on all 10 classes), H60's bounded clip-level
+proxy (`macro recall >= 0.70`, `abstention <= 30%` on the 7 `SW_*`
+signature classes), and H60's untested full continuous gold gate
+(`>= 2 h` manually annotated continuous stretches, event recall `>= 0.90`,
+overlap recall `>= 0.80`, precision `>= 0.90`, matched signature type
+accuracy `>= 0.85`, onset MAE `<= 50 ms`). Shipped OpenWhistle Wav2Vec2
+(`737962cf0060`, safetensors, CC BY 4.0) is backbone-only with no
+background/noise class, so a forced-choice clip head is not a continuous
+detector and cannot satisfy the full H60 gold gate.
+
+**Earlier run (`37b416d`), superseded:**
+Prior pre-fix numbers are kept visible for the record but withdrawn as
+unsupported because they used `// 960` pooling, cross-segment merging,
+held-out SNR cuts, unvalidated caches, and unenforced `use_safetensors=True`:
+10-class held-out `n = 2,506` acc `0.7969`, macro recall `0.6394`, macro
+F1 `0.5887` (model card linear probe reference: `0.619` macro-F1);
+held-out-cut SNR tercile acc `0.726 / 0.802 / 0.864`; abstain `>= 0.7`
+keep `73.0%` acc `0.915`, `>= 0.9` keep `52.0%` acc `0.967`; 909 s shard
+slice `3,345` windows, `996 s` on 4 CPU (`3,944 s/audio-hour`, `~125 h`
+for `114.3 h`), `11.8%` windows `>= 0.7`, `78` merged detections
+(`309/h`), `75.1%` windows `SW_Yosefa`.
+
+With fresh caches and the corrected script, expect 2,000/2,506 correct,
+ten-class macro recall 0.6565 and macro F1 0.5987. The 909.2 s slice
+contains 86 separate segments and 3,345 windows. At confidence 0.7,
+386 windows give 83 clusters (328.6/h). These are forced type choices.
+The slice has no event reference and the model has no background class.
+
+### Reproducibility
+
+Isolated regression tests (standard library only, no credentials, no
+downloads, no S01 audio or weights):
+
+```sh
+python3 -I -m unittest discover -s tests -p test_h65_detector_pilot.py -v
+```
+
+Full exploratory pilot (keep all inputs, venv, and cache outside the
+repository; S01 OpenWhistle is CC BY 4.0):
+
+```sh
+D="$HOME/dolphin-inputs"
+python3 -m venv "$D/h65-venv"
+P="$D/h65-venv/bin/python"
+"$P" -m pip install "datasets>=3" numpy pandas scipy scikit-learn soundfile pyarrow torch transformers safetensors
+
+# 1. Expert clips (classification-unbalanced rev 1026daf811; labels.csv SHA-256 55fd5fe3...feaafa)
+"$P" -I experiments/openwhistle_export.py --out "$D/S01/classification-unbalanced"
+
+# 2. Wav2Vec2 safetensors weights only (rev 737962cf0060; no .bin/.pt/pickle files)
+mkdir -p "$D/S01/wav2vec2" "$D/S01/pre" "$D/h65-cache"
+HF="https://huggingface.co"
+curl -fL -o "$D/S01/wav2vec2/config.json" \
+  "$HF/dolphinteam/OpenWhistle-Wav2Vec2.0/resolve/737962cf00605ddfa4618df9dcde8e4f1f5586e2/config.json"
+curl -fL -o "$D/S01/wav2vec2/model.safetensors" \
+  "$HF/dolphinteam/OpenWhistle-Wav2Vec2.0/resolve/737962cf00605ddfa4618df9dcde8e4f1f5586e2/model.safetensors"
+
+# 3. One pretraining shard (rev 54c553f64910e23a8d4d65365d9bb87248b5ccf6, ~0.55 GB)
+curl -fL -o "$D/S01/pre/train-00000-of-00142.parquet" \
+  "$HF/datasets/dolphinteam/OpenWhistle-Pretraining/resolve/54c553f64910e23a8d4d65365d9bb87248b5ccf6/data/train-00000-of-00142.parquet"
+
+# 4. Run pilot (legacy/unsafe caches in H65_CACHE are automatically invalidated)
+H65_MODEL="$D/S01/wav2vec2" \
+H65_CLIPS="$D/S01/classification-unbalanced" \
+H65_SHARD="$D/S01/pre/train-00000-of-00142.parquet" \
+H65_CACHE="$D/h65-cache" \
+  "$P" -I experiments/h65_detector_pilot.py
+```
+
+Optional: set `H65_DET` (or `--det`) to a local copy of the S01
+detection validation parquet (`c2e89807b511`) to print its schema
+metadata. No hypothesis is scored on pseudo-labels.
+
+## H66 (T02): fine-tune Wav2Vec2 with background class
+
+Plan: [h66-finetune-background-plan.md](h66-finetune-background-plan.md).
+Track: [whistle replies](../theories/current/whistle-replies.md#wav2vec2-fine-tune-with-background-h66-2026-12-27).
+Regression tests: [test_h66_finetune_background.py](../tests/test_h66_finetune_background.py).
+
+Partial fine-tune (layers 8–11 + 11-class head incl. background, via
+cached layer-8 hidden states, exact for stable-LN encoders) on S01
+classification train clips (5,848) + detection-finetuning train windows
+(3,920; 1,960 noise, 1,960 whistles across 7 source types), 3 epochs
+with `seed=0`. Runtime dependencies (keep environment, data, and weights
+outside the repository): Python 3.11+ with `numpy`, `pandas`, `scipy`,
+`scikit-learn`, `soundfile`, `pyarrow`, `torch`, `transformers>=4.53`
+(providing `transformers.masking_utils.create_bidirectional_mask`), and
+`safetensors`. The synthetic regression tests use the Python standard
+library only (with optional NumPy tests when installed).
+
+```sh
+python3 -I -m unittest discover -s tests -p test_h66_finetune_background.py -v
+H66_MODEL=... H66_CLIPS=... H66_DET_DIR=... H66_SHARD=... H66_CACHE=... \
+  python3 -I experiments/h66_finetune_background.py extract
+H66_MODEL=... H66_CLIPS=... H66_DET_DIR=... H66_SHARD=... H66_CACHE=... \
+  python3 -I experiments/h66_finetune_background.py train
+```
+
+**Pilot checks and H60 event gates** H66 scores two pilot checks —
+isolated-clip **10-class macro recall** (`>=0.85` across 7 signature +
+3 non-signature types, `n=2,506`) and **curated 0.5 s balanced-window
+detection** (`recall >=0.90`, `precision >=0.90`, `n=1,680`, threshold
+`0.5`). Both are distinct from H60's frozen continuous-audio event gates
+(`>=2 h` manually annotated gold stretches, event recall `>=0.90`
+overall and `>=0.80` overlap-dense, event precision `>=0.90`, matched
+signature-event type accuracy `>=0.85`, onset MAE `<=50 ms`). Passing
+curated 0.5 s windows does not satisfy H60's continuous event gates.
+
+**Original `b924889` pilot, before corrections**
+- Primary `top4` (`seed=0`, training model/set/recipe preserved):
+  isolated-clip held-out type (`n=2,506`) acc `0.8216`, 10-class macro
+  recall `0.6430`, macro F1 `0.6179`, 7-class signature-only macro
+  `0.733` (rare types absent from `det_train` drag 10-class macro:
+  `NSW_2 0/8`, `SW_Shy 0.417`, `NSW_3 0.429`; abstain `>=0.9` keeps
+  `61.3%` at acc `0.962`); curated 0.5 s detection windows (`val+test`,
+  `n=1,680`, thr `0.5`) recall `0.9702`, precision `0.9939`, noise FPR
+  `0.0060` — passes curated-window pilot only, misses 10-class macro
+  recall pilot target (`0.85`), verdict **inconclusive**.
+- Exploratory `top4over` (post-hoc rare-class oversampling, +2 epochs
+  after inspecting `top4` held-out results): acc `0.8284`, 10-class
+  macro recall `0.6532`, curated-window recall `0.9738` / precision
+  `0.9915`; still **inconclusive**.
+- **Superseded figures** (1) Held-out SNR tercile accuracies
+  `0.761/0.824/0.880` from `b924889` used held-out-fit SNR cutoffs
+  (now fixed to train-fit cutoffs with explicit missing-SNR reporting).
+  (2) Continuous 909 s shard slice consolidated detections `147–174/h`
+  from `b924889` allowed merging positive starts `<=1.0 s` across
+  independent recording segment boundaries (now fixed to consolidate
+  only within each segment). Background window fraction on the shard
+  slice was only `18–19%` with Yosefa/Nana-dominated shares, confirming
+  that curated-window precision does not establish continuous precision;
+  CPU runtime was ~`4,287 s/audio-hour` (~`136 h` for `114.3 h`).
+
+**2026-12-28 code audit & safety hardening:** Enforced within-segment
+consolidation (`1.0 s` window, `0.25 s` hop, `<=1.0 s` start spacing),
+cache schema v2 SHA-256 fingerprinting and stale-cache invalidation,
+fail-closed rejection of pickle payloads and non-safetensors weights,
+train-fit SNR terciles, separate `validation`/`test` breakdowns,
+stable-LN encoder check, and split-leakage audits (hard guards on
+train/held-out session/file/SHA-256 overlap in `cls` and exact audio
+bytes in `det`; explicit reporting of shared days, unverified
+cross-subset `det_train` vs `cls` held-out session overlap when
+detection parquets omit session IDs, and `OpenWhistle-Wav2Vec2.0`
+pretraining exposure on `OpenWhistle-Pretraining`). No pseudo-label
+hypothesis scoring.
+
+### Independent H66 transfer check
+
+See the [plan](h66-transfer-plan.md) and [results](h66-transfer-results.md).
+Use the pinned [OpenWhistle](../SOURCES.md#s01) inputs above and the
+original three-epoch top-four head. Keep data, weights and outputs
+outside the checkout. Obtain the detection split manifest from
+`artifacts/split_manifest.csv` in the same detection revision. The
+audit checks both metadata checksums and joins detection rows by name.
+Export the five H66 variables above for all commands. Use the unbalanced
+S01 export from `openwhistle_export.py`, model revision
+`737962cf00605ddfa4618df9dcde8e4f1f5586e2` (config.json and
+model.safetensors), first train shard of Pretraining
+(`54c553f64910e23a8d4d65365d9bb87248b5ccf6`) and Detection-Finetuning
+(`c2e89807b51142e106b76d486f4cf620ec63c1fb`). Copy the three data parquets to
+`detection-{train,validation,test}.parquet` and the manifest to
+`split_manifest.csv` in the detection directory.
+
+The primary reproduction used Python 3.11, torch 2.16.0, transformers
+5.27.1, safetensors 0.8.0, numpy 2.2.6, scipy 1.16.1, pandas 2.3.3,
+scikit-learn 1.9.1, soundfile 0.14.0 and pyarrow 27.0.0. Use a fresh
+cache. The primary command skips the exploratory oversampling iteration.
+Weights can vary by platform. The first local reproduction saved a top-four head with SHA-256
+`cb5a6e56941c91e2b1d169f26b673559e2039cfd38564de8a86667619bfa0f6d`.
+
+
+Use Lehnhoff and colleagues' [DOLPHINFREE](../SOURCES.md#s21)
+record 14637675. Set `S21` to the extracted `Single_hydrophone`
+directory with all 275 `Whistle_annotations/*-contours.json` files.
+To avoid downloading the full archive, only the 125 WAVs listed below
+are required in `Audio_data/`. Verify each extracted member against its archive CRC.
+The published files and labels keep their CC BY 4.0 terms.
+
+```sh
+H66_DEVICE=mps python3 -I experiments/h66_finetune_background.py primary
+python3 -c 'from experiments.h66_transfer import references; from pathlib import Path; import sys; print(*sorted(k + ".wav" for k in references(Path(sys.argv[1]))), sep="\n")' "$S21/Whistle_annotations"
+python3 -I experiments/h66_session_audit.py "$H66_CLIPS/labels.csv" \
+  "$H66_DET_DIR/split_manifest.csv" "$H66_DET_DIR" "$H66_CACHE/preds_top4.npz"
+python3 experiments/h66_transfer.py "$S21" "$H66_CACHE/top4.safetensors" \
+  "$H66_CACHE/independent" --device mps
+```
+
+The last command uses an unused output directory. Use `H66_DEVICE=cpu` and `--device cpu`
+on machines without Apple Metal. It writes per-file probabilities and
+one-second band RMS arrays, then a results report with all missed
+reference indices, assignment pairs, predictions, recording-day totals
+and leave-day-out estimates. Indices are zero-based in sorted time
+order. Each pair of results lists H66 first and the rotated control
+second. Never use the S21 test files to select a threshold for this run.
