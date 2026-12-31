@@ -58,3 +58,21 @@ After seeing the simulation, isolate the probability of reaching five
 points with the estimate alone, dropping *all* other gates. This gives
 an upper bound on passing any method with the same estimator and bar in
 these same worlds. Retain the calibrated decision and report both.
+
+## Reconciliation with merged H49, 2026-12-31
+
+**Exploratory sensitivity check.** The first plan referred to H49 at
+`01e9e51`. The [merged design](h49-identified-receiver-plan.md) keeps
+a five-point true increase but now requires a three-point estimate.
+We saw both the original two-window results and the revised one-window
+summary before this addition.
+
+Keep the original five-point run. Repeat all 30 cells with the same
+seeds, worlds and checks, changing only the minimum estimate to three
+points. Compare either-window support at 35 dates for the isolated
+five-point overlap and delayed effects, with Wilson 95% Monte Carlo
+intervals. Expect more passes but an upper bound below 80% for each.
+Report null, ideal and acute-shock results and larger designs too.
+Check that lowering this one cutoff never loses a previous pass.
+The two-window model remains different from the single-window H49
+power calculation. This comparison cannot revise its sample target.
