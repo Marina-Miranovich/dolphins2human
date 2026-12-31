@@ -19,7 +19,8 @@ class Anchor(NamedTuple):
 def match(real, controls):
     """One shifted comparison without conditioning on future vocal activity."""
     candidates = [c for c in controls if c.eligible and c.history == real.history
-                  and 60000 <= abs(c.start - real.start) <= 300000]
+                  and 60000 <= abs(c.start - real.start) <= 300000
+                  and (c.start - real.start) % 1000 == 0]
     if not real.eligible or not candidates:
         return None
     return min(candidates, key=lambda c: (abs(c.start - real.start), c.start))

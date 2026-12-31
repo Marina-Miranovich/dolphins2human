@@ -30,9 +30,50 @@ class Windows(unittest.TestCase):
         good = [Anchor(560000, a.history), Anchor(440000, a.history)]
         self.assertEqual(match(a, bad + good), good[1])
 
+    def test_grid_is_relative_to_real_onset(self):
+        a = Anchor(500125, ())
+        off_grid = Anchor(560500, ())
+        last = Anchor(800125, ())
+        self.assertEqual(match(a, [off_grid, last]), last)
+        self.assertIsNone(match(a._replace(eligible=False), [last]))
+
+    def test_rival_tie_and_placebo_boundaries(self):
+        a = Anchor(0, ())
+        self.assertEqual(score(a, 1000, [51, 1501, -20000, 6000], [51]),
+                         (True, True, False, False, False, False))
+        self.assertEqual(score(a, 1000, [-18500, 7500], []),
+                         (False, False, True, True, False, False))
+        with self.assertRaises(ValueError):
+            score(a, 50, [], [])
+
 
 @unittest.skipUnless(HAS_DEPS, "H49 simulation requires numpy and scipy")
 class Calibration(unittest.TestCase):
+    def test_three_point_sensitivity_keeps_original_rule(self):
+        count = np.full((1, 100, 10), 2)
+        z = np.zeros_like(count)
+        for net, expected in [(59, False), (60, True)]:
+            diff = z.copy()
+            for day in range(net):
+                diff[0, day, day % 10] = 1
+            cells = [(diff, diff), (z, z)]
+            self.assertFalse(design.decide(count, [z, z], cells)[2].any())
+            _, sig, passed = design.decide(count, [z, z], cells, 3)
+            self.assertTrue(sig[0, 0])
+            self.assertEqual(passed.tolist(), [[expected, False]])
+            scalar = design.recount(count[0], [z[0], z[0]],
+                                    [(diff[0], diff[0]), (z[0], z[0])], 3)
+            self.assertEqual(scalar, [expected, False])
+
+    def test_minimum_cluster_counts(self):
+        for shape in [(1, 29, 10), (1, 35, 9)]:
+            count = np.full(shape, 2)
+            z = np.zeros_like(count)
+            effect = z.copy()
+            effect[:, ::2] = 1
+            _, sig, passed = design.decide(count, [z, z], [(effect, effect)] * 2)
+            self.assertFalse(sig.any() or passed.any())
+
     def test_two_sided_family(self):
         self.assertAlmostEqual(design.critical(35, 10), 2.6850108468, places=8)
 

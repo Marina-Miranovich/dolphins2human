@@ -2695,22 +2695,31 @@ Pushed commits: plan `f9ff769`, script+result `582df3e`, record entry `2d2384d` 
 
 ## H49 redesign
 
-**Proposal and simulation only, 2026-12-26.** At 35 dates with 20 candidate
-sender whistles per date, the redesigned test passed in **146/2,000**
-simulations of a five percentage point overlap effect and **180/2,000**
-for the same delayed effect. Even with all 700 calls usable, perfect
-detection and no competing calls, only 1,039/2,000 simulations cleared
-the five-point estimate threshold alone. A study planned for an effect
-exactly at its decision threshold is a poor bet for 80% support.
+**Synthetic design check, updated 2026-12-31.** If a partner starts
+whistling before the sender finishes, a test that starts after the
+sender stops will miss it. We tested a rule that can detect either
+overlapping or delayed responses. We did not observe any animals.
 
-This independently implements a successor to @Marina-Miranovich's
-[H49 proposal](https://github.com/kirylsol/dolphins2human/pull/46)
-at `01e9e51`. See the [review](https://github.com/kirylsol/dolphins2human/pull/46#issuecomment-8104240283)
-and [archival timing audit](https://github.com/kirylsol/dolphins2human/pull/59).
-The latter motivates keeping overlapping calls and checking competing
-stimuli. No input rows or parameter estimates were imported. The model
-and controls differ from #46, so these figures cannot replace its
-one-window significance estimates.
+With 35 dates, 20 candidate calls per date and a true five percentage
+point increase, **neither window came close to 80% support**. With a
+five-point minimum estimate, 146/2,000 studies passed for an overlap
+effect and 180/2,000 for a delayed effect. Lowering the minimum to
+three points gave 147 and 180 passes. The only extra pass came from
+the window with no planted effect.
+
+This extends @Marina-Miranovich's [H49 proposal](https://github.com/kirylsol/dolphins2human/pull/46)
+as it stood at `01e9e51`. The [archival timing audit](https://github.com/kirylsol/dolphins2human/pull/59)
+motivated checking both windows and later competing stimuli. No source
+rows or fitted parameters were imported.
+
+**Why this differs from the 80% figure above.** The
+[merged H49 plan](../../experiments/h49-identified-receiver-plan.md)
+tested a three-point minimum and a positive lower bound in one delayed
+window with 700 *eligible* calls. Here 700 *candidate* calls yield 535.7
+matches on average. We also model missed detections, use simultaneous
+intervals for two windows, and require the extra checks below. The two
+calculations answer different questions. This proposal leaves the
+original H49 protocol and its reduced simulation intact.
 
 ### Proposed test on future archived recordings
 
@@ -2733,7 +2742,7 @@ one-window significance estimates.
    No veto for a partner also answering in reverse. Do not substitute
    later events based on outcomes. Report counts by direction and pair.
 3. **Match.** From the same session, compare the receiver at a shifted
-   anchor on a one-second grid 60–300 s away with both animals present,
+   anchor displaced by 60–300 whole seconds with both animals present,
    no sender onset there and the same preceding quiet conditions for
    the sender. Use the same nearest-partner, other-caller and data-quality
    rules. Match prior 10 s receiver and group onset counts (0, 1, ≥2),
@@ -2791,7 +2800,7 @@ Report the interval even when a check fails. An upper bound below
 five points counts against that size of detected effect in that window.
 Insufficient power cannot establish absence.
 
-### Calibration
+### Original five-point calibration
 
 Each synthetic study has ten recurring pairs (20 animals), each
 contributing one candidate in both directions per day. On average,
@@ -2839,11 +2848,44 @@ estimate reached five points in either window in just 793/2,000 and
 888/2,000 studies at 35 days respectively. This upper bound was added
 after scoring to isolate the role of the conservative variance choice.
 
+### What changes with a three-point minimum?
+
+After seeing the original results we recorded a [sensitivity plan](../../experiments/h49-redesign-plan.md)
+in `59dda58`. We held the true effects, random draws and every other
+check fixed. Each cell counts studies passing either window out of
+2,000. Lowering the cutoff removed no earlier passes.
+
+| Scenario (points) | 35 dates | 140 dates | 280 dates |
+| --- | ---: | ---: | ---: |
+| Neither effect | 1 | 0 | 0 |
+| Overlap +5 | 147 | 1,660 | 1,984 |
+| Delayed +5 | 180 | 1,691 | 1,982 |
+| Overlap +8 | 621 | 1,937 | 1,999 |
+| Delayed +8 | 669 | 1,940 | 1,999 |
+| Both +8 | 946 | 1,940 | 1,999 |
+| Overlap +10 in one direction only | 150 | 1,675 | 1,971 |
+| Persistent shared activity +8 | 0 | 0 | 0 |
+| Acute shared activity +8 | 621 | 1,937 | 1,999 |
+| Ideal observation, overlap +5 | 345 | 1,924 | 1,998 |
+
+At 35 dates the overlap scenario passed 7.35% of the time (Wilson 95%
+Monte Carlo interval 6.29–8.58%) and delayed passed 9.00% (7.82–10.33%).
+Of the 147 overlap-scenario passes, 146 were for overlap and one for
+delay. Only 251 and 293 studies respectively cleared the positive
+simultaneous lower bound even before other checks. A lower estimate
+cutoff alone cannot overcome that limit.
+
+At 140 dates, support reached 83.00% for overlap and 84.55% for delay.
+These are conditional examples. Whether real recordings provide ten
+disjoint pairs, representative matches or equivalent detection is unknown.
+A short shared disturbance still passes as often as the corresponding
+planted effect.
+
 **Counterexample.** Persistent shared activity raises overlap and both
 placebo risks by eight points. The controls caught it in every simulated
 study. A short common shock that raises overlap alone is observationally
 identical by construction to the +8 overlap effect. At 140 dates both
-pass 95.5% of the time. This is a failure of causal identification,
+pass 95.5% under the five-point rule and 96.85% under the three-point rule. This is a failure of causal identification,
 not a measured frequency of such shocks. Even a reproducible forecast
 can have this explanation.
 
@@ -2853,7 +2895,10 @@ coverage, using 0.99375 instead of 0.9875. Its 35-day counts of 55 and
 74 for overlap and delayed +5 are superseded. Commit `a2b3423` corrects
 the quantile and checks it against a numeric reference. A separate
 scalar loop rechecks the first five worlds per cell. The estimate-only
-diagnostic was recorded in `4319f17`. [Run instructions](../../experiments/README.md#h49-redesign).
+diagnostic was recorded in `4319f17`. The initial local plan and results
+were first pushed together. A separate recount using integer residual
+numerators agreed on both window counts and their union for all ten
+35-date scenarios at both cutoffs. [Run instructions](../../experiments/README.md#h49-redesign).
 
 **Next decision.** Do not set a sample target from these numbers. Seek
 an approved archive with independent presence and behavioral context.
