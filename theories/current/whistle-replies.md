@@ -2693,6 +2693,220 @@ receiver presence/caller assignment per event, and ask S01 stewards
 whether multi-hydrophone recordings with animal positions exist.
 Pushed commits: plan `f9ff769`, script+result `582df3e`, record entry `2d2384d` (snapshot-pushed).
 
+## H49 redesign
+
+**Synthetic design check, updated 2026-12-31.** If a partner starts
+whistling before the sender finishes, a test that starts after the
+sender stops will miss it. We tested a rule that can detect either
+overlapping or delayed responses. We did not observe any animals.
+
+With 35 dates, 20 candidate calls per date and a true five percentage
+point increase, **neither window came close to 80% support**. With a
+five-point minimum estimate, 146/2,000 studies passed for an overlap
+effect and 180/2,000 for a delayed effect. Lowering the minimum to
+three points gave 147 and 180 passes. The only extra pass came from
+the window with no planted effect.
+
+This extends @Marina-Miranovich's [H49 proposal](https://github.com/kirylsol/dolphins2human/pull/46)
+as it stood at `01e9e51`. The [archival timing audit](https://github.com/kirylsol/dolphins2human/pull/59)
+motivated checking both windows and later competing stimuli. No source
+rows or fitted parameters were imported.
+
+**Why this differs from the 80% figure above.** The
+[merged H49 plan](../../experiments/h49-identified-receiver-plan.md)
+tested a three-point minimum and a positive lower bound in one delayed
+window with 700 *eligible* calls. Here 700 *candidate* calls yield 535.7
+matches on average. We also model missed detections, use simultaneous
+intervals for two windows, and require the extra checks below. The two
+calculations answer different questions. This proposal leaves the
+original H49 protocol and its reduced simulation intact.
+
+### Proposed test on future archived recordings
+
+1. **Validate before scoring.** Require synchronized continuous recordings
+   and independent tracks or tags for both animals. Keep later whole dates
+   sealed. On development dates use #46's blind manual review of ≥2 h,
+   including ≥30 min each of overlap and quiet, with two readers and
+   adjudication. Require ≥90% overall recall, ≥80% overlap recall, ≥90%
+   precision, ≥90% caller accuracy on verifiable detections and ≤50 ms
+   median absolute onset error. Audit offset errors, close-call timing
+   errors, equipment, SNR and subgroup recall before freezing the detector.
+   Abstain if targets or coverage fail. A signature match alone cannot
+   establish identity, as [H28](../failed/F28-whistle-order.md) shows.
+2. **Define who and when.** Fix ten animal-disjoint pairs on development
+   data. At the first localized sender bout onset per direction and day
+   (no same sender in prior 10 s), require the assigned partner to be
+   the nearest present non-sender, breaking ties by roster ID. Require
+   localization probability ≥0.90 and no other non-receiver already
+   whistling or beginning a call in the prior 2 s. Record both directions.
+   No veto for a partner also answering in reverse. Do not substitute
+   later events based on outcomes. Report counts by direction and pair.
+3. **Match.** From the same session, compare the receiver at a shifted
+   anchor displaced by 60–300 whole seconds with both animals present,
+   no sender onset there and the same preceding quiet conditions for
+   the sender. Use the same nearest-partner, other-caller and data-quality
+   rules. Match prior 10 s receiver and group onset counts (0, 1, ≥2),
+   receiver currently calling, distance band (≤10 m, >10 m) and activity
+   code when recorded. Pick the closest time, earlier on ties. Keep a
+   receiver onset at the anchor eligible. Never exclude a control for a
+   subsequent call. Require continuous presence and annotation from 20 s
+   before through 10 s after the real or corresponding shifted offset.
+   Report unmatched events, competing anchors and overlapping observation
+   spans. A reused response can correlate opposite directions within a pair.
+4. **Score two outcomes.** Starting at sender onset, count any new
+   localized partner onset more than 50 ms later and strictly before
+   offset. Display near-simultaneous starts separately. Abstain for
+   durations ≤50 ms. The realized duration ends follow-up and sets
+   identical control exposure. It cannot enter a predictor at onset.
+   At offset start the second forecast in (0.5, 2] s. Also tabulate
+   the intervening 0–0.5 s gap. Analyze each binary endpoint once per
+   event. Allow both to be true. Ambiguous IDs, clipping and unresolved
+   contours give missing data. Tabulate exclusions and bound results
+   under adverse assignment of missing outcomes before interpretation.
+   Separately flag potential copies. Count verified emitters regardless
+   of contour class.
+5. **Challenge attribution.** Keep competing calls in the main result.
+   Recompute with exposed onsets at or after any subsequent non-receiver
+   onset discounted, including another whistle by the original sender.
+   Leave the control unchanged. Compare pre-anchor (−20, −18.5] s
+   and late (offset +5, +6.5] s differences. These disjoint 1.5 s checks
+   detect some residual shared activity. The matched time displacement
+   replaces the original circular randomization in this proposal. A
+   whole-train shift analysis preserving bouts is still needed before
+   making a project-level reply claim.
+
+[Window reference code](../../experiments/h49_windows.py) assumes
+prevalidated metadata, complete onset trains and eligible anchor lists.
+The simulation starts after such lists would be constructed.
+
+### Decision and uncertainty
+
+The estimate per window is the mean paired difference in detected
+onset indicators over matched events. Abstain below 30 represented
+dates or ten disjoint pairs. For each date and each pair, sum the
+event differences centered at the pooled estimate. For each grouping
+with G units, multiply the sum of squared group totals by G/(G−1).
+Add the two terms and divide by the squared event count. This working
+variance deliberately counts independent cell noise twice. It sacrifices
+power and does not guarantee nominal coverage with ten pairs. Use the
+0.9875 Student t quantile with the smaller group count minus one degrees
+of freedom for two simultaneous two-sided intervals (Bonferroni).
+
+Either window can pass. Require a nonzero standard error, positive
+lower bound, ≥5 percentage point estimate, positive difference after
+removing any date or pair, positive discounted difference, and both
+absolute placebo differences <2 points. Otherwise abstain from support.
+Report the interval even when a check fails. An upper bound below
+five points counts against that size of detected effect in that window.
+Insufficient power cannot establish absence.
+
+### Original five-point calibration
+
+Each synthetic study has ten recurring pairs (20 animals), each
+contributing one candidate in both directions per day. On average,
+90% remain localized with complete coverage and 85% of those match.
+The 35-day run retained 535.7/700 on average. A typical baseline risk
+of 8% varies by date, pair and activity by independent random signs
+times 1.2, 1.5 and 1.2 points. For overlap, duration scales that risk
+by 0.8 or 1.2. Matched controls share that risk. The planted *absolute*
+increase varies by independent date and pair signs with multipliers
+1 ± 0.15 ± 0.20, so its expectation equals the stated increase.
+All directions receive it unless marked one-way.
+
+Detection thins both arms to 90% sensitivity for overlaps and 95%
+otherwise. A competing caller precedes 10% of exposed positive windows
+in expectation. Given the modeled probabilities, binary outcome draws
+are independent. The model assumes no false detections, no residual
+identity errors and independent attrition. It does not simulate waveform
+masking, event trains, the matching algorithm, validation failure,
+informative dropout or the costs of finding enough distinct pairs.
+
+Each cell below counts studies passing either window out of 2,000.
+Columns reuse the same design at different sizes. Scenarios within
+each size share random draws. The first numeric column checks positive
+simultaneous lower bounds only.
+
+| Scenario (points) | Positive test at 35 days | Full rule at 35 | At 140 | At 280 |
+| --- | ---: | ---: | ---: | ---: |
+| Neither effect | 1 | 0 | 0 | 0 |
+| Overlap +5 | 251 | 146 | 543 | 446 |
+| Delayed +5 | 293 | 180 | 754 | 695 |
+| Overlap +8 | 1,041 | 619 | 1,910 | 1,994 |
+| Delayed +8 | 1,121 | 669 | 1,924 | 1,999 |
+| Both +8 | 1,574 | 945 | 1,940 | 1,999 |
+| Overlap +10 in one direction only | 263 | 145 | 536 | 462 |
+| Persistent shared activity +8 | 1,041 | 0 | 0 | 0 |
+| Acute shared activity +8 | 1,041 | 619 | 1,910 | 1,994 |
+| Ideal observation, overlap +5 | 524 | 339 | 987 | 1,039 |
+
+At 35 days, Wilson 95% Monte Carlo intervals are 6.24–8.52% for
+overlap +5, 7.82–10.33% for delayed +5 and 0–0.19% for the null.
+These quantify simulation noise only. Detection reduces five points
+to 4.5 and 4.75 in expectation. With more data those estimates can
+concentrate below the bar. Even ignoring every other condition, the
+estimate reached five points in either window in just 793/2,000 and
+888/2,000 studies at 35 days respectively. This upper bound was added
+after scoring to isolate the role of the conservative variance choice.
+
+### What changes with a three-point minimum?
+
+After seeing the original results we recorded a [sensitivity plan](../../experiments/h49-redesign-plan.md)
+in `59dda58`. We held the true effects, random draws and every other
+check fixed. Each cell counts studies passing either window out of
+2,000. Lowering the cutoff removed no earlier passes.
+
+| Scenario (points) | 35 dates | 140 dates | 280 dates |
+| --- | ---: | ---: | ---: |
+| Neither effect | 1 | 0 | 0 |
+| Overlap +5 | 147 | 1,660 | 1,984 |
+| Delayed +5 | 180 | 1,691 | 1,982 |
+| Overlap +8 | 621 | 1,937 | 1,999 |
+| Delayed +8 | 669 | 1,940 | 1,999 |
+| Both +8 | 946 | 1,940 | 1,999 |
+| Overlap +10 in one direction only | 150 | 1,675 | 1,971 |
+| Persistent shared activity +8 | 0 | 0 | 0 |
+| Acute shared activity +8 | 621 | 1,937 | 1,999 |
+| Ideal observation, overlap +5 | 345 | 1,924 | 1,998 |
+
+At 35 dates the overlap scenario passed 7.35% of the time (Wilson 95%
+Monte Carlo interval 6.29–8.58%) and delayed passed 9.00% (7.82–10.33%).
+Of the 147 overlap-scenario passes, 146 were for overlap and one for
+delay. Only 251 and 293 studies respectively cleared the positive
+simultaneous lower bound even before other checks. A lower estimate
+cutoff alone cannot overcome that limit.
+
+At 140 dates, support reached 83.00% for overlap and 84.55% for delay.
+These are conditional examples. Whether real recordings provide ten
+disjoint pairs, representative matches or equivalent detection is unknown.
+A short shared disturbance still passes as often as the corresponding
+planted effect.
+
+**Counterexample.** Persistent shared activity raises overlap and both
+placebo risks by eight points. The controls caught it in every simulated
+study. A short common shock that raises overlap alone is observationally
+identical by construction to the +8 overlap effect. At 140 dates both
+pass 95.5% under the five-point rule and 96.85% under the three-point rule. This is a failure of causal identification,
+not a measured frequency of such shocks. Even a reproducible forecast
+can have this explanation.
+
+**Audit trail.** [Plan](../../experiments/h49-redesign-plan.md) `23287cb`.
+The initial run (`f0052b6`) divided the family error twice for two-sided
+coverage, using 0.99375 instead of 0.9875. Its 35-day counts of 55 and
+74 for overlap and delayed +5 are superseded. Commit `a2b3423` corrects
+the quantile and checks it against a numeric reference. A separate
+scalar loop rechecks the first five worlds per cell. The estimate-only
+diagnostic was recorded in `4319f17`. The initial local plan and results
+were first pushed together. A separate recount using integer residual
+numerators agreed on both window counts and their union for all ten
+35-date scenarios at both cutoffs. [Run instructions](../../experiments/README.md#h49-redesign).
+
+**Next decision.** Do not set a sample target from these numbers. Seek
+an approved archive with independent presence and behavioral context.
+On development dates measure attrition, overlap-specific recall, matching
+yield, day and pair variation and timing of common disturbances. Replay
+the complete event pipeline under realistic negative controls and planted
+effects before sealing a new test. No discovery or progress check changed.
+
 ## Wav2Vec2 detector pilot (H65, 2026-12-26; code and methodology fix 2026-12-28)
 
 Plan: [h65-detector-pilot-plan.md](../../experiments/h65-detector-pilot-plan.md)

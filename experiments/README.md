@@ -2256,6 +2256,38 @@ events/session): 80% reduced-form primary-rule power at 35 sessions /
 700 events; 90% at 45 / 900. Two runs deterministic apart from runtime.
 Ends `plan verdict: proposal (design ready, test not yet runnable)`.
 
+## H49 redesign
+
+[T02 proposal and calibration](../theories/current/whistle-replies.md#h49-redesign) ·
+[Plan](h49-redesign-plan.md) · [Window scorer](h49_windows.py)
+
+The independent model tests the full set of *simulated* decision criteria
+conditional on adequate detectors and the stated availability of matched
+controls. No recording or external dataset is needed. Python 3.13,
+NumPy 2.2.6 and SciPy 1.16.1 were used. In an isolated environment run
+
+```sh
+python3 -m pip install numpy==2.2.6 scipy==1.16.1
+python3 -I experiments/h49_redesign.py --reps 2000
+python3 -I experiments/h49_redesign.py --reps 2000 --min-points 3
+python3 -I -m unittest discover -s tests -p 'test_h49*' -v
+```
+
+The output reports mean usable counts, mean overlap and delayed differences
+in percentage points, worlds with a positive simultaneous lower bound
+(`sig-any`), worlds reaching the selected minimum on either estimate (`bar-any`),
+and counts passing each window and either window. Seeds are [4902, days]
+with NumPy's default generator. At 35 dates the default five-point rule
+gives `pass-any` counts of
+0 for null, 146 for overlap05, 180 for delayed05, 619 for overlap08 and
+acute, and 339 for ideal05, each out of 2,000. With `--min-points 3`,
+expect 1, 147, 180, 621, 621 and 345 respectively. This sensitivity run
+also checks that no five-point pass was lost on the same draws. It
+retains the two-window design and changes only the estimate cutoff.
+A separate loop recounts
+the first five decisions per cell. A small run with `--reps 50` is a
+smoke test only. Never use these synthetic rates as sample requirements.
+
 ## H65 (T02): Wav2Vec2 detector-labeling pilot
 
 Plan: [h65-detector-pilot-plan.md](h65-detector-pilot-plan.md).

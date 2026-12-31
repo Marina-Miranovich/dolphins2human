@@ -72,6 +72,7 @@ One line per pull request, oldest first. It records whether the [discovery table
 | 2026-12-25 | [#52](https://github.com/kirylsol/dolphins2human/pull/52) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-26 | [#71](https://github.com/kirylsol/dolphins2human/pull/71) | @kirylsol | T-71 | No discovery changed. The two-tag forecast missed and the wild comparison was inconclusive. |
 | 2026-12-26 | [#59](https://github.com/kirylsol/dolphins2human/pull/59) | @kirylsol | T02 | No discovery changed. Reproduced a published overlap count and measured time-window coverage only. |
+| 2026-12-26 | [#60](https://github.com/kirylsol/dolphins2human/pull/60) | @kirylsol | T02 | No discovery changed. Simulation checks a proposed decision rule. |
 | 2026-12-26 | [#53](https://github.com/kirylsol/dolphins2human/pull/53) | @Marina-Miranovich | T02 | No discovery changed. |
 | 2026-12-26 | [#54](https://github.com/kirylsol/dolphins2human/pull/54) | @Marina-Miranovich | T01 | No discovery changed. |
 | 2026-12-26 | [#55](https://github.com/kirylsol/dolphins2human/pull/55) | @Marina-Miranovich | T02 | No discovery changed. |
